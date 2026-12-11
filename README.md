@@ -1,5 +1,10 @@
 # FlashProve verifier circuit in Lean: an unfinished formal verification attempt
 
+> [!WARNING]
+> **Status: stopped for now.** Work on this project was paused on 16 November 2026 and is not
+> being continued at present. It is unfinished and proves no end result. What follows describes
+> the state at the pause.
+
 **This work is unfinished and proves no end result.** From 6 to 16 November 2026 a fleet of AI
 agent sessions tried to build a circuit that checks [FlashProve](https://github.com/anthropics/FlashProve)
 inference proofs, and to prove in Lean 4 that the circuit accepts only what FlashProve's own
