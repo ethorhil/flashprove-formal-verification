@@ -1,0 +1,307 @@
+⚠ [1637/1916] Replayed Clean.Utils.Vector
+warning: Clean/Utils/Vector.lean:414:47: This simp argument is unused:
+  Array.size_rightpad
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵A̵r̵r̵a̵y̵.̵s̵i̵z̵e̵_̵r̵i̵g̵h̵t̵p̵a̵d̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [1649/1916] Replayed Clean.Utils.Field
+warning: Clean/Utils/Field.lean:138:21: 'exact lt.le' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Clean/Utils/Field.lean:138:21: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [1755/1916] Replayed Clean.Air.Lookup
+warning: Clean/Air/Lookup.lean:74:59: This simp argument is unused:
+  Witgen.M.bind_def
+
+Hint: Omit it from the simp argument list.
+  simp only [WitnessGeneration.PreallocatedMode.FixedAt, Witgen.M.b̵i̵n̵d̵_̵d̵e̵f̵,̵ ̵W̵i̵t̵g̵e̵n̵.̵M̵.̵pure_def,
+  ̵  ̵ ̵ ̵ ̵ ̵toElements,
+  ̲  ̲ ̲ ̲ ̲ ̲Vector.toList_append, Vector.toList_map, ProvableType.toElements_fromElements,
+        List.forall₂_iff_get] at hfixed
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Clean/Air/Lookup.lean:74:78: This simp argument is unused:
+  Witgen.M.pure_def
+
+Hint: Omit it from the simp argument list.
+  simp only [WitnessGeneration.PreallocatedMode.FixedAt, Witgen.M.bind_def, W̵i̵tg̵e̵n̵.̵M̵.̵p̵u̵r̵e̵_̵d̵e̵f̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵t̵oElements,
+  ̲  ̲ ̲ ̲ ̲ ̲Vector.toList_append, Vector.toList_map, ProvableType.toElements_fromElements,
+        List.forall₂_iff_get] at hfixed
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [1775/1916] Replayed FlashVerify.Gadgets.ByteDecomposition
+warning: FlashVerify/Gadgets/ByteDecomposition.lean:27:5: unused variable `x_lt`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1778/1916] Replayed FlashVerify.Blake2b.G
+warning: FlashVerify/Blake2b/G.lean:82:0: automatically included section variable(s) unused in theorem `FlashVerify.G.add_assm`:
+  p_large_enough
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit p_large_enough in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FlashVerify/Blake2b/G.lean:86:0: automatically included section variable(s) unused in theorem `FlashVerify.G.add_spec`:
+  p_large_enough
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit p_large_enough in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [1781/1916] Replayed FlashVerify.Blake2b.GBridge
+warning: FlashVerify/Blake2b/GBridge.lean:22:4: This simp argument is unused:
+  UInt64.toNat_toBitVec
+
+Hint: Omit it from the simp argument list.
+  simp only [rotr64, UInt64.toBitVec_or, UInt64.toBitVec_shiftRight, UInt64.toBitVec_shiftLeft,
+      BitVec.rotateRightAux, BitVec.getElem_or, BitVec.getElem_ushiftRight, BitVec.getElem_shiftLeft,̵
+  ̵ ̵ ̵ ̵ ̵U̵I̵n̵t̵6̵4̵.̵t̵o̵N̵a̵t̵_̵t̵o̵B̵i̵t̵V̵e̵c̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FlashVerify/Blake2b/GBridge.lean:24:72: This simp argument is unused:
+  BitVec.toNat_ofNat
+
+Hint: Omit it from the simp argument list.
+  simp only [BitVec.ushiftRight_eq', BitVec.shiftLeft_eq', BitVec.getElem_ushiftRight,
+      BitVec.getElem_shiftLeft, BitVec.toNat_umod, UInt64.toNat_toBitVec,̵ ̵B̵i̵t̵V̵e̵c̵.̵t̵o̵N̵a̵t̵_̵o̵f̵N̵a̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FlashVerify/Blake2b/GBridge.lean:61:0: automatically included section variable(s) unused in theorem `FlashVerify.G.toU_toNat`:
+  [Fact (Nat.Prime p)]
+  p_large_enough
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] p_large_enough in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [1789/1916] Replayed FlashVerify.Narrow.GChip
+warning: FlashVerify/Narrow/GChip.lean:101:0: automatically included section variable(s) unused in theorem `FlashVerify.Narrow.eval_pack`:
+  p_large_enough
+  p_32
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit p_large_enough p_32 in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FlashVerify/Narrow/GChip.lean:135:0: automatically included section variable(s) unused in theorem `FlashVerify.Narrow.toU_eq`:
+  [Fact (Nat.Prime p)]
+  p_32
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] p_32 in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FlashVerify/Narrow/GChip.lean:299:0: automatically included section variable(s) unused in theorem `FlashVerify.Narrow.GPull.prog_run`:
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FlashVerify/Narrow/GChip.lean:378:0: automatically included section variable(s) unused in theorem `FlashVerify.Narrow.GPull.wU_eq`:
+  [Fact (Nat.Prime p)]
+  p_32
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] p_32 in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FlashVerify/Narrow/GChip.lean:450:0: automatically included section variable(s) unused in theorem `FlashVerify.Narrow.GPull.soundness`:
+  p_large_enough
+  p_32
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit p_large_enough p_32 in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FlashVerify/Narrow/GChip.lean:458:0: automatically included section variable(s) unused in theorem `FlashVerify.Narrow.GPull.completeness`:
+  p_large_enough
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit p_large_enough in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [1790/1916] Replayed FlashVerify.Blake2b.Round
+warning: FlashVerify/Blake2b/Round.lean:60:0: automatically included section variable(s) unused in theorem `FlashVerify.Round.toU_eq`:
+  [Fact (Nat.Prime p)]
+  p_large_enough
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] p_large_enough in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [1791/1916] Replayed FlashVerify.Narrow.FChip
+warning: FlashVerify/Narrow/FChip.lean:475:31: This simp argument is unused:
+  Vector.getElem_mk
+
+Hint: Omit it from the simp argument list.
+  simp only [V̵e̵c̵t̵o̵r̵.̵g̵e̵t̵E̵l̵e̵m̵_̵m̵k̵,̵ ̵List.getElem_toArray, List.getElem_cons_zero, List.getElem_cons_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FlashVerify/Narrow/FChip.lean:475:50: This simp argument is unused:
+  List.getElem_toArray
+
+Hint: Omit it from the simp argument list.
+  simp only [Vector.getElem_mk, List.getElem_t̵o̵A̵r̵r̵a̵y̵,̵ ̵L̵i̵s̵t̵.̵g̵e̵t̵E̵l̵e̵m̵_̵cons_zero, List.getElem_cons_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FlashVerify/Narrow/FChip.lean:475:72: This simp argument is unused:
+  List.getElem_cons_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Vector.getElem_mk, List.getElem_toArray, L̵i̵s̵t̵.̵g̵e̵t̵E̵l̵e̵m̵_̵c̵o̵n̵s̵_̵z̵e̵r̵o̵,̵ ̵List.getElem_cons_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FlashVerify/Narrow/FChip.lean:475:96: This simp argument is unused:
+  List.getElem_cons_succ
+
+Hint: Omit it from the simp argument list.
+  simp only [Vector.getElem_mk, List.getElem_toArray, List.getElem_cons_zero,̵ ̵L̵i̵s̵t̵.̵g̵e̵t̵E̵l̵e̵m̵_̵c̵o̵n̵s̵_̵s̵u̵c̵c̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [1793/1916] Replayed FlashVerify.Blake2b.Compress
+warning: FlashVerify/Blake2b/Compress.lean:117:0: automatically included section variable(s) unused in theorem `FlashVerify.Compress.getE`:
+  p_large_enough
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit p_large_enough in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FlashVerify/Blake2b/Compress.lean:121:0: automatically included section variable(s) unused in theorem `FlashVerify.Compress.eval_mk`:
+  p_large_enough
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit p_large_enough in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FlashVerify/Blake2b/Compress.lean:137:0: automatically included section variable(s) unused in theorem `FlashVerify.Compress.allNorm16`:
+  [Fact (Nat.Prime p)]
+  p_large_enough
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] p_large_enough in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FlashVerify/Blake2b/Compress.lean:255:39: This simp argument is unused:
+  Vector.getElem_mk
+
+Hint: Omit it from the simp argument list.
+  simp only [compress, state, block, V̵e̵c̵t̵o̵r̵.̵g̵e̵t̵E̵l̵e̵m̵_̵m̵k̵,̵ ̵List.getElem_toArray, List.getElem_cons_zero,
+  ̲  ̲ ̲ ̲ ̲ ̲List.getElem_cons_succ, gh0, gh1, gh2, gh3, gh4, gh5, gh6, gh7]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FlashVerify/Blake2b/Compress.lean:255:58: This simp argument is unused:
+  List.getElem_toArray
+
+Hint: Omit it from the simp argument list.
+  simp only [compress, state, block, Vector.getElem_mk, L̵i̵s̵t̵.̵g̵e̵t̵E̵l̵e̵m̵_̵t̵o̵A̵r̵r̵a̵y̵,̵ ̵List.getElem_cons_zero,
+  ̲  ̲ ̲ ̲ ̲ ̲List.getElem_cons_succ, gh0, gh1, gh2, gh3, gh4, gh5, gh6, gh7]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FlashVerify/Blake2b/Compress.lean:255:80: This simp argument is unused:
+  List.getElem_cons_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [compress, state, block, Vector.getElem_mk, List.getElem_toArray,
+  ̲ L̵i̵s̵t̵.̵g̵e̵t̵E̵l̵e̵m̵_̵c̵o̵n̵s̵_̵z̵e̵r̵o̵,̵  ̲ ̲ ̲ ̲List.getElem_cons_succ, gh0, gh1, gh2, gh3, gh4, gh5, gh6, gh7]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FlashVerify/Blake2b/Compress.lean:255:104: This simp argument is unused:
+  List.getElem_cons_succ
+
+Hint: Omit it from the simp argument list.
+  simp only [compress, state, block, Vector.getElem_mk, List.getElem_toArray,
+  ̲  ̲ ̲ ̲ ̲ ̲List.getElem_cons_zero, L̵i̵s̵t̵.̵g̵e̵t̵E̵l̵e̵m̵_̵c̵o̵n̵s̵_̵s̵u̵c̵c̵,̵ ̵gh0, gh1, gh2, gh3, gh4, gh5, gh6, gh7]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [1797/1916] Replayed Run.Blake2b.SaltedPlain
+info: Run/Blake2b/SaltedPlain.lean:75:0: 'Run.Blake2b.ofBytesPlain_eq' depends on axioms: [propext, Quot.sound]
+info: Run/Blake2b/SaltedPlain.lean:76:0: 'Run.Blake2b.blake2bSaltedPlain_eq' depends on axioms: [propext, Quot.sound]
+⚠ [1798/1916] Replayed FlashVerify.Blake2b.Salted80
+warning: FlashVerify/Blake2b/Salted80.lean:22:47: This simp argument is unused:
+  Nat.reduceMul
+
+Hint: Omit it from the simp argument list.
+  simp only [hd, Nat.reduceSub, Nat.reduceDiv, Nat.r̵e̵d̵u̵c̵e̵M̵u̵l̵,̵ ̵N̵a̵t̵.̵mul_zero, updateBlocks, finalBlock,
+      incrementCounter, setLastblock, if_neg (by decide : ¬(32 = 0 ∨ 32 > 64))]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [1812/1916] Replayed Run.Blake2b.SaltedThm
+info: Run/Blake2b/SaltedThm.lean:128:0: 'Run.Blake2b.getD_append_right' depends on axioms: [propext, Quot.sound]
+info: Run/Blake2b/SaltedThm.lean:129:0: 'Run.Blake2b.message_bytes_append' depends on axioms: [propext, Quot.sound]
+info: Run/Blake2b/SaltedThm.lean:130:0: 'Run.Blake2b.size_bytes' depends on axioms: [propext, Quot.sound]
+info: Run/Blake2b/SaltedThm.lean:131:0: 'Run.Blake2b.size_blake2bSalted' depends on axioms: [propext, Quot.sound]
+info: Run/Blake2b/SaltedThm.lean:132:0: 'Run.Blake2b.stateSalted_append' depends on axioms: [propext, Quot.sound]
+info: Run/Blake2b/SaltedThm.lean:133:0: 'Run.Blake2b.load64_zero' depends on axioms: [propext, Quot.sound]
+info: Run/Blake2b/SaltedThm.lean:134:0: 'Run.Blake2b.firstStateSalted_zero' depends on axioms: [propext, Quot.sound]
+info: Run/Blake2b/SaltedThm.lean:135:0: 'Run.Blake2b.blake2bSalted_zero' depends on axioms: [propext, Quot.sound]
+ℹ [1813/1916] Replayed Fmt.Blake2bLaws
+info: Fmt/Blake2bLaws.lean:29:0: 'Fmt.size_blake2b' depends on axioms: [propext, Quot.sound]
+⚠ [1815/1916] Replayed FlashVerify.Blake2b.Vertex
+warning: FlashVerify/Blake2b/Vertex.lean:72:15: This simp argument is unused:
+  List.mem_append
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵s̵t̵.̵m̵e̵m̵_̵a̵p̵p̵e̵n̵d̵,̵ ̵L̵i̵s̵t̵.̵m̵e̵m̵_̵f̵l̵a̵t̵t̵e̵n̵,̵[̲L̲i̲s̲t̲.̲m̲e̲m̲_̲f̲l̲a̲t̲t̲e̲n̲,̲ List.mem_ofFn, List.mem_cons, List.not_mem_nil, or_false] at hc ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FlashVerify/Blake2b/Vertex.lean:72:32: This simp argument is unused:
+  List.mem_flatten
+
+Hint: Omit it from the simp argument list.
+  simp only [List.mem_append, L̵i̵s̵t̵.̵m̵e̵m̵_̵f̵l̵a̵t̵t̵e̵n̵,̵ ̵List.mem_ofFn, List.mem_cons, List.not_mem_nil, or_false] at hc ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FlashVerify/Blake2b/Vertex.lean:72:50: This simp argument is unused:
+  List.mem_ofFn
+
+Hint: Omit it from the simp argument list.
+  simp only [List.mem_append, List.mem_flatten, L̵i̵s̵t̵.̵m̵e̵m̵_̵o̵f̵F̵n̵,̵ ̵List.mem_cons, List.not_mem_nil, or_false] at hc ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FlashVerify/Blake2b/Vertex.lean:76:38: This simp argument is unused:
+  or_false
+
+Hint: Omit it from the simp argument list.
+  simp only [hne.1, hne.2, or_self, o̵r̵_̵f̵a̵l̵s̵e̵,̵ ̵false_or] at hc
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FlashVerify/Blake2b/Vertex.lean:76:48: This simp argument is unused:
+  false_or
+
+Hint: Omit it from the simp argument list.
+  simp only [hne.1, hne.2, or_self, or_false,̵ ̵f̵a̵l̵s̵e̵_̵o̵r̵] at hc
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FlashVerify/Blake2b/Vertex.lean:77:4: 'all_goals
+  obtain ⟨_, ⟨_, rfl⟩, hl⟩ := hc
+  simp only [List.mem_cons, List.not_mem_nil, or_false, or_self] at hl
+  exact hne.1 hl' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: FlashVerify/Blake2b/Vertex.lean:78:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: FlashVerify/Blake2b/Vertex.lean:79:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: FlashVerify/Blake2b/Vertex.lean:80:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [1816/1916] Replayed FlashVerify.Slice.Ensemble
+warning: FlashVerify/Slice/Ensemble.lean:255:0: automatically included section variable(s) unused in theorem `FlashVerify.Slice.sliceSpec_vertexW`:
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+        3.04 real         1.92 user         2.33 sys
+           739688448  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               72446  page reclaims
+                 585  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               33701  voluntary context switches
+               53366  involuntary context switches
+         26917427956  instructions retired
+         11400232810  cycles elapsed
+           229655960  peak memory footprint

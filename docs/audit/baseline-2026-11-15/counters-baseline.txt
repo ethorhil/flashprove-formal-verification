@@ -1,0 +1,19 @@
+ref=e9b3b19c sha=e9b3b19c date=2026-11-14 23:21:19 +0100
+lane=Enc files=98 lines=38068 theorems=1874
+lane=Lookup files=76 lines=16022 theorems=784
+lane=Layers files=71 lines=18151 theorems=970
+lane=Head files=69 lines=21230 theorems=1057
+lane=Batch files=102 lines=34894 theorems=1991
+lane=Prox files=247 lines=54621 theorems=2786
+lane=Cut files=1 lines=272 theorems=17
+all_lean_files=888
+duty_files_in_lanes=FlashVerify/Lane/Lookup/K3DutyB.lean 
+chainseq_on_ref=
+exported_theorem_files=12
+exported_theorem_list=Batch/K13Export.lean Enc/K1ChunkExport.lean Enc/K1RExport.lean Enc/K2ChunkExport.lean Enc/K2RoundsExport.lean Head/ExportK7.lean Head/MerkleGrid/Export.lean Layers/K4ChunkExport.lean Layers/K4LayerExport.lean Layers/K5GroupExport.lean Layers/K5RunExport.lean Lookup/K3ChunkExport.lean 
+chunkspecr_files_by_lane=   6 Batch   18 Enc   12 Head   11 Layers    5 Lookup    1 Prox 
+k8_k9_k14_k15_chunk_files=FlashVerify/Lane/Batch/K9Chunk.lean 
+k12_chunk_files=0
+print_axioms_lines=9209
+sorry_lines=0
+theChunks_defined=2

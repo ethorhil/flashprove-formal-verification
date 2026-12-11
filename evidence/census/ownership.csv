@@ -1,0 +1,418 @@
+id,arm,chain,chain_index,link,piece,kind,rounds,zero_round,owner,rationale
+proof:c1:lnone:p0,proof,1,0,,0,frame,0,True,Batch and close,file front/end frame; integration owns enclosing runCore checks
+proof:c1:l0:p0,proof,1,1,0,0,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l0:p1,proof,1,2,0,1,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l0:p2,proof,1,3,0,2,K3,1046,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l0:p3,proof,1,4,0,3,K4,170,False,Layers,kind assignment in step4-plan 4.6
+proof:c1:l0:p4,proof,1,5,0,4,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l0:p5,proof,1,6,0,5,K8,1,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l0:p6,proof,1,7,0,6,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l0:p7,proof,1,8,0,7,K3,746,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l0:p8,proof,1,9,0,8,K9,1,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l0:p9,proof,1,10,0,9,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l0:p10,proof,1,11,0,10,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l0:p11,proof,1,12,0,11,K10,10,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l0:p12,proof,1,13,0,12,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l0:p13,proof,1,14,0,13,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l1:p0,proof,1,15,1,0,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l1:p1,proof,1,16,1,1,K2,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l1:p2,proof,1,17,1,2,K3,984,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l1:p3,proof,1,18,1,3,K5,162,False,Layers,kind assignment in step4-plan 4.6
+proof:c1:l1:p4,proof,1,19,1,4,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l1:p5,proof,1,20,1,5,K8,1,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l1:p6,proof,1,21,1,6,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l1:p7,proof,1,22,1,7,K3,716,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l1:p8,proof,1,23,1,8,K9,1,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l1:p9,proof,1,24,1,9,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l1:p10,proof,1,25,1,10,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l1:p11,proof,1,26,1,11,K10,9,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l1:p12,proof,1,27,1,12,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l1:p13,proof,1,28,1,13,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l2:p0,proof,1,29,2,0,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l2:p1,proof,1,30,2,1,K2,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l2:p2,proof,1,31,2,2,K3,1046,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l2:p3,proof,1,32,2,3,K4,168,False,Layers,kind assignment in step4-plan 4.6
+proof:c1:l2:p4,proof,1,33,2,4,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l2:p5,proof,1,34,2,5,K8,1,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l2:p6,proof,1,35,2,6,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l2:p7,proof,1,36,2,7,K3,746,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l2:p8,proof,1,37,2,8,K9,1,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l2:p9,proof,1,38,2,9,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l2:p10,proof,1,39,2,10,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l2:p11,proof,1,40,2,11,K10,10,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l2:p12,proof,1,41,2,12,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l2:p13,proof,1,42,2,13,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l3:p0,proof,1,43,3,0,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l3:p1,proof,1,44,3,1,K2,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l3:p2,proof,1,45,3,2,K3,984,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l3:p3,proof,1,46,3,3,K5,162,False,Layers,kind assignment in step4-plan 4.6
+proof:c1:l3:p4,proof,1,47,3,4,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l3:p5,proof,1,48,3,5,K8,1,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l3:p6,proof,1,49,3,6,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l3:p7,proof,1,50,3,7,K3,716,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l3:p8,proof,1,51,3,8,K9,1,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l3:p9,proof,1,52,3,9,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l3:p10,proof,1,53,3,10,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l3:p11,proof,1,54,3,11,K10,9,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l3:p12,proof,1,55,3,12,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l3:p13,proof,1,56,3,13,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l4:p0,proof,1,57,4,0,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l4:p1,proof,1,58,4,1,K2,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l4:p2,proof,1,59,4,2,K3,1046,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l4:p3,proof,1,60,4,3,K4,168,False,Layers,kind assignment in step4-plan 4.6
+proof:c1:l4:p4,proof,1,61,4,4,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l4:p5,proof,1,62,4,5,K8,1,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l4:p6,proof,1,63,4,6,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l4:p7,proof,1,64,4,7,K3,746,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l4:p8,proof,1,65,4,8,K9,1,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l4:p9,proof,1,66,4,9,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l4:p10,proof,1,67,4,10,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l4:p11,proof,1,68,4,11,K10,10,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l4:p12,proof,1,69,4,12,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l4:p13,proof,1,70,4,13,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l5:p0,proof,1,71,5,0,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l5:p1,proof,1,72,5,1,K2,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l5:p2,proof,1,73,5,2,K3,984,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l5:p3,proof,1,74,5,3,K5,162,False,Layers,kind assignment in step4-plan 4.6
+proof:c1:l5:p4,proof,1,75,5,4,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l5:p5,proof,1,76,5,5,K8,1,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l5:p6,proof,1,77,5,6,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l5:p7,proof,1,78,5,7,K3,716,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l5:p8,proof,1,79,5,8,K9,1,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l5:p9,proof,1,80,5,9,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l5:p10,proof,1,81,5,10,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l5:p11,proof,1,82,5,11,K10,9,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l5:p12,proof,1,83,5,12,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l5:p13,proof,1,84,5,13,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l6:p0,proof,1,85,6,0,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l6:p1,proof,1,86,6,1,K2,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l6:p2,proof,1,87,6,2,K3,1046,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l6:p3,proof,1,88,6,3,K4,168,False,Layers,kind assignment in step4-plan 4.6
+proof:c1:l6:p4,proof,1,89,6,4,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l6:p5,proof,1,90,6,5,K8,1,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l6:p6,proof,1,91,6,6,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l6:p7,proof,1,92,6,7,K3,746,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l6:p8,proof,1,93,6,8,K9,1,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l6:p9,proof,1,94,6,9,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l6:p10,proof,1,95,6,10,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l6:p11,proof,1,96,6,11,K10,10,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l6:p12,proof,1,97,6,12,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l6:p13,proof,1,98,6,13,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l7:p0,proof,1,99,7,0,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l7:p1,proof,1,100,7,1,K2,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l7:p2,proof,1,101,7,2,K3,984,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l7:p3,proof,1,102,7,3,K5,162,False,Layers,kind assignment in step4-plan 4.6
+proof:c1:l7:p4,proof,1,103,7,4,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l7:p5,proof,1,104,7,5,K8,1,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l7:p6,proof,1,105,7,6,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l7:p7,proof,1,106,7,7,K3,716,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l7:p8,proof,1,107,7,8,K9,1,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l7:p9,proof,1,108,7,9,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l7:p10,proof,1,109,7,10,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l7:p11,proof,1,110,7,11,K10,9,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l7:p12,proof,1,111,7,12,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l7:p13,proof,1,112,7,13,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l8:p0,proof,1,113,8,0,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l8:p1,proof,1,114,8,1,K2,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l8:p2,proof,1,115,8,2,K3,1046,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l8:p3,proof,1,116,8,3,K4,168,False,Layers,kind assignment in step4-plan 4.6
+proof:c1:l8:p4,proof,1,117,8,4,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l8:p5,proof,1,118,8,5,K8,1,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l8:p6,proof,1,119,8,6,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l8:p7,proof,1,120,8,7,K3,746,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l8:p8,proof,1,121,8,8,K9,1,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l8:p9,proof,1,122,8,9,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l8:p10,proof,1,123,8,10,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l8:p11,proof,1,124,8,11,K10,10,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l8:p12,proof,1,125,8,12,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l8:p13,proof,1,126,8,13,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l9:p0,proof,1,127,9,0,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l9:p1,proof,1,128,9,1,K2,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l9:p2,proof,1,129,9,2,K3,984,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l9:p3,proof,1,130,9,3,K5,162,False,Layers,kind assignment in step4-plan 4.6
+proof:c1:l9:p4,proof,1,131,9,4,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l9:p5,proof,1,132,9,5,K8,1,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l9:p6,proof,1,133,9,6,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l9:p7,proof,1,134,9,7,K3,716,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l9:p8,proof,1,135,9,8,K9,1,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l9:p9,proof,1,136,9,9,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l9:p10,proof,1,137,9,10,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l9:p11,proof,1,138,9,11,K10,9,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l9:p12,proof,1,139,9,12,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l9:p13,proof,1,140,9,13,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l10:p0,proof,1,141,10,0,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l10:p1,proof,1,142,10,1,K2,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l10:p2,proof,1,143,10,2,K3,1046,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l10:p3,proof,1,144,10,3,K4,168,False,Layers,kind assignment in step4-plan 4.6
+proof:c1:l10:p4,proof,1,145,10,4,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l10:p5,proof,1,146,10,5,K8,1,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l10:p6,proof,1,147,10,6,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l10:p7,proof,1,148,10,7,K3,746,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l10:p8,proof,1,149,10,8,K9,1,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l10:p9,proof,1,150,10,9,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l10:p10,proof,1,151,10,10,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l10:p11,proof,1,152,10,11,K10,10,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l10:p12,proof,1,153,10,12,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l10:p13,proof,1,154,10,13,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l11:p0,proof,1,155,11,0,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l11:p1,proof,1,156,11,1,K2,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l11:p2,proof,1,157,11,2,K3,984,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l11:p3,proof,1,158,11,3,K5,162,False,Layers,kind assignment in step4-plan 4.6
+proof:c1:l11:p4,proof,1,159,11,4,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l11:p5,proof,1,160,11,5,K8,1,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l11:p6,proof,1,161,11,6,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l11:p7,proof,1,162,11,7,K3,716,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l11:p8,proof,1,163,11,8,K9,1,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l11:p9,proof,1,164,11,9,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l11:p10,proof,1,165,11,10,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l11:p11,proof,1,166,11,11,K10,9,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l11:p12,proof,1,167,11,12,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l11:p13,proof,1,168,11,13,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l12:p0,proof,1,169,12,0,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l12:p1,proof,1,170,12,1,K2,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l12:p2,proof,1,171,12,2,K3,1046,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l12:p3,proof,1,172,12,3,K4,168,False,Layers,kind assignment in step4-plan 4.6
+proof:c1:l12:p4,proof,1,173,12,4,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l12:p5,proof,1,174,12,5,K8,1,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l12:p6,proof,1,175,12,6,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l12:p7,proof,1,176,12,7,K3,746,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l12:p8,proof,1,177,12,8,K9,1,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l12:p9,proof,1,178,12,9,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l12:p10,proof,1,179,12,10,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l12:p11,proof,1,180,12,11,K10,10,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l12:p12,proof,1,181,12,12,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l12:p13,proof,1,182,12,13,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l13:p0,proof,1,183,13,0,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l13:p1,proof,1,184,13,1,K2,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l13:p2,proof,1,185,13,2,K3,984,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l13:p3,proof,1,186,13,3,K5,162,False,Layers,kind assignment in step4-plan 4.6
+proof:c1:l13:p4,proof,1,187,13,4,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l13:p5,proof,1,188,13,5,K8,1,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l13:p6,proof,1,189,13,6,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l13:p7,proof,1,190,13,7,K3,716,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l13:p8,proof,1,191,13,8,K9,1,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l13:p9,proof,1,192,13,9,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l13:p10,proof,1,193,13,10,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l13:p11,proof,1,194,13,11,K10,9,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l13:p12,proof,1,195,13,12,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l13:p13,proof,1,196,13,13,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l14:p0,proof,1,197,14,0,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l14:p1,proof,1,198,14,1,K2,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l14:p2,proof,1,199,14,2,K3,1046,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l14:p3,proof,1,200,14,3,K4,168,False,Layers,kind assignment in step4-plan 4.6
+proof:c1:l14:p4,proof,1,201,14,4,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l14:p5,proof,1,202,14,5,K8,1,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l14:p6,proof,1,203,14,6,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l14:p7,proof,1,204,14,7,K3,746,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l14:p8,proof,1,205,14,8,K9,1,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l14:p9,proof,1,206,14,9,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l14:p10,proof,1,207,14,10,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l14:p11,proof,1,208,14,11,K10,10,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l14:p12,proof,1,209,14,12,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l14:p13,proof,1,210,14,13,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l15:p0,proof,1,211,15,0,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l15:p1,proof,1,212,15,1,K2,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l15:p2,proof,1,213,15,2,K3,984,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l15:p3,proof,1,214,15,3,K5,162,False,Layers,kind assignment in step4-plan 4.6
+proof:c1:l15:p4,proof,1,215,15,4,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l15:p5,proof,1,216,15,5,K8,1,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l15:p6,proof,1,217,15,6,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l15:p7,proof,1,218,15,7,K3,716,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l15:p8,proof,1,219,15,8,K9,1,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l15:p9,proof,1,220,15,9,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l15:p10,proof,1,221,15,10,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l15:p11,proof,1,222,15,11,K10,9,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l15:p12,proof,1,223,15,12,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l15:p13,proof,1,224,15,13,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l16:p0,proof,1,225,16,0,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l16:p1,proof,1,226,16,1,K2,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l16:p2,proof,1,227,16,2,K3,1046,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l16:p3,proof,1,228,16,3,K4,168,False,Layers,kind assignment in step4-plan 4.6
+proof:c1:l16:p4,proof,1,229,16,4,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l16:p5,proof,1,230,16,5,K8,1,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l16:p6,proof,1,231,16,6,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l16:p7,proof,1,232,16,7,K3,746,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l16:p8,proof,1,233,16,8,K9,1,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l16:p9,proof,1,234,16,9,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l16:p10,proof,1,235,16,10,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l16:p11,proof,1,236,16,11,K10,10,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l16:p12,proof,1,237,16,12,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l16:p13,proof,1,238,16,13,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l17:p0,proof,1,239,17,0,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l17:p1,proof,1,240,17,1,K2,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l17:p2,proof,1,241,17,2,K3,984,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l17:p3,proof,1,242,17,3,K5,162,False,Layers,kind assignment in step4-plan 4.6
+proof:c1:l17:p4,proof,1,243,17,4,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l17:p5,proof,1,244,17,5,K8,1,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l17:p6,proof,1,245,17,6,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l17:p7,proof,1,246,17,7,K3,716,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l17:p8,proof,1,247,17,8,K9,1,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l17:p9,proof,1,248,17,9,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l17:p10,proof,1,249,17,10,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l17:p11,proof,1,250,17,11,K10,9,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l17:p12,proof,1,251,17,12,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l17:p13,proof,1,252,17,13,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l18:p0,proof,1,253,18,0,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l18:p1,proof,1,254,18,1,K2,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l18:p2,proof,1,255,18,2,K3,1046,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l18:p3,proof,1,256,18,3,K4,168,False,Layers,kind assignment in step4-plan 4.6
+proof:c1:l18:p4,proof,1,257,18,4,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l18:p5,proof,1,258,18,5,K8,1,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l18:p6,proof,1,259,18,6,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l18:p7,proof,1,260,18,7,K3,746,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l18:p8,proof,1,261,18,8,K9,1,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l18:p9,proof,1,262,18,9,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l18:p10,proof,1,263,18,10,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l18:p11,proof,1,264,18,11,K10,10,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l18:p12,proof,1,265,18,12,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l18:p13,proof,1,266,18,13,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l19:p0,proof,1,267,19,0,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l19:p1,proof,1,268,19,1,K2,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l19:p2,proof,1,269,19,2,K3,984,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l19:p3,proof,1,270,19,3,K5,162,False,Layers,kind assignment in step4-plan 4.6
+proof:c1:l19:p4,proof,1,271,19,4,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l19:p5,proof,1,272,19,5,K8,1,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l19:p6,proof,1,273,19,6,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l19:p7,proof,1,274,19,7,K3,716,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l19:p8,proof,1,275,19,8,K9,1,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l19:p9,proof,1,276,19,9,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l19:p10,proof,1,277,19,10,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l19:p11,proof,1,278,19,11,K10,9,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l19:p12,proof,1,279,19,12,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l19:p13,proof,1,280,19,13,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l20:p0,proof,1,281,20,0,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l20:p1,proof,1,282,20,1,K2,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l20:p2,proof,1,283,20,2,K3,1046,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l20:p3,proof,1,284,20,3,K4,168,False,Layers,kind assignment in step4-plan 4.6
+proof:c1:l20:p4,proof,1,285,20,4,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l20:p5,proof,1,286,20,5,K8,1,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l20:p6,proof,1,287,20,6,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l20:p7,proof,1,288,20,7,K3,746,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l20:p8,proof,1,289,20,8,K9,1,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l20:p9,proof,1,290,20,9,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l20:p10,proof,1,291,20,10,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l20:p11,proof,1,292,20,11,K10,10,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l20:p12,proof,1,293,20,12,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l20:p13,proof,1,294,20,13,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l21:p0,proof,1,295,21,0,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l21:p1,proof,1,296,21,1,K2,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l21:p2,proof,1,297,21,2,K3,984,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l21:p3,proof,1,298,21,3,K5,162,False,Layers,kind assignment in step4-plan 4.6
+proof:c1:l21:p4,proof,1,299,21,4,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l21:p5,proof,1,300,21,5,K8,1,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l21:p6,proof,1,301,21,6,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l21:p7,proof,1,302,21,7,K3,716,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l21:p8,proof,1,303,21,8,K9,1,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l21:p9,proof,1,304,21,9,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l21:p10,proof,1,305,21,10,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l21:p11,proof,1,306,21,11,K10,9,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l21:p12,proof,1,307,21,12,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l21:p13,proof,1,308,21,13,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l22:p0,proof,1,309,22,0,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l22:p1,proof,1,310,22,1,K2,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l22:p2,proof,1,311,22,2,K3,1046,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l22:p3,proof,1,312,22,3,K4,168,False,Layers,kind assignment in step4-plan 4.6
+proof:c1:l22:p4,proof,1,313,22,4,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l22:p5,proof,1,314,22,5,K8,1,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l22:p6,proof,1,315,22,6,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l22:p7,proof,1,316,22,7,K3,746,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l22:p8,proof,1,317,22,8,K9,1,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l22:p9,proof,1,318,22,9,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l22:p10,proof,1,319,22,10,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l22:p11,proof,1,320,22,11,K10,10,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l22:p12,proof,1,321,22,12,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l22:p13,proof,1,322,22,13,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l23:p0,proof,1,323,23,0,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l23:p1,proof,1,324,23,1,K2,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l23:p2,proof,1,325,23,2,K3,984,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l23:p3,proof,1,326,23,3,K5,162,False,Layers,kind assignment in step4-plan 4.6
+proof:c1:l23:p4,proof,1,327,23,4,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l23:p5,proof,1,328,23,5,K8,1,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l23:p6,proof,1,329,23,6,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l23:p7,proof,1,330,23,7,K3,716,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l23:p8,proof,1,331,23,8,K9,1,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l23:p9,proof,1,332,23,9,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l23:p10,proof,1,333,23,10,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l23:p11,proof,1,334,23,11,K10,9,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l23:p12,proof,1,335,23,12,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l23:p13,proof,1,336,23,13,frame,0,True,Layers,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l24:p0,proof,1,337,24,0,frame,0,True,Head and reply,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l24:p1,proof,1,338,24,1,K7,1,False,Head and reply,kind assignment in step4-plan 4.6
+proof:c1:l24:p2,proof,1,339,24,2,K2,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l24:p3,proof,1,340,24,3,K3,1080,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l24:p4,proof,1,341,24,4,K6,82,False,Head and reply,kind assignment in step4-plan 4.6
+proof:c1:l24:p5,proof,1,342,24,5,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l24:p6,proof,1,343,24,6,K8,1,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l24:p7,proof,1,344,24,7,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:l24:p8,proof,1,345,24,8,K3,746,False,Lookup and range,kind assignment in step4-plan 4.6
+proof:c1:l24:p9,proof,1,346,24,9,K11,22,False,Head and reply,kind assignment in step4-plan 4.6
+proof:c1:l24:p10,proof,1,347,24,10,K9,1,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l24:p11,proof,1,348,24,11,frame,0,True,Head and reply,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:l24:p12,proof,1,349,24,12,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l24:p13,proof,1,350,24,13,K10,10,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l24:p14,proof,1,351,24,14,K9,0,True,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:l24:p15,proof,1,352,24,15,frame,0,True,Head and reply,model-part link frame (K4/K5 or head); batch seam shared with Batch and close
+proof:c1:lnone:p1,proof,1,353,,1,K2,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:lnone:p2,proof,1,354,,2,K12,33,False,Proximity and link,kind assignment in step4-plan 4.6
+proof:c1:lnone:p3,proof,1,355,,3,K13,20,False,Batch and close,kind assignment in step4-plan 4.6
+proof:c1:lnone:p4,proof,1,356,,4,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c1:lnone:p5,proof,1,357,,5,frame,1,False,Batch and close,file front/end frame; integration owns enclosing runCore checks
+proof:c2:lnone:p0,proof,2,0,,0,frame,0,True,Proximity and link,shared/third/link chain frame
+proof:c2:lnone:p1,proof,2,1,,1,K14,1,False,Proximity and link,kind assignment in step4-plan 4.6
+proof:c2:lnone:p2,proof,2,2,,2,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c2:lnone:p3,proof,2,3,,3,K14,0,True,Proximity and link,kind assignment in step4-plan 4.6
+proof:c2:lnone:p4,proof,2,4,,4,K14,1,False,Proximity and link,kind assignment in step4-plan 4.6
+proof:c2:lnone:p5,proof,2,5,,5,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+proof:c2:lnone:p6,proof,2,6,,6,K14,0,True,Proximity and link,kind assignment in step4-plan 4.6
+proof:c2:lnone:p7,proof,2,7,,7,K14,1,False,Proximity and link,kind assignment in step4-plan 4.6
+proof:c2:lnone:p8,proof,2,8,,8,K14,1,False,Proximity and link,kind assignment in step4-plan 4.6
+proof:c2:lnone:p9,proof,2,9,,9,K12,35,False,Proximity and link,kind assignment in step4-plan 4.6
+proof:c2:lnone:p10,proof,2,10,,10,K12,24,False,Proximity and link,kind assignment in step4-plan 4.6
+proof:c2:lnone:p11,proof,2,11,,11,frame,1,False,Proximity and link,shared/third/link chain frame
+proof:c3:lnone:p0,proof,3,0,,0,K14,0,True,Proximity and link,kind assignment in step4-plan 4.6
+proof:c3:lnone:p1,proof,3,1,,1,frame,0,True,Proximity and link,shared/third/link chain frame
+proof:c3:lnone:p2,proof,3,2,,2,K12,30,False,Proximity and link,kind assignment in step4-plan 4.6
+proof:c3:lnone:p3,proof,3,3,,3,frame,0,True,Proximity and link,shared/third/link chain frame
+key:c1:lnone:p1,key,1,0,,1,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+key:c1:lnone:p2,key,1,1,,2,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+key:c1:l0:p0,key,1,2,0,0,frame,0,True,Lookup and range,key lookup ledger frame
+key:c1:l0:p1,key,1,3,0,1,frame,0,True,Lookup and range,key lookup ledger frame
+key:c1:l0:p2,key,1,4,0,2,K3,9581,False,Lookup and range,kind assignment in step4-plan 4.6
+key:c1:l0:p3,key,1,5,0,3,frame,0,True,Lookup and range,key lookup ledger frame
+key:c1:l0:p4,key,1,6,0,4,frame,0,True,Lookup and range,key lookup ledger frame
+key:c1:l0:p5,key,1,7,0,5,frame,0,True,Lookup and range,key lookup ledger frame
+key:c1:l1:p0,key,1,8,1,0,frame,0,True,Lookup and range,key lookup ledger frame
+key:c1:l1:p1,key,1,9,1,1,frame,0,True,Lookup and range,key lookup ledger frame
+key:c1:l1:p2,key,1,10,1,2,K3,9220,False,Lookup and range,kind assignment in step4-plan 4.6
+key:c1:l1:p3,key,1,11,1,3,frame,0,True,Lookup and range,key lookup ledger frame
+key:c1:l1:p4,key,1,12,1,4,frame,0,True,Lookup and range,key lookup ledger frame
+key:c1:l1:p5,key,1,13,1,5,frame,0,True,Lookup and range,key lookup ledger frame
+key:c1:lnone:p4,key,1,14,,4,frame,0,True,Lookup and range,lay ranges rows
+key:c1:lnone:p5,key,1,15,,5,K12,23,False,Proximity and link,kind assignment in step4-plan 4.6
+key:c1:lnone:p13,key,1,16,,13,K13,20,False,Batch and close,kind assignment in step4-plan 4.6
+key:c1:lnone:p14,key,1,17,,14,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+key:c1:lnone:p15,key,1,18,,15,frame,1,False,Batch and close,file front/end frame; integration owns enclosing runCore checks
+key:c2:lnone:p0,key,2,0,,0,frame,0,True,Proximity and link,shared/third/link chain frame
+key:c2:lnone:p1,key,2,1,,1,K14,1,False,Proximity and link,kind assignment in step4-plan 4.6
+key:c2:lnone:p2,key,2,2,,2,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+key:c2:lnone:p3,key,2,3,,3,K14,0,True,Proximity and link,kind assignment in step4-plan 4.6
+key:c2:lnone:p4,key,2,4,,4,K14,1,False,Proximity and link,kind assignment in step4-plan 4.6
+key:c2:lnone:p5,key,2,5,,5,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+key:c2:lnone:p6,key,2,6,,6,K14,0,True,Proximity and link,kind assignment in step4-plan 4.6
+key:c2:lnone:p7,key,2,7,,7,K14,1,False,Proximity and link,kind assignment in step4-plan 4.6
+key:c2:lnone:p8,key,2,8,,8,K14,1,False,Proximity and link,kind assignment in step4-plan 4.6
+key:c2:lnone:p9,key,2,9,,9,K12,35,False,Proximity and link,kind assignment in step4-plan 4.6
+key:c2:lnone:p10,key,2,10,,10,K12,24,False,Proximity and link,kind assignment in step4-plan 4.6
+key:c2:lnone:p11,key,2,11,,11,frame,1,False,Proximity and link,shared/third/link chain frame
+key:c3:lnone:p0,key,3,0,,0,K14,0,True,Proximity and link,kind assignment in step4-plan 4.6
+key:c3:lnone:p1,key,3,1,,1,frame,0,True,Proximity and link,shared/third/link chain frame
+key:c3:lnone:p2,key,3,2,,2,K12,30,False,Proximity and link,kind assignment in step4-plan 4.6
+key:c3:lnone:p3,key,3,3,,3,frame,0,True,Proximity and link,shared/third/link chain frame
+link:c1:lnone:p0,link,1,0,,0,frame,0,True,Proximity and link,shared/third/link chain frame
+link:c1:lnone:p1,link,1,1,,1,K15,1,False,Proximity and link,kind assignment in step4-plan 4.6
+link:c1:lnone:p2,link,1,2,,2,K1,2,False,Encoding,kind assignment in step4-plan 4.6
+link:c1:lnone:p3,link,1,3,,3,K15,0,True,Proximity and link,kind assignment in step4-plan 4.6
+link:c1:lnone:p4,link,1,4,,4,K15,1,False,Proximity and link,kind assignment in step4-plan 4.6
+link:c1:lnone:p5,link,1,5,,5,K15,1,False,Proximity and link,kind assignment in step4-plan 4.6
+link:c1:lnone:p6,link,1,6,,6,K12,36,False,Proximity and link,kind assignment in step4-plan 4.6
+link:c1:lnone:p7,link,1,7,,7,frame,0,True,Proximity and link,shared/third/link chain frame

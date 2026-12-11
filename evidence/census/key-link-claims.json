@@ -1,0 +1,80 @@
+[
+  {
+    "step_id": "key:c1:l0:p2",
+    "run": "objects",
+    "order": 0,
+    "body": "g.rows.toList.map seat.claim; seat.mark s (F.paid g.owedObjects)",
+    "meaning": "messagesG/tieG/partsG/keysG construct Aff rows; mark owedObjects paid",
+    "source": "Johnson/Desc/First/Look/K3LookupGeneral.lean:409",
+    "exact_body_ref": "source-definitions.json::Johnson/Desc/First/Look/K3LookupGeneral.lean::lookupKind",
+    "seat_ref": "source-definitions.json::Johnson/Desc/Key/Link.lean::lookupSeat",
+    "row_consumer_ref": "source-definitions.json::Johnson/Desc/Key/Link.lean::layer",
+    "consumed_at": "key:c1:l0:p3",
+    "after_run_test": "Key.lookupLink.each = .ok ()"
+  },
+  {
+    "step_id": "key:c1:l0:p2",
+    "run": "planes",
+    "order": 1,
+    "body": "planesG p.face g F []; mapM (seat.claimP s); pay g.owedPlanes",
+    "meaning": "Require unpaidG; three PlaneClaim values; update fork after planesG",
+    "source": "Johnson/Desc/First/Look/K3LookupGeneral.lean:409",
+    "exact_body_ref": "source-definitions.json::Johnson/Desc/First/Look/K3LookupGeneral.lean::lookupKind",
+    "seat_ref": "source-definitions.json::Johnson/Desc/Key/Link.lean::lookupSeat",
+    "row_consumer_ref": "source-definitions.json::Johnson/Desc/Key/Link.lean::layer",
+    "consumed_at": "key:c1:l0:p3",
+    "after_run_test": "Key.lookupLink.each = .ok ()"
+  },
+  {
+    "step_id": "key:c1:l0:p2",
+    "run": "guests",
+    "order": 2,
+    "body": "mapM guest.form [] = some []; state unchanged",
+    "meaning": "Named empty run, still in claim order",
+    "source": "Johnson/Desc/First/Look/K3LookupGeneral.lean:409",
+    "exact_body_ref": "source-definitions.json::Johnson/Desc/First/Look/K3LookupGeneral.lean::lookupKind",
+    "seat_ref": "source-definitions.json::Johnson/Desc/Key/Link.lean::lookupSeat",
+    "row_consumer_ref": "source-definitions.json::Johnson/Desc/Key/Link.lean::layer",
+    "consumed_at": "key:c1:l0:p3",
+    "after_run_test": "Key.lookupLink.each = .ok ()"
+  },
+  {
+    "step_id": "key:c1:l1:p2",
+    "run": "objects",
+    "order": 0,
+    "body": "g.rows.toList.map seat.claim; seat.mark s (F.paid g.owedObjects)",
+    "meaning": "messagesG/tieG/partsG/keysG construct Aff rows; mark owedObjects paid",
+    "source": "Johnson/Desc/First/Look/K3LookupGeneral.lean:409",
+    "exact_body_ref": "source-definitions.json::Johnson/Desc/First/Look/K3LookupGeneral.lean::lookupKind",
+    "seat_ref": "source-definitions.json::Johnson/Desc/Key/Link.lean::lookupSeat",
+    "row_consumer_ref": "source-definitions.json::Johnson/Desc/Key/Link.lean::layer",
+    "consumed_at": "key:c1:l1:p3",
+    "after_run_test": "Key.lookupLink.each = .ok ()"
+  },
+  {
+    "step_id": "key:c1:l1:p2",
+    "run": "planes",
+    "order": 1,
+    "body": "planesG p.face g F []; mapM (seat.claimP s); pay g.owedPlanes",
+    "meaning": "Require unpaidG; three PlaneClaim values; update fork after planesG",
+    "source": "Johnson/Desc/First/Look/K3LookupGeneral.lean:409",
+    "exact_body_ref": "source-definitions.json::Johnson/Desc/First/Look/K3LookupGeneral.lean::lookupKind",
+    "seat_ref": "source-definitions.json::Johnson/Desc/Key/Link.lean::lookupSeat",
+    "row_consumer_ref": "source-definitions.json::Johnson/Desc/Key/Link.lean::layer",
+    "consumed_at": "key:c1:l1:p3",
+    "after_run_test": "Key.lookupLink.each = .ok ()"
+  },
+  {
+    "step_id": "key:c1:l1:p2",
+    "run": "guests",
+    "order": 2,
+    "body": "mapM guest.form [] = some []; state unchanged",
+    "meaning": "Named empty run, still in claim order",
+    "source": "Johnson/Desc/First/Look/K3LookupGeneral.lean:409",
+    "exact_body_ref": "source-definitions.json::Johnson/Desc/First/Look/K3LookupGeneral.lean::lookupKind",
+    "seat_ref": "source-definitions.json::Johnson/Desc/Key/Link.lean::lookupSeat",
+    "row_consumer_ref": "source-definitions.json::Johnson/Desc/Key/Link.lean::layer",
+    "consumed_at": "key:c1:l1:p3",
+    "after_run_test": "Key.lookupLink.each = .ok ()"
+  }
+]

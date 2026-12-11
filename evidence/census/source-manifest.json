@@ -1,0 +1,171 @@
+{
+  "upstream_commit": "9e2bdd8ff5bf9c62f18263d7dac189b0400b260c",
+  "sources": [
+    {
+      "path": "lean/Fmt/Rules5.lean",
+      "sha256": "a556d3c0ea675a988e933c1ff95d04fc5cf4e9df035eab51d65808e77b6c3f63"
+    },
+    {
+      "path": "lean/Fmt/Rules6Round.lean",
+      "sha256": "d2d86896fe624a67287abc7e5372cbb048930950a0be19f32a8d05e0658421a8"
+    },
+    {
+      "path": "lean/Fmt/Rules7.lean",
+      "sha256": "af3bb74138e3a9ba50703565b4ebc184a10be093f3caa8dc2af6bbe446735841"
+    },
+    {
+      "path": "lean/Johnson/Desc/Block.lean",
+      "sha256": "10876129a84de7763b67b07a4a115fab2ff56e61a683fe66cdb4b5d7c9112a7e"
+    },
+    {
+      "path": "lean/Johnson/Desc/First/Driver/Chain.lean",
+      "sha256": "25444aafa859ea0bee3465f9db9b25269d88a1708a12bdb5d61ebc3364510f3c"
+    },
+    {
+      "path": "lean/Johnson/Desc/First/Look/K3LookupGeneral.lean",
+      "sha256": "c10be288b1daea914621bbf116ede6d2ee67f70def38d0cd1a8ee686668c5476"
+    },
+    {
+      "path": "lean/Johnson/Desc/K14/Blocks.lean",
+      "sha256": "3e5eb7a025d5d672078a82e070db8fb597dbf7d302c6ca5e63f56016d9787f8a"
+    },
+    {
+      "path": "lean/Johnson/Desc/K14/Text.lean",
+      "sha256": "c7999897c20cca49a96d6e1814376438dc0e6e3ec0a84367eb7b78e3fe4352ae"
+    },
+    {
+      "path": "lean/Johnson/Desc/K15/K15.lean",
+      "sha256": "7bb30e0f9a57de7e5852a1eaecbfc709c973c7349ef4560178aefeaa0bc3edbf"
+    },
+    {
+      "path": "lean/Johnson/Desc/Key/Chain1.lean",
+      "sha256": "8a96a7a4a1c3500f8303653a6e7e4a2e26b4c1b4083ee46a28c84d0950636cd1"
+    },
+    {
+      "path": "lean/Johnson/Desc/Key/Chains23.lean",
+      "sha256": "f1cb34b52cc640cb467106af78d4f28b0c30bd339cec2ea3de5229c2cf750744"
+    },
+    {
+      "path": "lean/Johnson/Desc/Key/Desc.lean",
+      "sha256": "caa36b31b2a5bea1fcc87cf4c041e6017167da1f0c65d4543dc6e47c5d86f666"
+    },
+    {
+      "path": "lean/Johnson/Desc/Key/FileOk.lean",
+      "sha256": "bb4aa7fc06d8014ac7a446b06043411a3a6b647ca4500b70858f201ddcfe4d15"
+    },
+    {
+      "path": "lean/Johnson/Desc/Key/Link.lean",
+      "sha256": "fb62181e963165c76c0d6162bb1ae6891ee8005991a43c8c5fa57c5df60c94be"
+    },
+    {
+      "path": "lean/Johnson/Desc/Key/One.lean",
+      "sha256": "69b3f362e441896aa8faf4989ffbb3a92fa5af6f8c8fe0c10caeb551a0aa554e"
+    },
+    {
+      "path": "lean/Johnson/Desc/Key/Slot.lean",
+      "sha256": "c2ab9c915ed9473796ae66f6e451d50b4a5268a3de03a94953bfb0b123b3c07c"
+    },
+    {
+      "path": "lean/Johnson/Desc/Laid/ProofAsks.lean",
+      "sha256": "45bcb5a11785cf5790886c1fe5d4d7d2c388fbcda295c0803b782fe2cb2427da"
+    },
+    {
+      "path": "lean/Johnson/Desc/Link/LinkDesc.lean",
+      "sha256": "83a9b4641fd082c351ca0b487bb77a581008166e46d34657cb34226a352642c9"
+    },
+    {
+      "path": "lean/Johnson/Desc/Link/LinkWritten.lean",
+      "sha256": "ccab8803449be21818576b4f73dc8766f23bdfb72315d816fd7180d73952bb1f"
+    },
+    {
+      "path": "lean/Johnson/Desc/Link/OneChainFileDescription.lean",
+      "sha256": "e906a69dfeae005041616e1bf3128fb92835b64d489fcedcf29facc372d6930f"
+    },
+    {
+      "path": "lean/Johnson/Desc/Ok/PlanWritten/CutLit.lean",
+      "sha256": "f76b0550c0a46a66069ad4f0a1c969b41d86e4541973d9547b0e7986f2352e57"
+    },
+    {
+      "path": "lean/Johnson/Desc/Ok/PlanWritten/CutTest.lean",
+      "sha256": "7c82af31e880c7257ec2b11d8dfd17804873867fc5e1d82d7a238432b1596a76"
+    },
+    {
+      "path": "lean/Johnson/Desc/Ok/PlanWritten/CutTestLaws.lean",
+      "sha256": "c5e6c5528e060b2ce44a82c348b6ca928ef68d90d720490df038bb55dbab0dbf"
+    },
+    {
+      "path": "lean/Johnson/Desc/Ok/PlanWritten/ToldTest.lean",
+      "sha256": "5386adc10c9a4d9076717c67069f83d548b9317b0efdd9f558fba1610a0e11ec"
+    },
+    {
+      "path": "lean/Johnson/Desc/Sound/AtDriver.lean",
+      "sha256": "f183c6c61e4e75d776f92f3a07e34aeaa11b9aa64149d0d33f7e36cd9ab1b829"
+    },
+    {
+      "path": "lean/Johnson/Desc/Third/Chain.lean",
+      "sha256": "a62659c396ce484256358f33725ca6907ffcba6cb809a68179e80a2b1def563f"
+    },
+    {
+      "path": "lean/Johnson/Desc/Third/K14BatchLinearConstraintsSecondPart.lean",
+      "sha256": "4f5a15221b248bdeea9e67380009237d04bb88236d058d2b726e35553535df8c"
+    },
+    {
+      "path": "lean/Johnson/Desc/Third/TakenSources.lean",
+      "sha256": "d665a8025449babb3b847c4a22ff7143fdcf942c350c2b3dd41ba9898681ce86"
+    },
+    {
+      "path": "lean/Johnson/G/DryKeyLit.lean",
+      "sha256": "f05abc8fc9dd3a3cbb69a496be137f83b998fda2713bb58c525b40b15c8de5c0"
+    },
+    {
+      "path": "lean/Johnson/G/DryProofLit.lean",
+      "sha256": "a51c6647e627c4370fb07c89fc5316cebaa0dee1d3b270d5f747592fda51bb45"
+    },
+    {
+      "path": "lean/Johnson/Goal/PlanValues/KeySizedReturns.lean",
+      "sha256": "397ef40bc1ad17b1b5487782c188ab0f14a893528fdf4a9c5f32463153cc3119"
+    },
+    {
+      "path": "lean/Johnson/Goal/PlanValues/KeySizesAtPlan.lean",
+      "sha256": "1330ed6e2a5d4f1ac890d236703a34529163ecfc040562e80113789a26c49a66"
+    },
+    {
+      "path": "lean/Johnson/Goal/Skeleton/CutIsOfLaid.lean",
+      "sha256": "1569e5b5b2a6b7aac219fcb94bd92cbe1d0200cc22f0b84da9cf364ad8ee942c"
+    },
+    {
+      "path": "lean/Johnson/RunOne/Sound/KeyPlacesInScope.lean",
+      "sha256": "e99c2c650d42ccd5807eb18c5c4523c7113cf921283f9b3961a3b0548da7ebf9"
+    },
+    {
+      "path": "lean/Johnson/Top/H/KeyRangesFull.lean",
+      "sha256": "0567d8786ee1f0675d8ded8bcc87135ff037fb9e378e43979f10c0e83e9f94bf"
+    },
+    {
+      "path": "lean/Johnson/Top/H/KeyRows.lean",
+      "sha256": "3a4374370da97d344f210facf351be32e8419dfa8fc66a6004a1ce2c69313c92"
+    },
+    {
+      "path": "lean/OnBytes/Params/KeyRec/OnceDefs.lean",
+      "sha256": "7f8654313f8eebc612a69edc91156b703f64a65600006c932367715d5794d415"
+    }
+  ],
+  "reused_inputs": [
+    {
+      "path": "inputs/link-record-entries.json",
+      "sha256": "f7b94b3a528ad01dc47de864b1362c5684e6706ef2341fea399e55e6b5c1ddb8"
+    },
+    {
+      "path": "inputs/proof-claim-sites.json",
+      "sha256": "4ef423bec4606956adb8d857fe81cd310bb7d97a4da9dd5cdbe94940ed414bdd"
+    },
+    {
+      "path": "inputs/proof-steps.json",
+      "sha256": "0666145fad9a1e6284f79d15c38b1895e83f3a724db61a2c280d60b7edf8e3c2"
+    },
+    {
+      "path": "inputs/proof-summary.json",
+      "sha256": "7b7820f5617303364adfcb4c5a15531abfe45ce16fa42d9fee4c086911907fec"
+    }
+  ]
+}

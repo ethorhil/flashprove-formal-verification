@@ -1,0 +1,19 @@
+== 2026-12-11 11:56:52 clone
+commit ad8f5af9f3956d2849e204e455d0be74c8ef9b70
+== 2026-12-11 11:56:52 fetch upstream
+Cloning into '<workdir>/flashprove-formal-verification/../upstream/FlashProve'...
+HEAD is now at 9e2bdd8f Initial public release (FlashProve 0.16.0-rc.26)
+upstream at 9e2bdd8ff5bf9c62f18263d7dac189b0400b260c
+== 2026-12-11 11:57:07 copy prebuilt upstream oleans (from the existing upstream build on this machine)
+== 2026-12-11 11:59:00 lake exe cache get (resolves the manifest, clones Mathlib and its dependencies, downloads Mathlib oleans)
+cache-get exit=0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+== 2026-12-11 12:00:41 full-set build: lake build $(tools/all-modules)  [1077 targets]
+build exit=0
+== 2026-12-11 13:43:56 done
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:43:15
+	Maximum resident set size (kbytes): 15419768
+✔ [37277/37278] Built FlashVerify (9.1s)
+Build completed successfully (37278 jobs).

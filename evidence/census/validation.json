@@ -1,0 +1,11 @@
+{
+  "status": "tested, not proved",
+  "checks": [
+    "All consumed source files match pinned upstream blobs; old proof-census source hashes match",
+    "Key places/kinds/rounds match upstream W1/W2/W3, including every zero-round row; offsets contiguous",
+    "Every actual link block entry matches the earlier independent link-record extraction",
+    "Typed K14 block entries agree with dry key rounds; before/claim/after lists agree",
+    "Exactly one owner for each of 417 steps, including all 152 zero-round steps",
+    "Negative controls reject missing roundless step, shifted offset and changed kind"
+  ]
+}

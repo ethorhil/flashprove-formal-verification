@@ -1,0 +1,36 @@
+info: FlashVerify/Census/Axioms.lean:7:0: 'FlashVerify.Census.proofFirst_tie' does not depend on any axioms
+info: FlashVerify/Census/Axioms.lean:8:0: 'FlashVerify.Census.proofFirst_size' depends on axioms: [propext]
+info: FlashVerify/Census/Axioms.lean:9:0: 'FlashVerify.Census.proofShared_tie' does not depend on any axioms
+info: FlashVerify/Census/Axioms.lean:10:0: 'FlashVerify.Census.proofShared_size' depends on axioms: [propext]
+info: FlashVerify/Census/Axioms.lean:11:0: 'FlashVerify.Census.proofThird_tie' does not depend on any axioms
+info: FlashVerify/Census/Axioms.lean:12:0: 'FlashVerify.Census.proofThird_size' depends on axioms: [propext]
+info: FlashVerify/Census/Axioms.lean:13:0: 'FlashVerify.Census.proofClaims_tie' does not depend on any axioms
+info: FlashVerify/Census/Axioms.lean:14:0: 'FlashVerify.Census.proofClaims_size' does not depend on any axioms
+info: FlashVerify/Census/Axioms.lean:15:0: 'FlashVerify.Census.proofAfter_tie' does not depend on any axioms
+info: FlashVerify/Census/Axioms.lean:16:0: 'FlashVerify.Census.proofAfter_size' does not depend on any axioms
+info: FlashVerify/Census/Axioms.lean:17:0: 'FlashVerify.Census.proof_of_cut' depends on axioms: [propext]
+info: FlashVerify/Census/Axioms.lean:18:0: 'FlashVerify.Census.proof_total' depends on axioms: [propext]
+info: FlashVerify/Census/Axioms.lean:19:0: 'FlashVerify.Census.key_first_wanted' depends on axioms: [propext]
+info: FlashVerify/Census/Axioms.lean:20:0: 'FlashVerify.Census.key_shared_wanted' depends on axioms: [propext]
+info: FlashVerify/Census/Axioms.lean:21:0: 'FlashVerify.Census.key_third_wanted' depends on axioms: [propext]
+info: FlashVerify/Census/Axioms.lean:22:0: 'FlashVerify.Census.key_shared_typed' does not depend on any axioms
+info: FlashVerify/Census/Axioms.lean:23:0: 'FlashVerify.Census.key_third_typed' does not depend on any axioms
+info: FlashVerify/Census/Axioms.lean:24:0: 'FlashVerify.Census.key_k14_blocks' depends on axioms: [propext, Quot.sound]
+info: FlashVerify/Census/Axioms.lean:25:0: 'FlashVerify.Census.key_k14_before' depends on axioms: [propext, Quot.sound]
+info: FlashVerify/Census/Axioms.lean:26:0: 'FlashVerify.Census.key_k14_claims_after' depends on axioms: [propext, Quot.sound]
+info: FlashVerify/Census/Axioms.lean:27:0: 'FlashVerify.Census.key_size' depends on axioms: [propext]
+info: FlashVerify/Census/Axioms.lean:28:0: 'FlashVerify.Census.key_written_rounds' depends on axioms: [propext]
+info: FlashVerify/Census/Axioms.lean:29:0: 'FlashVerify.Census.key_lookup_sites' depends on axioms: [propext, Quot.sound]
+info: FlashVerify/Census/Axioms.lean:30:0: 'FlashVerify.Census.key_lookup_claim_names' depends on axioms: [propext, Quot.sound]
+info: FlashVerify/Census/Axioms.lean:31:0: 'FlashVerify.Census.key_lookup_steps' depends on axioms: [propext, Quot.sound]
+info: FlashVerify/Census/Axioms.lean:32:0: 'FlashVerify.Census.key_of_wanted' depends on axioms: [propext, Quot.sound]
+info: FlashVerify/Census/Axioms.lean:33:0: 'FlashVerify.Census.link_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FlashVerify/Census/Axioms.lean:34:0: 'FlashVerify.Census.link_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FlashVerify/Census/Axioms.lean:35:0: 'FlashVerify.Census.link_claims_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FlashVerify/Census/Axioms.lean:36:0: 'FlashVerify.Census.link_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FlashVerify/Census/Axioms.lean:37:0: 'FlashVerify.Census.link_stored_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FlashVerify/Census/Axioms.lean:38:0: 'FlashVerify.Census.link_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FlashVerify/Census/Axioms.lean:39:0: 'FlashVerify.Census.k8_written_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FlashVerify/Census/Axioms.lean:40:0: 'FlashVerify.Census.k8_written_sorts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FlashVerify/Census/Axioms.lean:41:0: 'FlashVerify.Census.k8_written_shape' depends on axioms: [propext, Quot.sound]
+info: FlashVerify/Census/Axioms.lean:42:0: 'FlashVerify.Census.k8_word_arithmetic' does not depend on any axioms

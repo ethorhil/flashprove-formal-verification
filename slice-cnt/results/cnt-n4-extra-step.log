@@ -1,0 +1,23 @@
+mode extra-step: 98 public cells, 2 prover cells
+edited: extra step row: k 5, value 9 (cap n = 4); step table 4 -> 8 rows
+witness 0.042s, heights [4, 8, 4, 8, 128, 512, 65536, 256] main widths [77, 39, 77, 865, 25, 193, 1, 1] main cells 175656
+prove 0.501s, proof 2050264 bytes
+verify 0.059s: rejected
+        0.61 real         0.55 user         0.03 sys
+           222904320  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               14149  page reclaims
+                   8  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                2074  involuntary context switches
+          7740554973  instructions retired
+          1860118565  cycles elapsed
+           220742208  peak memory footprint

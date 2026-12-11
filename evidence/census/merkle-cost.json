@@ -1,0 +1,26 @@
+{
+  "proof": {
+    "openings": 101,
+    "draws": 18039,
+    "leaf_compressions_upper": 73210,
+    "node_compressions_upper": 407361,
+    "expected_leaf_compressions": 73204.01559780573,
+    "expected_node_compressions": 271767.8661047838
+  },
+  "key": {
+    "openings": 24,
+    "draws": 1206,
+    "leaf_compressions_upper": 14102,
+    "node_compressions_upper": 21674,
+    "expected_leaf_compressions": 14098.643041307148,
+    "expected_node_compressions": 14907.347769094411
+  },
+  "link": {
+    "openings": 7,
+    "draws": 409,
+    "leaf_compressions_upper": 20940,
+    "node_compressions_upper": 9368,
+    "expected_leaf_compressions": 20939.097802895525,
+    "expected_node_compressions": 6987.624059350698
+  }
+}

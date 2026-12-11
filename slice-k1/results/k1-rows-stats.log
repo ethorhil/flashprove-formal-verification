@@ -1,0 +1,19 @@
+mode stats: 98 public cells, 391 prover cells
+        5.95 real         5.55 user         0.17 sys
+           223395840  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               21755  page reclaims
+                1139  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   3  voluntary context switches
+               18562  involuntary context switches
+         55471673012  instructions retired
+         17770301573  cycles elapsed
+           140673600  peak memory footprint

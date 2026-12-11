@@ -1,0 +1,24 @@
+{
+  "fs_compressions": 454742,
+  "hash_expected": 856646.5943752374,
+  "hash_upper": 1001397,
+  "grid_separate_trees_cells": 269382381,
+  "nonhash_low": 304695140,
+  "nonhash_high": 1243180136,
+  "hash_padded_cells_expected": 22615470091.506268,
+  "hash_padded_cells_upper": 26436880800,
+  "hash_prove_hours_expected": 5.829955989498144,
+  "hash_prove_hours_upper": 6.815062916666667,
+  "chunks_16384": [
+    53,
+    62
+  ],
+  "chunks_4096": [
+    210,
+    245
+  ],
+  "chunks_2048": [
+    419,
+    489
+  ]
+}

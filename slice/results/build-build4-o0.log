@@ -1,0 +1,14 @@
+   Compiling vertex-slice v0.1.0 (<repo>/slice/rust)
+    Finished `release` profile [optimized] target(s) in 7m 11s
+      431.18 real       425.33 user         6.49 sys
+          3908829184  maximum resident set size
+             1272877  page reclaims
+                5643  page faults
+                   2  signals received
+                 622  voluntary context switches
+              127272  involuntary context switches
+           783387494  instructions retired
+           289073069  cycles elapsed
+            24101464  peak memory footprint
+exit 0
+wall_s=434 max_rustc_rss_mb=3566 max_rustc_footprint_mb=3802

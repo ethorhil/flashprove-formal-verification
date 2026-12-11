@@ -1,0 +1,200 @@
+{
+ "what": "CLean-exported vertex-hash ensemble (FlashVerify/Slice), Plonky3 rev 0571a85 via CLean f3abad7 backend, Goldilocks, blowup 4, 64 queries, 16-bit query PoW, degree-5 extension, single-threaded. Mac 8 cores, 16 GB.",
+ "generated_file": {
+  "path": "slice/out/vertex.rs",
+  "cmd": ".lake/build/bin/export_vertex 103",
+  "sha256": "9c776e8fdeef5b451449448d36f71282a5d7f17e9660248b675bcf74b8174a3e",
+  "bytes": 6521024,
+  "components": [
+   "vertex",
+   "bytes",
+   "byte_xor"
+  ],
+  "vertex_width": 14113,
+  "vertex_interactions_per_row": 9505,
+  "public_inputs": 13184
+ },
+ "build": {
+  "rustc": "1.93.1",
+  "note": "times are for the vertex-slice crate only, dependencies prebuilt",
+  "opt3": {
+   "result": "killed (SIGKILL) after ~133-160 s; rustc footprint grew far beyond RAM (system swap 9 GB -> 43 GB)",
+   "log": "build-build103-o3.log"
+  },
+  "opt1": {
+   "result": "killed by our watchdog at 12 GB footprint (reached 15 GB ~29 s in, rising)",
+   "log": "build-build103-o1.log"
+  },
+  "opt0": {
+   "result": "ok",
+   "wall_s": 434,
+   "max_rss_mb": 3913,
+   "max_footprint_mb": 4127,
+   "log": "build-build103-o0c.log"
+  },
+  "frontend_only_cargo_check_s": 20.0,
+  "frontend_only_max_rss_mb": 3935,
+  "setting": "[profile.release.package.vertex-slice] opt-level = 0 (deps stay opt-level 3)"
+ },
+ "runs": {
+  "honest": {
+   "circuit_evidence": false,
+   "components": [
+    "vertex",
+    "bytes",
+    "byte_xor"
+   ],
+   "error": null,
+   "heights": [
+    128,
+    256,
+    65536
+   ],
+   "main_cells": 1872256,
+   "main_widths": [
+    14113,
+    1,
+    1
+   ],
+   "mode": "honest",
+   "outcome": "accepted by verifier",
+   "proof_bytes": 36216887,
+   "prove_s": 44.084756291,
+   "public_inputs": 13184,
+   "tampered_cell": null,
+   "tuples": 103,
+   "verified": true,
+   "verify_s": 14.712329541999999,
+   "witness_s": 1.9229115829999999,
+   "wrong_d_cell": null,
+   "wall_s": 62.27,
+   "max_rss_bytes": 697024512,
+   "peak_footprint_bytes": 623674328
+  },
+  "tamper": {
+   "circuit_evidence": true,
+   "components": [
+    "vertex",
+    "bytes",
+    "byte_xor"
+   ],
+   "error": "verify: Proof(Verification(OodEvaluationMismatch { index: Some(0) }))",
+   "heights": [
+    128,
+    256,
+    65536
+   ],
+   "main_cells": 1872256,
+   "main_widths": [
+    14113,
+    1,
+    1
+   ],
+   "mode": "tamper",
+   "outcome": "rejected by verifier",
+   "proof_bytes": 36212855,
+   "prove_s": 46.071769,
+   "public_inputs": 13184,
+   "tampered_cell": [
+    0,
+    0,
+    7056
+   ],
+   "tuples": 103,
+   "verified": false,
+   "verify_s": 13.724266459,
+   "witness_s": 2.119195708,
+   "wrong_d_cell": null,
+   "wall_s": 62.24,
+   "max_rss_bytes": 782057472,
+   "peak_footprint_bytes": 708772872
+  },
+  "wrong-d": {
+   "circuit_evidence": true,
+   "components": [
+    "vertex",
+    "bytes",
+    "byte_xor"
+   ],
+   "error": "verify: Proof(Verification(InvalidOpeningArgument(InvalidPowWitness(Query))))",
+   "heights": [
+    128,
+    256,
+    65536
+   ],
+   "main_cells": 1872256,
+   "main_widths": [
+    14113,
+    1,
+    1
+   ],
+   "mode": "wrong-d",
+   "outcome": "rejected by verifier",
+   "proof_bytes": 36216887,
+   "prove_s": 45.297965833,
+   "public_inputs": 13184,
+   "tampered_cell": null,
+   "tuples": 103,
+   "verified": false,
+   "verify_s": 11.426625042,
+   "witness_s": 2.718787542,
+   "wrong_d_cell": 96,
+   "wall_s": 59.76,
+   "max_rss_bytes": 695599104,
+   "peak_footprint_bytes": 622298048
+  },
+  "prove-wrong-d": {
+   "circuit_evidence": true,
+   "components": [
+    "vertex",
+    "bytes",
+    "byte_xor"
+   ],
+   "error": "verify: Proof(Lookup(TerminalSumNonZero))",
+   "heights": [
+    128,
+    256,
+    65536
+   ],
+   "main_cells": 1872256,
+   "main_widths": [
+    14113,
+    1,
+    1
+   ],
+   "mode": "prove-wrong-d",
+   "outcome": "rejected by verifier",
+   "proof_bytes": 36218935,
+   "prove_s": 44.968929791,
+   "public_inputs": 13184,
+   "tampered_cell": null,
+   "tuples": 103,
+   "verified": false,
+   "verify_s": 13.484923208,
+   "witness_s": 2.164747959,
+   "wrong_d_cell": 96,
+   "wall_s": 62.01,
+   "max_rss_bytes": 697516032,
+   "peak_footprint_bytes": 624067520
+  },
+  "gen-wrong-d": {
+   "circuit_evidence": false,
+   "error": "generate() still running after 300 s; gave up",
+   "mode": "gen-wrong-d",
+   "outcome": "refused before proving (witness generator did not finish)",
+   "tuples": 103,
+   "witness_s": 300.005116625,
+   "wrong_d_cell": 96,
+   "wall_s": 301.06,
+   "max_rss_bytes": 46235648,
+   "peak_footprint_bytes": 22970896
+  }
+ },
+ "notes": {
+  "honest": "all 103 tuples: witness generator computed every d from (cfg,l,r) and balance matched the public d (differential check), proof verified",
+  "tamper": "rejected by verifier (OodEvaluationMismatch): circuit evidence",
+  "wrong-d": "rejected by verifier, but at the Fiat-Shamir/PoW check (public input is in the transcript): binding evidence, not a constraint check",
+  "prove-wrong-d": "honest traces, proof made and verified for public d with one byte changed: rejected by verifier (Lookup TerminalSumNonZero): circuit evidence",
+  "gen-wrong-d": "refused before proving, NOT circuit evidence: generator does not terminate (balance loop keeps re-incrementing the vertex row's multiplicity, fuel 4e9); gave up after 300 s (first try killed by hand after 270 s)"
+ }
+}

@@ -1,0 +1,20 @@
+mode honest: 98 public cells, 2 prover cells
+error: witness generation failed: Runtime("unhandled channel imbalance on: cnt, cnt")
+        0.02 real         0.02 user         0.00 sys
+            19988480  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                1397  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   1  voluntary context switches
+                  97  involuntary context switches
+           328165836  instructions retired
+            82863122  cycles elapsed
+            18448792  peak memory footprint

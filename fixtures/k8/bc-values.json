@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "instance": "proof:c1:l0:p5",
+  "split": "CL-1e: all E3 coordinates are values",
+  "fixture_sha256": "b2f5c152f72804d33b265a92aca23c0242c9cd01ad6f4f458de2f5cde9bea1e2",
+  "claims": 532,
+  "sites": {
+    "K3a.objects": {
+      "claims": 81,
+      "codec_cells": 8091,
+      "skeleton_cells": 2205,
+      "value_cells": 5886
+    },
+    "K4.front": {
+      "claims": 451,
+      "codec_cells": 76033,
+      "skeleton_cells": 37444,
+      "value_cells": 38589
+    }
+  },
+  "codec_cells": 84124,
+  "skeleton_cells": 39649,
+  "value_elements_E3": 14825,
+  "value_cells": 44475,
+  "value_bytes": 355800,
+  "field_cells": {
+    "skeleton.eqFirst": 532,
+    "skeleton.counts": 1596,
+    "value.const": 1596,
+    "skeleton.slot.number": 2679,
+    "value.slot.coef": 8037,
+    "skeleton.ent.tree": 11614,
+    "skeleton.ent.row": 11614,
+    "skeleton.ent.idx": 11614,
+    "value.ent.coef": 34842
+  },
+  "codec_cells_sha256": "0843fe947cd6de19054ddd0420fc0bd4602748235d29e17befa0a215fa30fd57",
+  "skeleton_cells_sha256": "4c49c7a253fbcfdad5cd2be7abc6bebd00861b958c4efe5df350e9a1601b742c",
+  "value_bytes_sha256": "ce672d50ecb7ebef31d76bde5c5d72f765f6d31f2f3280ab47343ee0cfcc2cdd",
+  "plan_audit": {
+    "status": "tested; not a universal theorem",
+    "cases": 3,
+    "all_skeleton_cells_compared_per_case": 39649,
+    "skeleton_mismatches": 0,
+    "prover_dependent_skeleton_fields_found": [],
+    "extra_value_cells_required": 0,
+    "value_coordinate_changes_vs_stored": [
+      34422,
+      34422,
+      34422
+    ],
+    "value_coordinate_changes_vs_first_synthetic": [
+      11474,
+      34422
+    ],
+    "proof_read_by_reconstruction": false,
+    "messages_coins_tokens": [
+      {
+        "sent": [
+          0,
+          0,
+          0
+        ],
+        "coin": [
+          1,
+          0,
+          0
+        ],
+        "token": 0
+      },
+      {
+        "sent": [
+          7,
+          0,
+          0
+        ],
+        "coin": [
+          2,
+          0,
+          0
+        ],
+        "token": 1
+      },
+      {
+        "sent": [
+          11,
+          13,
+          17
+        ],
+        "coin": [
+          3,
+          5,
+          7
+        ],
+        "token": 2
+      }
+    ]
+  },
+  "absorb_allocation": {
+    "status": "derived from measured value length and existing allocation",
+    "blake2b_block_bytes": 128,
+    "label_bytes": 16,
+    "previous_digest_bytes": 32,
+    "data_cells_per_block": 10,
+    "full_blocks": 4447,
+    "tail_data_cells": 5,
+    "final_zero_pad_cells": 5,
+    "padded_payload_bytes": 355840,
+    "write_in_B_compressions": 4448,
+    "read_in_C_compressions": 4448,
+    "both_sides_compressions": 8896,
+    "closure": "candidate zero-padded final absorb, with true length bound; not yet CL-1e AIR"
+  },
+  "chunk_C": {
+    "cap": 16384,
+    "known_compressions": 14395,
+    "known_status": "inherited census; not full chunk export",
+    "value_read_compressions": 4448,
+    "known_plus_value_read": 18843,
+    "door_cells": 12177,
+    "door_write_compressions": 1218,
+    "door_status": "estimated ten-cell absorb layout; length measured",
+    "cut_in_compressions": null,
+    "cut_out_compressions": null,
+    "cut_status": "unmeasured: K8-7 gives no selected core encoding/size",
+    "subtotal_excluding_cut_digests": 20061,
+    "subtotal_over_cap": 3677,
+    "exact_total_compressions": null,
+    "exact_total_formula": "20061 + cut_in + cut_out",
+    "fits": false,
+    "minimum_over_cap_before_door_or_cut_estimates": 2459
+  },
+  "notes": [
+    "Counts include constant and challenge-derived E3s under the exact requested split.",
+    "No Run2 occurs: coef, w and Nat w0 all have zero population here.",
+    "K3b/K4-back stay local to C and are excluded from the boundary blob.",
+    "Only one stored proof is used; compare three plan-only fabricated replays instead.",
+    "The known subtotal omits unfinished circuits; this is not a measured full C AIR."
+  ],
+  "source_hashes": {
+    "tools/k8_bc_values.py": "c56ccef774a725287807cca142618845af81444fb635091cbf55d98971264f18",
+    "tools/k8_bc_skeleton.lean": "9354fdcab317b9d5b28d357ce158abcd68622709bf874c99d9ab6746087cd437",
+    "FlashVerify/Lane/Batch/Claims.lean": "d24edd4b616d8c72f49bf35b62b3aeb862d20c5926d7fa1dc0a10df7c19750a8",
+    "FlashVerify/Lane/Batch/Codec.lean": "b166bb9f8e5f2e7db8f02632d5668e95edc88a03b7d2eebf1a179fc4a5d8d1b7",
+    "FlashVerify/Log/Absorb.lean": "156a9969267b8c0fefb7054d2029f3dd6572c6009c5e96d9392cdcfb8ff06c32",
+    "fixtures/k8/preclaim-cost.json": "63e08c4b53490e0ea652c6e2e630d62cb751280221d0566a324e6e6859cc0568"
+  },
+  "public_input_hashes": {
+    "policy.txt": "ce9e126bb3ba7179319a31981a3fc36ca505d738348971f379dfc795f94a3fae",
+    "layout.txt": "a99b964bbd3648d6e3b4007fc9370b5c70c7e9668848daa039820bc9e03e8f80",
+    "KL.bin": "1c3191164c5113fd04d5108a469d7b3d17f4ccb3256e8a676d15bdc94435b919"
+  },
+  "upstream_source_hashes": {
+    "Johnson/Desc/First/Look/Via/Via.lean": "43fc7f7cd4d4cf109c7f8fa67ed2ce65c20ad6d1363bf8fc27142e3f64322e1a",
+    "Johnson/Desc/First/Look/Via/Rounds.lean": "a19927c92ecb24854b6f56aec8a7954d21710020f6219aa6ce6a52193218bd1e",
+    "Johnson/Desc/Part/MaskedSum4.lean": "4a2ba638ae982beae46fe9a90148227fa0c25c6d26f6c2ae8166ead835a6f238",
+    "Johnson/Desc/First/K4/AtC.lean": "ac38178a91db0c0ade7a390557b1dcca18790266261d2424e41b96d64761614e",
+    "OnBytes/Desc/First/K4/Plain.lean": "b56575e9008875be6735f57c03d7a07af26e3132a555df9612e33fdf828090a7",
+    "OnBytes/Desc/First/K4/Claims.lean": "9fe2479d724ccbf447d6ca871af2ac9b35efd77dfd9fe77a1e731b0b16c49fda",
+    "OnBytes/Model/LayerForms.lean": "28e6460e6393ceb00459b94e431b54436178a8897c9eb5386dbabf22a1be2622",
+    "OnBytes/Model/Hide.lean": "5ebce8481fefd8503a50dcd4ef4fe31a9e06a71e94fba2b742f75651cbc6de81",
+    "OnBytes/Model/Psc.lean": "2717de77326850d5ae840018a47195c21d777dbaa16f08d6722876f3b02195f3",
+    "OnBytes/Model/Trees.lean": "2ab29f2faf02cf181e7045e316c4b9cd377e7fdeaf3abca37a7cfe034b867ca7"
+  }
+}

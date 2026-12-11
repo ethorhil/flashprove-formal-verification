@@ -1,0 +1,27 @@
+mode honest: 98 public cells, 35919 prover cells
+witness 59.656s, heights [4, 4, 128, 64, 4, 128, 64, 4, 32, 512, 4, 4, 4, 4, 4, 4, 4, 512, 32, 4, 64, 128, 4, 64, 128, 4, 512, 4096, 65536, 524288, 65536, 256] main widths [147, 28, 34, 46, 43, 37, 40, 43, 28, 40, 34, 67, 31, 147, 45, 825, 96, 102, 90, 369, 153, 51, 57, 159, 96, 90, 1, 865, 25, 193, 1, 1] main cells 106573272
+prove 195.906s, proof 4783187 bytes
+verify 0.179s: accepted
+	Command being timed: "timeout 5400 slice-k3c/rust/target/release/k3c-chunk slice-k3c/inputs/key-l0-0-512.json"
+	User time (seconds): 234.53
+	System time (seconds): 14.92
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:15.96
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 16721584
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 90682
+	Minor (reclaiming a frame) page faults: 5018411
+	Voluntary context switches: 116586
+	Involuntary context switches: 4481
+	Swaps: 0
+	File system inputs: 4512744
+	File system outputs: 32
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,258 @@
+{
+  "Proof": {
+    "calls": 371382,
+    "compressions": 384548,
+    "hypothetical_first_compressions": 278891,
+    "rounds": 48391,
+    "by_round_name": {
+      "BASE": {
+        "calls": 29,
+        "compressions": 8862
+      },
+      "BASE lambda": {
+        "calls": 12,
+        "compressions": 12
+      },
+      "BAT": {
+        "calls": 87,
+        "compressions": 87
+      },
+      "BAT-sigma": {
+        "calls": 375,
+        "compressions": 1317
+      },
+      "CS": {
+        "calls": 191,
+        "compressions": 191
+      },
+      "FOLD epsilon": {
+        "calls": 123,
+        "compressions": 123
+      },
+      "FOLD round": {
+        "calls": 750,
+        "compressions": 750
+      },
+      "JOIN": {
+        "calls": 732,
+        "compressions": 732
+      },
+      "LIN point": {
+        "calls": 41,
+        "compressions": 41
+      },
+      "LIN zeta": {
+        "calls": 50,
+        "compressions": 50
+      },
+      "LINE": {
+        "calls": 6531,
+        "compressions": 6531
+      },
+      "LKP": {
+        "calls": 150,
+        "compressions": 150
+      },
+      "LKP shift": {
+        "calls": 150,
+        "compressions": 150
+      },
+      "LOC": {
+        "calls": 734,
+        "compressions": 1053
+      },
+      "PSC Y": {
+        "calls": 19625,
+        "compressions": 19745
+      },
+      "PSC epsilon": {
+        "calls": 11928,
+        "compressions": 12144
+      },
+      "PSC round": {
+        "calls": 100386,
+        "compressions": 101322
+      },
+      "PSC values": {
+        "calls": 3925,
+        "compressions": 5725
+      },
+      "REPLY": {
+        "calls": 1,
+        "compressions": 1
+      },
+      "RNG": {
+        "calls": 216380,
+        "compressions": 216380
+      },
+      "SEAL": {
+        "calls": 2,
+        "compressions": 2
+      },
+      "SEND answer": {
+        "calls": 54,
+        "compressions": 54
+      },
+      "SEND seed": {
+        "calls": 5680,
+        "compressions": 5680
+      },
+      "SPLIT": {
+        "calls": 1,
+        "compressions": 1
+      },
+      "ZERO": {
+        "calls": 3445,
+        "compressions": 3445
+      }
+    }
+  },
+  "Key": {
+    "calls": 57870,
+    "compressions": 68470,
+    "hypothetical_first_compressions": 29829,
+    "rounds": 18949,
+    "by_round_name": {
+      "BASE": {
+        "calls": 24,
+        "compressions": 10624
+      },
+      "BASE lambda": {
+        "calls": 12,
+        "compressions": 12
+      },
+      "BAT": {
+        "calls": 12,
+        "compressions": 12
+      },
+      "BAT-sigma": {
+        "calls": 3,
+        "compressions": 3
+      },
+      "CS": {
+        "calls": 142,
+        "compressions": 142
+      },
+      "FOLD epsilon": {
+        "calls": 42,
+        "compressions": 42
+      },
+      "FOLD round": {
+        "calls": 174,
+        "compressions": 174
+      },
+      "JOIN": {
+        "calls": 28,
+        "compressions": 28
+      },
+      "LIN point": {
+        "calls": 41,
+        "compressions": 41
+      },
+      "LIN zeta": {
+        "calls": 50,
+        "compressions": 50
+      },
+      "LINE": {
+        "calls": 2619,
+        "compressions": 2619
+      },
+      "LKP": {
+        "calls": 6,
+        "compressions": 6
+      },
+      "LOC": {
+        "calls": 9,
+        "compressions": 9
+      },
+      "PSC Y": {
+        "calls": 4870,
+        "compressions": 4870
+      },
+      "PSC epsilon": {
+        "calls": 2931,
+        "compressions": 2931
+      },
+      "PSC round": {
+        "calls": 45048,
+        "compressions": 45048
+      },
+      "PSC values": {
+        "calls": 974,
+        "compressions": 974
+      },
+      "SEAL": {
+        "calls": 2,
+        "compressions": 2
+      },
+      "SEND answer": {
+        "calls": 5,
+        "compressions": 5
+      },
+      "SEND seed": {
+        "calls": 801,
+        "compressions": 801
+      },
+      "SPLIT": {
+        "calls": 1,
+        "compressions": 1
+      },
+      "ZERO": {
+        "calls": 76,
+        "compressions": 76
+      }
+    }
+  },
+  "Link": {
+    "calls": 482,
+    "compressions": 1724,
+    "hypothetical_first_compressions": 1390,
+    "rounds": 41,
+    "by_round_name": {
+      "BASE": {
+        "calls": 6,
+        "compressions": 1248
+      },
+      "BASE lambda": {
+        "calls": 3,
+        "compressions": 3
+      },
+      "BAT": {
+        "calls": 3,
+        "compressions": 3
+      },
+      "CS": {
+        "calls": 46,
+        "compressions": 46
+      },
+      "FOLD epsilon": {
+        "calls": 12,
+        "compressions": 12
+      },
+      "FOLD round": {
+        "calls": 63,
+        "compressions": 63
+      },
+      "LINK": {
+        "calls": 17,
+        "compressions": 17
+      },
+      "LINK phi": {
+        "calls": 66,
+        "compressions": 66
+      },
+      "LINK point": {
+        "calls": 26,
+        "compressions": 26
+      },
+      "SEND answer": {
+        "calls": 1,
+        "compressions": 1
+      },
+      "SEND seed": {
+        "calls": 239,
+        "compressions": 239
+      }
+    }
+  }
+}

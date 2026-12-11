@@ -1,0 +1,22 @@
+mode honest: 4 tuples (of 103 in <repo>/slice/rust/../../fixtures/vertex/vertices.json), 512 public inputs
+witness 0.154s, heights [4, 256, 65536] main widths [14113, 1, 1] main cells 122244
+prove 29.290s, proof 36219351 bytes
+verify 13.952s: accepted
+       44.76 real        42.42 user         0.60 sys
+           401768448  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               27796  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   1  voluntary context switches
+               34616  involuntary context switches
+        529569409861  instructions retired
+        141864127116  cycles elapsed
+           320586472  peak memory footprint

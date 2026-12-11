@@ -1,0 +1,19 @@
+mode gen-wrong-d: 103 tuples (of 103 in <repo>/slice/rust/../../fixtures/vertex/vertices.json), 13184 public inputs
+      301.06 real       296.94 user         2.35 sys
+            46235648  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                3090  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   1  voluntary context switches
+               58724  involuntary context switches
+       2809825628390  instructions retired
+       1002558177933  cycles elapsed
+            22970896  peak memory footprint

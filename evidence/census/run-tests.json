@@ -1,0 +1,75 @@
+{
+  "status": "source-reviewed control flow; full bodies in source-definitions.json",
+  "all_steps": {
+    "source": "Johnson/Desc/Block.lean::Block.step",
+    "tests": [
+      "roundsFit, including nonzero draws as raw words",
+      "groupsOf: sorted unique positions modulo each tree depth; stored parts first",
+      "exact column keys, positions and widths; regroup then call decide with noDigest"
+    ],
+    "chainAt": [
+      "nonempty block list",
+      "fold every block, including roundless blocks",
+      "no rounds or columns left over"
+    ]
+  },
+  "key": {
+    "slot_gates": [
+      "planWord is none",
+      "wantedOk",
+      "owedOk",
+      "data extraction",
+      "lawsAsk at planner answer"
+    ],
+    "runCore_start": [
+      "planWord is none",
+      "okStart = instanceOk (including keyWordsBelow) && K14.okKey",
+      "all three views have words below the prime",
+      "chain1 from chainStart codes {}",
+      "chain2 from K14.first codes instance.key"
+    ],
+    "views": "withEmptySealRound only on first view; chain2 already includes its seal; chain3 unsealed",
+    "chain3_start": [
+      "firstOf chain1 end",
+      "require named W/own group/mask in lin",
+      "require K14.ended chain2 end",
+      "Third.start3E carries shared end and first-chain record"
+    ],
+    "fin": "Key.firstEndOk one chain1End && Third.fin3 chain3End",
+    "claims": "two lookup links, each objects/planes/guests at hear index 1, consumed by layer; each/test callbacks trivial; no named after-checks",
+    "seams": [
+      "first chain seal checks no owed rows and untestedButOwn",
+      "shared seal checks untestedL",
+      "third takenSources checks source equality without mutation",
+      "third end unsealed; untestedL"
+    ],
+    "source_refs": [
+      "Johnson/Desc/Key/Slot.lean::keyDataAndDecisionOfDescription",
+      "Johnson/Desc/Key/Desc.lean::descriptionFromSource",
+      "Johnson/Desc/Block.lean::runCore"
+    ],
+    "caution": "fixedConfigurationDigest is for laying descriptions, never a substitute for actual transcript configuration hashing"
+  },
+  "link": {
+    "runner": "OneChainFileDescription.runEnd (not three-chain runCore)",
+    "start": [
+      "planWord: planOkCore && storedOk",
+      "okKey 0 first key && okKey 1 second key",
+      "viewWordsBelowPrime",
+      "first P.codes at the key pair"
+    ],
+    "view": "original view, no restored seal and no idle chains",
+    "end": [
+      "chainAt consumes all rounds and columns",
+      "end block: unsealed ChainEnd with untestedL",
+      "fin = true"
+    ],
+    "front": "codes.lengthsOk && linkOk codes shape samples",
+    "claims": [],
+    "after": [],
+    "source_refs": [
+      "Johnson/Desc/Link/LinkDesc.lean::linkDescriptionAt",
+      "Johnson/Desc/Link/OneChainFileDescription.lean::OneChainFileDescription.runEnd"
+    ]
+  }
+}

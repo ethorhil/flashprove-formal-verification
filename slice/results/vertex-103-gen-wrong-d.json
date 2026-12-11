@@ -1,0 +1,1 @@
+{"circuit_evidence":false,"error":"generate() still running after 300 s; gave up","mode":"gen-wrong-d","outcome":"refused before proving (witness generator did not finish)","tuples":103,"witness_s":300.005116625,"wrong_d_cell":96}

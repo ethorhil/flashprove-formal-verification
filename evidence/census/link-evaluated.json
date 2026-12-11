@@ -1,0 +1,1247 @@
+[
+  {
+    "after": [],
+    "before": [],
+    "chain": 1,
+    "claims": [],
+    "kind": "VerifiableInference.Desc.KindName.frame",
+    "link": null,
+    "name": "the link's front",
+    "oracles": [],
+    "piece": 0,
+    "rounds": []
+  },
+  {
+    "after": [],
+    "before": [],
+    "chain": 1,
+    "claims": [],
+    "kind": "VerifiableInference.Desc.KindName.K15",
+    "link": null,
+    "name": "LINK point",
+    "oracles": [
+      []
+    ],
+    "piece": 1,
+    "rounds": [
+      {
+        "entry": [
+          "LINK point",
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            11,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      }
+    ]
+  },
+  {
+    "after": [],
+    "before": [],
+    "chain": 1,
+    "claims": [],
+    "kind": "VerifiableInference.Desc.KindName.K1",
+    "link": null,
+    "name": "send o_0, o_1",
+    "oracles": [
+      [
+        {
+          "depth": 24,
+          "tenants": [
+            {
+              "degree": 3,
+              "groups": [
+                0
+              ],
+              "main": 321,
+              "mask": 0,
+              "sampled": true
+            },
+            {
+              "degree": 3,
+              "groups": [
+                0
+              ],
+              "main": 321,
+              "mask": 0,
+              "sampled": true
+            },
+            {
+              "degree": 1,
+              "groups": [],
+              "main": 0,
+              "mask": 3,
+              "sampled": false
+            }
+          ],
+          "words": 645
+        }
+      ],
+      []
+    ],
+    "piece": 2,
+    "rounds": [
+      {
+        "entry": [
+          "SEND seed",
+          [
+            1,
+            0,
+            32,
+            1,
+            0,
+            30,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "SEND answer",
+          [
+            1,
+            0,
+            48,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      }
+    ]
+  },
+  {
+    "after": [],
+    "before": [],
+    "chain": 1,
+    "claims": [],
+    "kind": "VerifiableInference.Desc.KindName.K15",
+    "link": null,
+    "name": "(rec_gamma), twice",
+    "oracles": [],
+    "piece": 3,
+    "rounds": []
+  },
+  {
+    "after": [],
+    "before": [
+      [
+        1,
+        0
+      ]
+    ],
+    "chain": 1,
+    "claims": [],
+    "kind": "VerifiableInference.Desc.KindName.K15",
+    "link": null,
+    "name": "LINK",
+    "oracles": [
+      []
+    ],
+    "piece": 4,
+    "rounds": [
+      {
+        "entry": [
+          "LINK",
+          [
+            1,
+            32,
+            0,
+            0,
+            0,
+            0,
+            0,
+            124,
+            32,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": [
+          {
+            "count": 62,
+            "item": 0,
+            "lo": 0,
+            "salt": 40,
+            "shape": [
+              32,
+              [
+                2048,
+                [
+                  true,
+                  0
+                ]
+              ]
+            ]
+          },
+          {
+            "count": 62,
+            "item": 1,
+            "lo": 62,
+            "salt": 40,
+            "shape": [
+              32,
+              [
+                2048,
+                [
+                  true,
+                  0
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "after": [],
+    "before": [
+      [
+        1,
+        0
+      ]
+    ],
+    "chain": 1,
+    "claims": [],
+    "kind": "VerifiableInference.Desc.KindName.K15",
+    "link": null,
+    "name": "LINK phi",
+    "oracles": [
+      []
+    ],
+    "piece": 5,
+    "rounds": [
+      {
+        "entry": [
+          "LINK phi",
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            29,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      }
+    ]
+  },
+  {
+    "after": [],
+    "before": [
+      [
+        1,
+        0
+      ]
+    ],
+    "chain": 1,
+    "claims": [],
+    "kind": "VerifiableInference.Desc.KindName.K12",
+    "link": null,
+    "name": "the proximity test (chain 1, piece 6)",
+    "oracles": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [
+        {
+          "depth": 21,
+          "tenants": [
+            {
+              "degree": 3,
+              "groups": [
+                1
+              ],
+              "main": 96,
+              "mask": 12,
+              "sampled": true
+            },
+            {
+              "degree": 1,
+              "groups": [],
+              "main": 0,
+              "mask": 12,
+              "sampled": false
+            }
+          ],
+          "words": 120
+        }
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [
+        {
+          "depth": 17,
+          "tenants": [
+            {
+              "degree": 3,
+              "groups": [
+                2
+              ],
+              "main": 48,
+              "mask": 12,
+              "sampled": true
+            },
+            {
+              "degree": 1,
+              "groups": [],
+              "main": 0,
+              "mask": 12,
+              "sampled": false
+            }
+          ],
+          "words": 72
+        }
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [
+        {
+          "depth": 13,
+          "tenants": [
+            {
+              "degree": 3,
+              "groups": [
+                3
+              ],
+              "main": 48,
+              "mask": 12,
+              "sampled": true
+            },
+            {
+              "degree": 1,
+              "groups": [],
+              "main": 0,
+              "mask": 12,
+              "sampled": false
+            }
+          ],
+          "words": 72
+        }
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [
+        {
+          "depth": 14,
+          "tenants": [
+            {
+              "degree": 3,
+              "groups": [
+                4
+              ],
+              "main": 3,
+              "mask": 3,
+              "sampled": true
+            },
+            {
+              "degree": 3,
+              "groups": [],
+              "main": 3,
+              "mask": 3,
+              "sampled": false
+            }
+          ],
+          "words": 12
+        }
+      ],
+      [],
+      [],
+      []
+    ],
+    "piece": 6,
+    "rounds": [
+      {
+        "entry": [
+          "BAT",
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            129
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "FOLD epsilon",
+          [
+            1,
+            0,
+            24,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "FOLD round",
+          [
+            1,
+            0,
+            48,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "FOLD round",
+          [
+            1,
+            0,
+            48,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "FOLD round",
+          [
+            1,
+            0,
+            48,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "FOLD round",
+          [
+            1,
+            0,
+            48,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "FOLD round",
+          [
+            1,
+            0,
+            48,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "FOLD round",
+          [
+            1,
+            0,
+            48,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "FOLD round",
+          [
+            1,
+            0,
+            48,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "FOLD round",
+          [
+            1,
+            0,
+            48,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "SEND seed",
+          [
+            1,
+            0,
+            32,
+            1,
+            0,
+            24,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "CS",
+          [
+            1,
+            32,
+            24,
+            0,
+            1,
+            1,
+            0,
+            97,
+            24,
+            0,
+            293
+          ]
+        ],
+        "open_refs": [
+          "Fmt.TreeSource.own 0"
+        ],
+        "opens": [
+          [
+            24,
+            [
+              645,
+              [
+                false,
+                0
+              ]
+            ]
+          ]
+        ],
+        "stored": []
+      },
+      {
+        "entry": [
+          "FOLD epsilon",
+          [
+            1,
+            0,
+            24,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "FOLD round",
+          [
+            1,
+            0,
+            48,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "FOLD round",
+          [
+            1,
+            0,
+            48,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "FOLD round",
+          [
+            1,
+            0,
+            48,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "FOLD round",
+          [
+            1,
+            0,
+            48,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "FOLD round",
+          [
+            1,
+            0,
+            48,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "SEND seed",
+          [
+            1,
+            0,
+            32,
+            1,
+            0,
+            19,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "CS",
+          [
+            1,
+            32,
+            24,
+            0,
+            1,
+            1,
+            0,
+            49,
+            21,
+            0,
+            149
+          ]
+        ],
+        "open_refs": [
+          "Fmt.TreeSource.own 1"
+        ],
+        "opens": [
+          [
+            21,
+            [
+              120,
+              [
+                false,
+                1
+              ]
+            ]
+          ]
+        ],
+        "stored": []
+      },
+      {
+        "entry": [
+          "FOLD epsilon",
+          [
+            1,
+            0,
+            24,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "FOLD round",
+          [
+            1,
+            0,
+            48,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "FOLD round",
+          [
+            1,
+            0,
+            48,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "FOLD round",
+          [
+            1,
+            0,
+            48,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "FOLD round",
+          [
+            1,
+            0,
+            48,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "SEND seed",
+          [
+            1,
+            0,
+            32,
+            1,
+            0,
+            15,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "CS",
+          [
+            1,
+            32,
+            24,
+            0,
+            1,
+            1,
+            0,
+            49,
+            17,
+            0,
+            149
+          ]
+        ],
+        "open_refs": [
+          "Fmt.TreeSource.own 2"
+        ],
+        "opens": [
+          [
+            17,
+            [
+              72,
+              [
+                false,
+                2
+              ]
+            ]
+          ]
+        ],
+        "stored": []
+      },
+      {
+        "entry": [
+          "FOLD epsilon",
+          [
+            1,
+            0,
+            24,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "FOLD round",
+          [
+            1,
+            0,
+            48,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "FOLD round",
+          [
+            1,
+            0,
+            48,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "FOLD round",
+          [
+            1,
+            0,
+            48,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "FOLD round",
+          [
+            1,
+            0,
+            48,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "SEND seed",
+          [
+            1,
+            0,
+            32,
+            1,
+            0,
+            11,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "CS",
+          [
+            1,
+            32,
+            24,
+            0,
+            1,
+            1,
+            0,
+            50,
+            13,
+            0,
+            152
+          ]
+        ],
+        "open_refs": [
+          "Fmt.TreeSource.own 3"
+        ],
+        "opens": [
+          [
+            13,
+            [
+              72,
+              [
+                false,
+                3
+              ]
+            ]
+          ]
+        ],
+        "stored": []
+      },
+      {
+        "entry": [
+          "BASE lambda",
+          [
+            1,
+            0,
+            24,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "BASE",
+          [
+            1,
+            32,
+            26496,
+            0,
+            0,
+            0,
+            0,
+            40,
+            14,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [
+          "Fmt.TreeSource.own 4"
+        ],
+        "opens": [
+          [
+            14,
+            [
+              12,
+              [
+                false,
+                4
+              ]
+            ]
+          ]
+        ],
+        "stored": []
+      }
+    ]
+  },
+  {
+    "after": [],
+    "before": [],
+    "chain": 1,
+    "claims": [],
+    "kind": "VerifiableInference.Desc.KindName.frame",
+    "link": null,
+    "name": "the end of chain 1",
+    "oracles": [],
+    "piece": 7,
+    "rounds": []
+  }
+]

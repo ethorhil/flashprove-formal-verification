@@ -1,0 +1,32 @@
+# Chunk and gadget soundness roots for lane lookup (tools/soundness_closure.lean).
+# Chunk kinds (K3-C on MS-1) and the K8 circuit gadgets; test modules are excluded.
+module FlashVerify.Lane.Lookup.K3Chunk
+module FlashVerify.Lane.Lookup.K3ChunkKey
+module FlashVerify.Lane.Lookup.K3ChunkProof
+module FlashVerify.Lane.Lookup.K3ChunkExport
+module FlashVerify.Lane.Lookup.K3Log
+module FlashVerify.Lane.Lookup.K8Word
+module FlashVerify.Lane.Lookup.K8Col
+module FlashVerify.Lane.Lookup.K8Call
+module FlashVerify.Lane.Lookup.K8Consumer
+module FlashVerify.Lane.Lookup.K8Claims
+module FlashVerify.Lane.Lookup.K8Routing
+module FlashVerify.Lane.Lookup.K8Self
+module FlashVerify.Lane.Lookup.K8SelfCompose
+module FlashVerify.Lane.Lookup.K8Second
+module FlashVerify.Lane.Lookup.K8SecondRows
+module FlashVerify.Lane.Lookup.K8Checks
+module FlashVerify.Lane.Lookup.K8EqRun
+module FlashVerify.Lane.Lookup.K8Pieces
+module FlashVerify.Lane.Lookup.K8Weights
+module FlashVerify.Lane.Lookup.K8Arith
+module FlashVerify.Lane.Lookup.K3Duty
+module FlashVerify.Lane.Lookup.K3DutyB
+module FlashVerify.Lane.Lookup.K3ForK4
+module FlashVerify.Lane.Lookup.K8CutD
+module FlashVerify.Lane.Lookup.K8Quad
+module FlashVerify.Lane.Lookup.K8DoorRows
+module FlashVerify.Lane.Lookup.K8Geometric
+module FlashVerify.Lane.Lookup.K8Read
+module FlashVerify.Lane.Lookup.K8Ties
+module FlashVerify.Lane.Lookup.K8SecondAll

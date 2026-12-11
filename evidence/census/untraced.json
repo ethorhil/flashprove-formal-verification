@@ -1,0 +1,43 @@
+{
+  "unassigned_steps": [],
+  "untraced_step_instances": [],
+  "scope": "Every step traced to source and lane. This does not mean every live-file binding is proved.",
+  "unresolved_bindings": [
+    {
+      "scope": "key full live chain rows",
+      "needed": "Johnson.RunOne.Sound.rows_in_scope / laid_rows_in_scope, then equality of W1/W2/W3 to our literals",
+      "reason": "large uncached closure inventoried, not built; conditional and typed-shape ties supplied"
+    },
+    {
+      "scope": "proof full live cuts",
+      "needed": "P5J.cutIs_of_laid or cuts_of_laid under InScope and LaidAt",
+      "reason": "large uncached closure inventoried, not built; proof_of_cut remains conditional"
+    },
+    {
+      "scope": "proof driver sites at actual laid blocks",
+      "needed": "successful driver construction and full model-part pattern correspondence",
+      "reason": "theorems here tie actual order functions at the stated pattern, not all parsing/laying facts"
+    },
+    {
+      "scope": "key before and all-chain named claim absence beyond proved K14/lookup projections",
+      "needed": "full parsed-key description projections",
+      "reason": "source-reviewed, not a full closed description evaluation"
+    },
+    {
+      "scope": "stored public-file success and rounds reaching executableVerifier",
+      "needed": "AtFullSide.Top.theLive_zFull, theProofLaid_zFull_returns, layoutRead_full and slot/data bridges",
+      "reason": "large uncached closure; this task does not implement verifier acceptance"
+    },
+    {
+      "scope": "full key sent-oracle values",
+      "needed": "evaluate/prove first/shared/third actual chains at parsed key parameters",
+      "reason": "entries and all written opening shapes exported; complete sent-oracle exports limited to typed K14 and actual link"
+    },
+    {
+      "scope": "hash, circuit, state access counts",
+      "needed": "circuit implementation and binding/composition proofs plus exact front hash census",
+      "reason": "discovery and estimates only"
+    }
+  ],
+  "stretch": "Proof-arm individual claim bodies not attempted; existing 215/62 site list reused."
+}

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# all-modules [REF]: every FlashVerify module at REF (default HEAD), minus the modules listed in
+# tools/known-breaks at REF, one per line, plus the library root `FlashVerify`.
+# This is the target list for a full-set build:
+#   lake build $(tools/all-modules)
+# The default target (`lake build`) builds only what FlashVerify.lean imports, which leaves some
+# modules unbuilt; the full set builds every file. With --excluded, prints the excluded lines.
+set -euo pipefail
+ex=0; [ "${1:-}" = --excluded ] && { ex=1; shift; }
+ref=${1:-HEAD}
+kb=$( { git show "$ref:tools/known-breaks" 2>/dev/null || true; } | sed 's/#.*//' | awk 'NF{print $1}')
+if [ $ex = 1 ]; then git show "$ref:tools/known-breaks" 2>/dev/null | grep -v '^#' | grep . || true; exit 0; fi
+echo FlashVerify
+git ls-tree -r --name-only "$ref" -- FlashVerify | grep '\.lean$' | grep -vxF -f <(printf '%s\n' $kb) | sed 's/\.lean$//; s#/#.#g'

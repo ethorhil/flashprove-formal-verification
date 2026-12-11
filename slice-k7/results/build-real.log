@@ -1,0 +1,25 @@
+   Compiling k7-chunk v0.1.0 (<repo>/slice-k7/rust)
+    Finished `release` profile [optimized] target(s) in 439m 40s
+	Command being timed: "cargo build --release --manifest-path slice-k7/rust/Cargo.toml"
+	User time (seconds): 4394.55
+	System time (seconds): 1639.76
+	Percent of CPU this job got: 22%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:19:40
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6434668
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 14692446
+	Minor (reclaiming a frame) page faults: 58857201
+	Voluntary context switches: 21732626
+	Involuntary context switches: 1082368
+	Swaps: 0
+	File system inputs: 463313152
+	File system outputs: 44312
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

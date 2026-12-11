@@ -1,0 +1,19 @@
+ref=main sha=6865ab4c date=2026-11-16 02:58:47 +0100
+lane=Enc files=100 lines=39050 theorems=1919
+lane=Lookup files=89 lines=20139 theorems=934
+lane=Layers files=85 lines=22268 theorems=1160
+lane=Head files=75 lines=22596 theorems=1125
+lane=Batch files=116 lines=36862 theorems=2056
+lane=Prox files=294 lines=63147 theorems=3132
+lane=Cut files=3 lines=467 theorems=25
+all_lean_files=1078
+duty_files_in_lanes=FlashVerify/Lane/Batch/K10QDuty.lean FlashVerify/Lane/Batch/K10QDutyPlace.lean FlashVerify/Lane/Batch/K9ShutDuty.lean FlashVerify/Lane/Layers/K5GroupExit.lean FlashVerify/Lane/Layers/K5GroupMid.lean FlashVerify/Lane/Lookup/K3DutyB.lean FlashVerify/Lane/Prox/K12Duty.lean 
+chainseq_on_ref=FlashVerify/Contract/ArmCut.lean FlashVerify/Contract/ChainSeq.lean FlashVerify/Contract/ChainSeqBlock.lean FlashVerify/Contract/ChainSeqDuty.lean FlashVerify/Contract/Q.lean 
+exported_theorem_files=13
+exported_theorem_list=Batch/K13Export.lean Enc/K1ChunkExport.lean Enc/K1RExport.lean Enc/K2ChunkExport.lean Enc/K2RoundsExport.lean Head/ExportK11.lean Head/ExportK7.lean Head/MerkleGrid/Export.lean Layers/K4ChunkExport.lean Layers/K4LayerExport.lean Layers/K5GroupExport.lean Layers/K5RunExport.lean Lookup/K3ChunkExport.lean 
+chunkspecr_files_by_lane=   6 Batch   18 Enc   15 Head   13 Layers    5 Lookup    8 Prox 
+k8_k9_k14_k15_chunk_files=FlashVerify/Lane/Batch/K9Chunk.lean FlashVerify/Lane/Batch/K9ShutDuty.lean 
+k12_chunk_files=34
+print_axioms_lines=11740
+sorry_lines=0
+theChunks_defined=3

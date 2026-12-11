@@ -1,0 +1,23 @@
+mode tamper=5,0,100: 98 public cells, 295 prover cells
+witness 5.242s, heights [4, 4, 4, 4, 4, 256, 4096, 32768, 65536, 256] main widths [1605, 7583, 1605, 63, 1879, 865, 25, 193, 1, 1] main cells 6764796
+tampered: component 5 (blake2b_f) row 0 main column 100: 3377743068 -> 3377743069
+prove 118.745s, proof 12904221 bytes
+verify 2.599s: rejected
+      126.81 real       109.50 user         4.95 sys
+           384483328  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              447961  page reclaims
+                2595  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 762  voluntary context switches
+              786068  involuntary context switches
+       1004856274582  instructions retired
+        353255102027  cycles elapsed
+          1310344680  peak memory footprint

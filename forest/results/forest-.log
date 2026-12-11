@@ -1,0 +1,3 @@
+mode honest: positions [2, 5], root [cc, 60, d2, 54]
+witness 0.244s, heights [4, 4, 4, 4, 4, 8, 256, 65536], widths [201, 435, 435, 435, 113, 14113, 1, 1]
+{"circuit_evidence":false,"components":["rootG","levelG2","levelG1","levelG0","slotG","vertex","bytes","byte_xor"],"error":null,"heights":[4,4,4,4,4,8,256,65536],"main_widths":[201,435,435,435,113,14113,1,1],"mode":"honest","outcome":"accepted by verifier","positions":[2,5],"proof_bytes":37181541,"prove_s":27.241066709,"tampered_cell":null,"verified":true,"verify_s":13.291164792,"witness_s":0.244407959}

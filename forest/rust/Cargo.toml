@@ -1,0 +1,33 @@
+[package]
+name = "forest-grid"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+# CLean f3abad7's Rust backend, vendored unchanged.
+clean_backend = { path = "../../vendor/clean/backends/plonky3" }
+# Same Plonky3 revision that clean_backend pins.
+p3-challenger = { git = "https://github.com/Plonky3/Plonky3", rev = "0571a85" }
+p3-commit = { git = "https://github.com/Plonky3/Plonky3", rev = "0571a85" }
+p3-dft = { git = "https://github.com/Plonky3/Plonky3", rev = "0571a85" }
+p3-field = { git = "https://github.com/Plonky3/Plonky3", rev = "0571a85" }
+p3-fri = { git = "https://github.com/Plonky3/Plonky3", rev = "0571a85" }
+p3-goldilocks = { git = "https://github.com/Plonky3/Plonky3", rev = "0571a85" }
+p3-matrix = { git = "https://github.com/Plonky3/Plonky3", rev = "0571a85" }
+p3-merkle-tree = { git = "https://github.com/Plonky3/Plonky3", rev = "0571a85" }
+p3-sha256 = { git = "https://github.com/Plonky3/Plonky3", rev = "0571a85" }
+p3-symmetric = { git = "https://github.com/Plonky3/Plonky3", rev = "0571a85" }
+postcard = { version = "1.1.3", default-features = false, features = ["alloc"] }
+serde_json = "1"
+# FlashProve's vertex hash (FORMAT.md R7.7): BLAKE2b-256 with salt cfg[0:16], persona cfg[16:32].
+blake2 = "0.10.6"
+
+[profile.release]
+opt-level = 3
+debug = false
+
+# The generated file holds the slice's wide vertex row (14k columns): at higher opt-levels rustc
+# runs out of memory on the 16 GB Mac (docs/lean-pitfalls.md, "Generated Rust does not compile").
+[profile.release.package.forest-grid]
+opt-level = 0

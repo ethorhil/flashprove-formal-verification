@@ -1,0 +1,257 @@
+{
+  "schema": 1,
+  "instance": "proof:c1:l0:p5",
+  "fixture_checks": [
+    "strict-reader-prefix",
+    "descriptor-prefix",
+    "all-fixture-trits",
+    "each",
+    "ordered-addList",
+    "ordered-after",
+    "K8.tests"
+  ],
+  "fixture_sha256": "b2f5c152f72804d33b265a92aca23c0242c9cd01ad6f4f458de2f5cde9bea1e2",
+  "fixture_bytes": 736694497,
+  "populations": [
+    {
+      "site": [
+        1,
+        "objects"
+      ],
+      "claims": 81,
+      "entries": 0,
+      "slots": 1881,
+      "runs": 0,
+      "run_entries": 0,
+      "codec_cells": 8091,
+      "base": 0,
+      "madd_rows": 1962,
+      "mul_rows": 0,
+      "kernel_local_cells": 5886,
+      "isolated_kernel_main_cells": 23544
+    },
+    {
+      "site": [
+        1,
+        "guests"
+      ],
+      "claims": 0,
+      "entries": 0,
+      "slots": 0,
+      "runs": 0,
+      "run_entries": 0,
+      "codec_cells": 0,
+      "base": 81,
+      "madd_rows": 0,
+      "mul_rows": 0,
+      "kernel_local_cells": 0,
+      "isolated_kernel_main_cells": 0
+    },
+    {
+      "site": [
+        2,
+        "front"
+      ],
+      "claims": 451,
+      "entries": 11614,
+      "slots": 798,
+      "runs": 0,
+      "run_entries": 0,
+      "codec_cells": 76033,
+      "base": 81,
+      "madd_rows": 12863,
+      "mul_rows": 0,
+      "kernel_local_cells": 38589,
+      "isolated_kernel_main_cells": 154356
+    },
+    {
+      "site": [
+        6,
+        "objects"
+      ],
+      "claims": 70,
+      "entries": 0,
+      "slots": 1330,
+      "runs": 0,
+      "run_entries": 0,
+      "codec_cells": 5810,
+      "base": 532,
+      "madd_rows": 1400,
+      "mul_rows": 0,
+      "kernel_local_cells": 4200,
+      "isolated_kernel_main_cells": 16800
+    },
+    {
+      "site": [
+        6,
+        "guests"
+      ],
+      "claims": 0,
+      "entries": 0,
+      "slots": 0,
+      "runs": 0,
+      "run_entries": 0,
+      "codec_cells": 0,
+      "base": 602,
+      "madd_rows": 0,
+      "mul_rows": 0,
+      "kernel_local_cells": 0,
+      "isolated_kernel_main_cells": 0
+    },
+    {
+      "site": [
+        4,
+        "K8.equations"
+      ],
+      "claims": 197,
+      "entries": 407626,
+      "slots": 33,
+      "runs": 400,
+      "run_entries": 5502486,
+      "codec_cells": 19105781,
+      "base": 602,
+      "madd_rows": 5910342,
+      "mul_rows": 400,
+      "kernel_local_cells": 17732226,
+      "isolated_kernel_main_cells": 70927704
+    },
+    {
+      "site": [
+        2,
+        "back"
+      ],
+      "claims": 4,
+      "entries": 451102,
+      "slots": 148,
+      "runs": 0,
+      "run_entries": 0,
+      "codec_cells": 2707232,
+      "base": 799,
+      "madd_rows": 451254,
+      "mul_rows": 0,
+      "kernel_local_cells": 1353762,
+      "isolated_kernel_main_cells": 5415048
+    }
+  ],
+  "all_claims": {
+    "claims": 803,
+    "entries": 870342,
+    "slots": 4190,
+    "runs": 400,
+    "run_entries": 5502486,
+    "codec_cells": 21902947,
+    "madd_rows": 6377821,
+    "mul_rows": 400,
+    "kernel_local_cells": 19134663,
+    "isolated_kernel_main_cells": 76537452
+  },
+  "logged_codec_cells": 2797166,
+  "columns": 24086,
+  "hashes_known": {
+    "K8": 12044,
+    "K3b": 2281,
+    "K1": 67,
+    "K9": 3
+  },
+  "known_compressions": 14395,
+  "measured_kernel_layout": {
+    "mul": {
+      "constraints": 3,
+      "inputs": 6,
+      "locals": 3,
+      "main_width": 9,
+      "name": "mul"
+    },
+    "madd": {
+      "constraints": 3,
+      "inputs": 9,
+      "locals": 3,
+      "main_width": 12,
+      "name": "madd"
+    },
+    "inverse": {
+      "constraints": 3,
+      "inputs": 3,
+      "locals": 3,
+      "main_width": 6,
+      "name": "inverse"
+    }
+  },
+  "derived_unpadded_suballocations": {
+    "hash_chips": 286359735,
+    "fixed_hash_main": 65792,
+    "K8_consumer": 11598366,
+    "K8_column_checks": 433548,
+    "K8_caller_xors": 1204400,
+    "all_claim_isolated_kernels": 76537452
+  },
+  "derived_unpadded_subtotal": 376199293,
+  "padding_scenarios_estimates_not_bounds": {
+    "1": {
+      "heights": {
+        "blake2b_f": 16384,
+        "blake2b_g": 2097152,
+        "xor64": 524288
+      },
+      "known_hash_main_cells": 432095488,
+      "illustrative_unbatched_logup_base_cells": 965641728
+    },
+    "2": {
+      "heights": {
+        "blake2b_f": 32768,
+        "blake2b_g": 4194304,
+        "xor64": 1048576
+      },
+      "known_hash_main_cells": 864125184,
+      "illustrative_unbatched_logup_base_cells": 1930888704
+    }
+  },
+  "candidate_transport_estimates": {
+    "cap": 16384,
+    "assumption": "literal CL-1 K3a/K4.front claim prefix authenticated across B/C",
+    "prefix_cells": 84124,
+    "raw_prefix_hash_lower_bound": 5258,
+    "known_plus_raw_prefix": 19653,
+    "prefix_only": {
+      "claim_reads": 8413,
+      "door_write": 1218,
+      "compressions": 24026,
+      "unpadded_main_subtotal": 567788776,
+      "fits": false
+    },
+    "all_logged": {
+      "claim_reads": 279717,
+      "door_write": 1218,
+      "compressions": 295330,
+      "unpadded_main_subtotal": 5964839248,
+      "fits": false
+    }
+  },
+  "full_circuit_measured": false,
+  "full_chunk_fit_established": false,
+  "excluded": [
+    "equation construction",
+    "claim weight powers",
+    "address routing",
+    "remaining test circuits",
+    "K1/K3b/K9 caller rows",
+    "cut encoding/hashes",
+    "padding and balancing",
+    "LogUp and quotient traces",
+    "LDE"
+  ],
+  "notes": [
+    "Counts come from actual generated stored-proof claims.",
+    "Kernel widths are measured in CLean; the full add/test layout is absent.",
+    "Isolated rows repeat operands; the future shared layout may differ.",
+    "Transport is a candidate ten-cell-block layout, an estimate.",
+    "No full-chunk Plonky3 witness or proof was generated."
+  ],
+  "source_hashes": {
+    "tools/k8_preclaim.lean": "1842cbfe58535691ce5a8737b22007b1839647a357f95d16841e0a483baa8f1a",
+    "tools/k8_kernel_cost.lean": "9ae26c0125addb017d9a776ac2b21d65219d5618b0180041f2cd3851674f638c",
+    "tools/k8_measure.py": "fa98f487398c2dbdf665c09521a7d10b6ef257a4b35a9de52daff4c53b76595a",
+    "fixtures/k8/payload.json": "d29aa00983711c04bdfd73e4d28bb68c3d718e5abbdd6eb03f17d9b5573e7b3a",
+    "fixtures/k8/draw-words.json": "65ca55e36437a67cec8b9ac398d6702ac4f5c6131c6e6e4dad5a0604cf0c8ef6"
+  }
+}

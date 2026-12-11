@@ -1,0 +1,4 @@
+# Modules that are left out of the full-set build (tools/all-modules). One path per line, then '#' and the reason.
+# Both need a fixture file that is not in this package; neither has a known compile error.
+FlashVerify/Lane/Lookup/K8SelfTest.lean   # a fixture guard, not a compile error: its `#eval runStored` throws unless K8_SELF_FIXTURE names the output file of tools/k8_self_fixture.py, which was never committed; its edge tests pass
+FlashVerify/Lane/Lookup/K8SelfRecordTest.lean   # never built: imports FlashVerify.Lane.Lookup.K8SelfTest (blocked by the line above)

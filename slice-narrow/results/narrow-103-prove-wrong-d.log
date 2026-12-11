@@ -1,0 +1,22 @@
+mode prove-wrong-d: 103 tuples (of 103 in <repo>/slice-narrow/rust/../../fixtures/vertex/vertices.json), 13184 public inputs
+witness 0.647s, heights [128, 256, 32768, 4096, 256, 65536] main widths [153, 865, 193, 25, 1, 1] main cells 6733440
+prove 4.571s, proof 2233654 bytes
+verify 0.052s: rejected
+        5.28 real         5.08 user         0.17 sys
+          1387610112  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               97295  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                4473  involuntary context switches
+         79751145931  instructions retired
+         17357353333  cycles elapsed
+          1326957984  peak memory footprint

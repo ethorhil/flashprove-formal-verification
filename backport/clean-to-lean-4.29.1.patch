@@ -1,0 +1,4195 @@
+diff -ruN clean-src/Clean/Air/Balance.lean clean-probe/Clean/Air/Balance.lean
+--- clean-src/Clean/Air/Balance.lean	2026-11-06 11:28:07.312300384 +0000
++++ clean-probe/Clean/Air/Balance.lean	2026-11-06 11:33:48.718253622 +0000
+@@ -1,9 +1,8 @@
+-module
+ 
+-public import Clean.Circuit
+-public import Clean.Gadgets.Boolean
++import Clean.Circuit
++import Clean.Gadgets.Boolean
+ 
+-@[expose] public section
++section
+ 
+ variable {F : Type} [FiniteField F]
+ variable {Message : TypeMap} [ProvableType Message]
+diff -ruN clean-src/Clean/Air/Circuit.lean clean-probe/Clean/Air/Circuit.lean
+--- clean-src/Clean/Air/Circuit.lean	2026-11-06 11:28:07.312300384 +0000
++++ clean-probe/Clean/Air/Circuit.lean	2026-11-06 11:33:48.719253636 +0000
+@@ -1,12 +1,11 @@
+ /-
+ Shared circuit infrastructure for Clean.Air.
+ -/
+-module
+ 
+-public import Clean.Circuit
+-public import Clean.Circuit.Extensions
++import Clean.Circuit
++import Clean.Circuit.Extensions
+ 
+-@[expose] public section
++section
+ 
+ variable {F : Type} [FiniteField F]
+ variable {Input Output : TypeMap} [ProvableType Input] [ProvableType Output]
+diff -ruN clean-src/Clean/Air/FlatComponent.lean clean-probe/Clean/Air/FlatComponent.lean
+--- clean-src/Clean/Air/FlatComponent.lean	2026-11-06 11:28:07.312300384 +0000
++++ clean-probe/Clean/Air/FlatComponent.lean	2026-11-06 11:44:55.112598319 +0000
+@@ -1,9 +1,8 @@
+-module
+ 
+-public import Clean.Air.Circuit
+-public import Clean.Air.WitnessGeneration.Generation
++import Clean.Air.Circuit
++import Clean.Air.WitnessGeneration.Generation
+ 
+-@[expose] public section
++section
+ 
+ namespace Air.Flat
+ variable {F : Type}
+@@ -179,7 +178,7 @@
+       using h_assumptions
+   convert component.circuit.original_full_soundness _ _ _ h_assumptions' h_constraints h_guarantees
+   simp only [rowInput, inputVar, eval_varFromOffset_valueFromOffset]
+-  rfl
++  try rfl
+ end Component
+ 
+ /-- Concrete rows and prover data for one flat AIR component. -/
+diff -ruN clean-src/Clean/Air/FlatEnsemble.lean clean-probe/Clean/Air/FlatEnsemble.lean
+--- clean-src/Clean/Air/FlatEnsemble.lean	2026-11-06 11:28:07.312300384 +0000
++++ clean-probe/Clean/Air/FlatEnsemble.lean	2026-11-06 11:33:48.726253738 +0000
+@@ -1,13 +1,12 @@
+ /-
+ This file defines flat AIR ensembles and what soundness and completeness mean for them.
+ -/
+-module
+ 
+-public import Clean.Air.FlatComponent
+-public import Clean.Air.Balance
+-public import Clean.Air.Verifier
++import Clean.Air.FlatComponent
++import Clean.Air.Balance
++import Clean.Air.Verifier
+ 
+-@[expose] public section
++section
+ 
+ namespace Air.Flat
+ universe u
+diff -ruN clean-src/Clean/Air/Lookup.lean clean-probe/Clean/Air/Lookup.lean
+--- clean-src/Clean/Air/Lookup.lean	2026-11-06 11:28:07.313300402 +0000
++++ clean-probe/Clean/Air/Lookup.lean	2026-11-06 11:33:48.719253636 +0000
+@@ -1,8 +1,7 @@
+-module
+ 
+-public import Clean.Air.OrderedChannel
++import Clean.Air.OrderedChannel
+ 
+-@[expose] public section
++section
+ 
+ /-!
+ # Static lookups
+diff -ruN clean-src/Clean/Air/OrderedChannel.lean clean-probe/Clean/Air/OrderedChannel.lean
+--- clean-src/Clean/Air/OrderedChannel.lean	2026-11-06 11:28:07.313300402 +0000
++++ clean-probe/Clean/Air/OrderedChannel.lean	2026-11-06 11:33:48.725253724 +0000
+@@ -1,8 +1,7 @@
+-module
+ 
+-public import Clean.Air.FlatEnsemble
++import Clean.Air.FlatEnsemble
+ 
+-@[expose] public section
++section
+ 
+ open Air.Flat (Component Table Tables ChannelInterface)
+ open Air.Flat.ChannelInterface (channelsWithGuarantees channelsWithRequirements)
+diff -ruN clean-src/Clean/Air/RowProgram.lean clean-probe/Clean/Air/RowProgram.lean
+--- clean-src/Clean/Air/RowProgram.lean	2026-11-06 11:28:07.313300402 +0000
++++ clean-probe/Clean/Air/RowProgram.lean	2026-11-06 11:33:48.727253753 +0000
+@@ -1,8 +1,7 @@
+-module
+ 
+-public import Clean.Circuit.WitnessIRSugar
++import Clean.Circuit.WitnessIRSugar
+ 
+-@[expose] public section
++section
+ 
+ /-!
+ # Row programs
+diff -ruN clean-src/Clean/Air/Verifier.lean clean-probe/Clean/Air/Verifier.lean
+--- clean-src/Clean/Air/Verifier.lean	2026-11-06 11:28:07.313300402 +0000
++++ clean-probe/Clean/Air/Verifier.lean	2026-11-06 11:33:48.726253738 +0000
+@@ -1,8 +1,7 @@
+-module
+ 
+-public import Clean.Air.Circuit
++import Clean.Air.Circuit
+ 
+-@[expose] public section
++section
+ 
+ variable {F : Type} [FiniteField F]
+ variable {PublicIO : TypeMap} [ProvableType PublicIO]
+diff -ruN clean-src/Clean/Air/Vm.lean clean-probe/Clean/Air/Vm.lean
+--- clean-src/Clean/Air/Vm.lean	2026-11-06 11:28:07.409302173 +0000
++++ clean-probe/Clean/Air/Vm.lean	2026-11-06 11:33:48.727253753 +0000
+@@ -1,9 +1,8 @@
+-module
+ 
+-public import Clean.Air.FlatEnsemble
+-public import Clean.Air.OrderedChannel
++import Clean.Air.FlatEnsemble
++import Clean.Air.OrderedChannel
+ 
+-@[expose] public section
++section
+ 
+ variable {F : Type} [FiniteField F]
+ variable {PublicIO : TypeMap} [ProvableType PublicIO]
+diff -ruN clean-src/Clean/Air/WitnessGeneration/Assembly.lean clean-probe/Clean/Air/WitnessGeneration/Assembly.lean
+--- clean-src/Clean/Air/WitnessGeneration/Assembly.lean	2026-11-06 11:28:07.314300421 +0000
++++ clean-probe/Clean/Air/WitnessGeneration/Assembly.lean	2026-11-06 11:33:48.720253651 +0000
+@@ -1,8 +1,7 @@
+-module
+ 
+-public import Clean.Air.WitnessGeneration.State
++import Clean.Air.WitnessGeneration.State
+ 
+-@[expose] public section
++section
+ 
+ /-!
+ # Assembling generated tables
+diff -ruN clean-src/Clean/Air/WitnessGeneration/Generation.lean clean-probe/Clean/Air/WitnessGeneration/Generation.lean
+--- clean-src/Clean/Air/WitnessGeneration/Generation.lean	2026-11-06 11:28:07.314300421 +0000
++++ clean-probe/Clean/Air/WitnessGeneration/Generation.lean	2026-11-06 11:33:48.721253666 +0000
+@@ -1,9 +1,8 @@
+-module
+ 
+-public import Clean.Air.RowProgram
+-public import Clean.Circuit.Channel
++import Clean.Air.RowProgram
++import Clean.Circuit.Channel
+ 
+-@[expose] public section
++section
+ 
+ /-!
+ # Component generation
+diff -ruN clean-src/Clean/Air/WitnessGeneration/PreparedRows.lean clean-probe/Clean/Air/WitnessGeneration/PreparedRows.lean
+--- clean-src/Clean/Air/WitnessGeneration/PreparedRows.lean	2026-11-06 11:28:07.314300421 +0000
++++ clean-probe/Clean/Air/WitnessGeneration/PreparedRows.lean	2026-11-06 11:33:48.720253651 +0000
+@@ -1,8 +1,7 @@
+-module
+ 
+-public import Clean.Air.FlatEnsemble
++import Clean.Air.FlatEnsemble
+ 
+-@[expose] public section
++section
+ 
+ /-!
+ # Hints and prepared rows
+diff -ruN clean-src/Clean/Air/WitnessGeneration/State.lean clean-probe/Clean/Air/WitnessGeneration/State.lean
+--- clean-src/Clean/Air/WitnessGeneration/State.lean	2026-11-06 11:28:07.314300421 +0000
++++ clean-probe/Clean/Air/WitnessGeneration/State.lean	2026-11-06 11:33:48.720253651 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Clean.Air.WitnessGeneration.PreparedRows
+-public import Clean.Air.WitnessGeneration.Tally
+-public import Clean.Air.WitnessGeneration.Validation
+-public import Clean.Circuit.WitnessGeneration
++import Clean.Air.WitnessGeneration.PreparedRows
++import Clean.Air.WitnessGeneration.Tally
++import Clean.Air.WitnessGeneration.Validation
++import Clean.Circuit.WitnessGeneration
+ 
+-@[expose] public section
++section
+ 
+ /-!
+ # Witness generation state
+diff -ruN clean-src/Clean/Air/WitnessGeneration/Tally.lean clean-probe/Clean/Air/WitnessGeneration/Tally.lean
+--- clean-src/Clean/Air/WitnessGeneration/Tally.lean	2026-11-06 11:28:07.314300421 +0000
++++ clean-probe/Clean/Air/WitnessGeneration/Tally.lean	2026-11-06 11:38:34.693117096 +0000
+@@ -1,10 +1,10 @@
+-module
+ 
+-public import Clean.Air.WitnessGeneration.Generation
+-public import Std.Data.HashMap
+-public import Std.Data.TreeMap
++import Clean.Utils.Compat
++import Clean.Air.WitnessGeneration.Generation
++import Std.Data.HashMap
++import Std.Data.TreeMap
+ 
+-@[expose] public section
++section
+ 
+ /-!
+ # The demand tally
+diff -ruN clean-src/Clean/Air/WitnessGeneration/Validation.lean clean-probe/Clean/Air/WitnessGeneration/Validation.lean
+--- clean-src/Clean/Air/WitnessGeneration/Validation.lean	2026-11-06 11:28:07.314300421 +0000
++++ clean-probe/Clean/Air/WitnessGeneration/Validation.lean	2026-11-06 11:33:48.725253724 +0000
+@@ -1,8 +1,7 @@
+-module
+ 
+-public import Clean.Air.FlatEnsemble
++import Clean.Air.FlatEnsemble
+ 
+-@[expose] public section
++section
+ 
+ /-!
+ # Validating the generation of an ensemble
+diff -ruN clean-src/Clean/Air/WitnessGeneration.lean clean-probe/Clean/Air/WitnessGeneration.lean
+--- clean-src/Clean/Air/WitnessGeneration.lean	2026-11-06 11:28:07.409302173 +0000
++++ clean-probe/Clean/Air/WitnessGeneration.lean	2026-11-06 11:33:48.728253768 +0000
+@@ -1,8 +1,7 @@
+-module
+ 
+-public import Clean.Air.WitnessGeneration.Assembly
++import Clean.Air.WitnessGeneration.Assembly
+ 
+-@[expose] public section
++section
+ 
+ /-!
+ # Channel-driven witness generation
+diff -ruN clean-src/Clean/Backends/Circom/Ast.lean clean-probe/Clean/Backends/Circom/Ast.lean
+--- clean-src/Clean/Backends/Circom/Ast.lean	2026-11-06 11:28:07.314300421 +0000
++++ clean-probe/Clean/Backends/Circom/Ast.lean	2026-11-06 11:33:48.768254351 +0000
+@@ -2,11 +2,10 @@
+ Minimal typed WASM AST for the Clean backend. Covers only the subset of WASM we use:
+ i64/i32 arithmetic, locals, function calls, control flow, memory operations.
+ -/
+-module
+ 
+-public import Mathlib.Data.Nat.Basic
++import Mathlib.Data.Nat.Basic
+ 
+-@[expose] public section
++section
+ 
+ namespace Backends.Circom.Ast
+ 
+diff -ruN clean-src/Clean/Backends/Circom/Binary.lean clean-probe/Clean/Backends/Circom/Binary.lean
+--- clean-src/Clean/Backends/Circom/Binary.lean	2026-11-06 11:28:07.314300421 +0000
++++ clean-probe/Clean/Backends/Circom/Binary.lean	2026-11-06 11:33:48.770254380 +0000
+@@ -1,11 +1,10 @@
+ /-
+ WASM binary emitter. Encodes the AST to binary WASM format using ByteArray.
+ -/
+-module
+ 
+-public import Clean.Backends.Circom.Ast
++import Clean.Backends.Circom.Ast
+ 
+-public section
++section
+ 
+ namespace Backends.Circom.Binary
+ 
+diff -ruN clean-src/Clean/Backends/Circom/Compile.lean clean-probe/Clean/Backends/Circom/Compile.lean
+--- clean-src/Clean/Backends/Circom/Compile.lean	2026-11-06 11:28:07.322300568 +0000
++++ clean-probe/Clean/Backends/Circom/Compile.lean	2026-11-06 11:33:48.769254365 +0000
+@@ -11,15 +11,14 @@
+ All compilation entry points return `Except String _`: inputs the
+ compiler does not support produce an error with a reason.
+ -/
+-module
+ 
+-public import Clean.Circuit.WitnessIR
+-public import Clean.Circuit.Expression
+-public import Clean.Circuit.Operations
+-public import Clean.Backends.Circom.Ast
+-public import Clean.Backends.Circom.Binary
++import Clean.Circuit.WitnessIR
++import Clean.Circuit.Expression
++import Clean.Circuit.Operations
++import Clean.Backends.Circom.Ast
++import Clean.Backends.Circom.Binary
+ 
+-public section
++section
+ 
+ namespace Backends.Circom
+ 
+@@ -85,10 +84,10 @@
+ def CodeBuilder.push (i : Instr) (cb : CodeBuilder) : CodeBuilder :=
+   { cb with instrs := i :: cb.instrs }
+ 
+-@[expose] def CodeBuilder.pushList (is : List Instr) (cb : CodeBuilder) : CodeBuilder :=
++def CodeBuilder.pushList (is : List Instr) (cb : CodeBuilder) : CodeBuilder :=
+   { cb with instrs := is.reverse ++ cb.instrs }
+ 
+-@[expose] def CodeBuilder.build (cb : CodeBuilder) : List Instr :=
++def CodeBuilder.build (cb : CodeBuilder) : List Instr :=
+   cb.instrs.reverse
+ 
+ /-! ## Concise AST constructors -/
+@@ -892,8 +891,8 @@
+ /-! ## Expression flattening (shared by WASM and R1CS compilers) -/
+ 
+ -- sparse (signalIndex × fieldCoefficient) pairs
+-@[expose] def LinComb (F : Type) := List (ℕ × F)
+-@[expose] def Constraint (F : Type) := List (ℕ × F) × List (ℕ × F) × List (ℕ × F)
++def LinComb (F : Type) := List (ℕ × F)
++def Constraint (F : Type) := List (ℕ × F) × List (ℕ × F) × List (ℕ × F)
+ 
+ structure FlattenState (F : Type) where
+   nextSignal : ℕ := 1
+diff -ruN clean-src/Clean/Backends/Circom/R1CS.lean clean-probe/Clean/Backends/Circom/R1CS.lean
+--- clean-src/Clean/Backends/Circom/R1CS.lean	2026-11-06 11:28:07.322300568 +0000
++++ clean-probe/Clean/Backends/Circom/R1CS.lean	2026-11-06 11:33:48.770254380 +0000
+@@ -10,13 +10,12 @@
+ 
+ Uses the shared flattening logic from Compile.lean.
+ -/
+-module
+ 
+-public import Clean.Circuit.Expression
+-public import Clean.Circuit.Operations
+-public import Clean.Backends.Circom.Compile
++import Clean.Circuit.Expression
++import Clean.Circuit.Operations
++import Clean.Backends.Circom.Compile
+ 
+-public section
++section
+ 
+ open Lean
+ 
+diff -ruN clean-src/Clean/Backends/Circom/TestWasmCompile.lean clean-probe/Clean/Backends/Circom/TestWasmCompile.lean
+--- clean-src/Clean/Backends/Circom/TestWasmCompile.lean	2026-11-06 11:28:07.322300568 +0000
++++ clean-probe/Clean/Backends/Circom/TestWasmCompile.lean	2026-11-06 11:33:48.768254351 +0000
+@@ -1,24 +1,23 @@
+-module
+ 
+-public import Clean.Backends.Circom.Compile
+-public import Clean.Backends.Circom.R1CS
+-public import Clean.Utils.Field
+-public import Clean.Utils.FiniteField
+-public import Clean.Utils.Primes
+-public import Clean.Specs.Poseidon
+-public import Clean.Circomlib.Poseidon
+-public import Clean.Circomlib.Bitify
++import Clean.Backends.Circom.Compile
++import Clean.Backends.Circom.R1CS
++import Clean.Utils.Field
++import Clean.Utils.FiniteField
++import Clean.Utils.Primes
++import Clean.Specs.Poseidon
++import Clean.Circomlib.Poseidon
++import Clean.Circomlib.Bitify
+ 
+-public meta import Clean.Backends.Circom.Compile
+-public meta import Clean.Backends.Circom.R1CS
+-public meta import Clean.Utils.Field
+-public meta import Clean.Utils.FiniteField
+-public meta import Clean.Utils.Primes
+-public meta import Clean.Specs.Poseidon
+-public meta import Clean.Circomlib.Poseidon
+-public meta import Clean.Circomlib.Bitify
++import Clean.Backends.Circom.Compile
++import Clean.Backends.Circom.R1CS
++import Clean.Utils.Field
++import Clean.Utils.FiniteField
++import Clean.Utils.Primes
++import Clean.Specs.Poseidon
++import Clean.Circomlib.Poseidon
++import Clean.Circomlib.Bitify
+ 
+-@[expose] public section
++section
+ 
+ /-!
+ # WASM Compiler Tests
+diff -ruN clean-src/Clean/Backends/Circom/TestWasmSemantics.lean clean-probe/Clean/Backends/Circom/TestWasmSemantics.lean
+--- clean-src/Clean/Backends/Circom/TestWasmSemantics.lean	2026-11-06 11:28:07.322300568 +0000
++++ clean-probe/Clean/Backends/Circom/TestWasmSemantics.lean	2026-11-06 11:33:48.769254365 +0000
+@@ -1,10 +1,9 @@
+-module
+ 
+-public import Clean.Backends.Circom.TestWasmCompile
++import Clean.Backends.Circom.TestWasmCompile
+ 
+-public meta import Clean.Backends.Circom.TestWasmCompile
++import Clean.Backends.Circom.TestWasmCompile
+ 
+-@[expose] public section
++section
+ 
+ /-!
+ Positive conformance checks for the WASM backend. These check the intended
+diff -ruN clean-src/Clean/Backends/Plonky3/Print.lean clean-probe/Clean/Backends/Plonky3/Print.lean
+--- clean-src/Clean/Backends/Plonky3/Print.lean	2026-11-06 11:28:07.409302173 +0000
++++ clean-probe/Clean/Backends/Plonky3/Print.lean	2026-11-06 11:33:48.770254380 +0000
+@@ -1,8 +1,7 @@
+-module
+ 
+-public import Clean.Backends.Program
++import Clean.Backends.Program
+ 
+-@[expose] public section
++section
+ 
+ /-!
+ # Rust printer for extraction programs
+diff -ruN clean-src/Clean/Backends/Plonky3/Test/Differential.lean clean-probe/Clean/Backends/Plonky3/Test/Differential.lean
+--- clean-src/Clean/Backends/Plonky3/Test/Differential.lean	2026-11-06 11:28:07.323300587 +0000
++++ clean-probe/Clean/Backends/Plonky3/Test/Differential.lean	2026-11-06 11:33:48.770254380 +0000
+@@ -1,13 +1,12 @@
+-module
+ 
+-public import Clean.Backends.Plonky3.Print
+-public import Clean.Examples.FibonacciVm.Ensemble
+-public import Clean.Examples.FemtoCairo.FlatAir
+-public import Clean.Examples.FemtoCairo.FlatAirTestData
+-public import Clean.Examples.OpcodeVm.Ensemble
+-public import Clean.Utils.Primes
++import Clean.Backends.Plonky3.Print
++import Clean.Examples.FibonacciVm.Ensemble
++import Clean.Examples.FemtoCairo.FlatAir
++import Clean.Examples.FemtoCairo.FlatAirTestData
++import Clean.Examples.OpcodeVm.Ensemble
++import Clean.Utils.Primes
+ 
+-@[expose] public section
++section
+ 
+ /-!
+ # Differential reference for the printed AIRs
+diff -ruN clean-src/Clean/Backends/Plonky3/Test/Reference.lean clean-probe/Clean/Backends/Plonky3/Test/Reference.lean
+--- clean-src/Clean/Backends/Plonky3/Test/Reference.lean	2026-11-06 11:28:07.323300587 +0000
++++ clean-probe/Clean/Backends/Plonky3/Test/Reference.lean	2026-11-06 11:33:48.771254394 +0000
+@@ -1,9 +1,8 @@
+-module
+ 
+-public import Clean.Backends.Plonky3.Print
+-public import Clean.Utils.Primes
++import Clean.Backends.Plonky3.Print
++import Clean.Utils.Primes
+ 
+-@[expose] public section
++section
+ 
+ /-!
+ # Differential reference for the witness IR Rust renderer
+diff -ruN clean-src/Clean/Backends/Program.lean clean-probe/Clean/Backends/Program.lean
+--- clean-src/Clean/Backends/Program.lean	2026-11-06 11:28:07.323300587 +0000
++++ clean-probe/Clean/Backends/Program.lean	2026-11-06 11:33:48.771254394 +0000
+@@ -1,8 +1,7 @@
+-module
+ 
+-public import Clean.Air.WitnessGeneration
++import Clean.Air.WitnessGeneration
+ 
+-@[expose] public section
++section
+ 
+ /-!
+ # Extraction programs
+diff -ruN clean-src/Clean/Circomlib/AliasCheck.lean clean-probe/Clean/Circomlib/AliasCheck.lean
+--- clean-src/Clean/Circomlib/AliasCheck.lean	2026-11-06 11:28:07.323300587 +0000
++++ clean-probe/Clean/Circomlib/AliasCheck.lean	2026-11-06 11:33:48.738253913 +0000
+@@ -1,10 +1,9 @@
+-module
+ 
+-public import Clean.Circuit
+-public import Clean.Utils.Bits
+-public import Clean.Circomlib.CompConstant
++import Clean.Circuit
++import Clean.Utils.Bits
++import Clean.Circomlib.CompConstant
+ 
+-@[expose] public section
++section
+ 
+ /-
+ Original source code:
+diff -ruN clean-src/Clean/Circomlib/BinSub.lean clean-probe/Clean/Circomlib/BinSub.lean
+--- clean-src/Clean/Circomlib/BinSub.lean	2026-11-06 11:28:07.409302173 +0000
++++ clean-probe/Clean/Circomlib/BinSub.lean	2026-11-06 11:33:48.737253899 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Clean.Circuit
+-public import Clean.Utils.Bits
+-public import Clean.Gadgets.Bits
+-public import Clean.Gadgets.Boolean
++import Clean.Circuit
++import Clean.Utils.Bits
++import Clean.Gadgets.Bits
++import Clean.Gadgets.Boolean
+ 
+-@[expose] public section
++section
+ 
+ namespace Circomlib
+ open Utils.Bits
+diff -ruN clean-src/Clean/Circomlib/BinSum.lean clean-probe/Clean/Circomlib/BinSum.lean
+--- clean-src/Clean/Circomlib/BinSum.lean	2026-11-06 11:28:07.409302173 +0000
++++ clean-probe/Clean/Circomlib/BinSum.lean	2026-11-06 11:33:48.738253913 +0000
+@@ -1,15 +1,14 @@
+-module
+ 
+-public import Clean.Circuit
+-public import Clean.Circuit.Expression
+-public import Clean.Utils.Bits
+-public import Clean.Utils.Fin
+-public import Clean.Utils.Vector
+-public import Clean.Gadgets.Bits
+-public import Clean.Gadgets.Boolean
+-public import Clean.Circomlib.Bitify
++import Clean.Circuit
++import Clean.Circuit.Expression
++import Clean.Utils.Bits
++import Clean.Utils.Fin
++import Clean.Utils.Vector
++import Clean.Gadgets.Bits
++import Clean.Gadgets.Boolean
++import Clean.Circomlib.Bitify
+ 
+-@[expose] public section
++section
+ 
+ namespace Circomlib
+ open Utils.Bits Expression
+diff -ruN clean-src/Clean/Circomlib/Bitify.lean clean-probe/Clean/Circomlib/Bitify.lean
+--- clean-src/Clean/Circomlib/Bitify.lean	2026-11-06 11:28:07.409302173 +0000
++++ clean-probe/Clean/Circomlib/Bitify.lean	2026-11-06 11:33:48.733253840 +0000
+@@ -1,10 +1,9 @@
+-module
+ 
+-public import Clean.Circuit
+-public import Clean.Utils.Bits
+-public import Clean.Gadgets.Bits
++import Clean.Circuit
++import Clean.Utils.Bits
++import Clean.Gadgets.Bits
+ 
+-@[expose] public section
++section
+ 
+ namespace Circomlib
+ open Utils.Bits
+diff -ruN clean-src/Clean/Circomlib/Bitify2.lean clean-probe/Clean/Circomlib/Bitify2.lean
+--- clean-src/Clean/Circomlib/Bitify2.lean	2026-11-06 11:28:07.409302173 +0000
++++ clean-probe/Clean/Circomlib/Bitify2.lean	2026-11-06 11:33:48.736253884 +0000
+@@ -1,13 +1,12 @@
+-module
+ 
+-public import Clean.Circuit
+-public import Clean.Utils.Bits
+-public import Clean.Utils.Fin
+-public import Clean.Circomlib.Bitify
+-public import Clean.Circomlib.AliasCheck
+-public import Clean.Circomlib.Comparators
++import Clean.Circuit
++import Clean.Utils.Bits
++import Clean.Utils.Fin
++import Clean.Circomlib.Bitify
++import Clean.Circomlib.AliasCheck
++import Clean.Circomlib.Comparators
+ 
+-@[expose] public section
++section
+ 
+ /-
+ Original source code:
+diff -ruN clean-src/Clean/Circomlib/CompConstant.lean clean-probe/Clean/Circomlib/CompConstant.lean
+--- clean-src/Clean/Circomlib/CompConstant.lean	2026-11-06 11:28:07.409302173 +0000
++++ clean-probe/Clean/Circomlib/CompConstant.lean	2026-11-06 11:33:48.736253884 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Clean.Circuit
+-public import Clean.Utils.Bits
+-public import Clean.Circomlib.Bitify
+-public import Clean.Circomlib.CompConstantLemmas
++import Clean.Circuit
++import Clean.Utils.Bits
++import Clean.Circomlib.Bitify
++import Clean.Circomlib.CompConstantLemmas
+ 
+-@[expose] public section
++section
+ 
+ /-
+ Original source code:
+diff -ruN clean-src/Clean/Circomlib/CompConstantLemmas.lean clean-probe/Clean/Circomlib/CompConstantLemmas.lean
+--- clean-src/Clean/Circomlib/CompConstantLemmas.lean	2026-11-06 11:28:07.324300605 +0000
++++ clean-probe/Clean/Circomlib/CompConstantLemmas.lean	2026-11-06 11:33:48.735253870 +0000
+@@ -1,10 +1,9 @@
+-module
+ 
+-public import Clean.Circuit
+-public import Clean.Utils.Bits
+-public import Clean.Circomlib.Bitify
++import Clean.Circuit
++import Clean.Utils.Bits
++import Clean.Circomlib.Bitify
+ 
+-@[expose] public section
++section
+ 
+ namespace Circomlib
+ open Utils.Bits
+diff -ruN clean-src/Clean/Circomlib/Comparators.lean clean-probe/Clean/Circomlib/Comparators.lean
+--- clean-src/Clean/Circomlib/Comparators.lean	2026-11-06 11:28:07.324300605 +0000
++++ clean-probe/Clean/Circomlib/Comparators.lean	2026-11-06 11:33:48.737253899 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Clean.Circuit
+-public import Clean.Utils.Bits
+-public import Clean.Circomlib.Bitify
+-public import Mathlib.Data.Int.Basic
++import Clean.Circuit
++import Clean.Utils.Bits
++import Clean.Circomlib.Bitify
++import Mathlib.Data.Int.Basic
+ 
+-@[expose] public section
++section
+ /-
+ Original source code:
+ https://github.com/iden3/circomlib/blob/35e54ea21da3e8762557234298dbb553c175ea8d/circuits/comparators.circom
+diff -ruN clean-src/Clean/Circomlib/Gates.lean clean-probe/Clean/Circomlib/Gates.lean
+--- clean-src/Clean/Circomlib/Gates.lean	2026-11-06 11:28:07.410302191 +0000
++++ clean-probe/Clean/Circomlib/Gates.lean	2026-11-06 11:33:48.734253855 +0000
+@@ -1,14 +1,13 @@
+-module
+ 
+-public import Clean.Circuit
+-public import Clean.Gadgets.Boolean
+-public import Clean.Utils.Bitwise
+-public import Clean.Utils.Vector
+-public import Clean.Utils.BinaryOps
+-public import Clean.Circuit.Theorems
+-public import Mathlib.Data.Nat.Bitwise
++import Clean.Circuit
++import Clean.Gadgets.Boolean
++import Clean.Utils.Bitwise
++import Clean.Utils.Vector
++import Clean.Utils.BinaryOps
++import Clean.Circuit.Theorems
++import Mathlib.Data.Nat.Bitwise
+ 
+-@[expose] public section
++section
+ 
+ open IsBool
+ 
+diff -ruN clean-src/Clean/Circomlib/Mux1.lean clean-probe/Clean/Circomlib/Mux1.lean
+--- clean-src/Clean/Circomlib/Mux1.lean	2026-11-06 11:28:07.410302191 +0000
++++ clean-probe/Clean/Circomlib/Mux1.lean	2026-11-06 11:33:48.736253884 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Clean.Circuit
+-public import Clean.Utils.Tactics
+-public import Clean.Gadgets.Equality
+-public import Clean.Gadgets.Boolean
++import Clean.Circuit
++import Clean.Utils.Tactics
++import Clean.Gadgets.Equality
++import Clean.Gadgets.Boolean
+ 
+-@[expose] public section
++section
+ 
+ namespace Circomlib
+ open Circuit
+diff -ruN clean-src/Clean/Circomlib/Mux2.lean clean-probe/Clean/Circomlib/Mux2.lean
+--- clean-src/Clean/Circomlib/Mux2.lean	2026-11-06 11:28:07.410302191 +0000
++++ clean-probe/Clean/Circomlib/Mux2.lean	2026-11-06 11:33:48.737253899 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Clean.Circuit
+-public import Clean.Utils.Tactics
+-public import Clean.Gadgets.Equality
+-public import Clean.Gadgets.Boolean
++import Clean.Circuit
++import Clean.Utils.Tactics
++import Clean.Gadgets.Equality
++import Clean.Gadgets.Boolean
+ 
+-@[expose] public section
++section
+ 
+ namespace Circomlib
+ open Circuit
+diff -ruN clean-src/Clean/Circomlib/Mux3.lean clean-probe/Clean/Circomlib/Mux3.lean
+--- clean-src/Clean/Circomlib/Mux3.lean	2026-11-06 11:28:07.410302191 +0000
++++ clean-probe/Clean/Circomlib/Mux3.lean	2026-11-06 11:33:48.733253840 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Clean.Circuit
+-public import Clean.Utils.Tactics
+-public import Clean.Gadgets.Equality
+-public import Clean.Gadgets.Boolean
++import Clean.Circuit
++import Clean.Utils.Tactics
++import Clean.Gadgets.Equality
++import Clean.Gadgets.Boolean
+ 
+-@[expose] public section
++section
+ 
+ namespace Circomlib
+ open Circuit
+diff -ruN clean-src/Clean/Circomlib/Poseidon.lean clean-probe/Clean/Circomlib/Poseidon.lean
+--- clean-src/Clean/Circomlib/Poseidon.lean	2026-11-06 11:28:07.410302191 +0000
++++ clean-probe/Clean/Circomlib/Poseidon.lean	2026-11-06 11:33:48.735253870 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Clean.Circuit
+-public import Clean.Specs.Poseidon
+-public import Clean.Specs.PoseidonOptimized
+-public import Clean.Utils.Tactics.CircuitProofStart
++import Clean.Circuit
++import Clean.Specs.Poseidon
++import Clean.Specs.PoseidonOptimized
++import Clean.Utils.Tactics.CircuitProofStart
+ 
+-@[expose] public section
++section
+ 
+ /-
+ Poseidon Hash Circuit Implementation
+diff -ruN clean-src/Clean/Circomlib/Rotate.lean clean-probe/Clean/Circomlib/Rotate.lean
+--- clean-src/Clean/Circomlib/Rotate.lean	2026-11-06 11:28:07.410302191 +0000
++++ clean-probe/Clean/Circomlib/Rotate.lean	2026-11-06 11:33:48.738253913 +0000
+@@ -1,9 +1,8 @@
+-module
+ 
+-public import Clean.Circuit
+-public import Clean.Utils.Tactics
++import Clean.Circuit
++import Clean.Utils.Tactics
+ 
+-@[expose] public section
++section
+ 
+ namespace Circomlib
+ variable {p : ℕ} [Fact p.Prime] [Fact (p > 2)]
+diff -ruN clean-src/Clean/Circomlib/Sign.lean clean-probe/Clean/Circomlib/Sign.lean
+--- clean-src/Clean/Circomlib/Sign.lean	2026-11-06 11:28:07.325300623 +0000
++++ clean-probe/Clean/Circomlib/Sign.lean	2026-11-06 11:33:48.735253870 +0000
+@@ -1,10 +1,9 @@
+-module
+ 
+-public import Clean.Circuit
+-public import Clean.Utils.Bits
+-public import Clean.Circomlib.CompConstant
++import Clean.Circuit
++import Clean.Utils.Bits
++import Clean.Circomlib.CompConstant
+ 
+-@[expose] public section
++section
+ 
+ /-
+ Original source code:
+diff -ruN clean-src/Clean/Circuit/Basic.lean clean-probe/Clean/Circuit/Basic.lean
+--- clean-src/Clean/Circuit/Basic.lean	2026-11-06 11:28:07.410302191 +0000
++++ clean-probe/Clean/Circuit/Basic.lean	2026-11-06 11:33:48.761254249 +0000
+@@ -1,15 +1,14 @@
+-module
+ 
+-public import Clean.Circuit.Operations
+-public import Mathlib.Control.Monad.Writer
++import Clean.Circuit.Operations
++import Mathlib.Control.Monad.Writer
+ 
+ -- `attribute [circuit_norm]` below registers core simprocs, which are `meta` declarations.
+-public meta import Lean.Meta.Tactic.Simp.BuiltinSimprocs.Fin
+-public meta import Lean.Meta.Tactic.Simp.BuiltinSimprocs.Nat
+-public meta import Lean.Meta.Tactic.Simp.BuiltinSimprocs.Core
+-public meta import Lean.Meta.Tactic.Simp.BuiltinSimprocs.String
++import Lean.Meta.Tactic.Simp.BuiltinSimprocs.Fin
++import Lean.Meta.Tactic.Simp.BuiltinSimprocs.Nat
++import Lean.Meta.Tactic.Simp.BuiltinSimprocs.Core
++import Lean.Meta.Tactic.Simp.BuiltinSimprocs.String
+ 
+-@[expose] public section
++section
+ 
+ variable {F : Type} [FiniteField F] {α β : Type} {n : ℕ}
+ 
+diff -ruN clean-src/Clean/Circuit/Channel.lean clean-probe/Clean/Circuit/Channel.lean
+--- clean-src/Clean/Circuit/Channel.lean	2026-11-06 11:28:07.325300623 +0000
++++ clean-probe/Clean/Circuit/Channel.lean	2026-11-06 11:33:48.758254205 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Clean.Circuit.Expression
+-public import Clean.Circuit.Provable
+-public import Clean.Circuit.SimpGadget
+-public import Mathlib.Data.Finsupp.Defs
++import Clean.Circuit.Expression
++import Clean.Circuit.Provable
++import Clean.Circuit.SimpGadget
++import Mathlib.Data.Finsupp.Defs
+ 
+-@[expose] public section
++section
+ 
+ variable {F : Type} [FiniteField F]
+ variable {Message : TypeMap} [ProvableType Message]
+diff -ruN clean-src/Clean/Circuit/CircuitType.lean clean-probe/Clean/Circuit/CircuitType.lean
+--- clean-src/Clean/Circuit/CircuitType.lean	2026-11-06 11:28:07.325300623 +0000
++++ clean-probe/Clean/Circuit/CircuitType.lean	2026-11-06 11:33:48.767254336 +0000
+@@ -1,9 +1,8 @@
+-module
+ 
+-public import Clean.Circuit.Expression
+-public import Clean.Utils.FiniteField
++import Clean.Circuit.Expression
++import Clean.Utils.FiniteField
+ 
+-@[expose] public section
++section
+ 
+ /--
+ _Circuit types_ are usually just structured collections of field elements.
+diff -ruN clean-src/Clean/Circuit/Explicit.lean clean-probe/Clean/Circuit/Explicit.lean
+--- clean-src/Clean/Circuit/Explicit.lean	2026-11-06 11:28:07.411302210 +0000
++++ clean-probe/Clean/Circuit/Explicit.lean	2026-11-06 11:33:48.765254307 +0000
+@@ -4,15 +4,14 @@
+ 
+ This could be useful to simplify circuit statements with less user intervention.
+ -/
+-module
+ 
+-public import Clean.Utils.Misc
+-public import Clean.Circuit.Basic
+-public import Clean.Circuit.ExplicitAttributes
+-public import Lean.Elab.Tactic
+-public import Mathlib.Lean.Meta.Simp
++import Clean.Utils.Misc
++import Clean.Circuit.Basic
++import Clean.Circuit.ExplicitAttributes
++import Lean.Elab.Tactic
++import Mathlib.Lean.Meta.Simp
+ 
+-@[expose] public section
++section
+ 
+ open Lean Meta Elab Tactic
+ 
+diff -ruN clean-src/Clean/Circuit/ExplicitAttributes.lean clean-probe/Clean/Circuit/ExplicitAttributes.lean
+--- clean-src/Clean/Circuit/ExplicitAttributes.lean	2026-11-06 11:28:07.325300623 +0000
++++ clean-probe/Clean/Circuit/ExplicitAttributes.lean	2026-11-06 11:33:48.766254322 +0000
+@@ -1,7 +1,6 @@
+-module
+ 
+-public meta import Lean
+-public import Lean
++import Lean
++import Lean
+ 
+ public meta section
+ 
+diff -ruN clean-src/Clean/Circuit/Expression.lean clean-probe/Clean/Circuit/Expression.lean
+--- clean-src/Clean/Circuit/Expression.lean	2026-11-06 11:28:07.411302210 +0000
++++ clean-probe/Clean/Circuit/Expression.lean	2026-11-06 11:33:48.757254190 +0000
+@@ -1,9 +1,8 @@
+-module
+ 
+-public import Mathlib.Algebra.Field.Basic
+-public import Clean.Circuit.SimpGadget
++import Mathlib.Algebra.Field.Basic
++import Clean.Circuit.SimpGadget
+ 
+-@[expose] public section
++section
+ 
+ variable {F : Type}
+ 
+diff -ruN clean-src/Clean/Circuit/ExpressionPolynomial.lean clean-probe/Clean/Circuit/ExpressionPolynomial.lean
+--- clean-src/Clean/Circuit/ExpressionPolynomial.lean	2026-11-06 11:28:07.330300716 +0000
++++ clean-probe/Clean/Circuit/ExpressionPolynomial.lean	2026-11-06 11:33:48.766254322 +0000
+@@ -2,10 +2,9 @@
+   Clean.Circuit.ExpressionPolynomial
+ -/
+ 
+-module
+ 
+-public import Clean.Circuit.Expression
+-public import Mathlib.Algebra.MvPolynomial.CommRing
++import Clean.Circuit.Expression
++import Mathlib.Algebra.MvPolynomial.CommRing
+ 
+ /-!
+ # Polynomial interpretation of circuit expressions
+@@ -21,7 +20,7 @@
+ 
+ namespace Expression
+ 
+-@[expose] public section
++section
+ 
+ variable {F : Type}
+ 
+diff -ruN clean-src/Clean/Circuit/Extensions.lean clean-probe/Clean/Circuit/Extensions.lean
+--- clean-src/Clean/Circuit/Extensions.lean	2026-11-06 11:28:07.411302210 +0000
++++ clean-probe/Clean/Circuit/Extensions.lean	2026-11-06 11:33:48.761254249 +0000
+@@ -1,9 +1,8 @@
+ /- This file contains miscellaneous additions and helpers on top of the Circuit DSL -/
+-module
+ 
+-public import Clean.Circuit.Subcircuit
++import Clean.Circuit.Subcircuit
+ 
+-@[expose] public section
++section
+ 
+ variable {F : Type} [FiniteField F] {M : TypeMap} [ProvableType M]
+ 
+diff -ruN clean-src/Clean/Circuit/Formal.lean clean-probe/Clean/Circuit/Formal.lean
+--- clean-src/Clean/Circuit/Formal.lean	2026-11-06 11:28:07.411302210 +0000
++++ clean-probe/Clean/Circuit/Formal.lean	2026-11-06 11:33:48.766254322 +0000
+@@ -1,8 +1,7 @@
+-module
+ 
+-public import Clean.Circuit.Explicit
++import Clean.Circuit.Explicit
+ 
+-@[expose] public section
++section
+ 
+ variable {F : Type} [FiniteField F] {α β : Type} {n : ℕ}
+ 
+diff -ruN clean-src/Clean/Circuit/Foundations.lean clean-probe/Clean/Circuit/Foundations.lean
+--- clean-src/Clean/Circuit/Foundations.lean	2026-11-06 11:28:07.330300716 +0000
++++ clean-probe/Clean/Circuit/Foundations.lean	2026-11-06 11:33:48.768254351 +0000
+@@ -8,12 +8,11 @@
+ 
+ This ensures that the `FormalCircuit` and `FormalAssertion` definitions are not accidentally weaker than they should be.
+ -/
+-module
+ 
+-public import Clean.Circuit.Formal
+-public import Clean.Circuit.Theorems
++import Clean.Circuit.Formal
++import Clean.Circuit.Theorems
+ 
+-@[expose] public section
++section
+ 
+ variable {F : Type} [FiniteField F]
+ variable {α β : TypeMap}
+diff -ruN clean-src/Clean/Circuit/Json.lean clean-probe/Clean/Circuit/Json.lean
+--- clean-src/Clean/Circuit/Json.lean	2026-11-06 11:28:07.330300716 +0000
++++ clean-probe/Clean/Circuit/Json.lean	2026-11-06 11:33:48.762254263 +0000
+@@ -1,10 +1,9 @@
+-module
+ 
+-public import Clean.Utils.Field
+-public import Clean.Circuit.Expression
+-public import Clean.Circuit.Basic
++import Clean.Utils.Field
++import Clean.Circuit.Expression
++import Clean.Circuit.Basic
+ 
+-@[expose] public section
++section
+ 
+ open Lean
+ 
+diff -ruN clean-src/Clean/Circuit/Lookup.lean clean-probe/Clean/Circuit/Lookup.lean
+--- clean-src/Clean/Circuit/Lookup.lean	2026-11-06 11:28:07.330300716 +0000
++++ clean-probe/Clean/Circuit/Lookup.lean	2026-11-06 11:33:48.758254205 +0000
+@@ -1,9 +1,8 @@
+-module
+ 
+-public import Clean.Circuit.Provable
+-public import Clean.Circuit.WitnessIR
++import Clean.Circuit.Provable
++import Clean.Circuit.WitnessIR
+ 
+-@[expose] public section
++section
+ variable {F : Type} {α : Type} {n : ℕ}
+ variable {Row : TypeMap} [ProvableType Row]
+ 
+diff -ruN clean-src/Clean/Circuit/LookupCircuit.lean clean-probe/Clean/Circuit/LookupCircuit.lean
+--- clean-src/Clean/Circuit/LookupCircuit.lean	2026-11-06 11:28:07.411302210 +0000
++++ clean-probe/Clean/Circuit/LookupCircuit.lean	2026-11-06 11:33:48.762254263 +0000
+@@ -1,9 +1,8 @@
+-module
+ 
+-public import Clean.Circuit.Subcircuit
+-public import Clean.Circuit.Foundations
++import Clean.Circuit.Subcircuit
++import Clean.Circuit.Foundations
+ 
+-@[expose] public section
++section
+ 
+ /--
+ A `LookupCircuit` is a circuit that can be used to instantiate a lookup table.
+diff -ruN clean-src/Clean/Circuit/Loops.lean clean-probe/Clean/Circuit/Loops.lean
+--- clean-src/Clean/Circuit/Loops.lean	2026-11-06 11:28:07.412302228 +0000
++++ clean-probe/Clean/Circuit/Loops.lean	2026-11-06 11:38:34.695117122 +0000
+@@ -5,13 +5,13 @@
+ The end result are loop methods `Circuit.{mapFinRange, map, forEach, foldl}` that simplify
+ under `circuit_norm` in every way we need them to.
+ -/
+-module
+ 
+-public import Clean.Circuit.Subcircuit
+-public import Clean.Utils.Misc
+-public import Lean.Elab.Tactic
++import Clean.Utils.Compat
++import Clean.Circuit.Subcircuit
++import Clean.Utils.Misc
++import Lean.Elab.Tactic
+ 
+-@[expose] public section
++section
+ 
+ open Lean Meta Elab Tactic
+ 
+diff -ruN clean-src/Clean/Circuit/Operations.lean clean-probe/Clean/Circuit/Operations.lean
+--- clean-src/Clean/Circuit/Operations.lean	2026-11-06 11:28:07.412302228 +0000
++++ clean-probe/Clean/Circuit/Operations.lean	2026-11-06 11:33:48.766254322 +0000
+@@ -1,13 +1,12 @@
+-module
+ 
+-public import Clean.Circuit.Expression
+-public import Clean.Circuit.Lookup
+-public import Clean.Circuit.WitnessIRSugar
+-public import Clean.Circuit.Provable
+-public import Clean.Circuit.Channel
+-public import Clean.Circuit.SimpGadget
++import Clean.Circuit.Expression
++import Clean.Circuit.Lookup
++import Clean.Circuit.WitnessIRSugar
++import Clean.Circuit.Provable
++import Clean.Circuit.Channel
++import Clean.Circuit.SimpGadget
+ 
+-@[expose] public section
++section
+ 
+ variable {F : Type} [FiniteField F] {α : Type} {n : ℕ}
+ 
+diff -ruN clean-src/Clean/Circuit/Provable.lean clean-probe/Clean/Circuit/Provable.lean
+--- clean-src/Clean/Circuit/Provable.lean	2026-11-06 11:28:07.412302228 +0000
++++ clean-probe/Clean/Circuit/Provable.lean	2026-11-06 11:33:48.759254220 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Mathlib.Data.ZMod.Basic
+-public import Clean.Utils.Vector
+-public import Clean.Circuit.CircuitType
+-public import Clean.Circuit.SimpGadget
++import Mathlib.Data.ZMod.Basic
++import Clean.Utils.Vector
++import Clean.Circuit.CircuitType
++import Clean.Circuit.SimpGadget
+ 
+-@[expose] public section
++section
+ 
+ variable {F : Type} [FiniteField F]
+ 
+diff -ruN clean-src/Clean/Circuit/SimpGadget.lean clean-probe/Clean/Circuit/SimpGadget.lean
+--- clean-src/Clean/Circuit/SimpGadget.lean	2026-11-06 11:28:07.412302228 +0000
++++ clean-probe/Clean/Circuit/SimpGadget.lean	2026-11-06 11:33:48.765254307 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Mathlib.Init
+-public meta import Lean.Meta.Tactic.Simp.SimpTheorems
+-public import Lean.Meta.Tactic.Simp.SimpTheorems
+-public meta import Lean.Meta.Tactic.Simp.RegisterCommand
+-public import Lean.Meta.Tactic.Simp.RegisterCommand
+-public import Lean.LabelAttribute
++import Mathlib.Init
++import Lean.Meta.Tactic.Simp.SimpTheorems
++import Lean.Meta.Tactic.Simp.SimpTheorems
++import Lean.Meta.Tactic.Simp.RegisterCommand
++import Lean.Meta.Tactic.Simp.RegisterCommand
++import Lean.LabelAttribute
+ 
+ public meta section
+ 
+diff -ruN clean-src/Clean/Circuit/StructEvalSimprocs.lean clean-probe/Clean/Circuit/StructEvalSimprocs.lean
+--- clean-src/Clean/Circuit/StructEvalSimprocs.lean	2026-11-06 11:28:07.412302228 +0000
++++ clean-probe/Clean/Circuit/StructEvalSimprocs.lean	2026-11-06 11:33:48.758254205 +0000
+@@ -1,6 +1,5 @@
+-module
+ 
+-public meta import Clean.Circuit.Provable
++import Clean.Circuit.Provable
+ 
+ /-!
+ # Simprocs for `ProvableStruct` evaluation
+diff -ruN clean-src/Clean/Circuit/StructuralLemmas.lean clean-probe/Clean/Circuit/StructuralLemmas.lean
+--- clean-src/Clean/Circuit/StructuralLemmas.lean	2026-11-06 11:28:07.413302247 +0000
++++ clean-probe/Clean/Circuit/StructuralLemmas.lean	2026-11-06 11:33:48.758254205 +0000
+@@ -1,10 +1,9 @@
+-module
+ 
+-public import Clean.Circuit.Basic
+-public import Clean.Circuit.Subcircuit
+-public import Clean.Circuit.Theorems
++import Clean.Circuit.Basic
++import Clean.Circuit.Subcircuit
++import Clean.Circuit.Theorems
+ 
+-@[expose] public section
++section
+ 
+ variable {F : Type} [FiniteField F]
+   {Input Mid Output : TypeMap} [ProvableType Input] [ProvableType Mid] [ProvableType Output]
+diff -ruN clean-src/Clean/Circuit/Subcircuit.lean clean-probe/Clean/Circuit/Subcircuit.lean
+--- clean-src/Clean/Circuit/Subcircuit.lean	2026-11-06 11:28:07.413302247 +0000
++++ clean-probe/Clean/Circuit/Subcircuit.lean	2026-11-06 11:33:48.760254234 +0000
+@@ -1,9 +1,8 @@
+-module
+ 
+-public import Clean.Circuit.Formal
+-public import Clean.Circuit.Theorems
++import Clean.Circuit.Formal
++import Clean.Circuit.Theorems
+ 
+-@[expose] public section
++section
+ 
+ variable {F : Type} [FiniteField F]
+ 
+diff -ruN clean-src/Clean/Circuit/Theorems.lean clean-probe/Clean/Circuit/Theorems.lean
+--- clean-src/Clean/Circuit/Theorems.lean	2026-11-06 11:28:07.413302247 +0000
++++ clean-probe/Clean/Circuit/Theorems.lean	2026-11-06 11:33:48.763254278 +0000
+@@ -4,12 +4,11 @@
+ For more complicated interconnected theorems, we have separate files,
+ such as `Circuit.Subcircuit` which focuses on establishing the foundation for subcircuit composition.
+ -/
+-module
+ 
+-public import Clean.Circuit.Formal
+-public import Clean.Circuit.Provable
++import Clean.Circuit.Formal
++import Clean.Circuit.Provable
+ 
+-@[expose] public section
++section
+ 
+ variable {F : Type} [FiniteField F] {α β : Type}
+ 
+diff -ruN clean-src/Clean/Circuit/WitnessExport.lean clean-probe/Clean/Circuit/WitnessExport.lean
+--- clean-src/Clean/Circuit/WitnessExport.lean	2026-11-06 11:28:07.333300771 +0000
++++ clean-probe/Clean/Circuit/WitnessExport.lean	2026-11-06 11:33:48.767254336 +0000
+@@ -1,7 +1,6 @@
+-module
+ 
+-public import Clean.Circuit.Json
+-public import Clean.Circuit.Formal
++import Clean.Circuit.Json
++import Clean.Circuit.Formal
+ 
+ /-!
+ # Witness-generation export
+@@ -26,7 +25,7 @@
+ (`Clean/Backends/Plonky3/Test/Reference.lean`), not verified.
+ -/
+ 
+-@[expose] public section
++section
+ 
+ open Lean
+ 
+diff -ruN clean-src/Clean/Circuit/WitnessGeneration.lean clean-probe/Clean/Circuit/WitnessGeneration.lean
+--- clean-src/Clean/Circuit/WitnessGeneration.lean	2026-11-06 11:28:07.413302247 +0000
++++ clean-probe/Clean/Circuit/WitnessGeneration.lean	2026-11-06 11:33:48.767254336 +0000
+@@ -1,8 +1,7 @@
+-module
+ 
+-public import Clean.Circuit.Theorems
++import Clean.Circuit.Theorems
+ 
+-@[expose] public section
++section
+ 
+ /-!
+ # Array-backed witness generation
+diff -ruN clean-src/Clean/Circuit/WitnessIR.lean clean-probe/Clean/Circuit/WitnessIR.lean
+--- clean-src/Clean/Circuit/WitnessIR.lean	2026-11-06 11:28:07.413302247 +0000
++++ clean-probe/Clean/Circuit/WitnessIR.lean	2026-11-06 11:33:48.761254249 +0000
+@@ -1,13 +1,12 @@
+-module
+ 
+-public import Clean.Circuit.Expression
+-public import Clean.Utils.Field
+-public import Clean.Utils.FiniteField
+-public import Clean.Utils.Vector
+-public import Clean.Circuit.Provable
++import Clean.Circuit.Expression
++import Clean.Utils.Field
++import Clean.Utils.FiniteField
++import Clean.Utils.Vector
++import Clean.Circuit.Provable
+ 
+ -- The simprocs below call `omega` from meta code.
+-public meta import Lean.Elab.Tactic.Omega.Frontend
++import Lean.Elab.Tactic.Omega.Frontend
+ 
+ /-!
+ # Witness-generation IR
+@@ -48,7 +47,7 @@
+    needed for serialization anyway).
+ -/
+ 
+-@[expose] public section
++section
+ 
+ variable {F : Type}
+ 
+diff -ruN clean-src/Clean/Circuit/WitnessIRSugar.lean clean-probe/Clean/Circuit/WitnessIRSugar.lean
+--- clean-src/Clean/Circuit/WitnessIRSugar.lean	2026-11-06 11:28:07.414302265 +0000
++++ clean-probe/Clean/Circuit/WitnessIRSugar.lean	2026-11-06 11:33:48.767254336 +0000
+@@ -1,6 +1,5 @@
+-module
+ 
+-public import Clean.Circuit.WitnessIR
++import Clean.Circuit.WitnessIR
+ 
+ /-!
+ # Authoring sugar for the witness IR
+@@ -26,7 +25,7 @@
+ ```
+ -/
+ 
+-@[expose] public section
++section
+ 
+ variable {F : Type} {α β : Type}
+ 
+diff -ruN clean-src/Clean/Circuit.lean clean-probe/Clean/Circuit.lean
+--- clean-src/Clean/Circuit.lean	2026-11-06 11:28:07.325300623 +0000
++++ clean-probe/Clean/Circuit.lean	2026-11-06 11:33:48.728253768 +0000
+@@ -1,12 +1,11 @@
+-module
+ 
+-public import Clean.Circuit.Formal
+-public import Clean.Circuit.Foundations
+-public import Clean.Circuit.LookupCircuit
+-public import Clean.Circuit.Explicit
+-public import Clean.Circuit.Extensions
+-public import Clean.Circuit.StructEvalSimprocs
+-public import Clean.Utils.Tactics.ProvableStructDeriving
+-public import Clean.Gadgets.Equality
+-public import Clean.Gadgets.Conditional
+-public import Clean.Circuit.ExpressionPolynomial
++import Clean.Circuit.Formal
++import Clean.Circuit.Foundations
++import Clean.Circuit.LookupCircuit
++import Clean.Circuit.Explicit
++import Clean.Circuit.Extensions
++import Clean.Circuit.StructEvalSimprocs
++import Clean.Utils.Tactics.ProvableStructDeriving
++import Clean.Gadgets.Equality
++import Clean.Gadgets.Conditional
++import Clean.Circuit.ExpressionPolynomial
+diff -ruN clean-src/Clean/Examples/Add32Explicit.lean clean-probe/Clean/Examples/Add32Explicit.lean
+--- clean-src/Clean/Examples/Add32Explicit.lean	2026-11-06 11:28:07.333300771 +0000
++++ clean-probe/Clean/Examples/Add32Explicit.lean	2026-11-06 11:33:48.732253826 +0000
+@@ -1,12 +1,11 @@
+-module
+ 
+-public import Clean.Utils.Primes
+-public import Clean.Circuit.Explicit
+-public import Clean.Gadgets.Addition32.Addition32Full
+-public import Clean.Examples.AddOperations
+-public import Clean.Gadgets.Boolean
++import Clean.Utils.Primes
++import Clean.Circuit.Explicit
++import Clean.Gadgets.Addition32.Addition32Full
++import Clean.Examples.AddOperations
++import Clean.Gadgets.Boolean
+ 
+-@[expose] public section
++section
+ 
+ open Gadgets.Addition32Full (Inputs Outputs)
+ 
+diff -ruN clean-src/Clean/Examples/AddOperations.lean clean-probe/Clean/Examples/AddOperations.lean
+--- clean-src/Clean/Examples/AddOperations.lean	2026-11-06 11:28:07.333300771 +0000
++++ clean-probe/Clean/Examples/AddOperations.lean	2026-11-06 11:33:48.733253840 +0000
+@@ -1,14 +1,13 @@
+-module
+ 
+-public import Clean.Utils.Primes
+-public import Clean.Gadgets.Addition8.Addition8
+-public import Clean.Gadgets.Addition32.Addition32Full
+-public meta import Clean.Gadgets.Addition8.Addition8
++import Clean.Utils.Primes
++import Clean.Gadgets.Addition8.Addition8
++import Clean.Gadgets.Addition32.Addition32Full
++import Clean.Gadgets.Addition8.Addition8
+ 
+ -- `native_decide` runs compiled code from this module.
+-public meta import Clean.Utils.Primes
++import Clean.Utils.Primes
+ 
+-@[expose] public section
++section
+ 
+ section
+ def circuit := do
+diff -ruN clean-src/Clean/Examples/BinaryFibonacci/Ensemble.lean clean-probe/Clean/Examples/BinaryFibonacci/Ensemble.lean
+--- clean-src/Clean/Examples/BinaryFibonacci/Ensemble.lean	2026-11-06 11:28:07.333300771 +0000
++++ clean-probe/Clean/Examples/BinaryFibonacci/Ensemble.lean	2026-11-06 11:33:48.732253826 +0000
+@@ -1,10 +1,9 @@
+-module
+ 
+-public import Clean.Air.Vm
+-public import Clean.Air.WitnessGeneration
+-public import Clean.Utils.BinaryField
++import Clean.Air.Vm
++import Clean.Air.WitnessGeneration
++import Clean.Utils.BinaryField
+ 
+-@[expose] public section
++section
+ 
+ /-!
+ # Fibonacci over GF(2^64)
+diff -ruN clean-src/Clean/Examples/BinaryFibonacci/WitnessGenerationTest.lean clean-probe/Clean/Examples/BinaryFibonacci/WitnessGenerationTest.lean
+--- clean-src/Clean/Examples/BinaryFibonacci/WitnessGenerationTest.lean	2026-11-06 11:28:07.338300863 +0000
++++ clean-probe/Clean/Examples/BinaryFibonacci/WitnessGenerationTest.lean	2026-11-06 11:33:48.731253811 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Clean.Examples.BinaryFibonacci.Ensemble
++import Clean.Examples.BinaryFibonacci.Ensemble
+ 
+ -- `native_decide` runs compiled code from this module.
+-public meta import Clean.Examples.BinaryFibonacci.Ensemble
++import Clean.Examples.BinaryFibonacci.Ensemble
+ 
+-@[expose] public section
++section
+ 
+ namespace BinaryFibonacci.WitnessGenerationTest
+ 
+diff -ruN clean-src/Clean/Examples/FemtoCairo/FemtoCairo.lean clean-probe/Clean/Examples/FemtoCairo/FemtoCairo.lean
+--- clean-src/Clean/Examples/FemtoCairo/FemtoCairo.lean	2026-11-06 11:28:07.414302265 +0000
++++ clean-probe/Clean/Examples/FemtoCairo/FemtoCairo.lean	2026-11-06 11:33:48.730253797 +0000
+@@ -1,14 +1,13 @@
+-module
+ 
+-public import Clean.Circuit
+-public import Clean.Table.Inductive
+-public import Clean.Gadgets.Bits
+-public import Clean.Utils.Bits
++import Clean.Circuit
++import Clean.Table.Inductive
++import Clean.Gadgets.Bits
++import Clean.Utils.Bits
+ 
+-public import Clean.Examples.FemtoCairo.SpecLemmas
+-public import Clean.Examples.FemtoCairo.TypesLemmas
++import Clean.Examples.FemtoCairo.SpecLemmas
++import Clean.Examples.FemtoCairo.TypesLemmas
+ 
+-@[expose] public section
++section
+ 
+ namespace Examples.FemtoCairo
+ open Gadgets
+diff -ruN clean-src/Clean/Examples/FemtoCairo/FlatAir.lean clean-probe/Clean/Examples/FemtoCairo/FlatAir.lean
+--- clean-src/Clean/Examples/FemtoCairo/FlatAir.lean	2026-11-06 11:28:07.414302265 +0000
++++ clean-probe/Clean/Examples/FemtoCairo/FlatAir.lean	2026-11-06 11:33:48.731253811 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Clean.Air.Vm
+-public import Clean.Air.Lookup
+-public import Clean.Air.WitnessGeneration
+-public import Clean.Examples.FemtoCairo.FemtoCairo
++import Clean.Air.Vm
++import Clean.Air.Lookup
++import Clean.Air.WitnessGeneration
++import Clean.Examples.FemtoCairo.FemtoCairo
+ 
+-@[expose] public section
++section
+ 
+ namespace Examples.FemtoCairo.FlatAir
+ 
+diff -ruN clean-src/Clean/Examples/FemtoCairo/FlatAirRust.lean clean-probe/Clean/Examples/FemtoCairo/FlatAirRust.lean
+--- clean-src/Clean/Examples/FemtoCairo/FlatAirRust.lean	2026-11-06 11:28:07.338300863 +0000
++++ clean-probe/Clean/Examples/FemtoCairo/FlatAirRust.lean	2026-11-06 11:33:48.729253782 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Clean.Backends.Plonky3.Print
+-public import Clean.Examples.FemtoCairo.FlatAir
+-public import Clean.Examples.FemtoCairo.FlatAirTestData
+-public import Clean.Utils.Primes
++import Clean.Backends.Plonky3.Print
++import Clean.Examples.FemtoCairo.FlatAir
++import Clean.Examples.FemtoCairo.FlatAirTestData
++import Clean.Utils.Primes
+ 
+-@[expose] public section
++section
+ 
+ open Examples.FemtoCairo
+ open Examples.FemtoCairo.Types
+diff -ruN clean-src/Clean/Examples/FemtoCairo/FlatAirTest.lean clean-probe/Clean/Examples/FemtoCairo/FlatAirTest.lean
+--- clean-src/Clean/Examples/FemtoCairo/FlatAirTest.lean	2026-11-06 11:28:07.338300863 +0000
++++ clean-probe/Clean/Examples/FemtoCairo/FlatAirTest.lean	2026-11-06 11:33:48.728253768 +0000
+@@ -1,15 +1,14 @@
+-module
+ 
+-public import Clean.Examples.FemtoCairo.FlatAir
+-public import Clean.Examples.FemtoCairo.FlatAirTestData
+-public import Clean.Utils.Primes
++import Clean.Examples.FemtoCairo.FlatAir
++import Clean.Examples.FemtoCairo.FlatAirTestData
++import Clean.Utils.Primes
+ 
+ -- `native_decide` runs compiled code from these modules.
+-public meta import Clean.Examples.FemtoCairo.FlatAir
+-public meta import Clean.Examples.FemtoCairo.FlatAirTestData
+-public meta import Clean.Utils.Primes
++import Clean.Examples.FemtoCairo.FlatAir
++import Clean.Examples.FemtoCairo.FlatAirTestData
++import Clean.Utils.Primes
+ 
+-@[expose] public section
++section
+ 
+ namespace Examples.FemtoCairo.FlatAirTest
+ 
+diff -ruN clean-src/Clean/Examples/FemtoCairo/FlatAirTestData.lean clean-probe/Clean/Examples/FemtoCairo/FlatAirTestData.lean
+--- clean-src/Clean/Examples/FemtoCairo/FlatAirTestData.lean	2026-11-06 11:28:07.338300863 +0000
++++ clean-probe/Clean/Examples/FemtoCairo/FlatAirTestData.lean	2026-11-06 11:33:48.730253797 +0000
+@@ -1,9 +1,8 @@
+-module
+ 
+-public import Clean.Examples.FemtoCairo.FlatAir
+-public import Clean.Utils.Primes
++import Clean.Examples.FemtoCairo.FlatAir
++import Clean.Utils.Primes
+ 
+-@[expose] public section
++section
+ 
+ /-!
+ # FemtoCairo Flat AIR test program
+diff -ruN clean-src/Clean/Examples/FemtoCairo/Spec.lean clean-probe/Clean/Examples/FemtoCairo/Spec.lean
+--- clean-src/Clean/Examples/FemtoCairo/Spec.lean	2026-11-06 11:28:07.338300863 +0000
++++ clean-probe/Clean/Examples/FemtoCairo/Spec.lean	2026-11-06 11:33:48.729253782 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Clean.Utils.Bits
+-public import Clean.Utils.Field
++import Clean.Utils.Bits
++import Clean.Utils.Field
+ 
+-public import Clean.Examples.FemtoCairo.Types
++import Clean.Examples.FemtoCairo.Types
+ 
+-@[expose] public section
++section
+ 
+ namespace Examples.FemtoCairo.Spec
+ open Utils.Bits
+diff -ruN clean-src/Clean/Examples/FemtoCairo/SpecLemmas.lean clean-probe/Clean/Examples/FemtoCairo/SpecLemmas.lean
+--- clean-src/Clean/Examples/FemtoCairo/SpecLemmas.lean	2026-11-06 11:28:07.339300882 +0000
++++ clean-probe/Clean/Examples/FemtoCairo/SpecLemmas.lean	2026-11-06 11:33:48.730253797 +0000
+@@ -1,6 +1,5 @@
+-module
+ 
+-public import Clean.Examples.FemtoCairo.Spec
++import Clean.Examples.FemtoCairo.Spec
+ 
+ /-!
+ # Helper lemmas for FemtoCairo completeness proofs
+@@ -9,7 +8,7 @@
+ in proving completeness of the circuit.
+ -/
+ 
+-@[expose] public section
++section
+ 
+ namespace Examples.FemtoCairo.Spec
+ open Utils.Bits
+diff -ruN clean-src/Clean/Examples/FemtoCairo/Types.lean clean-probe/Clean/Examples/FemtoCairo/Types.lean
+--- clean-src/Clean/Examples/FemtoCairo/Types.lean	2026-11-06 11:28:07.339300882 +0000
++++ clean-probe/Clean/Examples/FemtoCairo/Types.lean	2026-11-06 11:33:48.729253782 +0000
+@@ -1,8 +1,7 @@
+-module
+ 
+-public import Clean.Circuit
++import Clean.Circuit
+ 
+-@[expose] public section
++section
+ namespace Examples.FemtoCairo.Types
+ variable {p : ℕ} [Fact p.Prime] [p_large_enough: Fact (p > 512)]
+ 
+diff -ruN clean-src/Clean/Examples/FemtoCairo/TypesLemmas.lean clean-probe/Clean/Examples/FemtoCairo/TypesLemmas.lean
+--- clean-src/Clean/Examples/FemtoCairo/TypesLemmas.lean	2026-11-06 11:28:07.414302265 +0000
++++ clean-probe/Clean/Examples/FemtoCairo/TypesLemmas.lean	2026-11-06 11:33:48.728253768 +0000
+@@ -1,6 +1,5 @@
+-module
+ 
+-public import Clean.Examples.FemtoCairo.Types
++import Clean.Examples.FemtoCairo.Types
+ 
+ /-!
+ # Helper lemmas for FemtoCairo types
+@@ -9,7 +8,7 @@
+ in circuit proofs.
+ -/
+ 
+-@[expose] public section
++section
+ 
+ namespace Examples.FemtoCairo.Types
+ 
+diff -ruN clean-src/Clean/Examples/FibonacciVm/Ensemble.lean clean-probe/Clean/Examples/FibonacciVm/Ensemble.lean
+--- clean-src/Clean/Examples/FibonacciVm/Ensemble.lean	2026-11-06 11:28:07.339300882 +0000
++++ clean-probe/Clean/Examples/FibonacciVm/Ensemble.lean	2026-11-06 11:33:48.731253811 +0000
+@@ -8,14 +8,13 @@
+ 
+ Prove e2e soundness and completeness of the table ensemble.
+ -/
+-module
+ 
+-public import Clean.Air.Vm
+-public import Clean.Air.Lookup
+-public import Clean.Air.WitnessGeneration
+-public import Clean.Gadgets.Addition8.Theorems
++import Clean.Air.Vm
++import Clean.Air.Lookup
++import Clean.Air.WitnessGeneration
++import Clean.Gadgets.Addition8.Theorems
+ 
+-@[expose] public section
++section
+ open ByteUtils (mod256)
+ open FieldUtils (mod floorDiv)
+ open Gadgets.Addition8 (Theorems.soundness Theorems.completeness_bool Theorems.completeness_add)
+diff -ruN clean-src/Clean/Examples/FibonacciVm/Rust.lean clean-probe/Clean/Examples/FibonacciVm/Rust.lean
+--- clean-src/Clean/Examples/FibonacciVm/Rust.lean	2026-11-06 11:28:07.339300882 +0000
++++ clean-probe/Clean/Examples/FibonacciVm/Rust.lean	2026-11-06 11:33:48.731253811 +0000
+@@ -1,10 +1,9 @@
+-module
+ 
+-public import Clean.Backends.Plonky3.Print
+-public import Clean.Examples.FibonacciVm.Ensemble
+-public import Clean.Utils.Primes
++import Clean.Backends.Plonky3.Print
++import Clean.Examples.FibonacciVm.Ensemble
++import Clean.Utils.Primes
+ 
+-@[expose] public section
++section
+ 
+ def main : IO Unit := do
+   match Backends.Plonky3.Print.ensembleToRust (fibonacciEnsemble (p := pBabybear)) 100000
+diff -ruN clean-src/Clean/Examples/FibonacciVm/WitnessGenerationTest.lean clean-probe/Clean/Examples/FibonacciVm/WitnessGenerationTest.lean
+--- clean-src/Clean/Examples/FibonacciVm/WitnessGenerationTest.lean	2026-11-06 11:28:07.414302265 +0000
++++ clean-probe/Clean/Examples/FibonacciVm/WitnessGenerationTest.lean	2026-11-06 11:33:48.731253811 +0000
+@@ -1,13 +1,12 @@
+-module
+ 
+-public import Clean.Examples.FibonacciVm.Ensemble
+-public import Clean.Utils.Primes
++import Clean.Examples.FibonacciVm.Ensemble
++import Clean.Utils.Primes
+ 
+ -- `native_decide` runs compiled code from these modules.
+-public meta import Clean.Examples.FibonacciVm.Ensemble
+-public meta import Clean.Utils.Primes
++import Clean.Examples.FibonacciVm.Ensemble
++import Clean.Utils.Primes
+ 
+-@[expose] public section
++section
+ 
+ namespace Air.Flat.WitnessGenerationTest
+ 
+diff -ruN clean-src/Clean/Examples/HintExample.lean clean-probe/Clean/Examples/HintExample.lean
+--- clean-src/Clean/Examples/HintExample.lean	2026-11-06 11:28:07.339300882 +0000
++++ clean-probe/Clean/Examples/HintExample.lean	2026-11-06 11:33:48.731253811 +0000
+@@ -7,13 +7,12 @@
+ 
+ `andBool` uses `witnessBool` as a subcircuit.
+ -/
+-module
+ 
+-public import Clean.Circuit
+-public import Clean.Gadgets.Boolean
+-public import Clean.Types.U32
++import Clean.Circuit
++import Clean.Gadgets.Boolean
++import Clean.Types.U32
+ 
+-@[expose] public section
++section
+ 
+ variable {p : ℕ} [Fact p.Prime] [Fact (p > 2)]
+ 
+diff -ruN clean-src/Clean/Examples/OpcodeVm/Ensemble.lean clean-probe/Clean/Examples/OpcodeVm/Ensemble.lean
+--- clean-src/Clean/Examples/OpcodeVm/Ensemble.lean	2026-11-06 11:28:07.414302265 +0000
++++ clean-probe/Clean/Examples/OpcodeVm/Ensemble.lean	2026-11-06 11:33:48.732253826 +0000
+@@ -2,13 +2,12 @@
+ A toy VM with one table per opcode, as in modern zkVMs: the opcode tables share the VM's state
+ channel, and witness generation routes each state to the table of the opcode at its `pc`.
+ -/
+-module
+ 
+-public import Clean.Air.Vm
+-public import Clean.Air.Lookup
+-public import Clean.Air.WitnessGeneration
++import Clean.Air.Vm
++import Clean.Air.Lookup
++import Clean.Air.WitnessGeneration
+ 
+-@[expose] public section
++section
+ 
+ open Air.Flat
+ 
+diff -ruN clean-src/Clean/Examples/OpcodeVm/Rust.lean clean-probe/Clean/Examples/OpcodeVm/Rust.lean
+--- clean-src/Clean/Examples/OpcodeVm/Rust.lean	2026-11-06 11:28:07.339300882 +0000
++++ clean-probe/Clean/Examples/OpcodeVm/Rust.lean	2026-11-06 11:33:48.732253826 +0000
+@@ -1,10 +1,9 @@
+-module
+ 
+-public import Clean.Backends.Plonky3.Print
+-public import Clean.Examples.OpcodeVm.Ensemble
+-public import Clean.Utils.Primes
++import Clean.Backends.Plonky3.Print
++import Clean.Examples.OpcodeVm.Ensemble
++import Clean.Utils.Primes
+ 
+-@[expose] public section
++section
+ 
+ def main : IO Unit := do
+   match Backends.Plonky3.Print.ensembleToRust
+diff -ruN clean-src/Clean/Examples/OpcodeVm/WitnessGenerationTest.lean clean-probe/Clean/Examples/OpcodeVm/WitnessGenerationTest.lean
+--- clean-src/Clean/Examples/OpcodeVm/WitnessGenerationTest.lean	2026-11-06 11:28:07.339300882 +0000
++++ clean-probe/Clean/Examples/OpcodeVm/WitnessGenerationTest.lean	2026-11-06 11:33:48.732253826 +0000
+@@ -1,13 +1,12 @@
+-module
+ 
+-public import Clean.Examples.OpcodeVm.Ensemble
+-public import Clean.Utils.Primes
++import Clean.Examples.OpcodeVm.Ensemble
++import Clean.Utils.Primes
+ 
+ -- `native_decide` runs compiled code from these modules.
+-public meta import Clean.Examples.OpcodeVm.Ensemble
+-public meta import Clean.Utils.Primes
++import Clean.Examples.OpcodeVm.Ensemble
++import Clean.Utils.Primes
+ 
+-@[expose] public section
++section
+ 
+ namespace OpcodeVm.WitnessGenerationTest
+ 
+diff -ruN clean-src/Clean/Examples/PicoCairoMultiplicity.lean clean-probe/Clean/Examples/PicoCairoMultiplicity.lean
+--- clean-src/Clean/Examples/PicoCairoMultiplicity.lean	2026-11-06 11:28:07.339300882 +0000
++++ clean-probe/Clean/Examples/PicoCairoMultiplicity.lean	1970-01-01 00:00:00.000000000 +0000
+@@ -1,44 +0,0 @@
+-import Clean.Examples.FemtoCairo.Types
+-import Clean.Examples.FemtoCairo.Spec
+-import Clean.Examples.FemtoCairo.FemtoCairo
+-import Clean.Utils.SourceSinkPath
+-import Clean.Examples.PicoCairoMultiplicity.Types
+-import Clean.Examples.PicoCairoMultiplicity.Helpers
+-import Clean.Examples.PicoCairoMultiplicity.AddInstruction
+-import Clean.Examples.PicoCairoMultiplicity.MulInstruction
+-import Clean.Examples.PicoCairoMultiplicity.LoadStateInstruction
+-import Clean.Examples.PicoCairoMultiplicity.StoreStateInstruction
+-import Clean.Examples.PicoCairoMultiplicity.ExecutionBundle
+-import Clean.Examples.PicoCairoMultiplicity.TraceExecution
+-
+-/-!
+-# PicoCairoMultiplicity
+-
+-A FemtoCairo-like VM example that uses the multiplicity-based approach from `SourceSinkPath.lean`
+-to prove execution correctness without timestamps.
+-
+-## Key Insight
+-
+-Instead of using `InductiveTable` with explicit step indices, we track VM execution using
+-global multiset operations:
+-- Each transition circuit emits `add` operations on a global multiset
+-- For each VM step from state `s1` to state `s2`:
+-  - Add entry `("state", [s1.pc, s1.ap, s1.fp])` with multiplicity -1 (remove source)
+-  - Add entry `("state", [s2.pc, s2.ap, s2.fp])` with multiplicity +1 (add destination)
+-- At boundaries: initial state +1, final state -1
+-- Net result: all intermediate states have net multiplicity 0
+-
+-The `SourceSinkPath.exists_path_from_source_to_sink` theorem then proves: if net flow is +1 at
+-initial, -1 at final, and 0 elsewhere, a valid execution path exists.
+-
+-## Module Structure
+-
+-- `Types`: Common type definitions (State, InstructionStepInput, etc.)
+-- `Helpers`: Helper circuits for fetching, decoding, memory access
+-- `AddInstruction`: ADD instruction circuit and bundle
+-- `MulInstruction`: MUL instruction circuit and bundle
+-- `LoadStateInstruction`: LOAD_STATE instruction circuit and bundle
+-- `StoreStateInstruction`: STORE_STATE instruction circuit and bundle
+-- `ExecutionBundle`: Combined execution circuit with initial/final state emissions
+-- `TraceExecution`: Theorem connecting ExecutionBundle.Spec to valid execution existence
+--/
+diff -ruN clean-src/Clean/Examples/ToJson.lean clean-probe/Clean/Examples/ToJson.lean
+--- clean-src/Clean/Examples/ToJson.lean	2026-11-06 11:28:07.339300882 +0000
++++ clean-probe/Clean/Examples/ToJson.lean	2026-11-06 11:33:48.732253826 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Lean
+-public import Clean.Tables.Fibonacci8
+-public import Clean.Tables.Fibonacci32Inductive
+-public import Clean.Table.Json
++import Lean
++import Clean.Tables.Fibonacci8
++import Clean.Tables.Fibonacci32Inductive
++import Clean.Table.Json
+ 
+-@[expose] public section
++section
+ 
+ -- serialize constraints of the Fibonacci8 table to JSON
+ def fib8json := Lean.toJson (Tables.Fibonacci8Table.fibTable (p:=pBabybear))
+diff -ruN clean-src/Clean/Examples/WasmDemo.lean clean-probe/Clean/Examples/WasmDemo.lean
+--- clean-src/Clean/Examples/WasmDemo.lean	2026-11-06 11:28:07.339300882 +0000
++++ clean-probe/Clean/Examples/WasmDemo.lean	2026-11-06 11:33:48.732253826 +0000
+@@ -1,28 +1,27 @@
+-module
+ 
+-public import Clean.Backends.Circom.Compile
+-public import Clean.Backends.Circom.R1CS
+-public import Clean.Circuit.Basic
+-public import Clean.Circuit.Provable
+-public import Clean.Gadgets.Equality
+-public import Clean.Utils.Field
+-public import Clean.Utils.Primes
+-public import Clean.Specs.Poseidon
+-public import Clean.Circomlib.Poseidon
+-public import Clean.Specs.PoseidonOptimized
++import Clean.Backends.Circom.Compile
++import Clean.Backends.Circom.R1CS
++import Clean.Circuit.Basic
++import Clean.Circuit.Provable
++import Clean.Gadgets.Equality
++import Clean.Utils.Field
++import Clean.Utils.Primes
++import Clean.Specs.Poseidon
++import Clean.Circomlib.Poseidon
++import Clean.Specs.PoseidonOptimized
+ 
+-public meta import Clean.Backends.Circom.Compile
+-public meta import Clean.Backends.Circom.R1CS
+-public meta import Clean.Circuit.Basic
+-public meta import Clean.Circuit.Provable
+-public meta import Clean.Gadgets.Equality
+-public meta import Clean.Utils.Field
+-public meta import Clean.Utils.Primes
+-public meta import Clean.Specs.Poseidon
+-public meta import Clean.Circomlib.Poseidon
+-public meta import Clean.Specs.PoseidonOptimized
++import Clean.Backends.Circom.Compile
++import Clean.Backends.Circom.R1CS
++import Clean.Circuit.Basic
++import Clean.Circuit.Provable
++import Clean.Gadgets.Equality
++import Clean.Utils.Field
++import Clean.Utils.Primes
++import Clean.Specs.Poseidon
++import Clean.Circomlib.Poseidon
++import Clean.Specs.PoseidonOptimized
+ 
+-@[expose] public section
++section
+ 
+ /-!
+ # WASM backend demo: `mulAdd`
+diff -ruN clean-src/Clean/Examples/WitnessExport.lean clean-probe/Clean/Examples/WitnessExport.lean
+--- clean-src/Clean/Examples/WitnessExport.lean	2026-11-06 11:28:07.339300882 +0000
++++ clean-probe/Clean/Examples/WitnessExport.lean	2026-11-06 11:33:48.733253840 +0000
+@@ -1,32 +1,31 @@
+-module
+ 
+-public import Clean.Circuit.WitnessExport
+-public import Clean.Gadgets.Xor.Xor64
+-public import Clean.Gadgets.IsZeroField
+-public import Clean.Gadgets.Bits
+-public import Clean.Gadgets.Keccak.Permutation
+-public import Clean.Utils.Primes
++import Clean.Circuit.WitnessExport
++import Clean.Gadgets.Xor.Xor64
++import Clean.Gadgets.IsZeroField
++import Clean.Gadgets.Bits
++import Clean.Gadgets.Keccak.Permutation
++import Clean.Utils.Primes
+ 
+ -- `native_decide` runs compiled code from this module.
+-public meta import Clean.Gadgets.Bits
++import Clean.Gadgets.Bits
+ 
+ -- `native_decide` runs compiled code from this module.
+-public meta import Clean.Circuit.WitnessExport
++import Clean.Circuit.WitnessExport
+ -- `native_decide` runs compiled code from this module.
+-public meta import Clean.Gadgets.IsZeroField
++import Clean.Gadgets.IsZeroField
+ -- `native_decide` runs compiled code from this module.
+-public meta import Clean.Gadgets.Keccak.Permutation
++import Clean.Gadgets.Keccak.Permutation
+ -- `native_decide` runs compiled code from this module.
+-public meta import Clean.Gadgets.Xor.Xor64
++import Clean.Gadgets.Xor.Xor64
+ -- `native_decide` runs compiled code from this module.
+-public meta import Clean.Utils.Primes
++import Clean.Utils.Primes
+ 
+ /-!
+ Exercises `#assert_exportable` and `#witgen_json` on ported gadgets, including a guarded
+ failure for a native-closure witness.
+ -/
+ 
+-@[expose] public section
++section
+ 
+ namespace Examples.WitnessExport
+ 
+diff -ruN clean-src/Clean/Gadgets/Addition32/Addition32.lean clean-probe/Clean/Gadgets/Addition32/Addition32.lean
+--- clean-src/Clean/Gadgets/Addition32/Addition32.lean	2026-11-06 11:28:07.339300882 +0000
++++ clean-probe/Clean/Gadgets/Addition32/Addition32.lean	2026-11-06 11:33:48.747254045 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Clean.Gadgets.Addition32.Addition32Full
+-public import Clean.Types.U32
+-public import Clean.Gadgets.Addition32.Theorems
+-public import Clean.Utils.Primes
++import Clean.Gadgets.Addition32.Addition32Full
++import Clean.Types.U32
++import Clean.Gadgets.Addition32.Theorems
++import Clean.Utils.Primes
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.Addition32
+ variable {p : ℕ} [Fact p.Prime] [Fact (p > 512)]
+diff -ruN clean-src/Clean/Gadgets/Addition32/Addition32Full.lean clean-probe/Clean/Gadgets/Addition32/Addition32Full.lean
+--- clean-src/Clean/Gadgets/Addition32/Addition32Full.lean	2026-11-06 11:28:07.340300900 +0000
++++ clean-probe/Clean/Gadgets/Addition32/Addition32Full.lean	2026-11-06 11:33:48.747254045 +0000
+@@ -1,13 +1,12 @@
+-module
+ 
+-public import Clean.Gadgets.Addition8.Addition8FullCarry
+-public import Clean.Types.U32
+-public import Clean.Gadgets.Addition32.Theorems
+-public import Clean.Utils.Primes
+-public import Clean.Gadgets.Boolean
+-public import Clean.Utils.Tactics
++import Clean.Gadgets.Addition8.Addition8FullCarry
++import Clean.Types.U32
++import Clean.Gadgets.Addition32.Theorems
++import Clean.Utils.Primes
++import Clean.Gadgets.Boolean
++import Clean.Utils.Tactics
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.Addition32Full
+ variable {p : ℕ} [Fact p.Prime] [Fact (p > 512)]
+diff -ruN clean-src/Clean/Gadgets/Addition32/Theorems.lean clean-probe/Clean/Gadgets/Addition32/Theorems.lean
+--- clean-src/Clean/Gadgets/Addition32/Theorems.lean	2026-11-06 11:28:07.340300900 +0000
++++ clean-probe/Clean/Gadgets/Addition32/Theorems.lean	2026-11-06 11:33:48.747254045 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Clean.Gadgets.Addition8.Addition8FullCarry
+-public import Clean.Types.U32
+-public import Clean.Utils.Field
+-public import Clean.Gadgets.Boolean
++import Clean.Gadgets.Addition8.Addition8FullCarry
++import Clean.Types.U32
++import Clean.Utils.Field
++import Clean.Gadgets.Boolean
+ 
+-@[expose] public section
++section
+ 
+ variable {p : ℕ} [Fact p.Prime]
+ variable [p_large_enough: Fact (p > 512)]
+diff -ruN clean-src/Clean/Gadgets/Addition8/Addition8.lean clean-probe/Clean/Gadgets/Addition8/Addition8.lean
+--- clean-src/Clean/Gadgets/Addition8/Addition8.lean	2026-11-06 11:28:07.340300900 +0000
++++ clean-probe/Clean/Gadgets/Addition8/Addition8.lean	2026-11-06 11:33:48.753254132 +0000
+@@ -1,9 +1,8 @@
+-module
+ 
+-public import Clean.Gadgets.Addition8.Addition8FullCarry
+-public import Clean.Gadgets.Boolean
++import Clean.Gadgets.Addition8.Addition8FullCarry
++import Clean.Gadgets.Boolean
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets
+ variable {p : ℕ} [Fact p.Prime] [Fact (p > 512)]
+diff -ruN clean-src/Clean/Gadgets/Addition8/Addition8FullCarry.lean clean-probe/Clean/Gadgets/Addition8/Addition8FullCarry.lean
+--- clean-src/Clean/Gadgets/Addition8/Addition8FullCarry.lean	2026-11-06 11:28:07.414302265 +0000
++++ clean-probe/Clean/Gadgets/Addition8/Addition8FullCarry.lean	2026-11-06 11:33:48.753254132 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Clean.Circuit
+-public import Clean.Gadgets.ByteLookup
+-public import Clean.Gadgets.Boolean
+-public import Clean.Gadgets.Addition8.Theorems
++import Clean.Circuit
++import Clean.Gadgets.ByteLookup
++import Clean.Gadgets.Boolean
++import Clean.Gadgets.Addition8.Theorems
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.Addition8FullCarry
+ variable {p : ℕ} [Fact p.Prime] [Fact (p > 512)]
+diff -ruN clean-src/Clean/Gadgets/Addition8/Theorems.lean clean-probe/Clean/Gadgets/Addition8/Theorems.lean
+--- clean-src/Clean/Gadgets/Addition8/Theorems.lean	2026-11-06 11:28:07.340300900 +0000
++++ clean-probe/Clean/Gadgets/Addition8/Theorems.lean	2026-11-06 11:33:48.753254132 +0000
+@@ -1,9 +1,8 @@
+-module
+ 
+-public import Clean.Utils.Field
+-public import Clean.Gadgets.Boolean
++import Clean.Utils.Field
++import Clean.Gadgets.Boolean
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.Addition8.Theorems
+ variable {p : ℕ} [Fact p.Prime]
+diff -ruN clean-src/Clean/Gadgets/And/And64.lean clean-probe/Clean/Gadgets/And/And64.lean
+--- clean-src/Clean/Gadgets/And/And64.lean	2026-11-06 11:28:07.340300900 +0000
++++ clean-probe/Clean/Gadgets/And/And64.lean	2026-11-06 11:33:48.751254103 +0000
+@@ -1,10 +1,9 @@
+-module
+ 
+-public import Clean.Utils.Primes
+-public import Clean.Types.U64
+-public import Clean.Gadgets.And.And8
++import Clean.Utils.Primes
++import Clean.Types.U64
++import Clean.Gadgets.And.And8
+ 
+-@[expose] public section
++section
+ 
+ variable {p : ℕ} [Fact p.Prime]
+ variable [p_large_enough: Fact (p > 512)]
+diff -ruN clean-src/Clean/Gadgets/And/And8.lean clean-probe/Clean/Gadgets/And/And8.lean
+--- clean-src/Clean/Gadgets/And/And8.lean	2026-11-06 11:28:07.340300900 +0000
++++ clean-probe/Clean/Gadgets/And/And8.lean	2026-11-06 11:33:48.751254103 +0000
+@@ -1,9 +1,8 @@
+-module
+ 
+-public import Clean.Circuit
+-public import Clean.Gadgets.Xor.ByteXorTable
++import Clean.Circuit
++import Clean.Gadgets.Xor.ByteXorTable
+ 
+-@[expose] public section
++section
+ 
+ variable {p : ℕ} [Fact p.Prime] [p_large_enough: Fact (p > 512)]
+ 
+diff -ruN clean-src/Clean/Gadgets/BLAKE3/ApplyRounds.lean clean-probe/Clean/Gadgets/BLAKE3/ApplyRounds.lean
+--- clean-src/Clean/Gadgets/BLAKE3/ApplyRounds.lean	2026-11-06 11:28:07.415302284 +0000
++++ clean-probe/Clean/Gadgets/BLAKE3/ApplyRounds.lean	2026-11-06 11:33:48.750254088 +0000
+@@ -1,15 +1,14 @@
+-module
+ 
+-public import Clean.Gadgets.BLAKE3.BLAKE3State
+-public import Clean.Gadgets.BLAKE3.Round
+-public import Clean.Gadgets.BLAKE3.Permute
+-public import Clean.Types.U32
+-public import Clean.Circuit.Provable
+-public import Clean.Specs.BLAKE3
+-public import Clean.Circuit.StructuralLemmas
+-public import Clean.Utils.Tactics
++import Clean.Gadgets.BLAKE3.BLAKE3State
++import Clean.Gadgets.BLAKE3.Round
++import Clean.Gadgets.BLAKE3.Permute
++import Clean.Types.U32
++import Clean.Circuit.Provable
++import Clean.Specs.BLAKE3
++import Clean.Circuit.StructuralLemmas
++import Clean.Utils.Tactics
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.BLAKE3.ApplyRounds
+ variable {p : ℕ} [Fact p.Prime] [p_large_enough: Fact (p > 2^16 + 2^8)]
+diff -ruN clean-src/Clean/Gadgets/BLAKE3/BLAKE3G.lean clean-probe/Clean/Gadgets/BLAKE3/BLAKE3G.lean
+--- clean-src/Clean/Gadgets/BLAKE3/BLAKE3G.lean	2026-11-06 11:28:07.415302284 +0000
++++ clean-probe/Clean/Gadgets/BLAKE3/BLAKE3G.lean	2026-11-06 11:33:48.751254103 +0000
+@@ -1,13 +1,12 @@
+-module
+ 
+-public import Clean.Gadgets.Xor.Xor32
+-public import Clean.Gadgets.BLAKE3.BLAKE3State
+-public import Clean.Gadgets.Addition32.Addition32
+-public import Clean.Gadgets.Rotation32.Rotation32
+-public import Clean.Specs.BLAKE3
+-public import Clean.Utils.Tactics
++import Clean.Gadgets.Xor.Xor32
++import Clean.Gadgets.BLAKE3.BLAKE3State
++import Clean.Gadgets.Addition32.Addition32
++import Clean.Gadgets.Rotation32.Rotation32
++import Clean.Specs.BLAKE3
++import Clean.Utils.Tactics
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.BLAKE3.G
+ variable {p : ℕ} [Fact p.Prime] [p_large_enough: Fact (p > 2^16 + 2^8)]
+diff -ruN clean-src/Clean/Gadgets/BLAKE3/BLAKE3State.lean clean-probe/Clean/Gadgets/BLAKE3/BLAKE3State.lean
+--- clean-src/Clean/Gadgets/BLAKE3/BLAKE3State.lean	2026-11-06 11:28:07.340300900 +0000
++++ clean-probe/Clean/Gadgets/BLAKE3/BLAKE3State.lean	2026-11-06 11:33:48.751254103 +0000
+@@ -1,10 +1,9 @@
+-module
+ 
+-public import Clean.Types.U32
+-public import Clean.Circuit.Provable
+-public import Clean.Specs.BLAKE3
++import Clean.Types.U32
++import Clean.Circuit.Provable
++import Clean.Specs.BLAKE3
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.BLAKE3
+ open Specs.BLAKE3
+diff -ruN clean-src/Clean/Gadgets/BLAKE3/Compress.lean clean-probe/Clean/Gadgets/BLAKE3/Compress.lean
+--- clean-src/Clean/Gadgets/BLAKE3/Compress.lean	2026-11-06 11:28:07.340300900 +0000
++++ clean-probe/Clean/Gadgets/BLAKE3/Compress.lean	2026-11-06 11:33:48.751254103 +0000
+@@ -1,12 +1,11 @@
+-module
+ 
+-public import Clean.Gadgets.BLAKE3.ApplyRounds
+-public import Clean.Gadgets.BLAKE3.FinalStateUpdate
+-public import Clean.Specs.BLAKE3
+-public import Clean.Circuit.Provable
+-public import Clean.Utils.Tactics
++import Clean.Gadgets.BLAKE3.ApplyRounds
++import Clean.Gadgets.BLAKE3.FinalStateUpdate
++import Clean.Specs.BLAKE3
++import Clean.Circuit.Provable
++import Clean.Utils.Tactics
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.BLAKE3.Compress
+ variable {p : ℕ} [Fact p.Prime] [p_large_enough: Fact (p > 2^16 + 2^8)]
+diff -ruN clean-src/Clean/Gadgets/BLAKE3/FinalStateUpdate.lean clean-probe/Clean/Gadgets/BLAKE3/FinalStateUpdate.lean
+--- clean-src/Clean/Gadgets/BLAKE3/FinalStateUpdate.lean	2026-11-06 11:28:07.415302284 +0000
++++ clean-probe/Clean/Gadgets/BLAKE3/FinalStateUpdate.lean	2026-11-06 11:33:48.750254088 +0000
+@@ -1,12 +1,11 @@
+-module
+ 
+-public import Clean.Gadgets.Xor.Xor32
+-public import Clean.Gadgets.BLAKE3.BLAKE3State
+-public import Clean.Specs.BLAKE3
+-public import Clean.Circuit.Provable
+-public import Clean.Utils.Tactics
++import Clean.Gadgets.Xor.Xor32
++import Clean.Gadgets.BLAKE3.BLAKE3State
++import Clean.Specs.BLAKE3
++import Clean.Circuit.Provable
++import Clean.Utils.Tactics
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.BLAKE3.FinalStateUpdate
+ variable {p : ℕ} [Fact p.Prime] [p_large_enough: Fact (p > 2^16 + 2^8)]
+diff -ruN clean-src/Clean/Gadgets/BLAKE3/FinalizeChunk.lean clean-probe/Clean/Gadgets/BLAKE3/FinalizeChunk.lean
+--- clean-src/Clean/Gadgets/BLAKE3/FinalizeChunk.lean	2026-11-06 11:28:07.415302284 +0000
++++ clean-probe/Clean/Gadgets/BLAKE3/FinalizeChunk.lean	2026-11-06 11:33:48.751254103 +0000
+@@ -1,16 +1,15 @@
+-module
+ 
+-public import Clean.Gadgets.BLAKE3.Compress
+-public import Clean.Gadgets.BLAKE3.ApplyRounds
+-public import Clean.Gadgets.BLAKE3.BLAKE3State
+-public import Clean.Gadgets.Or.Or32
+-public import Clean.Gadgets.IsZero
+-public import Clean.Specs.BLAKE3
+-public import Clean.Tables.BLAKE3.ProcessBlocksInductive
+-public import Clean.Circuit.Provable
+-public import Clean.Utils.Tactics
++import Clean.Gadgets.BLAKE3.Compress
++import Clean.Gadgets.BLAKE3.ApplyRounds
++import Clean.Gadgets.BLAKE3.BLAKE3State
++import Clean.Gadgets.Or.Or32
++import Clean.Gadgets.IsZero
++import Clean.Specs.BLAKE3
++import Clean.Tables.BLAKE3.ProcessBlocksInductive
++import Clean.Circuit.Provable
++import Clean.Utils.Tactics
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.BLAKE3.FinalizeChunk
+ variable {p : ℕ} [Fact p.Prime] [p_large_enough : Fact (p > 2^16 + 2^8)]
+diff -ruN clean-src/Clean/Gadgets/BLAKE3/Permute.lean clean-probe/Clean/Gadgets/BLAKE3/Permute.lean
+--- clean-src/Clean/Gadgets/BLAKE3/Permute.lean	2026-11-06 11:28:07.415302284 +0000
++++ clean-probe/Clean/Gadgets/BLAKE3/Permute.lean	2026-11-06 11:33:48.751254103 +0000
+@@ -1,9 +1,8 @@
+-module
+ 
+-public import Clean.Gadgets.BLAKE3.BLAKE3State
+-public import Clean.Circuit
++import Clean.Gadgets.BLAKE3.BLAKE3State
++import Clean.Circuit
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.BLAKE3.Permute
+ variable {p : ℕ} [Fact p.Prime]
+diff -ruN clean-src/Clean/Gadgets/BLAKE3/Round.lean clean-probe/Clean/Gadgets/BLAKE3/Round.lean
+--- clean-src/Clean/Gadgets/BLAKE3/Round.lean	2026-11-06 11:28:07.415302284 +0000
++++ clean-probe/Clean/Gadgets/BLAKE3/Round.lean	2026-11-06 11:33:48.751254103 +0000
+@@ -1,13 +1,12 @@
+-module
+ 
+-public import Clean.Gadgets.BLAKE3.BLAKE3State
+-public import Clean.Gadgets.BLAKE3.BLAKE3G
+-public import Clean.Specs.BLAKE3
+-public import Clean.Circuit.Provable
+-public import Clean.Utils.Tactics
+-public import Clean.Utils.Tactics.ProvableStructDeriving
++import Clean.Gadgets.BLAKE3.BLAKE3State
++import Clean.Gadgets.BLAKE3.BLAKE3G
++import Clean.Specs.BLAKE3
++import Clean.Circuit.Provable
++import Clean.Utils.Tactics
++import Clean.Utils.Tactics.ProvableStructDeriving
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.BLAKE3.Round
+ variable {p : ℕ} [Fact p.Prime] [p_large_enough: Fact (p > 2^16 + 2^8)]
+diff -ruN clean-src/Clean/Gadgets/Bits.lean clean-probe/Clean/Gadgets/Bits.lean
+--- clean-src/Clean/Gadgets/Bits.lean	2026-11-06 11:28:07.415302284 +0000
++++ clean-probe/Clean/Gadgets/Bits.lean	2026-11-06 11:33:48.747254045 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Clean.Gadgets.Equality
+-public import Clean.Gadgets.Boolean
+-public import Clean.Utils.Bits
+-public import Clean.Utils.Tactics
++import Clean.Gadgets.Equality
++import Clean.Gadgets.Boolean
++import Clean.Utils.Bits
++import Clean.Utils.Tactics
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.ToBits
+ open Utils.Bits
+diff -ruN clean-src/Clean/Gadgets/Boolean.lean clean-probe/Clean/Gadgets/Boolean.lean
+--- clean-src/Clean/Gadgets/Boolean.lean	2026-11-06 11:28:07.341300919 +0000
++++ clean-probe/Clean/Gadgets/Boolean.lean	2026-11-06 11:33:48.748254059 +0000
+@@ -1,12 +1,11 @@
+-module
+ 
+-public import Clean.Circuit.Basic
+-public import Clean.Utils.Field
+-public import Clean.Utils.Tactics.CircuitProofStart
+-public import Mathlib.Data.Nat.Bitwise
+-public import Clean.Circuit.Formal
++import Clean.Circuit.Basic
++import Clean.Utils.Field
++import Clean.Utils.Tactics.CircuitProofStart
++import Mathlib.Data.Nat.Bitwise
++import Clean.Circuit.Formal
+ 
+-@[expose] public section
++section
+ 
+ /-- A predicate stating that an element is boolean (0 or 1) for any type with 0 and 1 -/
+ def IsBool {α : Type*} [Zero α] [One α] (x : α) : Prop := x = 0 ∨ x = 1
+diff -ruN clean-src/Clean/Gadgets/ByteDecomposition/ByteDecomposition.lean clean-probe/Clean/Gadgets/ByteDecomposition/ByteDecomposition.lean
+--- clean-src/Clean/Gadgets/ByteDecomposition/ByteDecomposition.lean	2026-11-06 11:28:07.341300919 +0000
++++ clean-probe/Clean/Gadgets/ByteDecomposition/ByteDecomposition.lean	2026-11-06 11:33:48.748254059 +0000
+@@ -1,9 +1,8 @@
+-module
+ 
+-public import Clean.Circuit
+-public import Clean.Gadgets.ByteDecomposition.Theorems
++import Clean.Circuit
++import Clean.Gadgets.ByteDecomposition.Theorems
+ 
+-@[expose] public section
++section
+ 
+ variable {p : ℕ} [Fact p.Prime] [p_large_enough: Fact (p > 2^16 + 2^8)]
+ instance : Fact (p > 512) := .mk (by linarith [p_large_enough.elim])
+diff -ruN clean-src/Clean/Gadgets/ByteDecomposition/Theorems.lean clean-probe/Clean/Gadgets/ByteDecomposition/Theorems.lean
+--- clean-src/Clean/Gadgets/ByteDecomposition/Theorems.lean	2026-11-06 11:28:07.341300919 +0000
++++ clean-probe/Clean/Gadgets/ByteDecomposition/Theorems.lean	2026-11-06 11:33:48.748254059 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Clean.Utils.Field
+-public import Clean.Utils.Bitwise
+-public import Clean.Types.U64
+-public import Clean.Types.U32
++import Clean.Utils.Field
++import Clean.Utils.Bitwise
++import Clean.Types.U64
++import Clean.Types.U32
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.ByteDecomposition.Theorems
+ variable {p : ℕ} [Fact p.Prime] [p_large_enough: Fact (p > 2^16 + 2^8)]
+diff -ruN clean-src/Clean/Gadgets/ByteLookup.lean clean-probe/Clean/Gadgets/ByteLookup.lean
+--- clean-src/Clean/Gadgets/ByteLookup.lean	2026-11-06 11:28:07.341300919 +0000
++++ clean-probe/Clean/Gadgets/ByteLookup.lean	2026-11-06 11:33:48.752254118 +0000
+@@ -1,9 +1,8 @@
+-module
+ 
+-public import Clean.Circuit.Basic
+-public import Clean.Utils.Field
++import Clean.Circuit.Basic
++import Clean.Utils.Field
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets
+ variable {p : ℕ} [Fact (p ≠ 0)] [Fact p.Prime]
+diff -ruN clean-src/Clean/Gadgets/Conditional.lean clean-probe/Clean/Gadgets/Conditional.lean
+--- clean-src/Clean/Gadgets/Conditional.lean	2026-11-06 11:28:07.415302284 +0000
++++ clean-probe/Clean/Gadgets/Conditional.lean	2026-11-06 11:33:48.753254132 +0000
+@@ -1,12 +1,11 @@
+-module
+ 
+-public import Clean.Circuit.Provable
+-public import Clean.Circuit.Subcircuit
+-public import Clean.Gadgets.Boolean
+-public import Clean.Utils.Tactics
+-public import Clean.Utils.Tactics.ProvableStructDeriving
++import Clean.Circuit.Provable
++import Clean.Circuit.Subcircuit
++import Clean.Gadgets.Boolean
++import Clean.Utils.Tactics
++import Clean.Utils.Tactics.ProvableStructDeriving
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.Conditional
+ 
+diff -ruN clean-src/Clean/Gadgets/Equality.lean clean-probe/Clean/Gadgets/Equality.lean
+--- clean-src/Clean/Gadgets/Equality.lean	2026-11-06 11:28:07.415302284 +0000
++++ clean-probe/Clean/Gadgets/Equality.lean	2026-11-06 11:42:01.327046191 +0000
+@@ -2,12 +2,11 @@
+ This file provides the built-in `assertEquals` gadget, which works for any provable type
+ and smoothly simplifies to an equality statement under `circuit_norm`.
+ -/
+-module
+ 
+-public import Clean.Circuit.Loops
+-public import Clean.Circuit.Explicit
++import Clean.Circuit.Loops
++import Clean.Circuit.Explicit
+ 
+-@[expose] public section
++section
+ 
+ variable {F : Type} [FiniteField F] {M : TypeMap} [ProvableType M]
+ 
+@@ -38,7 +37,7 @@
+ instance elaborated (M : TypeMap) [ProvableType M] : ElaboratedCircuit F (ProvablePair M M) unit main := by
+   elaborate_circuit
+ 
+-@[simps! -isSimp (attr := circuit_norm)]
++@[simps! -isSimp]
+ def circuit (M : TypeMap) [ProvableType M] : FormalAssertion F (ProvablePair M M) where
+   main
+ 
+@@ -127,6 +126,8 @@
+     ((circuit M).toSubcircuit n (x, y)).ProverSpec env = True := by
+   simp only [FormalAssertion.toSubcircuit, circuit]
+ 
++attribute [circuit_norm] circuit_main circuit_name circuit_elaborated_output circuit_elaborated_localLength circuit_channelsWithRequirements circuit_Assumptions circuit_Spec circuit_elaborated_channelsWithGuarantees circuit_exposedChannels
++
+ end Equality
+ end Gadgets
+ 
+diff -ruN clean-src/Clean/Gadgets/IsEqual.lean clean-probe/Clean/Gadgets/IsEqual.lean
+--- clean-src/Clean/Gadgets/IsEqual.lean	2026-11-06 11:28:07.415302284 +0000
++++ clean-probe/Clean/Gadgets/IsEqual.lean	2026-11-06 11:33:48.754254147 +0000
+@@ -5,18 +5,17 @@
+ This is the boolean-returning counterpart of `Gadgets.Equality`, which asserts
+ equality without returning a value.
+ -/
+-module
+ 
+-public import Clean.Circuit.Basic
+-public import Clean.Circuit.Provable
+-public import Clean.Circuit.Theorems
+-public import Clean.Circuit.Loops
+-public import Clean.Gadgets.IsZeroField
+-public import Clean.Gadgets.IsZero
+-public import Clean.Utils.Field
+-public import Clean.Utils.Tactics
++import Clean.Circuit.Basic
++import Clean.Circuit.Provable
++import Clean.Circuit.Theorems
++import Clean.Circuit.Loops
++import Clean.Gadgets.IsZeroField
++import Clean.Gadgets.IsZero
++import Clean.Utils.Field
++import Clean.Utils.Tactics
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.IsEqual
+ 
+diff -ruN clean-src/Clean/Gadgets/IsZero.lean clean-probe/Clean/Gadgets/IsZero.lean
+--- clean-src/Clean/Gadgets/IsZero.lean	2026-11-06 11:28:07.415302284 +0000
++++ clean-probe/Clean/Gadgets/IsZero.lean	2026-11-06 11:33:48.749254074 +0000
+@@ -1,14 +1,13 @@
+-module
+ 
+-public import Clean.Circuit.Basic
+-public import Clean.Circuit.Provable
+-public import Clean.Circuit.Theorems
+-public import Clean.Circuit.Loops
+-public import Clean.Gadgets.IsZeroField
+-public import Clean.Utils.Field
+-public import Clean.Utils.Tactics
++import Clean.Circuit.Basic
++import Clean.Circuit.Provable
++import Clean.Circuit.Theorems
++import Clean.Circuit.Loops
++import Clean.Gadgets.IsZeroField
++import Clean.Utils.Field
++import Clean.Utils.Tactics
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.IsZero
+ 
+diff -ruN clean-src/Clean/Gadgets/IsZeroField.lean clean-probe/Clean/Gadgets/IsZeroField.lean
+--- clean-src/Clean/Gadgets/IsZeroField.lean	2026-11-06 11:28:07.341300919 +0000
++++ clean-probe/Clean/Gadgets/IsZeroField.lean	2026-11-06 11:33:48.752254118 +0000
+@@ -1,12 +1,11 @@
+-module
+ 
+-public import Clean.Circuit.Basic
+-public import Clean.Circuit.Provable
+-public import Clean.Gadgets.Equality
+-public import Clean.Utils.Field
+-public import Clean.Utils.Tactics
++import Clean.Circuit.Basic
++import Clean.Circuit.Provable
++import Clean.Gadgets.Equality
++import Clean.Utils.Field
++import Clean.Utils.Tactics
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.IsZeroField
+ variable {F : Type} [FiniteField F] [DecidableEq F]
+diff -ruN clean-src/Clean/Gadgets/Keccak/AbsorbBlock.lean clean-probe/Clean/Gadgets/Keccak/AbsorbBlock.lean
+--- clean-src/Clean/Gadgets/Keccak/AbsorbBlock.lean	2026-11-06 11:28:07.415302284 +0000
++++ clean-probe/Clean/Gadgets/Keccak/AbsorbBlock.lean	2026-11-06 11:33:48.748254059 +0000
+@@ -1,10 +1,9 @@
+-module
+ 
+-public import Clean.Gadgets.Keccak.Permutation
+-public import Clean.Circuit.Explicit
+-public import Clean.Specs.Keccak256
++import Clean.Gadgets.Keccak.Permutation
++import Clean.Circuit.Explicit
++import Clean.Specs.Keccak256
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.Keccak256.AbsorbBlock
+ variable {p : ℕ} [Fact p.Prime] [Fact (p > 2^16 + 2^8)]
+diff -ruN clean-src/Clean/Gadgets/Keccak/Chi.lean clean-probe/Clean/Gadgets/Keccak/Chi.lean
+--- clean-src/Clean/Gadgets/Keccak/Chi.lean	2026-11-06 11:28:07.415302284 +0000
++++ clean-probe/Clean/Gadgets/Keccak/Chi.lean	2026-11-06 11:33:48.749254074 +0000
+@@ -1,14 +1,13 @@
+-module
+ 
+-public import Clean.Types.U64
+-public import Clean.Circuit.Loops
+-public import Clean.Gadgets.Xor.Xor64
+-public import Clean.Gadgets.And.And64
+-public import Clean.Gadgets.Not.Not64
+-public import Clean.Gadgets.Keccak.KeccakState
+-public import Clean.Specs.Keccak256
++import Clean.Types.U64
++import Clean.Circuit.Loops
++import Clean.Gadgets.Xor.Xor64
++import Clean.Gadgets.And.And64
++import Clean.Gadgets.Not.Not64
++import Clean.Gadgets.Keccak.KeccakState
++import Clean.Specs.Keccak256
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.Keccak256.Chi
+ variable {p : ℕ} [Fact p.Prime] [Fact (p > 512)]
+diff -ruN clean-src/Clean/Gadgets/Keccak/KeccakRound.lean clean-probe/Clean/Gadgets/Keccak/KeccakRound.lean
+--- clean-src/Clean/Gadgets/Keccak/KeccakRound.lean	2026-11-06 11:28:07.416302302 +0000
++++ clean-probe/Clean/Gadgets/Keccak/KeccakRound.lean	2026-11-06 11:33:48.749254074 +0000
+@@ -1,12 +1,11 @@
+-module
+ 
+-public import Clean.Gadgets.Keccak.Theta
+-public import Clean.Gadgets.Keccak.RhoPi
+-public import Clean.Gadgets.Keccak.Chi
+-public import Clean.Gadgets.Keccak.KeccakState
+-public import Clean.Specs.Keccak256
++import Clean.Gadgets.Keccak.Theta
++import Clean.Gadgets.Keccak.RhoPi
++import Clean.Gadgets.Keccak.Chi
++import Clean.Gadgets.Keccak.KeccakState
++import Clean.Specs.Keccak256
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.Keccak256.KeccakRound
+ variable {p : ℕ} [Fact p.Prime] [Fact (p > 2^16 + 2^8)]
+diff -ruN clean-src/Clean/Gadgets/Keccak/KeccakState.lean clean-probe/Clean/Gadgets/Keccak/KeccakState.lean
+--- clean-src/Clean/Gadgets/Keccak/KeccakState.lean	2026-11-06 11:28:07.416302302 +0000
++++ clean-probe/Clean/Gadgets/Keccak/KeccakState.lean	2026-11-06 11:33:48.748254059 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Clean.Types.U64
+-public import Clean.Circuit.Provable
+-public import Clean.Utils.Field
+-public import Clean.Specs.Keccak256
++import Clean.Types.U64
++import Clean.Circuit.Provable
++import Clean.Utils.Field
++import Clean.Specs.Keccak256
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.Keccak256
+ open Specs.Keccak256
+diff -ruN clean-src/Clean/Gadgets/Keccak/Permutation.lean clean-probe/Clean/Gadgets/Keccak/Permutation.lean
+--- clean-src/Clean/Gadgets/Keccak/Permutation.lean	2026-11-06 11:28:07.416302302 +0000
++++ clean-probe/Clean/Gadgets/Keccak/Permutation.lean	2026-11-06 11:33:48.749254074 +0000
+@@ -1,10 +1,9 @@
+-module
+ 
+-public import Batteries.Data.Fin.Fold
+-public import Clean.Gadgets.Keccak.KeccakRound
+-public import Clean.Specs.Keccak256
++import Batteries.Data.Fin.Fold
++import Clean.Gadgets.Keccak.KeccakRound
++import Clean.Specs.Keccak256
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.Keccak256.Permutation
+ variable {p : ℕ} [Fact p.Prime] [Fact (p > 2^16 + 2^8)]
+diff -ruN clean-src/Clean/Gadgets/Keccak/RhoPi.lean clean-probe/Clean/Gadgets/Keccak/RhoPi.lean
+--- clean-src/Clean/Gadgets/Keccak/RhoPi.lean	2026-11-06 11:28:07.416302302 +0000
++++ clean-probe/Clean/Gadgets/Keccak/RhoPi.lean	2026-11-06 11:33:48.749254074 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Clean.Circuit.Loops
+-public import Clean.Gadgets.Rotation64.Rotation64
+-public import Clean.Gadgets.Keccak.KeccakState
+-public import Clean.Specs.Keccak256
++import Clean.Circuit.Loops
++import Clean.Gadgets.Rotation64.Rotation64
++import Clean.Gadgets.Keccak.KeccakState
++import Clean.Specs.Keccak256
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.Keccak256.RhoPi
+ variable {p : ℕ} [Fact p.Prime] [Fact (p > 2^16 + 2^8)]
+diff -ruN clean-src/Clean/Gadgets/Keccak/Theta.lean clean-probe/Clean/Gadgets/Keccak/Theta.lean
+--- clean-src/Clean/Gadgets/Keccak/Theta.lean	2026-11-06 11:28:07.347301029 +0000
++++ clean-probe/Clean/Gadgets/Keccak/Theta.lean	2026-11-06 11:33:48.749254074 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Clean.Specs.Keccak256
+-public import Clean.Gadgets.Keccak.ThetaC
+-public import Clean.Gadgets.Keccak.ThetaD
+-public import Clean.Gadgets.Keccak.ThetaXor
++import Clean.Specs.Keccak256
++import Clean.Gadgets.Keccak.ThetaC
++import Clean.Gadgets.Keccak.ThetaD
++import Clean.Gadgets.Keccak.ThetaXor
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.Keccak256.Theta
+ variable {p : ℕ} [Fact p.Prime] [p_large_enough: Fact (p > 2^16 + 2^8)]
+diff -ruN clean-src/Clean/Gadgets/Keccak/ThetaC.lean clean-probe/Clean/Gadgets/Keccak/ThetaC.lean
+--- clean-src/Clean/Gadgets/Keccak/ThetaC.lean	2026-11-06 11:28:07.416302302 +0000
++++ clean-probe/Clean/Gadgets/Keccak/ThetaC.lean	2026-11-06 11:33:48.749254074 +0000
+@@ -1,14 +1,13 @@
+-module
+ 
+-public import Clean.Circuit.Loops
+-public import Clean.Gadgets.Addition8.Addition8FullCarry
+-public import Clean.Types.U64
+-public import Clean.Gadgets.Addition32.Theorems
+-public import Clean.Gadgets.Xor.Xor64
+-public import Clean.Gadgets.Keccak.KeccakState
+-public import Clean.Specs.Keccak256
++import Clean.Circuit.Loops
++import Clean.Gadgets.Addition8.Addition8FullCarry
++import Clean.Types.U64
++import Clean.Gadgets.Addition32.Theorems
++import Clean.Gadgets.Xor.Xor64
++import Clean.Gadgets.Keccak.KeccakState
++import Clean.Specs.Keccak256
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.Keccak256.ThetaC
+ variable {p : ℕ} [Fact p.Prime] [Fact (p > 512)]
+diff -ruN clean-src/Clean/Gadgets/Keccak/ThetaD.lean clean-probe/Clean/Gadgets/Keccak/ThetaD.lean
+--- clean-src/Clean/Gadgets/Keccak/ThetaD.lean	2026-11-06 11:28:07.416302302 +0000
++++ clean-probe/Clean/Gadgets/Keccak/ThetaD.lean	2026-11-06 11:33:48.749254074 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Clean.Gadgets.Xor.Xor64
+-public import Clean.Gadgets.Keccak.KeccakState
+-public import Clean.Gadgets.Rotation64.Rotation64
+-public import Clean.Specs.Keccak256
++import Clean.Gadgets.Xor.Xor64
++import Clean.Gadgets.Keccak.KeccakState
++import Clean.Gadgets.Rotation64.Rotation64
++import Clean.Specs.Keccak256
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.Keccak256.ThetaD
+ variable {p : ℕ} [Fact p.Prime] [p_large_enough: Fact (p > 2^16 + 2^8)]
+diff -ruN clean-src/Clean/Gadgets/Keccak/ThetaXor.lean clean-probe/Clean/Gadgets/Keccak/ThetaXor.lean
+--- clean-src/Clean/Gadgets/Keccak/ThetaXor.lean	2026-11-06 11:28:07.416302302 +0000
++++ clean-probe/Clean/Gadgets/Keccak/ThetaXor.lean	2026-11-06 11:33:48.749254074 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Clean.Circuit.Loops
+-public import Clean.Gadgets.Xor.Xor64
+-public import Clean.Gadgets.Keccak.KeccakState
+-public import Clean.Specs.Keccak256
++import Clean.Circuit.Loops
++import Clean.Gadgets.Xor.Xor64
++import Clean.Gadgets.Keccak.KeccakState
++import Clean.Specs.Keccak256
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.Keccak256.ThetaXor
+ variable {p : ℕ} [Fact p.Prime] [Fact (p > 512)]
+diff -ruN clean-src/Clean/Gadgets/Not/Not64.lean clean-probe/Clean/Gadgets/Not/Not64.lean
+--- clean-src/Clean/Gadgets/Not/Not64.lean	2026-11-06 11:28:07.416302302 +0000
++++ clean-probe/Clean/Gadgets/Not/Not64.lean	2026-11-06 11:33:48.753254132 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Clean.Utils.Primes
+-public import Clean.Circuit.Basic
+-public import Clean.Utils.Field
+-public import Clean.Types.U64
++import Clean.Utils.Primes
++import Clean.Circuit.Basic
++import Clean.Utils.Field
++import Clean.Types.U64
+ 
+-@[expose] public section
++section
+ 
+ section
+ variable {p : ℕ} [Fact p.Prime] [p_large_enough: Fact (p > 512)]
+diff -ruN clean-src/Clean/Gadgets/Or/Or32.lean clean-probe/Clean/Gadgets/Or/Or32.lean
+--- clean-src/Clean/Gadgets/Or/Or32.lean	2026-11-06 11:28:07.347301029 +0000
++++ clean-probe/Clean/Gadgets/Or/Or32.lean	2026-11-06 11:33:48.748254059 +0000
+@@ -1,10 +1,9 @@
+-module
+ 
+-public import Clean.Utils.Tactics
+-public import Clean.Types.U32
+-public import Clean.Gadgets.Or.Or8
++import Clean.Utils.Tactics
++import Clean.Types.U32
++import Clean.Gadgets.Or.Or8
+ 
+-@[expose] public section
++section
+ 
+ section
+ variable {p : ℕ} [Fact p.Prime] [p_large_enough : Fact (p > 512)]
+diff -ruN clean-src/Clean/Gadgets/Or/Or8.lean clean-probe/Clean/Gadgets/Or/Or8.lean
+--- clean-src/Clean/Gadgets/Or/Or8.lean	2026-11-06 11:28:07.347301029 +0000
++++ clean-probe/Clean/Gadgets/Or/Or8.lean	2026-11-06 11:33:48.748254059 +0000
+@@ -1,9 +1,8 @@
+-module
+ 
+-public import Clean.Circuit
+-public import Clean.Gadgets.Xor.ByteXorTable
++import Clean.Circuit
++import Clean.Gadgets.Xor.ByteXorTable
+ 
+-@[expose] public section
++section
+ 
+ variable {p : ℕ} [Fact p.Prime] [p_large_enough: Fact (p > 512)]
+ 
+diff -ruN clean-src/Clean/Gadgets/Rotation32/Rotation32.lean clean-probe/Clean/Gadgets/Rotation32/Rotation32.lean
+--- clean-src/Clean/Gadgets/Rotation32/Rotation32.lean	2026-11-06 11:28:07.347301029 +0000
++++ clean-probe/Clean/Gadgets/Rotation32/Rotation32.lean	2026-11-06 11:33:48.753254132 +0000
+@@ -1,13 +1,12 @@
+-module
+ 
+-public import Clean.Types.U32
+-public import Clean.Circuit.Subcircuit
+-public import Clean.Utils.Rotation
+-public import Clean.Gadgets.Rotation32.Rotation32Bytes
+-public import Clean.Gadgets.Rotation32.Rotation32Bits
+-public import Clean.Circuit.Provable
++import Clean.Types.U32
++import Clean.Circuit.Subcircuit
++import Clean.Utils.Rotation
++import Clean.Gadgets.Rotation32.Rotation32Bytes
++import Clean.Gadgets.Rotation32.Rotation32Bits
++import Clean.Circuit.Provable
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.Rotation32
+ variable {p : ℕ} [Fact p.Prime]
+diff -ruN clean-src/Clean/Gadgets/Rotation32/Rotation32Bits.lean clean-probe/Clean/Gadgets/Rotation32/Rotation32Bits.lean
+--- clean-src/Clean/Gadgets/Rotation32/Rotation32Bits.lean	2026-11-06 11:28:07.416302302 +0000
++++ clean-probe/Clean/Gadgets/Rotation32/Rotation32Bits.lean	2026-11-06 11:33:48.752254118 +0000
+@@ -1,13 +1,12 @@
+-module
+ 
+-public import Clean.Types.U32
+-public import Clean.Circuit.Subcircuit
+-public import Clean.Gadgets.Rotation32.Theorems
+-public import Clean.Gadgets.Rotation32.Rotation32Bytes
+-public import Clean.Gadgets.ByteDecomposition.ByteDecomposition
+-public import Clean.Circuit.Provable
++import Clean.Types.U32
++import Clean.Circuit.Subcircuit
++import Clean.Gadgets.Rotation32.Theorems
++import Clean.Gadgets.Rotation32.Rotation32Bytes
++import Clean.Gadgets.ByteDecomposition.ByteDecomposition
++import Clean.Circuit.Provable
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.Rotation32Bits
+ variable {p : ℕ} [Fact p.Prime]
+diff -ruN clean-src/Clean/Gadgets/Rotation32/Rotation32Bytes.lean clean-probe/Clean/Gadgets/Rotation32/Rotation32Bytes.lean
+--- clean-src/Clean/Gadgets/Rotation32/Rotation32Bytes.lean	2026-11-06 11:28:07.416302302 +0000
++++ clean-probe/Clean/Gadgets/Rotation32/Rotation32Bytes.lean	2026-11-06 11:33:48.752254118 +0000
+@@ -1,10 +1,9 @@
+-module
+ 
+-public import Clean.Types.U32
+-public import Clean.Gadgets.Rotation32.Theorems
+-public import Clean.Utils.Primes
++import Clean.Types.U32
++import Clean.Gadgets.Rotation32.Theorems
++import Clean.Utils.Primes
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.Rotation32Bytes
+ variable {p : ℕ} [Fact p.Prime]
+diff -ruN clean-src/Clean/Gadgets/Rotation32/Theorems.lean clean-probe/Clean/Gadgets/Rotation32/Theorems.lean
+--- clean-src/Clean/Gadgets/Rotation32/Theorems.lean	2026-11-06 11:28:07.347301029 +0000
++++ clean-probe/Clean/Gadgets/Rotation32/Theorems.lean	2026-11-06 11:33:48.753254132 +0000
+@@ -1,12 +1,11 @@
+-module
+ 
+-public import Clean.Utils.Field
+-public import Clean.Utils.Bitwise
+-public import Clean.Utils.Rotation
+-public import Clean.Types.U32
+-public import Clean.Gadgets.ByteDecomposition.ByteDecomposition
++import Clean.Utils.Field
++import Clean.Utils.Bitwise
++import Clean.Utils.Rotation
++import Clean.Types.U32
++import Clean.Gadgets.ByteDecomposition.ByteDecomposition
+ 
+-@[expose] public section
++section
+ 
+ variable {p : ℕ} [Fact p.Prime]
+ variable [p_large_enough: Fact (p > 2^16 + 2^8)]
+diff -ruN clean-src/Clean/Gadgets/Rotation64/Rotation64.lean clean-probe/Clean/Gadgets/Rotation64/Rotation64.lean
+--- clean-src/Clean/Gadgets/Rotation64/Rotation64.lean	2026-11-06 11:28:07.347301029 +0000
++++ clean-probe/Clean/Gadgets/Rotation64/Rotation64.lean	2026-11-06 11:33:48.752254118 +0000
+@@ -1,14 +1,13 @@
+-module
+ 
+-public import Clean.Types.U64
+-public import Clean.Circuit.Subcircuit
+-public import Clean.Utils.Rotation
+-public import Clean.Gadgets.Rotation64.Theorems
+-public import Clean.Gadgets.Rotation64.Rotation64Bytes
+-public import Clean.Gadgets.Rotation64.Rotation64Bits
+-public import Clean.Circuit.Provable
++import Clean.Types.U64
++import Clean.Circuit.Subcircuit
++import Clean.Utils.Rotation
++import Clean.Gadgets.Rotation64.Theorems
++import Clean.Gadgets.Rotation64.Rotation64Bytes
++import Clean.Gadgets.Rotation64.Rotation64Bits
++import Clean.Circuit.Provable
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.Rotation64
+ variable {p : ℕ} [Fact p.Prime]
+diff -ruN clean-src/Clean/Gadgets/Rotation64/Rotation64Bits.lean clean-probe/Clean/Gadgets/Rotation64/Rotation64Bits.lean
+--- clean-src/Clean/Gadgets/Rotation64/Rotation64Bits.lean	2026-11-06 11:28:07.416302302 +0000
++++ clean-probe/Clean/Gadgets/Rotation64/Rotation64Bits.lean	2026-11-06 11:33:48.752254118 +0000
+@@ -1,12 +1,11 @@
+-module
+ 
+-public import Clean.Types.U64
+-public import Clean.Circuit.Subcircuit
+-public import Clean.Gadgets.Rotation64.Theorems
+-public import Clean.Circuit.Provable
+-public import Clean.Gadgets.ByteDecomposition.ByteDecomposition
++import Clean.Types.U64
++import Clean.Circuit.Subcircuit
++import Clean.Gadgets.Rotation64.Theorems
++import Clean.Circuit.Provable
++import Clean.Gadgets.ByteDecomposition.ByteDecomposition
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.Rotation64Bits
+ variable {p : ℕ} [Fact p.Prime]
+diff -ruN clean-src/Clean/Gadgets/Rotation64/Rotation64Bytes.lean clean-probe/Clean/Gadgets/Rotation64/Rotation64Bytes.lean
+--- clean-src/Clean/Gadgets/Rotation64/Rotation64Bytes.lean	2026-11-06 11:28:07.416302302 +0000
++++ clean-probe/Clean/Gadgets/Rotation64/Rotation64Bytes.lean	2026-11-06 11:33:48.752254118 +0000
+@@ -1,10 +1,9 @@
+-module
+ 
+-public import Clean.Types.U64
+-public import Clean.Gadgets.Rotation64.Theorems
+-public import Clean.Utils.Primes
++import Clean.Types.U64
++import Clean.Gadgets.Rotation64.Theorems
++import Clean.Utils.Primes
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.Rotation64Bytes
+ variable {p : ℕ} [Fact p.Prime]
+diff -ruN clean-src/Clean/Gadgets/Rotation64/Theorems.lean clean-probe/Clean/Gadgets/Rotation64/Theorems.lean
+--- clean-src/Clean/Gadgets/Rotation64/Theorems.lean	2026-11-06 11:28:07.347301029 +0000
++++ clean-probe/Clean/Gadgets/Rotation64/Theorems.lean	2026-11-06 11:33:48.752254118 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Clean.Utils.Field
+-public import Clean.Utils.Bitwise
+-public import Clean.Utils.Rotation
+-public import Clean.Types.U64
++import Clean.Utils.Field
++import Clean.Utils.Bitwise
++import Clean.Utils.Rotation
++import Clean.Types.U64
+ 
+-@[expose] public section
++section
+ 
+ variable {p : ℕ} [Fact p.Prime]
+ variable [p_large_enough: Fact (p > 2^16 + 2^8)]
+diff -ruN clean-src/Clean/Gadgets/SHA256/Add32.lean clean-probe/Clean/Gadgets/SHA256/Add32.lean
+--- clean-src/Clean/Gadgets/SHA256/Add32.lean	2026-11-06 11:28:07.416302302 +0000
++++ clean-probe/Clean/Gadgets/SHA256/Add32.lean	2026-11-06 11:33:48.755254161 +0000
+@@ -1,8 +1,7 @@
+-module
+ 
+-public import Clean.Gadgets.SHA256.BitwiseOps
++import Clean.Gadgets.SHA256.BitwiseOps
+ 
+-@[expose] public section
++section
+ 
+ section
+ variable {p : ℕ} [Fact p.Prime] [h_large : Fact (p > 2^33)]
+diff -ruN clean-src/Clean/Gadgets/SHA256/BitwiseOps.lean clean-probe/Clean/Gadgets/SHA256/BitwiseOps.lean
+--- clean-src/Clean/Gadgets/SHA256/BitwiseOps.lean	2026-11-06 11:28:07.348301048 +0000
++++ clean-probe/Clean/Gadgets/SHA256/BitwiseOps.lean	2026-11-06 11:33:48.754254147 +0000
+@@ -1,10 +1,9 @@
+-module
+ 
+-public import Clean.Circuit
+-public import Clean.Gadgets.Boolean
+-public import Clean.Utils.Bits
++import Clean.Circuit
++import Clean.Gadgets.Boolean
++import Clean.Utils.Bits
+ 
+-@[expose] public section
++section
+ 
+ section
+ variable {p : ℕ} [Fact p.Prime] [Fact (p > 2)]
+diff -ruN clean-src/Clean/Gadgets/SHA256/Ch32.lean clean-probe/Clean/Gadgets/SHA256/Ch32.lean
+--- clean-src/Clean/Gadgets/SHA256/Ch32.lean	2026-11-06 11:28:07.416302302 +0000
++++ clean-probe/Clean/Gadgets/SHA256/Ch32.lean	2026-11-06 11:33:48.754254147 +0000
+@@ -1,9 +1,8 @@
+-module
+ 
+-public import Clean.Gadgets.SHA256.BitwiseOps
+-public import Clean.Specs.SHA256
++import Clean.Gadgets.SHA256.BitwiseOps
++import Clean.Specs.SHA256
+ 
+-@[expose] public section
++section
+ 
+ section
+ variable {p : ℕ} [Fact p.Prime]
+diff -ruN clean-src/Clean/Gadgets/SHA256/LowerSigma0.lean clean-probe/Clean/Gadgets/SHA256/LowerSigma0.lean
+--- clean-src/Clean/Gadgets/SHA256/LowerSigma0.lean	2026-11-06 11:28:07.416302302 +0000
++++ clean-probe/Clean/Gadgets/SHA256/LowerSigma0.lean	2026-11-06 11:33:48.757254190 +0000
+@@ -1,12 +1,11 @@
+-module
+ 
+-public import Clean.Gadgets.SHA256.Xor32
+-public import Clean.Specs.SHA256
+-public import Clean.Utils.Rotation
+-public import Clean.Utils.Bits
+-public import Clean.Utils.Fin
++import Clean.Gadgets.SHA256.Xor32
++import Clean.Specs.SHA256
++import Clean.Utils.Rotation
++import Clean.Utils.Bits
++import Clean.Utils.Fin
+ 
+-@[expose] public section
++section
+ 
+ section
+ variable {p : ℕ} [Fact p.Prime]
+diff -ruN clean-src/Clean/Gadgets/SHA256/LowerSigma1.lean clean-probe/Clean/Gadgets/SHA256/LowerSigma1.lean
+--- clean-src/Clean/Gadgets/SHA256/LowerSigma1.lean	2026-11-06 11:28:07.417302320 +0000
++++ clean-probe/Clean/Gadgets/SHA256/LowerSigma1.lean	2026-11-06 11:33:48.754254147 +0000
+@@ -1,8 +1,7 @@
+-module
+ 
+-public import Clean.Gadgets.SHA256.LowerSigma0
++import Clean.Gadgets.SHA256.LowerSigma0
+ 
+-@[expose] public section
++section
+ 
+ section
+ variable {p : ℕ} [Fact p.Prime]
+diff -ruN clean-src/Clean/Gadgets/SHA256/Maj32.lean clean-probe/Clean/Gadgets/SHA256/Maj32.lean
+--- clean-src/Clean/Gadgets/SHA256/Maj32.lean	2026-11-06 11:28:07.417302320 +0000
++++ clean-probe/Clean/Gadgets/SHA256/Maj32.lean	2026-11-06 11:33:48.757254190 +0000
+@@ -1,9 +1,8 @@
+-module
+ 
+-public import Clean.Gadgets.SHA256.BitwiseOps
+-public import Clean.Specs.SHA256
++import Clean.Gadgets.SHA256.BitwiseOps
++import Clean.Specs.SHA256
+ 
+-@[expose] public section
++section
+ 
+ section
+ variable {p : ℕ} [Fact p.Prime]
+diff -ruN clean-src/Clean/Gadgets/SHA256/SHA256Compress.lean clean-probe/Clean/Gadgets/SHA256/SHA256Compress.lean
+--- clean-src/Clean/Gadgets/SHA256/SHA256Compress.lean	2026-11-06 11:28:07.417302320 +0000
++++ clean-probe/Clean/Gadgets/SHA256/SHA256Compress.lean	2026-11-06 11:33:48.756254176 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Clean.Gadgets.SHA256.SHA256Round
+-public import Clean.Gadgets.SHA256.SHA256Schedule
+-public import Clean.Gadgets.SHA256.Add32
+-public import Clean.Specs.SHA256
++import Clean.Gadgets.SHA256.SHA256Round
++import Clean.Gadgets.SHA256.SHA256Schedule
++import Clean.Gadgets.SHA256.Add32
++import Clean.Specs.SHA256
+ 
+-@[expose] public section
++section
+ 
+ section
+ variable {p : ℕ} [Fact p.Prime] [Fact (p > 2^33)]
+diff -ruN clean-src/Clean/Gadgets/SHA256/SHA256Round.lean clean-probe/Clean/Gadgets/SHA256/SHA256Round.lean
+--- clean-src/Clean/Gadgets/SHA256/SHA256Round.lean	2026-11-06 11:28:07.417302320 +0000
++++ clean-probe/Clean/Gadgets/SHA256/SHA256Round.lean	2026-11-06 11:33:48.757254190 +0000
+@@ -1,13 +1,12 @@
+-module
+ 
+-public import Clean.Gadgets.SHA256.Add32
+-public import Clean.Gadgets.SHA256.Ch32
+-public import Clean.Gadgets.SHA256.Maj32
+-public import Clean.Gadgets.SHA256.UpperSigma0
+-public import Clean.Gadgets.SHA256.UpperSigma1
+-public import Clean.Specs.SHA256
++import Clean.Gadgets.SHA256.Add32
++import Clean.Gadgets.SHA256.Ch32
++import Clean.Gadgets.SHA256.Maj32
++import Clean.Gadgets.SHA256.UpperSigma0
++import Clean.Gadgets.SHA256.UpperSigma1
++import Clean.Specs.SHA256
+ 
+-@[expose] public section
++section
+ 
+ section
+ variable {p : ℕ} [Fact p.Prime]
+diff -ruN clean-src/Clean/Gadgets/SHA256/SHA256Schedule.lean clean-probe/Clean/Gadgets/SHA256/SHA256Schedule.lean
+--- clean-src/Clean/Gadgets/SHA256/SHA256Schedule.lean	2026-11-06 11:28:07.417302320 +0000
++++ clean-probe/Clean/Gadgets/SHA256/SHA256Schedule.lean	2026-11-06 11:33:48.755254161 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Clean.Gadgets.SHA256.LowerSigma0
+-public import Clean.Gadgets.SHA256.LowerSigma1
+-public import Clean.Gadgets.SHA256.Add32
+-public import Clean.Specs.SHA256
++import Clean.Gadgets.SHA256.LowerSigma0
++import Clean.Gadgets.SHA256.LowerSigma1
++import Clean.Gadgets.SHA256.Add32
++import Clean.Specs.SHA256
+ 
+-@[expose] public section
++section
+ 
+ section
+ variable {p : ℕ} [Fact p.Prime] [Fact (p > 2^33)]
+diff -ruN clean-src/Clean/Gadgets/SHA256/UpperSigma0.lean clean-probe/Clean/Gadgets/SHA256/UpperSigma0.lean
+--- clean-src/Clean/Gadgets/SHA256/UpperSigma0.lean	2026-11-06 11:28:07.417302320 +0000
++++ clean-probe/Clean/Gadgets/SHA256/UpperSigma0.lean	2026-11-06 11:33:48.754254147 +0000
+@@ -1,8 +1,7 @@
+-module
+ 
+-public import Clean.Gadgets.SHA256.LowerSigma0
++import Clean.Gadgets.SHA256.LowerSigma0
+ 
+-@[expose] public section
++section
+ 
+ section
+ variable {p : ℕ} [Fact p.Prime]
+diff -ruN clean-src/Clean/Gadgets/SHA256/UpperSigma1.lean clean-probe/Clean/Gadgets/SHA256/UpperSigma1.lean
+--- clean-src/Clean/Gadgets/SHA256/UpperSigma1.lean	2026-11-06 11:28:07.417302320 +0000
++++ clean-probe/Clean/Gadgets/SHA256/UpperSigma1.lean	2026-11-06 11:33:48.756254176 +0000
+@@ -1,8 +1,7 @@
+-module
+ 
+-public import Clean.Gadgets.SHA256.LowerSigma0
++import Clean.Gadgets.SHA256.LowerSigma0
+ 
+-@[expose] public section
++section
+ 
+ section
+ variable {p : ℕ} [Fact p.Prime]
+diff -ruN clean-src/Clean/Gadgets/SHA256/Xor32.lean clean-probe/Clean/Gadgets/SHA256/Xor32.lean
+--- clean-src/Clean/Gadgets/SHA256/Xor32.lean	2026-11-06 11:28:07.418302339 +0000
++++ clean-probe/Clean/Gadgets/SHA256/Xor32.lean	2026-11-06 11:33:48.755254161 +0000
+@@ -1,8 +1,7 @@
+-module
+ 
+-public import Clean.Gadgets.SHA256.BitwiseOps
++import Clean.Gadgets.SHA256.BitwiseOps
+ 
+-@[expose] public section
++section
+ 
+ section
+ variable {p : ℕ} [Fact p.Prime]
+diff -ruN clean-src/Clean/Gadgets/Xor/ByteXorTable.lean clean-probe/Clean/Gadgets/Xor/ByteXorTable.lean
+--- clean-src/Clean/Gadgets/Xor/ByteXorTable.lean	2026-11-06 11:28:07.349301066 +0000
++++ clean-probe/Clean/Gadgets/Xor/ByteXorTable.lean	2026-11-06 11:33:48.752254118 +0000
+@@ -1,10 +1,9 @@
+-module
+ 
+-public import Clean.Circuit.Basic
+-public import Clean.Utils.Field
+-public import Init.Data.Fin.Bitwise
++import Clean.Circuit.Basic
++import Clean.Utils.Field
++import Init.Data.Fin.Bitwise
+ 
+-@[expose] public section
++section
+ 
+ namespace Gadgets.Xor
+ open ByteUtils
+diff -ruN clean-src/Clean/Gadgets/Xor/Xor32.lean clean-probe/Clean/Gadgets/Xor/Xor32.lean
+--- clean-src/Clean/Gadgets/Xor/Xor32.lean	2026-11-06 11:28:07.349301066 +0000
++++ clean-probe/Clean/Gadgets/Xor/Xor32.lean	2026-11-06 11:33:48.751254103 +0000
+@@ -1,10 +1,9 @@
+-module
+ 
+-public import Clean.Circuit
+-public import Clean.Types.U32
+-public import Clean.Gadgets.Xor.ByteXorTable
++import Clean.Circuit
++import Clean.Types.U32
++import Clean.Gadgets.Xor.ByteXorTable
+ 
+-@[expose] public section
++section
+ 
+ section
+ variable {p : ℕ} [Fact p.Prime] [p_large_enough: Fact (p > 512)]
+diff -ruN clean-src/Clean/Gadgets/Xor/Xor64.lean clean-probe/Clean/Gadgets/Xor/Xor64.lean
+--- clean-src/Clean/Gadgets/Xor/Xor64.lean	2026-11-06 11:28:07.349301066 +0000
++++ clean-probe/Clean/Gadgets/Xor/Xor64.lean	2026-11-06 11:33:48.752254118 +0000
+@@ -1,10 +1,9 @@
+-module
+ 
+-public import Clean.Circuit
+-public import Clean.Types.U64
+-public import Clean.Gadgets.Xor.ByteXorTable
++import Clean.Circuit
++import Clean.Types.U64
++import Clean.Gadgets.Xor.ByteXorTable
+ 
+-@[expose] public section
++section
+ 
+ section
+ variable {p : ℕ} [Fact p.Prime] [p_large_enough: Fact (p > 512)]
+diff -ruN clean-src/Clean/Specs/BLAKE3/ChunkProcessingTests.lean clean-probe/Clean/Specs/BLAKE3/ChunkProcessingTests.lean
+--- clean-src/Clean/Specs/BLAKE3/ChunkProcessingTests.lean	2026-11-06 11:28:07.354301158 +0000
++++ clean-probe/Clean/Specs/BLAKE3/ChunkProcessingTests.lean	2026-11-06 11:33:48.773254424 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Clean.Specs.BLAKE3
++import Clean.Specs.BLAKE3
+ 
+ -- `native_decide` runs compiled code from this module.
+-public meta import Clean.Specs.BLAKE3
++import Clean.Specs.BLAKE3
+ 
+-@[expose] public section
++section
+ 
+ namespace Specs.BLAKE3.ChunkProcessing.Tests
+ 
+diff -ruN clean-src/Clean/Specs/BLAKE3.lean clean-probe/Clean/Specs/BLAKE3.lean
+--- clean-src/Clean/Specs/BLAKE3.lean	2026-11-06 11:28:07.353301140 +0000
++++ clean-probe/Clean/Specs/BLAKE3.lean	2026-11-06 11:33:48.774254438 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Clean.Utils.Bitwise
+-public import Clean.Utils.Vector
+-public meta import Clean.Utils.Bitwise
+-public meta import Clean.Utils.Vector
++import Clean.Utils.Bitwise
++import Clean.Utils.Vector
++import Clean.Utils.Bitwise
++import Clean.Utils.Vector
+ 
+-@[expose] public section
++section
+ 
+ namespace Specs.BLAKE3
+ 
+diff -ruN clean-src/Clean/Specs/Keccak256.lean clean-probe/Clean/Specs/Keccak256.lean
+--- clean-src/Clean/Specs/Keccak256.lean	2026-11-06 11:28:07.354301158 +0000
++++ clean-probe/Clean/Specs/Keccak256.lean	2026-11-06 11:33:48.773254424 +0000
+@@ -1,8 +1,7 @@
+-module
+ 
+-public import Clean.Types.U64
++import Clean.Types.U64
+ 
+-@[expose] public section
++section
+ namespace Specs.Keccak256
+ 
+ def roundConstants : Vector UInt64 24 := #v[
+diff -ruN clean-src/Clean/Specs/Poseidon.lean clean-probe/Clean/Specs/Poseidon.lean
+--- clean-src/Clean/Specs/Poseidon.lean	2026-11-06 11:28:07.354301158 +0000
++++ clean-probe/Clean/Specs/Poseidon.lean	2026-11-06 11:36:34.678542980 +0000
+@@ -5,17 +5,16 @@
+ matching the circomlib implementation:
+ https://github.com/iden3/circomlib/blob/master/circuits/poseidon.circom
+ -/
+-module
+ 
+-public import Clean.Utils.Vector
+-public import Clean.Specs.PoseidonConstants
+-public import CompPoly.Fields.BN254
++import Clean.Utils.Vector
++import Clean.Specs.PoseidonConstants
++import CompPoly.Fields.BN254
+ 
+-public meta import Clean.Utils.Vector
+-public meta import Clean.Specs.PoseidonConstants
+-public meta import CompPoly.Fields.BN254
++import Clean.Utils.Vector
++import Clean.Specs.PoseidonConstants
++import CompPoly.Fields.BN254
+ 
+-@[expose] public section
++section
+ 
+ namespace Specs.Poseidon
+ 
+diff -ruN clean-src/Clean/Specs/PoseidonConstants.lean clean-probe/Clean/Specs/PoseidonConstants.lean
+--- clean-src/Clean/Specs/PoseidonConstants.lean	2026-11-06 11:28:07.370301453 +0000
++++ clean-probe/Clean/Specs/PoseidonConstants.lean	2026-11-06 11:33:48.775254453 +0000
+@@ -7,11 +7,10 @@
+ The constants are from:
+ https://github.com/iden3/circomlib/blob/master/circuits/poseidon_constants.circom
+ -/
+-module
+ 
+-public import Mathlib.Data.ZMod.Basic
++import Mathlib.Data.ZMod.Basic
+ 
+-@[expose] public section
++section
+ 
+ namespace Specs.Poseidon
+ /-
+diff -ruN clean-src/Clean/Specs/PoseidonOptimized.lean clean-probe/Clean/Specs/PoseidonOptimized.lean
+--- clean-src/Clean/Specs/PoseidonOptimized.lean	2026-11-06 11:28:07.370301453 +0000
++++ clean-probe/Clean/Specs/PoseidonOptimized.lean	2026-11-06 11:33:48.775254453 +0000
+@@ -8,13 +8,12 @@
+ This is intended for circuit formalization where structure matching simplifies proofs.
+ For mathematical reasoning, use the simpler Poseidon.lean spec.
+ -/
+-module
+ 
+-public import Clean.Specs.Poseidon
++import Clean.Specs.Poseidon
+ 
+-public meta import Clean.Specs.Poseidon
++import Clean.Specs.Poseidon
+ 
+-@[expose] public section
++section
+ 
+ namespace Specs.PoseidonOptimized
+ 
+diff -ruN clean-src/Clean/Specs/SHA256.lean clean-probe/Clean/Specs/SHA256.lean
+--- clean-src/Clean/Specs/SHA256.lean	2026-11-06 11:28:07.374301527 +0000
++++ clean-probe/Clean/Specs/SHA256.lean	2026-11-06 11:33:48.773254424 +0000
+@@ -1,14 +1,13 @@
+-module
+ 
+-public import Clean.Utils.Bitwise
+-public import Clean.Utils.Vector
++import Clean.Utils.Bitwise
++import Clean.Utils.Vector
+ 
+ -- `native_decide` below runs `rotRight32` and `Vector.mapFinRange`, so their compiled code must
+ -- also be reachable from meta execution.
+-public meta import Clean.Utils.Bitwise
+-public meta import Clean.Utils.Vector
++import Clean.Utils.Bitwise
++import Clean.Utils.Vector
+ 
+-@[expose] public section
++section
+ 
+ namespace Specs.SHA256
+ 
+diff -ruN clean-src/Clean/Table/Basic.lean clean-probe/Clean/Table/Basic.lean
+--- clean-src/Clean/Table/Basic.lean	2026-11-06 11:28:07.374301527 +0000
++++ clean-probe/Clean/Table/Basic.lean	2026-11-06 11:33:48.772254409 +0000
+@@ -1,17 +1,16 @@
+-module
+ 
+-public import Mathlib.Algebra.Field.Basic
+-public import Mathlib.Data.ZMod.Basic
+-public import Clean.Utils.Primes
+-public import Clean.Utils.Vector
+-public import Clean.Circuit.Basic
+-public import Clean.Circuit.Subcircuit
+-public import Clean.Circuit.Expression
+-public import Clean.Circuit.Provable
+-public import Clean.Utils.Field
+-public import Clean.Table.SimpTable
++import Mathlib.Algebra.Field.Basic
++import Mathlib.Data.ZMod.Basic
++import Clean.Utils.Primes
++import Clean.Utils.Vector
++import Clean.Circuit.Basic
++import Clean.Circuit.Subcircuit
++import Clean.Circuit.Expression
++import Clean.Circuit.Provable
++import Clean.Utils.Field
++import Clean.Table.SimpTable
+ 
+-@[expose] public section
++section
+ 
+ /--
+   A row is StructuredElement that contains field elements.
+diff -ruN clean-src/Clean/Table/Inductive.lean clean-probe/Clean/Table/Inductive.lean
+--- clean-src/Clean/Table/Inductive.lean	2026-11-06 11:28:07.374301527 +0000
++++ clean-probe/Clean/Table/Inductive.lean	2026-11-06 11:33:48.771254394 +0000
+@@ -6,13 +6,12 @@
+ 
+ Thus far, only the common `k=2` case is handled.
+ -/
+-module
+ 
+-public import Clean.Circuit.Extensions
+-public import Clean.Table.Theorems
+-public import Clean.Gadgets.Equality
++import Clean.Circuit.Extensions
++import Clean.Table.Theorems
++import Clean.Gadgets.Equality
+ 
+-@[expose] public section
++section
+ 
+ def InductiveTable.Soundness (F : Type) [FiniteField F] (State Input : Type → Type) [ProvableType State] [ProvableType Input]
+     (Spec : (initialState : State F) → (xs : List (Input F)) → (i : ℕ) → (xs.length = i) → (currentState : State F) → ProverData F → Prop)
+diff -ruN clean-src/Clean/Table/Json.lean clean-probe/Clean/Table/Json.lean
+--- clean-src/Clean/Table/Json.lean	2026-11-06 11:28:07.374301527 +0000
++++ clean-probe/Clean/Table/Json.lean	2026-11-06 11:33:48.772254409 +0000
+@@ -1,10 +1,9 @@
+-module
+ 
+-public import Clean.Table.Basic
+-public import Clean.Table.WitnessGeneration
+-public import Clean.Circuit.Json
++import Clean.Table.Basic
++import Clean.Table.WitnessGeneration
++import Clean.Circuit.Json
+ 
+-@[expose] public section
++section
+ 
+ open Lean
+ 
+diff -ruN clean-src/Clean/Table/SimpTable.lean clean-probe/Clean/Table/SimpTable.lean
+--- clean-src/Clean/Table/SimpTable.lean	2026-11-06 11:28:07.374301527 +0000
++++ clean-probe/Clean/Table/SimpTable.lean	2026-11-06 11:33:48.772254409 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Mathlib.Init
+-public meta import Lean.Meta.Tactic.Simp.SimpTheorems
+-public import Lean.Meta.Tactic.Simp.SimpTheorems
+-public meta import Lean.Meta.Tactic.Simp.RegisterCommand
+-public import Lean.Meta.Tactic.Simp.RegisterCommand
+-public import Lean.LabelAttribute
++import Mathlib.Init
++import Lean.Meta.Tactic.Simp.SimpTheorems
++import Lean.Meta.Tactic.Simp.SimpTheorems
++import Lean.Meta.Tactic.Simp.RegisterCommand
++import Lean.Meta.Tactic.Simp.RegisterCommand
++import Lean.LabelAttribute
+ 
+ public meta section
+ 
+diff -ruN clean-src/Clean/Table/Theorems.lean clean-probe/Clean/Table/Theorems.lean
+--- clean-src/Clean/Table/Theorems.lean	2026-11-06 11:28:07.374301527 +0000
++++ clean-probe/Clean/Table/Theorems.lean	2026-11-06 11:38:34.694117109 +0000
+@@ -1,8 +1,8 @@
+-module
+ 
+-public import Clean.Table.Basic
++import Clean.Utils.Compat
++import Clean.Table.Basic
+ 
+-@[expose] public section
++section
+ 
+ namespace Trace
+ variable {F : Type} {S : Type → Type} [ProvableType S]
+diff -ruN clean-src/Clean/Table/WitnessGeneration.lean clean-probe/Clean/Table/WitnessGeneration.lean
+--- clean-src/Clean/Table/WitnessGeneration.lean	2026-11-06 11:28:07.374301527 +0000
++++ clean-probe/Clean/Table/WitnessGeneration.lean	2026-11-06 11:33:48.772254409 +0000
+@@ -1,8 +1,7 @@
+-module
+ 
+-public import Clean.Table.Basic
++import Clean.Table.Basic
+ 
+-@[expose] public section
++section
+ 
+ variable {F : Type} {S : Type → Type} {W : ℕ+} [ProvableType S] [FiniteField F]
+ 
+diff -ruN clean-src/Clean/Tables/BLAKE3/ProcessBlocksInductive.lean clean-probe/Clean/Tables/BLAKE3/ProcessBlocksInductive.lean
+--- clean-src/Clean/Tables/BLAKE3/ProcessBlocksInductive.lean	2026-11-06 11:28:07.418302339 +0000
++++ clean-probe/Clean/Tables/BLAKE3/ProcessBlocksInductive.lean	2026-11-06 11:33:48.746254030 +0000
+@@ -4,17 +4,16 @@
+ - Rows 0-15: Process up to 16 blocks (64 bytes each)
+ - Row 16: Final output containing the result of processBlocks
+ -/
+-module
+ 
+-public import Clean.Table.Inductive
+-public import Clean.Circuit.Loops
+-public import Clean.Gadgets.BLAKE3.Compress
+-public import Clean.Specs.BLAKE3
+-public import Clean.Gadgets.Addition32.Addition32
+-public import Clean.Gadgets.Conditional
+-public import Clean.Gadgets.IsZero
++import Clean.Table.Inductive
++import Clean.Circuit.Loops
++import Clean.Gadgets.BLAKE3.Compress
++import Clean.Specs.BLAKE3
++import Clean.Gadgets.Addition32.Addition32
++import Clean.Gadgets.Conditional
++import Clean.Gadgets.IsZero
+ 
+-@[expose] public section
++section
+ 
+ namespace Tables.BLAKE3.ProcessBlocksInductive
+ open Gadgets
+diff -ruN clean-src/Clean/Tables/Fibonacci32.lean clean-probe/Clean/Tables/Fibonacci32.lean
+--- clean-src/Clean/Tables/Fibonacci32.lean	2026-11-06 11:28:07.374301527 +0000
++++ clean-probe/Clean/Tables/Fibonacci32.lean	2026-11-06 11:33:48.747254045 +0000
+@@ -1,13 +1,12 @@
+-module
+ 
+-public import Clean.Utils.Vector
+-public import Clean.Circuit.Basic
+-public import Clean.Table.Theorems
+-public import Clean.Gadgets.Addition32.Addition32
+-public import Clean.Gadgets.Equality
+-public import Clean.Types.U32
++import Clean.Utils.Vector
++import Clean.Circuit.Basic
++import Clean.Table.Theorems
++import Clean.Gadgets.Addition32.Addition32
++import Clean.Gadgets.Equality
++import Clean.Types.U32
+ 
+-@[expose] public section
++section
+ 
+ namespace Tables.Fibonacci32
+ variable {p : ℕ} [Fact p.Prime] [p_large_enough: Fact (p > 512)]
+diff -ruN clean-src/Clean/Tables/Fibonacci32Inductive.lean clean-probe/Clean/Tables/Fibonacci32Inductive.lean
+--- clean-src/Clean/Tables/Fibonacci32Inductive.lean	2026-11-06 11:28:07.379301620 +0000
++++ clean-probe/Clean/Tables/Fibonacci32Inductive.lean	2026-11-06 11:33:48.747254045 +0000
+@@ -1,10 +1,9 @@
+ /- Simple Fibonacci example using `InductiveTable` -/
+-module
+ 
+-public import Clean.Table.Inductive
+-public import Clean.Gadgets.Addition32.Addition32
++import Clean.Table.Inductive
++import Clean.Gadgets.Addition32.Addition32
+ 
+-@[expose] public section
++section
+ 
+ namespace Tables.Fibonacci32Inductive
+ open Gadgets
+diff -ruN clean-src/Clean/Tables/Fibonacci8.lean clean-probe/Clean/Tables/Fibonacci8.lean
+--- clean-src/Clean/Tables/Fibonacci8.lean	2026-11-06 11:28:07.379301620 +0000
++++ clean-probe/Clean/Tables/Fibonacci8.lean	2026-11-06 11:33:48.746254030 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Clean.Utils.Vector
+-public import Clean.Circuit.Extensions
+-public import Clean.Table.Theorems
+-public import Clean.Gadgets.Addition8.Addition8
++import Clean.Utils.Vector
++import Clean.Circuit.Extensions
++import Clean.Table.Theorems
++import Clean.Gadgets.Addition8.Addition8
+ 
+-@[expose] public section
++section
+ 
+ /-
+   8-bit Fibonacci inductive table definition. The i-th row of the table
+diff -ruN clean-src/Clean/Tables/KeccakInductive.lean clean-probe/Clean/Tables/KeccakInductive.lean
+--- clean-src/Clean/Tables/KeccakInductive.lean	2026-11-06 11:28:07.379301620 +0000
++++ clean-probe/Clean/Tables/KeccakInductive.lean	2026-11-06 11:33:48.746254030 +0000
+@@ -1,12 +1,11 @@
+ /- Simple Keccak example using `InductiveTable` -/
+-module
+ 
+-public import Clean.Table.Inductive
+-public import Clean.Circuit.Extensions
+-public import Clean.Gadgets.Keccak.AbsorbBlock
+-public import Clean.Specs.Keccak256
++import Clean.Table.Inductive
++import Clean.Circuit.Extensions
++import Clean.Gadgets.Keccak.AbsorbBlock
++import Clean.Specs.Keccak256
+ 
+-@[expose] public section
++section
+ open Specs.Keccak256
+ variable {p : ℕ} [Fact p.Prime] [Fact (p > 2 ^ 16 + 2 ^ 8)]
+ 
+diff -ruN clean-src/Clean/Test.lean clean-probe/Clean/Test.lean
+--- clean-src/Clean/Test.lean	2026-11-06 11:28:07.418302339 +0000
++++ clean-probe/Clean/Test.lean	2026-11-06 11:33:48.775254453 +0000
+@@ -1,17 +1,16 @@
+ -- This file imports all test modules
+-module
+ 
+-public import Clean.Utils.Test.TestProvableStructSimp
+-public import Clean.Utils.Test.TestCircuitProofStart
+-public import Clean.Utils.Test.TestWitgenEvalProjection
+-public import Clean.Utils.Test.TestU64Wrap
+-public import Clean.Utils.Test.TestElaborateCircuit
+-public import Clean.Utils.Test.TestCircuitStructDeriving
+-public import Clean.Utils.Test.TestMixedCircuitType
+-public import Clean.Backends.Circom.TestWasmCompile
+-public import Clean.Backends.Circom.TestWasmSemantics
+-public import Clean.Utils.Test.TestExpressionPolynomial
+-public import Clean.Examples.FibonacciVm.WitnessGenerationTest
+-public import Clean.Examples.FemtoCairo.FlatAirTest
+-public import Clean.Examples.OpcodeVm.WitnessGenerationTest
+-public import Clean.Examples.BinaryFibonacci.WitnessGenerationTest
++import Clean.Utils.Test.TestProvableStructSimp
++import Clean.Utils.Test.TestCircuitProofStart
++import Clean.Utils.Test.TestWitgenEvalProjection
++import Clean.Utils.Test.TestU64Wrap
++import Clean.Utils.Test.TestElaborateCircuit
++import Clean.Utils.Test.TestCircuitStructDeriving
++import Clean.Utils.Test.TestMixedCircuitType
++import Clean.Backends.Circom.TestWasmCompile
++import Clean.Backends.Circom.TestWasmSemantics
++import Clean.Utils.Test.TestExpressionPolynomial
++import Clean.Examples.FibonacciVm.WitnessGenerationTest
++import Clean.Examples.FemtoCairo.FlatAirTest
++import Clean.Examples.OpcodeVm.WitnessGenerationTest
++import Clean.Examples.BinaryFibonacci.WitnessGenerationTest
+diff -ruN clean-src/Clean/Types/U32.lean clean-probe/Clean/Types/U32.lean
+--- clean-src/Clean/Types/U32.lean	2026-11-06 11:28:07.379301620 +0000
++++ clean-probe/Clean/Types/U32.lean	2026-11-06 11:33:48.738253913 +0000
+@@ -1,14 +1,13 @@
+-module
+ 
+-public import Clean.Gadgets.ByteLookup
+-public import Clean.Circuit.Extensions
+-public import Clean.Utils.Bitwise
+-public import Clean.Circuit.Provable
+-public import Clean.Utils.Primes
+-public import Clean.Circuit.Subcircuit
+-public import Clean.Gadgets.Equality
++import Clean.Gadgets.ByteLookup
++import Clean.Circuit.Extensions
++import Clean.Utils.Bitwise
++import Clean.Circuit.Provable
++import Clean.Utils.Primes
++import Clean.Circuit.Subcircuit
++import Clean.Gadgets.Equality
+ 
+-@[expose] public section
++section
+ 
+ section
+ variable {p : ℕ} [Fact p.Prime] [p_large_enough: Fact (p > 512)]
+diff -ruN clean-src/Clean/Types/U64.lean clean-probe/Clean/Types/U64.lean
+--- clean-src/Clean/Types/U64.lean	2026-11-06 11:28:07.418302339 +0000
++++ clean-probe/Clean/Types/U64.lean	2026-11-06 11:33:48.738253913 +0000
+@@ -1,13 +1,12 @@
+-module
+ 
+-public import Clean.Gadgets.ByteLookup
+-public import Clean.Utils.Bitwise
+-public import Clean.Circuit.Provable
+-public import Clean.Utils.Primes
+-public import Clean.Circuit.Subcircuit
+-public import Clean.Gadgets.Equality
++import Clean.Gadgets.ByteLookup
++import Clean.Utils.Bitwise
++import Clean.Circuit.Provable
++import Clean.Utils.Primes
++import Clean.Circuit.Subcircuit
++import Clean.Gadgets.Equality
+ 
+-@[expose] public section
++section
+ 
+ section
+ variable {p : ℕ} [Fact p.Prime] [p_large_enough: Fact (p > 512)]
+diff -ruN clean-src/Clean/Utils/BinaryField.lean clean-probe/Clean/Utils/BinaryField.lean
+--- clean-src/Clean/Utils/BinaryField.lean	2026-11-06 11:28:07.379301620 +0000
++++ clean-probe/Clean/Utils/BinaryField.lean	2026-11-06 11:33:48.745254015 +0000
+@@ -1,9 +1,8 @@
+-module
+ 
+-public import Clean.Utils.FiniteField
+-public import CompPoly.Fields.Binary.BF64
++import Clean.Utils.FiniteField
++import CompPoly.Fields.Binary.BF64
+ 
+-@[expose] public section
++section
+ 
+ /-!
+ # Binary fields
+diff -ruN clean-src/Clean/Utils/BinaryOps.lean clean-probe/Clean/Utils/BinaryOps.lean
+--- clean-src/Clean/Utils/BinaryOps.lean	2026-11-06 11:28:07.379301620 +0000
++++ clean-probe/Clean/Utils/BinaryOps.lean	2026-11-06 11:33:48.741253957 +0000
+@@ -1,9 +1,8 @@
+-module
+ 
+-public import Clean.Utils.Vector
+-public import Clean.Utils.Bitwise
+-public import Clean.Utils.Field
+-public import Clean.Gadgets.Boolean
++import Clean.Utils.Vector
++import Clean.Utils.Bitwise
++import Clean.Utils.Field
++import Clean.Gadgets.Boolean
+ 
+ /-!
+ # Binary Operations Utilities
+@@ -12,7 +11,7 @@
+ particularly for AND operations on binary values (0 or 1).
+ -/
+ 
+-@[expose] public section
++section
+ 
+ namespace BinaryOps
+ 
+diff -ruN clean-src/Clean/Utils/Bits.lean clean-probe/Clean/Utils/Bits.lean
+--- clean-src/Clean/Utils/Bits.lean	2026-11-06 11:28:07.379301620 +0000
++++ clean-probe/Clean/Utils/Bits.lean	2026-11-06 11:33:48.739253928 +0000
+@@ -2,14 +2,13 @@
+ This file defines a conversion between a field element and its bit representation.
+ The bits are themselves typed as field elements, with values in { 0, 1 }.
+ -/
+-module
+ 
+-public import Clean.Utils.Field
+-public import Clean.Utils.Vector
+-public import Clean.Circuit.Expression
+-public import Clean.Utils.Fin
++import Clean.Utils.Field
++import Clean.Utils.Vector
++import Clean.Circuit.Expression
++import Clean.Utils.Fin
+ 
+-@[expose] public section
++section
+ 
+ namespace Utils.Bits
+ /--
+diff -ruN clean-src/Clean/Utils/Bitwise.lean clean-probe/Clean/Utils/Bitwise.lean
+--- clean-src/Clean/Utils/Bitwise.lean	2026-11-06 11:28:07.379301620 +0000
++++ clean-probe/Clean/Utils/Bitwise.lean	2026-11-06 11:33:48.739253928 +0000
+@@ -1,13 +1,12 @@
+-module
+ 
+-public import Std.Tactic.BVDecide
+-public import Mathlib.Analysis.Normed.Ring.Lemmas
+-public import Clean.Utils.Field
+-public import Mathlib.Data.Nat.Bitwise
+-public import Std.Tactic.BVDecide
+-public meta import Std.Tactic.BVDecide.Reflect
++import Std.Tactic.BVDecide
++import Mathlib.Analysis.Normed.Ring.Lemmas
++import Clean.Utils.Field
++import Mathlib.Data.Nat.Bitwise
++import Std.Tactic.BVDecide
++import Std.Tactic.BVDecide.Reflect
+ 
+-@[expose] public section
++section
+ def not64 (a : ℕ) : ℕ := a ^^^ 0xffffffffffffffff
+ 
+ def add32 (a b : ℕ) : ℕ := (a + b) % 2^32
+diff -ruN clean-src/Clean/Utils/Compat.lean clean-probe/Clean/Utils/Compat.lean
+--- clean-src/Clean/Utils/Compat.lean	1970-01-01 00:00:00.000000000 +0000
++++ clean-probe/Clean/Utils/Compat.lean	2026-11-06 11:38:55.441386351 +0000
+@@ -0,0 +1,26 @@
++/-! Lemmas that Lean core has in v4.35 but not in v4.29.1, copied from v4.35 `Init`. -/
++universe u
++theorem dite_eq_left {c : Prop} {h : Decidable c} (hc : c) {α : Sort u} {t : c → α} {e : ¬ c → α} : (dite c t e) = t hc :=
++  match h with
++  | isTrue  _   => rfl
++  | isFalse hnc => absurd hc hnc
++theorem dite_eq_right {c : Prop} {h : Decidable c} (hnc : ¬c) {α : Sort u} {t : c → α} {e : ¬ c → α} : (dite c t e) = e hnc :=
++  match h with
++  | isTrue hc   => absurd hc hnc
++  | isFalse _   => rfl
++theorem ite_eq_right {c : Prop} {h : Decidable c} (hnc : ¬c) {α : Sort u} {t e : α} : (ite c t e) = e :=
++  match h with
++  | isTrue hc   => absurd hc hnc
++  | isFalse _   => rfl
++theorem ite_eq_left {c : Prop} {h : Decidable c} (hc : c) {α : Sort u} {t e : α} : (ite c t e) = t :=
++  match h with
++  | isTrue  _   => rfl
++  | isFalse hnc => absurd hc hnc
++@[simp] theorem Vector.foldlM_toList {m : Type _ → Type _} {α β : Type _} {n : Nat} [Monad m]
++    {f : β → α → m β} {init : β} {xs : Vector α n} :
++    xs.toList.foldlM f init = xs.foldlM f init := by
++  rcases xs with ⟨arr, h⟩
++  first
++  | exact Array.foldlM_toList
++  | simp [Vector.foldlM, Vector.toList, Array.foldlM_toList]
++  | rfl
+diff -ruN clean-src/Clean/Utils/Field.lean clean-probe/Clean/Utils/Field.lean
+--- clean-src/Clean/Utils/Field.lean	2026-11-06 11:28:07.379301620 +0000
++++ clean-probe/Clean/Utils/Field.lean	2026-11-06 11:36:09.473206823 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Mathlib.Algebra.Field.ZMod
+-public import Mathlib.Algebra.Order.Star.Basic
+-public import Mathlib.Analysis.Normed.Ring.Lemmas
+-public import Clean.Circuit.SimpGadget
++import Mathlib.Algebra.Field.ZMod
++import Mathlib.Algebra.Order.Star.Basic
++import Mathlib.Analysis.Normed.Ring.Lemmas
++import Clean.Circuit.SimpGadget
+ 
+-@[expose] public section
++section
+ 
+ -- main field definition
+ abbrev F p := ZMod p
+@@ -136,7 +135,7 @@
+ lemma mod_val {x : F p} {c : ℕ+} {lt : c < p} : (mod x c lt).val = x.val % c := by
+   rw [mod, ZMod.val_natCast_of_lt]
+   grw [Nat.mod_lt x.val c.pos]
+-  exact lt.le
++  first | exact lt | exact lt.le
+ 
+ lemma floorDiv_val {x : F p} {c : ℕ+} : (floorDiv x c).val = x.val / c := by
+   rw [floorDiv, ZMod.val_natCast_of_lt]
+diff -ruN clean-src/Clean/Utils/Fin.lean clean-probe/Clean/Utils/Fin.lean
+--- clean-src/Clean/Utils/Fin.lean	2026-11-06 11:28:07.379301620 +0000
++++ clean-probe/Clean/Utils/Fin.lean	2026-11-06 11:38:34.690117057 +0000
+@@ -1,10 +1,10 @@
+-module
+ 
+-public import Mathlib.Data.ZMod.Basic
+-public import Mathlib.Data.Fin.Basic
+-public import Mathlib.Algebra.BigOperators.Fin
++import Clean.Utils.Compat
++import Mathlib.Data.ZMod.Basic
++import Mathlib.Data.Fin.Basic
++import Mathlib.Algebra.BigOperators.Fin
+ 
+-@[expose] public section
++section
+ 
+ namespace Fin
+ 
+diff -ruN clean-src/Clean/Utils/FiniteField.lean clean-probe/Clean/Utils/FiniteField.lean
+--- clean-src/Clean/Utils/FiniteField.lean	2026-11-06 11:28:07.379301620 +0000
++++ clean-probe/Clean/Utils/FiniteField.lean	2026-11-06 11:33:48.745254015 +0000
+@@ -11,12 +11,11 @@
+ 
+ Part of issue #154: Generalize prime field assumption to cover binary fields.
+ -/
+-module
+ 
+-public import Mathlib.Algebra.Field.ZMod
+-public import Clean.Utils.Field
++import Mathlib.Algebra.Field.ZMod
++import Clean.Utils.Field
+ 
+-@[expose] public section
++section
+ 
+ /--
+ `FiniteField` extends `Field` with a canonical embedding into `ℕ` and finiteness.
+diff -ruN clean-src/Clean/Utils/Misc.lean clean-probe/Clean/Utils/Misc.lean
+--- clean-src/Clean/Utils/Misc.lean	2026-11-06 11:28:07.379301620 +0000
++++ clean-probe/Clean/Utils/Misc.lean	2026-11-06 11:33:48.739253928 +0000
+@@ -1,11 +1,10 @@
+ /-
+ Miscellaneous utility lemmas/methods that don't fit anywhere else.
+ -/
+-module
+ 
+-public import Mathlib.Data.Fin.Basic
++import Mathlib.Data.Fin.Basic
+ 
+-@[expose] public section
++section
+ variable {α : Type}
+ 
+ theorem cast_apply {α β β' : Type} (h : β = β') (f : α → β) (x : α) :
+diff -ruN clean-src/Clean/Utils/OfflineMemory.lean clean-probe/Clean/Utils/OfflineMemory.lean
+--- clean-src/Clean/Utils/OfflineMemory.lean	2026-11-06 11:28:07.380301638 +0000
++++ clean-probe/Clean/Utils/OfflineMemory.lean	2026-11-06 11:33:48.740253942 +0000
+@@ -1,14 +1,13 @@
+-module
+ 
+-public import Clean.Circuit.Basic
+-public import Clean.Circuit.Provable
+-public import Clean.Gadgets.Equality
+-public import Clean.Utils.Field
+-public import Clean.Utils.Primes
+-public import Clean.Utils.Tactics
+-public import Mathlib.Data.List.Sort
++import Clean.Circuit.Basic
++import Clean.Circuit.Provable
++import Clean.Gadgets.Equality
++import Clean.Utils.Field
++import Clean.Utils.Primes
++import Clean.Utils.Tactics
++import Mathlib.Data.List.Sort
+ 
+-@[expose] public section
++section
+ 
+ /-
+ The purpose of this file is to define a memory model that can be checked using the Memory in the Head paradigm,
+diff -ruN clean-src/Clean/Utils/Primes.lean clean-probe/Clean/Utils/Primes.lean
+--- clean-src/Clean/Utils/Primes.lean	2026-11-06 11:28:07.380301638 +0000
++++ clean-probe/Clean/Utils/Primes.lean	2026-11-06 11:36:09.471206796 +0000
+@@ -1,14 +1,13 @@
+-module
+ 
+-public import Mathlib.Data.ZMod.Basic
++import Mathlib.Data.ZMod.Basic
+ 
+ -- `native_decide` compiles the decision procedure, so the instances it runs must also be
+ -- reachable from meta code.
+-public meta import Mathlib.Data.Nat.Prime.Defs
+-public meta import Mathlib.Basic.Logic.Basic
+-public meta import Mathlib.Algebra.Group.Nat.Defs
++import Mathlib.Data.Nat.Prime.Defs
++import Mathlib.Logic.Basic
++import Mathlib.Algebra.Group.Nat.Defs
+ 
+-@[expose] public section
++section
+ 
+ def p1009 := 1009
+ def pBabybear := 15 * 2^27 + 1
+diff -ruN clean-src/Clean/Utils/Rotation.lean clean-probe/Clean/Utils/Rotation.lean
+--- clean-src/Clean/Utils/Rotation.lean	2026-11-06 11:28:07.380301638 +0000
++++ clean-probe/Clean/Utils/Rotation.lean	2026-11-06 11:33:48.742253972 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public import Clean.Utils.Bitwise
+-public import Clean.Utils.Vector
+-public import Mathlib.Data.Nat.Bitwise
+-public import Clean.Utils.Bits
++import Clean.Utils.Bitwise
++import Clean.Utils.Vector
++import Mathlib.Data.Nat.Bitwise
++import Clean.Utils.Bits
+ 
+-@[expose] public section
++section
+ 
+ namespace Utils.Rotation
+ open Bits (toBits toBits_injective)
+diff -ruN clean-src/Clean/Utils/SourceSinkPath.lean clean-probe/Clean/Utils/SourceSinkPath.lean
+--- clean-src/Clean/Utils/SourceSinkPath.lean	2026-11-06 11:28:07.380301638 +0000
++++ clean-probe/Clean/Utils/SourceSinkPath.lean	2026-11-06 11:38:34.692117083 +0000
+@@ -1,13 +1,13 @@
+-module
+ 
+-public import Mathlib.Data.Finset.Basic
+-public import Mathlib.Data.Fintype.Basic
+-public import Mathlib.Data.Fintype.Prod
+-public import Mathlib.Data.List.Basic
+-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+-public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+-public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+-public import Mathlib.Algebra.BigOperators.Ring.Finset
++import Clean.Utils.Compat
++import Mathlib.Data.Finset.Basic
++import Mathlib.Data.Fintype.Basic
++import Mathlib.Data.Fintype.Prod
++import Mathlib.Data.List.Basic
++import Mathlib.Algebra.BigOperators.Group.Finset.Basic
++import Mathlib.Algebra.Order.BigOperators.Group.Finset
++import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
++import Mathlib.Algebra.BigOperators.Ring.Finset
+ 
+ /-!
+ # State Transition with +1 Source and -1 Sink
+@@ -57,7 +57,7 @@
+ 
+ -/
+ 
+-@[expose] public section
++section
+ 
+ namespace Utils.StateTransition
+ 
+diff -ruN clean-src/Clean/Utils/Tactics/CircuitProofStart.lean clean-probe/Clean/Utils/Tactics/CircuitProofStart.lean
+--- clean-src/Clean/Utils/Tactics/CircuitProofStart.lean	2026-11-06 11:28:07.380301638 +0000
++++ clean-probe/Clean/Utils/Tactics/CircuitProofStart.lean	2026-11-06 11:33:48.741253957 +0000
+@@ -1,8 +1,7 @@
+-module
+ 
+-public meta import Lean
+-public meta import Clean.Circuit.Formal
+-public meta import Clean.Utils.Tactics.ProvableStructSimp
++import Lean
++import Clean.Circuit.Formal
++import Clean.Utils.Tactics.ProvableStructSimp
+ 
+ public meta section
+ 
+diff -ruN clean-src/Clean/Utils/Tactics/ProvableStructDeriving.lean clean-probe/Clean/Utils/Tactics/ProvableStructDeriving.lean
+--- clean-src/Clean/Utils/Tactics/ProvableStructDeriving.lean	2026-11-06 11:28:07.380301638 +0000
++++ clean-probe/Clean/Utils/Tactics/ProvableStructDeriving.lean	2026-11-06 11:33:48.741253957 +0000
+@@ -1,8 +1,7 @@
+-module
+ 
+-public meta import Lean
+-public meta import Lean.Elab.Deriving.Util
+-public meta import Clean.Circuit.Provable
++import Lean
++import Lean.Elab.Deriving.Util
++import Clean.Circuit.Provable
+ 
+ /-!
+   # Deriving handlers for ProvableStruct and CircuitType
+diff -ruN clean-src/Clean/Utils/Tactics/ProvableStructNaming.lean clean-probe/Clean/Utils/Tactics/ProvableStructNaming.lean
+--- clean-src/Clean/Utils/Tactics/ProvableStructNaming.lean	2026-11-06 11:28:07.380301638 +0000
++++ clean-probe/Clean/Utils/Tactics/ProvableStructNaming.lean	2026-11-06 11:33:48.742253972 +0000
+@@ -1,8 +1,7 @@
+-module
+ 
+-public meta import Lean.Elab.Tactic
+-public meta import Lean.Meta
+-public meta import Lean.Structure
++import Lean.Elab.Tactic
++import Lean.Meta
++import Lean.Structure
+ 
+ public meta section
+ 
+diff -ruN clean-src/Clean/Utils/Tactics/ProvableStructSimp.lean clean-probe/Clean/Utils/Tactics/ProvableStructSimp.lean
+--- clean-src/Clean/Utils/Tactics/ProvableStructSimp.lean	2026-11-06 11:28:07.381301657 +0000
++++ clean-probe/Clean/Utils/Tactics/ProvableStructSimp.lean	2026-11-06 11:33:48.742253972 +0000
+@@ -1,11 +1,10 @@
+-module
+ 
+-public meta import Lean.Elab.Tactic
+-public meta import Clean.Circuit.StructEvalSimprocs
++import Lean.Elab.Tactic
++import Clean.Circuit.StructEvalSimprocs
+ -- also non-meta, so importers of this tactic still receive the `circuit_norm` simprocs it relies on
+-public import Clean.Circuit.StructEvalSimprocs
+-public meta import Clean.Utils.Tactics.ProvableTacticUtils
+-public meta import Clean.Utils.Tactics.ProvableStructNaming
++import Clean.Circuit.StructEvalSimprocs
++import Clean.Utils.Tactics.ProvableTacticUtils
++import Clean.Utils.Tactics.ProvableStructNaming
+ 
+ /-!
+ # `provable_struct_simp`
+diff -ruN clean-src/Clean/Utils/Tactics/ProvableTacticUtils.lean clean-probe/Clean/Utils/Tactics/ProvableTacticUtils.lean
+--- clean-src/Clean/Utils/Tactics/ProvableTacticUtils.lean	2026-11-06 11:28:07.381301657 +0000
++++ clean-probe/Clean/Utils/Tactics/ProvableTacticUtils.lean	2026-11-06 11:33:48.741253957 +0000
+@@ -1,8 +1,7 @@
+-module
+ 
+-public meta import Lean
+-public meta import Clean.Circuit.CircuitType
+-public meta import Clean.Circuit.Provable
++import Lean
++import Clean.Circuit.CircuitType
++import Clean.Circuit.Provable
+ 
+ public meta section
+ 
+diff -ruN clean-src/Clean/Utils/Tactics/SpecializeAuto.lean clean-probe/Clean/Utils/Tactics/SpecializeAuto.lean
+--- clean-src/Clean/Utils/Tactics/SpecializeAuto.lean	2026-11-06 11:28:07.381301657 +0000
++++ clean-probe/Clean/Utils/Tactics/SpecializeAuto.lean	2026-11-06 11:33:48.742253972 +0000
+@@ -1,7 +1,6 @@
+-module
+ 
+-public meta import Lean.Elab.Tactic
+-public meta import Lean.Elab.Exception
++import Lean.Elab.Tactic
++import Lean.Elab.Exception
+ 
+ public meta section
+ 
+diff -ruN clean-src/Clean/Utils/Tactics.lean clean-probe/Clean/Utils/Tactics.lean
+--- clean-src/Clean/Utils/Tactics.lean	2026-11-06 11:28:07.418302339 +0000
++++ clean-probe/Clean/Utils/Tactics.lean	2026-11-06 11:33:48.744254001 +0000
+@@ -1,6 +1,5 @@
+ -- This file re-exports all tactics from the Tactics directory
+-module
+ 
+-public import Clean.Utils.Tactics.SpecializeAuto
+-public import Clean.Utils.Tactics.ProvableStructSimp
+-public import Clean.Utils.Tactics.CircuitProofStart
++import Clean.Utils.Tactics.SpecializeAuto
++import Clean.Utils.Tactics.ProvableStructSimp
++import Clean.Utils.Tactics.CircuitProofStart
+diff -ruN clean-src/Clean/Utils/Test/TestCircuitProofStart.lean clean-probe/Clean/Utils/Test/TestCircuitProofStart.lean
+--- clean-src/Clean/Utils/Test/TestCircuitProofStart.lean	2026-11-06 11:28:07.381301657 +0000
++++ clean-probe/Clean/Utils/Test/TestCircuitProofStart.lean	2026-11-06 11:33:48.743253986 +0000
+@@ -1,9 +1,8 @@
+-module
+ 
+-public import Clean.Utils.Tactics
+-public import Clean.Circuit
++import Clean.Utils.Tactics
++import Clean.Circuit
+ 
+-@[expose] public section
++section
+ 
+ namespace TestCircuitProofStart
+ 
+diff -ruN clean-src/Clean/Utils/Test/TestCircuitStructDeriving.lean clean-probe/Clean/Utils/Test/TestCircuitStructDeriving.lean
+--- clean-src/Clean/Utils/Test/TestCircuitStructDeriving.lean	2026-11-06 11:28:07.381301657 +0000
++++ clean-probe/Clean/Utils/Test/TestCircuitStructDeriving.lean	2026-11-06 11:33:48.744254001 +0000
+@@ -1,9 +1,8 @@
+-module
+ 
+-public import Clean.Circuit
+-public import Clean.Types.U32
++import Clean.Circuit
++import Clean.Types.U32
+ 
+-@[expose] public section
++section
+ 
+ namespace TestCircuitStructDeriving
+ 
+diff -ruN clean-src/Clean/Utils/Test/TestElaborateCircuit.lean clean-probe/Clean/Utils/Test/TestElaborateCircuit.lean
+--- clean-src/Clean/Utils/Test/TestElaborateCircuit.lean	2026-11-06 11:28:07.381301657 +0000
++++ clean-probe/Clean/Utils/Test/TestElaborateCircuit.lean	2026-11-06 11:33:48.743253986 +0000
+@@ -1,8 +1,7 @@
+-module
+ 
+-public import Clean.Circuit
+-public import Clean.Gadgets.Equality
+-public import Clean.Utils.Primes
++import Clean.Circuit
++import Clean.Gadgets.Equality
++import Clean.Utils.Primes
+ 
+ /-!
+ # Regression tests for `elaborate_circuit`'s output quality
+@@ -27,7 +26,7 @@
+ Keccak's Permutation).
+ -/
+ 
+-@[expose] public section
++section
+ 
+ open Lean Meta Elab Command
+ 
+diff -ruN clean-src/Clean/Utils/Test/TestExpressionPolynomial.lean clean-probe/Clean/Utils/Test/TestExpressionPolynomial.lean
+--- clean-src/Clean/Utils/Test/TestExpressionPolynomial.lean	2026-11-06 11:28:07.381301657 +0000
++++ clean-probe/Clean/Utils/Test/TestExpressionPolynomial.lean	2026-11-06 11:33:48.743253986 +0000
+@@ -2,10 +2,9 @@
+   Clean.Utils.Test.TestExpressionPolynomial
+ -/
+ 
+-module
+ 
+-public import Clean.Circuit.ExpressionPolynomial
+-public import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
++import Clean.Circuit.ExpressionPolynomial
++import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
+ 
+ /-!
+ # Expression polynomial controls
+@@ -16,7 +15,7 @@
+ 
+ namespace TestExpressionPolynomial
+ 
+-public section
++section
+ 
+ def product : Expression ℚ := .mul (.var ⟨0⟩) (.var ⟨1⟩)
+ 
+diff -ruN clean-src/Clean/Utils/Test/TestMixedCircuitType.lean clean-probe/Clean/Utils/Test/TestMixedCircuitType.lean
+--- clean-src/Clean/Utils/Test/TestMixedCircuitType.lean	2026-11-06 11:28:07.381301657 +0000
++++ clean-probe/Clean/Utils/Test/TestMixedCircuitType.lean	2026-11-06 11:33:48.743253986 +0000
+@@ -1,6 +1,5 @@
+-module
+ 
+-public import Clean.Circuit
++import Clean.Circuit
+ 
+ /-!
+ This regression test covers a mixed `CircuitType` input: one ordinary provable
+@@ -10,7 +9,7 @@
+ verifier/prover values.
+ -/
+ 
+-@[expose] public section
++section
+ 
+ namespace TestMixedCircuitType
+ variable {F : Type} [FiniteField F]
+diff -ruN clean-src/Clean/Utils/Test/TestProvableStructSimp.lean clean-probe/Clean/Utils/Test/TestProvableStructSimp.lean
+--- clean-src/Clean/Utils/Test/TestProvableStructSimp.lean	2026-11-06 11:28:07.381301657 +0000
++++ clean-probe/Clean/Utils/Test/TestProvableStructSimp.lean	2026-11-06 11:33:48.744254001 +0000
+@@ -1,7 +1,6 @@
+-module
+ 
+-public import Clean.Circuit
+-public import Clean.Utils.Tactics
++import Clean.Circuit
++import Clean.Utils.Tactics
+ 
+ /-!
+ Tests for `provable_struct_simp`, covering its three jobs:
+@@ -15,7 +14,7 @@
+ The `have`/`exact` bodies double as shape assertions on the resulting goal state.
+ -/
+ 
+-@[expose] public section
++section
+ 
+ namespace TestProvableStructSimp
+ 
+diff -ruN clean-src/Clean/Utils/Test/TestU64Wrap.lean clean-probe/Clean/Utils/Test/TestU64Wrap.lean
+--- clean-src/Clean/Utils/Test/TestU64Wrap.lean	2026-11-06 11:28:07.381301657 +0000
++++ clean-probe/Clean/Utils/Test/TestU64Wrap.lean	2026-11-06 11:33:48.743253986 +0000
+@@ -1,13 +1,12 @@
+-module
+ 
+-public import Clean.Circuit.WitnessIRSugar
++import Clean.Circuit.WitnessIRSugar
+ 
+ /-!
+ Regression tests for the `u64Wrap` simproc: the `% 2^64` / `% 64` truncations left behind
+ by the u64 witness sort are erased exactly when the local hypotheses bound the operand.
+ -/
+ 
+-@[expose] public section
++section
+ 
+ /-- The wrap is erased when `omega` can bound the operand from the local context. -/
+ example (a b : ℕ) (h : a < 256 ∧ b < 256) :
+diff -ruN clean-src/Clean/Utils/Test/TestWitgenEvalProjection.lean clean-probe/Clean/Utils/Test/TestWitgenEvalProjection.lean
+--- clean-src/Clean/Utils/Test/TestWitgenEvalProjection.lean	2026-11-06 11:28:07.381301657 +0000
++++ clean-probe/Clean/Utils/Test/TestWitgenEvalProjection.lean	2026-11-06 11:33:48.743253986 +0000
+@@ -1,9 +1,8 @@
+-module
+ 
+-public import Clean.Circuit.Lookup
+-public import Clean.Utils.Tactics.ProvableStructDeriving
++import Clean.Circuit.Lookup
++import Clean.Utils.Tactics.ProvableStructDeriving
+ 
+-@[expose] public section
++section
+ 
+ namespace TestWitgenEvalProjection
+ 
+diff -ruN clean-src/Clean/Utils/Vector.lean clean-probe/Clean/Utils/Vector.lean
+--- clean-src/Clean/Utils/Vector.lean	2026-11-06 11:28:07.418302339 +0000
++++ clean-probe/Clean/Utils/Vector.lean	2026-11-06 11:33:48.746254030 +0000
+@@ -1,10 +1,9 @@
+-module
+ 
+-public import Mathlib.Analysis.Normed.Ring.Lemmas
+-public import Mathlib.Combinatorics.Enumerative.Composition
+-public import Init.Data.List.Find
++import Mathlib.Analysis.Normed.Ring.Lemmas
++import Mathlib.Combinatorics.Enumerative.Composition
++import Init.Data.List.Find
+ 
+-@[expose] public section
++section
+ 
+ variable {α β : Type} {n m : ℕ}
+ 

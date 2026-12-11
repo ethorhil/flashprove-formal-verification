@@ -1,0 +1,16 @@
+   Compiling vertex-slice v0.1.0 (<repo>/slice/rust)
+error: could not compile `vertex-slice` (bin "vertex-slice")
+
+Caused by:
+      133.05 real        61.49 user        12.46 sys
+          3951656960  maximum resident set size
+            10592720  page reclaims
+                2697  page faults
+                   1  signals received
+                8232  voluntary context switches
+              141642  involuntary context switches
+           804665200  instructions retired
+           272329405  cycles elapsed
+            23790192  peak memory footprint
+exit 101
+wall_s=138 max_rustc_rss_kb=1696

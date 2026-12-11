@@ -1,0 +1,23 @@
+mode tamper=2,0,2: 98 public cells, 391 prover cells
+witness 6.634s, heights [4, 4, 4, 4, 4, 256, 4096, 32768, 65536, 256] main widths [2133, 8312, 2133, 63, 1879, 865, 25, 193, 1, 1] main cells 6771936
+tampered: component 2 (chain:k1:exit) row 0 main column 2: 731865549 -> 731865550
+prove 107.100s, proof 15036261 bytes
+verify 3.013s: rejected
+      116.92 real       107.26 user         4.02 sys
+           593117184  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              498327  page reclaims
+                 946  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   3  voluntary context switches
+              445164  involuntary context switches
+       1016092728874  instructions retired
+        350865759601  cycles elapsed
+          1323058664  peak memory footprint

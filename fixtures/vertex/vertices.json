@@ -1,0 +1,1509 @@
+{
+ "provenance": {
+  "what": "Inner vertices of a Merkle tree, FORMAT.md R7.7: d = H(166, 0, 0, cfg; l ++ r) = BLAKE2b-256(u64le(166) ++ u64le(0) ++ l ++ r, salt=cfg[0:16], person=cfg[16:32]). Lean: Fmt.vertexW (lean/Fmt/Rules7.lean:209).",
+  "source": "FlashProve examples/full-size, files checked against its SHA256SUMS",
+  "sha256": {
+   "example.proof": "efa762e20f72b64e183ad6f688eccf5b2b79649928d8e3a2a96645645dd08af9",
+   "ivk/leaf/0.bin": "110774691c4aa7301e929c27e26f2a9fd0915118b3aba1b99857d6120c8aafc3",
+   "config/policy.txt": "ce9e126bb3ba7179319a31981a3fc36ca505d738348971f379dfc795f94a3fae",
+   "config/layout.txt": "a99b964bbd3648d6e3b4007fc9370b5c70c7e9668848daa039820bc9e03e8f80",
+   "config/KL.bin": "1c3191164c5113fd04d5108a469d7b3d17f4ccb3256e8a676d15bdc94435b919"
+  },
+  "cfg": {
+   "hex": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "how": "configuration digest R4.9: BLAKE2b-256(u64le(169) ++ u64le(2) ++ u64le(3) ++ for f in (config/policy.txt, config/layout.txt, config/KL.bin): u64le(len f) ++ f), no salt/person; equals the item \"configuration\" in the plans that tools/audit/pubtool writes"
+  },
+  "tree": {
+   "what": "the stored leaf table, copy 0 (weight table), as opened in example.proof by the shared chain's round 4 (LOC); parser tree uid 29",
+   "depth": 32,
+   "column_words": 2048,
+   "salt_bytes": 40,
+   "leaf_hash": "H(174, tree 0 with W=2048 and s/8=5 in the label, index 2^32 + x, start cfg; column ++ salt), no fill (R7.3, R7.4)"
+  },
+  "root": {
+   "hex": "142e428e05fb3bdc6395b820238e38ec5f3c2e553e72eafdd70228e6122ee00e",
+   "where": "ivk/leaf/0.bin bytes 8..40 (the leaf table root, R13.3); the walk of all 64 opened leaves ends there"
+  },
+  "opening": {
+   "offset": 16549772,
+   "end": 17652428,
+   "leaves": 64,
+   "given_digests": 1610,
+   "given_offset": 17600908,
+   "positions": [
+    6531011,
+    51291530,
+    122392678,
+    122808426,
+    277967097,
+    291346630,
+    373304108,
+    437300448,
+    691669228,
+    727780457,
+    748148855,
+    888323824,
+    890671804,
+    956113334,
+    1015772372,
+    1062175950,
+    1080936324,
+    1091706428,
+    1245584958,
+    1287423688,
+    1307562651,
+    1337421301,
+    1342950467,
+    1352236375,
+    1652034064,
+    1801132501,
+    1892917583,
+    1930945384,
+    2102857761,
+    2138551285,
+    2236667000,
+    2249687251,
+    2291558755,
+    2329783724,
+    2388873262,
+    2402407263,
+    2548058747,
+    2572967265,
+    2603720979,
+    2671514057,
+    2677710064,
+    2695188821,
+    2750723388,
+    2827108027,
+    2845076422,
+    2867365147,
+    3057808891,
+    3227335167,
+    3302003406,
+    3343184214,
+    3349186430,
+    3497967460,
+    3579023697,
+    3624026633,
+    3652279062,
+    3744136852,
+    3754397170,
+    3828922208,
+    3829653651,
+    3870210306,
+    4023188069,
+    4039991531,
+    4125290091,
+    4263142705
+   ],
+   "decoding": "64 x (2048 words + 40 salt bytes) from offset, then the given digests in R7.9 walk order (deepest level first, left to right)"
+  },
+  "paths": [
+   {
+    "position": 6531011,
+    "column_offset": 16549772,
+    "salt_offset": 16566156,
+    "leaf_digest": "5f6b18f872b75f95230c8f6e9981a77e37590dd240467bc546d1ccb02ad40933",
+    "vertices": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31
+    ],
+    "note": "vertices[k] is the vertex k+1 levels above the leaf; its child on the leaf side is the left one when bit k of the position is 0"
+   },
+   {
+    "position": 51291530,
+    "column_offset": 16566196,
+    "salt_offset": 16582580,
+    "leaf_digest": "4e2df7dd03b953574ed4959b5484f69a9e020a69a62c395a56d54904c5403b35",
+    "vertices": [
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31
+    ],
+    "note": "vertices[k] is the vertex k+1 levels above the leaf; its child on the leaf side is the left one when bit k of the position is 0"
+   },
+   {
+    "position": 122392678,
+    "column_offset": 16582620,
+    "salt_offset": 16599004,
+    "leaf_digest": "5e2c8304df4feb8f25d7d2a7d040a382229360f6565973546374eb5cf47199a0",
+    "vertices": [
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31
+    ],
+    "note": "vertices[k] is the vertex k+1 levels above the leaf; its child on the leaf side is the left one when bit k of the position is 0"
+   },
+   {
+    "position": 122808426,
+    "column_offset": 16599044,
+    "salt_offset": 16615428,
+    "leaf_digest": "3e0da4049a6acfdfcefb184a771f4a318fae3556b14fd53631925f5ba185be0a",
+    "vertices": [
+     83,
+     84,
+     85,
+     86,
+     87,
+     88,
+     89,
+     90,
+     91,
+     92,
+     93,
+     94,
+     95,
+     96,
+     97,
+     98,
+     99,
+     100,
+     101,
+     102,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31
+    ],
+    "note": "vertices[k] is the vertex k+1 levels above the leaf; its child on the leaf side is the left one when bit k of the position is 0"
+   }
+  ],
+  "vertex_info": [
+   {
+    "depth": 31,
+    "place": 3265505,
+    "l_from": "given digest at proof offset 17600908",
+    "r_from": "leaf 6531011: H(174) of column at proof offset 16549772, salt at 16566156"
+   },
+   {
+    "depth": 30,
+    "place": 1632752,
+    "l_from": "given digest at proof offset 17602956",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 29,
+    "place": 816376,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17605004"
+   },
+   {
+    "depth": 28,
+    "place": 408188,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17607052"
+   },
+   {
+    "depth": 27,
+    "place": 204094,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17609100"
+   },
+   {
+    "depth": 26,
+    "place": 102047,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17611148"
+   },
+   {
+    "depth": 25,
+    "place": 51023,
+    "l_from": "given digest at proof offset 17613196",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 24,
+    "place": 25511,
+    "l_from": "given digest at proof offset 17615244",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 23,
+    "place": 12755,
+    "l_from": "given digest at proof offset 17617292",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 22,
+    "place": 6377,
+    "l_from": "given digest at proof offset 17619340",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 21,
+    "place": 3188,
+    "l_from": "given digest at proof offset 17621388",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 20,
+    "place": 1594,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17623436"
+   },
+   {
+    "depth": 19,
+    "place": 797,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17625484"
+   },
+   {
+    "depth": 18,
+    "place": 398,
+    "l_from": "given digest at proof offset 17627532",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 17,
+    "place": 199,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17629580"
+   },
+   {
+    "depth": 16,
+    "place": 99,
+    "l_from": "given digest at proof offset 17631628",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 15,
+    "place": 49,
+    "l_from": "given digest at proof offset 17633676",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 14,
+    "place": 24,
+    "l_from": "given digest at proof offset 17635724",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 13,
+    "place": 12,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17637772"
+   },
+   {
+    "depth": 12,
+    "place": 6,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17639820"
+   },
+   {
+    "depth": 11,
+    "place": 3,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17641868"
+   },
+   {
+    "depth": 10,
+    "place": 1,
+    "l_from": "given digest at proof offset 17643852",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 9,
+    "place": 0,
+    "l_from": "given digest at proof offset 17645868",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 8,
+    "place": 0,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17647820"
+   },
+   {
+    "depth": 7,
+    "place": 0,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17649548"
+   },
+   {
+    "depth": 6,
+    "place": 0,
+    "l_from": "computed vertex",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 5,
+    "place": 0,
+    "l_from": "computed vertex",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 4,
+    "place": 0,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17652268"
+   },
+   {
+    "depth": 3,
+    "place": 0,
+    "l_from": "computed vertex",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 2,
+    "place": 0,
+    "l_from": "computed vertex",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 1,
+    "place": 0,
+    "l_from": "computed vertex",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 0,
+    "place": 0,
+    "l_from": "computed vertex",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 31,
+    "place": 25645765,
+    "l_from": "leaf 51291530: H(174) of column at proof offset 16566196, salt at 16582580",
+    "r_from": "given digest at proof offset 17600940"
+   },
+   {
+    "depth": 30,
+    "place": 12822882,
+    "l_from": "given digest at proof offset 17602988",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 29,
+    "place": 6411441,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17605036"
+   },
+   {
+    "depth": 28,
+    "place": 3205720,
+    "l_from": "given digest at proof offset 17607084",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 27,
+    "place": 1602860,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17609132"
+   },
+   {
+    "depth": 26,
+    "place": 801430,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17611180"
+   },
+   {
+    "depth": 25,
+    "place": 400715,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17613228"
+   },
+   {
+    "depth": 24,
+    "place": 200357,
+    "l_from": "given digest at proof offset 17615276",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 23,
+    "place": 100178,
+    "l_from": "given digest at proof offset 17617324",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 22,
+    "place": 50089,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17619372"
+   },
+   {
+    "depth": 21,
+    "place": 25044,
+    "l_from": "given digest at proof offset 17621420",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 20,
+    "place": 12522,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17623468"
+   },
+   {
+    "depth": 19,
+    "place": 6261,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17625516"
+   },
+   {
+    "depth": 18,
+    "place": 3130,
+    "l_from": "given digest at proof offset 17627564",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 17,
+    "place": 1565,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17629612"
+   },
+   {
+    "depth": 16,
+    "place": 782,
+    "l_from": "given digest at proof offset 17631660",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 15,
+    "place": 391,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17633708"
+   },
+   {
+    "depth": 14,
+    "place": 195,
+    "l_from": "given digest at proof offset 17635756",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 13,
+    "place": 97,
+    "l_from": "given digest at proof offset 17637804",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 12,
+    "place": 48,
+    "l_from": "given digest at proof offset 17639852",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 11,
+    "place": 24,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17641900"
+   },
+   {
+    "depth": 10,
+    "place": 12,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17643884"
+   },
+   {
+    "depth": 9,
+    "place": 6,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17645900"
+   },
+   {
+    "depth": 8,
+    "place": 3,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17647852"
+   },
+   {
+    "depth": 7,
+    "place": 1,
+    "l_from": "given digest at proof offset 17649580",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 31,
+    "place": 61196339,
+    "l_from": "leaf 122392678: H(174) of column at proof offset 16582620, salt at 16599004",
+    "r_from": "given digest at proof offset 17600972"
+   },
+   {
+    "depth": 30,
+    "place": 30598169,
+    "l_from": "given digest at proof offset 17603020",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 29,
+    "place": 15299084,
+    "l_from": "given digest at proof offset 17605068",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 28,
+    "place": 7649542,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17607116"
+   },
+   {
+    "depth": 27,
+    "place": 3824771,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17609164"
+   },
+   {
+    "depth": 26,
+    "place": 1912385,
+    "l_from": "given digest at proof offset 17611212",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 25,
+    "place": 956192,
+    "l_from": "given digest at proof offset 17613260",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 24,
+    "place": 478096,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17615308"
+   },
+   {
+    "depth": 23,
+    "place": 239048,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17617356"
+   },
+   {
+    "depth": 22,
+    "place": 119524,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17619404"
+   },
+   {
+    "depth": 21,
+    "place": 59762,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17621452"
+   },
+   {
+    "depth": 20,
+    "place": 29881,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17623500"
+   },
+   {
+    "depth": 19,
+    "place": 14940,
+    "l_from": "given digest at proof offset 17625548",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 18,
+    "place": 7470,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17627596"
+   },
+   {
+    "depth": 17,
+    "place": 3735,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17629644"
+   },
+   {
+    "depth": 16,
+    "place": 1867,
+    "l_from": "given digest at proof offset 17631692",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 15,
+    "place": 933,
+    "l_from": "given digest at proof offset 17633740",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 14,
+    "place": 466,
+    "l_from": "given digest at proof offset 17635788",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 13,
+    "place": 233,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17637836"
+   },
+   {
+    "depth": 12,
+    "place": 116,
+    "l_from": "given digest at proof offset 17639884",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 11,
+    "place": 58,
+    "l_from": "computed vertex",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 10,
+    "place": 29,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17643916"
+   },
+   {
+    "depth": 9,
+    "place": 14,
+    "l_from": "given digest at proof offset 17645932",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 8,
+    "place": 7,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17647884"
+   },
+   {
+    "depth": 7,
+    "place": 3,
+    "l_from": "given digest at proof offset 17649612",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 6,
+    "place": 1,
+    "l_from": "given digest at proof offset 17650956",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 31,
+    "place": 61404213,
+    "l_from": "leaf 122808426: H(174) of column at proof offset 16599044, salt at 16615428",
+    "r_from": "given digest at proof offset 17601004"
+   },
+   {
+    "depth": 30,
+    "place": 30702106,
+    "l_from": "given digest at proof offset 17603052",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 29,
+    "place": 15351053,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17605100"
+   },
+   {
+    "depth": 28,
+    "place": 7675526,
+    "l_from": "given digest at proof offset 17607148",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 27,
+    "place": 3837763,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17609196"
+   },
+   {
+    "depth": 26,
+    "place": 1918881,
+    "l_from": "given digest at proof offset 17611244",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 25,
+    "place": 959440,
+    "l_from": "given digest at proof offset 17613292",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 24,
+    "place": 479720,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17615340"
+   },
+   {
+    "depth": 23,
+    "place": 239860,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17617388"
+   },
+   {
+    "depth": 22,
+    "place": 119930,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17619436"
+   },
+   {
+    "depth": 21,
+    "place": 59965,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17621484"
+   },
+   {
+    "depth": 20,
+    "place": 29982,
+    "l_from": "given digest at proof offset 17623532",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 19,
+    "place": 14991,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17625580"
+   },
+   {
+    "depth": 18,
+    "place": 7495,
+    "l_from": "given digest at proof offset 17627628",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 17,
+    "place": 3747,
+    "l_from": "given digest at proof offset 17629676",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 16,
+    "place": 1873,
+    "l_from": "given digest at proof offset 17631724",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 15,
+    "place": 936,
+    "l_from": "given digest at proof offset 17633772",
+    "r_from": "computed vertex"
+   },
+   {
+    "depth": 14,
+    "place": 468,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17635820"
+   },
+   {
+    "depth": 13,
+    "place": 234,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17637868"
+   },
+   {
+    "depth": 12,
+    "place": 117,
+    "l_from": "computed vertex",
+    "r_from": "given digest at proof offset 17639916"
+   }
+  ],
+  "how_to_rerun": "python3 -I tools/extract_vertices.py && python3 -I tools/check_vertices.py"
+ },
+ "vertices": [
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "f684e4ae3637b328557d0e000f0969b5146e33c805f16f4a3fdc3ab8602fdd55",
+   "r": "5f6b18f872b75f95230c8f6e9981a77e37590dd240467bc546d1ccb02ad40933",
+   "d": "28113d1647c17c803f7b04207adc7bfb57d9351ae14b002f129cd756ca8ede48"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "1c469ec5b3fd64439d11f097112687a2d1f697f3f123302ee748a41f128f8b82",
+   "r": "28113d1647c17c803f7b04207adc7bfb57d9351ae14b002f129cd756ca8ede48",
+   "d": "1ae73cfb14f3a780f50f37d762774cdcfd523a1da3cd1df59d3a606bdfd7ba9d"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "1ae73cfb14f3a780f50f37d762774cdcfd523a1da3cd1df59d3a606bdfd7ba9d",
+   "r": "507e8c4ff3037109ce75fc5b26859de5c9f05efce9b7b1f41a44b01012b5af4b",
+   "d": "3d148575469ba052e48bac63d3a55cd7a9a3340a1b05bb0e1b973646d2ea1caf"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "3d148575469ba052e48bac63d3a55cd7a9a3340a1b05bb0e1b973646d2ea1caf",
+   "r": "1e717070f72045f10c1372f0d4053955771c384467484f90793430183e8392fc",
+   "d": "b965d379111a8e0982daaa040385830b98a7cde6594d06a0ad0ca15b885fdb2c"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "b965d379111a8e0982daaa040385830b98a7cde6594d06a0ad0ca15b885fdb2c",
+   "r": "a256f6ac29aef8481344cc7f7c60f82b0fff5d547cd988f07cf3386190973f45",
+   "d": "4e59377c237d3be5a9441f3f01cf933f3269f062cf4ea2768010088ef78a2cd0"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "4e59377c237d3be5a9441f3f01cf933f3269f062cf4ea2768010088ef78a2cd0",
+   "r": "07d3b7a8c404ae4b28fbd17af606a34e3a5a7b3b9cc91fbc093469a624aa6eae",
+   "d": "5fe1f4005e3a3a70b21b7073330751a629944374c517850ec3a53dcdedd62b52"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "38ec0bd5a113a721880a61e32186db523753e8db4b5cebfaee0ef05e8ce57b3a",
+   "r": "5fe1f4005e3a3a70b21b7073330751a629944374c517850ec3a53dcdedd62b52",
+   "d": "436b0bc1a651d29873938a613a110a32aebfbcd340a193e60929cd0c00d744ff"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "459eff0edd5380a46daf6f1fbe151fdcb413116d82634da197415a832f903f29",
+   "r": "436b0bc1a651d29873938a613a110a32aebfbcd340a193e60929cd0c00d744ff",
+   "d": "05bce12db8c9a91cf7c0d9ab8dc399dd76b72dd6a9193981369e0c995aa8980e"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "86d5cfa64efa2c67710440b11d57bc20258eb3f3a7f7e1f2b351694fe4cf825e",
+   "r": "05bce12db8c9a91cf7c0d9ab8dc399dd76b72dd6a9193981369e0c995aa8980e",
+   "d": "ee9757cfbd69d6caf931afda8247631fe77288aaf9701949c5d49a9eeef802c0"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "7058308b179fc3a8f7dcc2ed79e8725316aaf30d8c6a4ecf71cd9cfa7af84f80",
+   "r": "ee9757cfbd69d6caf931afda8247631fe77288aaf9701949c5d49a9eeef802c0",
+   "d": "e5f0b60416428d53b0e2a00a680a6360b6e397edd8ad2dafde658ae4c9391433"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "8cde8fecda3387e4991ef6e6a3d24143e196f63b62e53f2e001f8b8256bc9ec9",
+   "r": "e5f0b60416428d53b0e2a00a680a6360b6e397edd8ad2dafde658ae4c9391433",
+   "d": "4c7d3db658ee3710e49bdbb27e32232ed03dbf997ba74dc8fb3762a1ef4f80fd"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "4c7d3db658ee3710e49bdbb27e32232ed03dbf997ba74dc8fb3762a1ef4f80fd",
+   "r": "3d2e180dda5eec06b848f8a429b3e500aaf9c0ef28d55b542edf98515f0c7b80",
+   "d": "96eadea7a1c1d6f8a01c41dd38f9fe08bcf79db546e4e214b1f10bb49955450a"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "96eadea7a1c1d6f8a01c41dd38f9fe08bcf79db546e4e214b1f10bb49955450a",
+   "r": "753fe9c663def6a9f05ab4154eaa64e91a1ae95948e2c3aa7030a9886c9025e2",
+   "d": "f5d1ca596a2ef9463299a1bc818e122f6c1c85037f2a813befa845c4eec5072d"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "c5a3ad17abadbf9b34f44b290fff97c64e4b18468e9414f857d2d6e8778b49f6",
+   "r": "f5d1ca596a2ef9463299a1bc818e122f6c1c85037f2a813befa845c4eec5072d",
+   "d": "62afaa11d1ce536020109018beefff11f95094fa5e2153d227c051e6e4b504dd"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "62afaa11d1ce536020109018beefff11f95094fa5e2153d227c051e6e4b504dd",
+   "r": "027e07341442c290aa2dcbac4755109a05790a624e1283b7e97d96f36b5fcf87",
+   "d": "3457884cec5689055a436cf4344c91302c020a5416a5a3fa7bc1b53eb79f2302"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "04b3e206b8c349f22067052c1740e891fa6074e2efcc8e456c07edaebe84830b",
+   "r": "3457884cec5689055a436cf4344c91302c020a5416a5a3fa7bc1b53eb79f2302",
+   "d": "e92b477073c756d403cf8375e5d1516b602a33840725ee1c616eeb02024f27fb"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "69af6162f9c614d4a559667ee7ddcb2be743c1f3228d2c700534b5d1e8ec7ba9",
+   "r": "e92b477073c756d403cf8375e5d1516b602a33840725ee1c616eeb02024f27fb",
+   "d": "f3426d729b633bbc21a7b0c0e6b66a39ccdc14d4f2a038cf2f2c3142ba0cf9ff"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "7b8d74026709641e4d478d75f726d6d0ba9b044384250f2f6b7d0db4f10f3d3c",
+   "r": "f3426d729b633bbc21a7b0c0e6b66a39ccdc14d4f2a038cf2f2c3142ba0cf9ff",
+   "d": "3c6cffc2c1b60271cf704160048100e0c04c6cbaa39678e81bf22a5746e9e021"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "3c6cffc2c1b60271cf704160048100e0c04c6cbaa39678e81bf22a5746e9e021",
+   "r": "ffaf483dde8212d98759b5dfd8c650995ce20eb839df419c035e9288492af568",
+   "d": "d63e6e85de2da3be6782fd4d1b735f13326cebf09f78beb33234ed757cbe9f81"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "d63e6e85de2da3be6782fd4d1b735f13326cebf09f78beb33234ed757cbe9f81",
+   "r": "3768998379648ef2db2fd0ae578adf01461aeaf1a6a91e9f01c24c372c5037d9",
+   "d": "884409c8eca42e2a06c21ef2f9a91a7d67e5fbd7d9016e79cb6e13d7400c645d"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "884409c8eca42e2a06c21ef2f9a91a7d67e5fbd7d9016e79cb6e13d7400c645d",
+   "r": "0bbc8939cf9af74e6f28b348f3cfd91e8b3e9ff4ba20e9e5cc89ac7676ef895e",
+   "d": "353f6e6ad56ab62d9f3d69dc37b4131bfd0c460dcb3eb3113bb4f14b84309db5"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "027c10f0bada8d53c030f6ea71de9f9e572a99c6da21fa9eb7f026029fa3b8a8",
+   "r": "353f6e6ad56ab62d9f3d69dc37b4131bfd0c460dcb3eb3113bb4f14b84309db5",
+   "d": "8d58b62de13bb5130d6a53672543d266fbd6a6a3d0b43b79f0e105db87ce69d6"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "0c27104a06ea8af0af05f4b1fa64fc96acfe14bc9f68a9a106796202fa4bbc7c",
+   "r": "8d58b62de13bb5130d6a53672543d266fbd6a6a3d0b43b79f0e105db87ce69d6",
+   "d": "518abdb27b8904d8318f1b71453a02e68a4b1702667fca5357e212a2dadda297"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "518abdb27b8904d8318f1b71453a02e68a4b1702667fca5357e212a2dadda297",
+   "r": "413d6097825e8ef80f976d87cf76a1ad5ad18e8fb15c01d7169d9a52093a9c55",
+   "d": "51980156daa159f5780f94f5e86d322c404a453e50e82b974b0c9f47456ef87f"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "51980156daa159f5780f94f5e86d322c404a453e50e82b974b0c9f47456ef87f",
+   "r": "dfac0bb4d10b0afa81283968d1cbae1d949fec970b9912dc76678ef3ba235ba7",
+   "d": "646e2fc012c87ddfd255d05b5feac755aad1f707346d7a6dbbf9e32e336e7284"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "646e2fc012c87ddfd255d05b5feac755aad1f707346d7a6dbbf9e32e336e7284",
+   "r": "0c9efb6d85374b28325d9b86ed16ed89ff9bdd4a14fc82844c4c03525527b03e",
+   "d": "2a72212ff5ee99cf0284268e43a4d96e06c11fc61c4967b02f7ff4f83e25832a"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "2a72212ff5ee99cf0284268e43a4d96e06c11fc61c4967b02f7ff4f83e25832a",
+   "r": "492dcbaf741163646fa1480252daaab75ded6e72418a352e0eb3c8f0e0d61a98",
+   "d": "2b6b98978ded1405fa72f70835efd58b440e8f6bb34007e613e987de0316c19d"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "2b6b98978ded1405fa72f70835efd58b440e8f6bb34007e613e987de0316c19d",
+   "r": "f42094787cf96be9f95d7d7beabbde00ef28e17656f37585f8f01c3c79c263a8",
+   "d": "9b436b6b7a8295c27654981cf989473dfc2086aee966ffcf74e4232be703ae02"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "9b436b6b7a8295c27654981cf989473dfc2086aee966ffcf74e4232be703ae02",
+   "r": "16153970167643a62968d652fbac08ef1cd6fc906bb92d8325370aff672041f0",
+   "d": "85340744cd1392dd9ab24775eb680da7ee24cdf1cf8b1cf56529c1d0509a1ffc"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "85340744cd1392dd9ab24775eb680da7ee24cdf1cf8b1cf56529c1d0509a1ffc",
+   "r": "1a81f055957d87716befb530eac2d87f9e4a72d1f36afd6e9e0b019563d1e22e",
+   "d": "1560816e105055b69bfb1379c01d2ce3d4380ad001e61bd39c09a156cc3ce7f9"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "1560816e105055b69bfb1379c01d2ce3d4380ad001e61bd39c09a156cc3ce7f9",
+   "r": "4244a77bdb06bb541ab9bb0cd740edd0cb70b2e1c3878d7e09b2a032778a5594",
+   "d": "0e423fc8501e6dff412f053e86ccf67ddd5db2dd9c99d56f5a0f75c1359c6068"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "0e423fc8501e6dff412f053e86ccf67ddd5db2dd9c99d56f5a0f75c1359c6068",
+   "r": "00f81150da51576407aa1398faefe8a9d1733f58852330cbbe794ff786bbb2fb",
+   "d": "142e428e05fb3bdc6395b820238e38ec5f3c2e553e72eafdd70228e6122ee00e"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "4e2df7dd03b953574ed4959b5484f69a9e020a69a62c395a56d54904c5403b35",
+   "r": "dc964bc967e902c860e22acfc8aaccde6f52715aa911c899f9015f06933bd582",
+   "d": "676ac518a1a19b425bc52db46581e0897768f668cb6967d33226c6f9f2feda91"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "911d182a218d5194b2b001598bbbe1dc12f9bea79c9d8828f27865bbebb0f0a5",
+   "r": "676ac518a1a19b425bc52db46581e0897768f668cb6967d33226c6f9f2feda91",
+   "d": "fdd65ffffe7b17e7f8ef3fff21da02455a7d3cb7eed43a93604ac0ff73c7aaa7"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "fdd65ffffe7b17e7f8ef3fff21da02455a7d3cb7eed43a93604ac0ff73c7aaa7",
+   "r": "6790b646257eb1e75c731fb8ff23dcb8b42a591e9e22f1724954cb73a423df64",
+   "d": "4cf998d58567c0e5b6bb41ea2ce725f54c9df1d9bae5edd74e0905ff6692f6d5"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "3533daaccf101f5551746345a838b72b1009170a96e7f2c1ea174eddf4962d5c",
+   "r": "4cf998d58567c0e5b6bb41ea2ce725f54c9df1d9bae5edd74e0905ff6692f6d5",
+   "d": "f1ce112d9b34830e2e86242178db90be4854a6dc1207d1933f8a30bb2ea1a963"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "f1ce112d9b34830e2e86242178db90be4854a6dc1207d1933f8a30bb2ea1a963",
+   "r": "869d702bb6bb239d12805228ff2f51a104304bbb93af360f1e0b6e7f6e4645c8",
+   "d": "475736b8bb8f02ff5cb7462a61a9e118f9615c87a60a42a9a7f388b02067638b"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "475736b8bb8f02ff5cb7462a61a9e118f9615c87a60a42a9a7f388b02067638b",
+   "r": "ff22d5f0181cd31eb7514d210b7d17c325c5522b44a2af0e1c6d9b37bd2580c6",
+   "d": "1f8e6b0846d3be038a87020afa12900766b29fa8bf98475ad37612feddc86da0"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "1f8e6b0846d3be038a87020afa12900766b29fa8bf98475ad37612feddc86da0",
+   "r": "64a0805a5b8cb9b2c2c082da17798ccd3d7ea7d4dbbbdae2becc2a8b14000059",
+   "d": "047c50334788a0ec850a5bf8a242831176de6b194065077ed5bb987785a90b57"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "f2b4c4ac953b2d80aad862818c7940f7721e893c7974f182f2180cf6f96b0db2",
+   "r": "047c50334788a0ec850a5bf8a242831176de6b194065077ed5bb987785a90b57",
+   "d": "a6a96ed33dcb87f7db22053759a7a5ecf9ae504d36e5a0bf5286ab95b9912922"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "f83fbdfcdf70e6a4701e0a68d47de5beb26251bf5c8148dc5b7215ebbb4593cb",
+   "r": "a6a96ed33dcb87f7db22053759a7a5ecf9ae504d36e5a0bf5286ab95b9912922",
+   "d": "d923ff9455198d17b1bc98799efbf2979d878bdfd0d290ab75ae1ece7b072a4a"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "d923ff9455198d17b1bc98799efbf2979d878bdfd0d290ab75ae1ece7b072a4a",
+   "r": "7307b991048c5b2fffa59059701ecddf81a7823a065b8b029204004451588f51",
+   "d": "d43ae763d24fce7a275d983434c133e05d469534cf77063eae08a35fd456fad4"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "1c93948e5af5de817a2336d2794505225159ee1e97684a00be21e1a095ca56fd",
+   "r": "d43ae763d24fce7a275d983434c133e05d469534cf77063eae08a35fd456fad4",
+   "d": "745aa517bc813e81444c2cbd1372f892d1d6bc73afe508358160c2b3761a48d5"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "745aa517bc813e81444c2cbd1372f892d1d6bc73afe508358160c2b3761a48d5",
+   "r": "f0670948bcd8929a39626765fac540dd45c942079a2e8d4acf63590b898fcabb",
+   "d": "54aa47141c022a640acdb7cc96427d593c16ecdd27919a3c35d7238606a8311a"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "54aa47141c022a640acdb7cc96427d593c16ecdd27919a3c35d7238606a8311a",
+   "r": "b6de6dfcbca5de6e47f8d3ab828b49a4c922cbf27975cb5d996c7641913b58dd",
+   "d": "25344edec2822aaf76788f8e9f60f0713c91d9bf9080f595bc7907ff36551165"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "935563d49c92b43b00a161081ba81caa0ea36f7d9c99d5825b266578a416fb7d",
+   "r": "25344edec2822aaf76788f8e9f60f0713c91d9bf9080f595bc7907ff36551165",
+   "d": "b8c2b696895446490949d3ae57c2b80137caf1bf1d02938e5754d8b75462112c"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "b8c2b696895446490949d3ae57c2b80137caf1bf1d02938e5754d8b75462112c",
+   "r": "56c722b535d5e94abf72e6d8722255dd8400d02b5ac65569ed12d3198a47ee73",
+   "d": "dee626eee0cbdc0f9d09d34f0a1ceb7909fe495bc2a84fe0be421ff811ead3b0"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "4ce3a2ebf88960a4c19b8e4f02d55754fe2811ca18443e11867ce21b741f4383",
+   "r": "dee626eee0cbdc0f9d09d34f0a1ceb7909fe495bc2a84fe0be421ff811ead3b0",
+   "d": "f4bb8ab2ee1236e9947f8af181035425acfedcb12e6f6bf0415e93f6ef5c0644"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "f4bb8ab2ee1236e9947f8af181035425acfedcb12e6f6bf0415e93f6ef5c0644",
+   "r": "a4d80a29ca24555325ab24fd798a598d3d85cf985dfcefb4b52a72cc624c0296",
+   "d": "5ebe764f04bd784a6716735a6e532d4c10b007a69d2586e32f52769171cdb3ec"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "795e8233cf304d5f5cb7599efc3fb82eac56c4f82b7b4e12022b4f3ead4ccf32",
+   "r": "5ebe764f04bd784a6716735a6e532d4c10b007a69d2586e32f52769171cdb3ec",
+   "d": "af78c7288bd344c34df5d4109a60c06a07818007a72544518993de5d54c5610d"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "33bfca6c833dac6f7b46c52962600675727c0e2b46bc32355d8edc608c1d28ce",
+   "r": "af78c7288bd344c34df5d4109a60c06a07818007a72544518993de5d54c5610d",
+   "d": "952b5125a65b17e4e92b8a6d998511895baf34e5a2f4ea1cb149e6e76e970da9"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "8b7d103fc6918abdb43b19b58451892becb0e1c5a1b78af846ac8bd81b44956d",
+   "r": "952b5125a65b17e4e92b8a6d998511895baf34e5a2f4ea1cb149e6e76e970da9",
+   "d": "b6aa20bf9a30c9c2578dc5321c20f5b08fa45b38d92f2c633dff450ad26b7ad1"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "b6aa20bf9a30c9c2578dc5321c20f5b08fa45b38d92f2c633dff450ad26b7ad1",
+   "r": "10e40a50ef53e2eb680de7a5820df01bca7818bf05fa8217f0eac665ec372e19",
+   "d": "fdb54685d2be7955a2c0d0d48e7f4101bf6d3a22932615257346939bf4d1d08c"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "fdb54685d2be7955a2c0d0d48e7f4101bf6d3a22932615257346939bf4d1d08c",
+   "r": "59f7cc7aed56436dfffcce053e86929d9749f7ab7b8312e88716dfd7aa47b1b2",
+   "d": "bc1ee21728157e97420a264ffa8f8a165feeddb9235a78dcdcd899becbab486b"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "bc1ee21728157e97420a264ffa8f8a165feeddb9235a78dcdcd899becbab486b",
+   "r": "007ae7ab59470206c37aca2f8248e7ffee8769d18818675e4504080519a9cf21",
+   "d": "d268106fa6fe3730e9b0264490ce5f3a5a7592a0899bc3ee5721402df418494f"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "d268106fa6fe3730e9b0264490ce5f3a5a7592a0899bc3ee5721402df418494f",
+   "r": "26ad6f8499cb4d7c86a6034a759f7e762c4c3cc81d2b6e526d5813a20374a38e",
+   "d": "27fc3ebd0ae66bef76a2c9eb246d3f1c7ee0adff11dec7158ba8f11689f517fb"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "bb9d2e4b65763c956e055bcd7dad35ba0c466a677598b9478d37cfa95196cc28",
+   "r": "27fc3ebd0ae66bef76a2c9eb246d3f1c7ee0adff11dec7158ba8f11689f517fb",
+   "d": "0c9efb6d85374b28325d9b86ed16ed89ff9bdd4a14fc82844c4c03525527b03e"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "5e2c8304df4feb8f25d7d2a7d040a382229360f6565973546374eb5cf47199a0",
+   "r": "e20561c8fd6370ca2da1bc5c62452ebc61d0179d08228716082e16f9a68ef64f",
+   "d": "dfbfffc34f0ce3513490266af23fd802023f216c38dcc68579dca224e727417a"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "615a1ed49d7f67d32e32dcb3b1a2ef1da21c4a8da5ebb328d8e41bd10de36940",
+   "r": "dfbfffc34f0ce3513490266af23fd802023f216c38dcc68579dca224e727417a",
+   "d": "9836aaaa33c8df7a8fd3e48cc0998e8c3a0b3352d3c6e70ad8710a46d804f0bf"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "02788bf021cc9554aa88746d9cd19a96c18d5fd0147f7cc68a14d4ad8cde44a4",
+   "r": "9836aaaa33c8df7a8fd3e48cc0998e8c3a0b3352d3c6e70ad8710a46d804f0bf",
+   "d": "929b3ff31e8a12e82fe7cf0e6f56009c0f6c4d8df1c53a68670e56b20ca555e1"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "929b3ff31e8a12e82fe7cf0e6f56009c0f6c4d8df1c53a68670e56b20ca555e1",
+   "r": "8fb1ca76ce80a97e48d6696d9eb8009fe55cb1fe39bc9ef71f6d05660e711092",
+   "d": "290ab9d7daea08adb5e048b251051efb471808a6276503443c31005133929ab0"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "290ab9d7daea08adb5e048b251051efb471808a6276503443c31005133929ab0",
+   "r": "7847465184297cebdfdfc2c86cf11d4caabb57ec988ceee5f10eaf9b373dc9bc",
+   "d": "db85929079b1a397838cb84981abd0713c6f3c7f86dc053787133a6a635f4bbf"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "29c6b1c60f6b96babe3be10a633602ccd80b524115da6483bb424574bb5bda5c",
+   "r": "db85929079b1a397838cb84981abd0713c6f3c7f86dc053787133a6a635f4bbf",
+   "d": "40f2c4e6f8649c4a765aa138dfc599a10fd4ddad672186cf6214f52b886bf24b"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "8b7345ede69d4722e69e38bd2d3470948a357caa07aa8b6421964a297ee45fac",
+   "r": "40f2c4e6f8649c4a765aa138dfc599a10fd4ddad672186cf6214f52b886bf24b",
+   "d": "098d4aeccc4848bfd97010e8c8939f98767504d41771d6d072ef0fd174a6cdc4"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "098d4aeccc4848bfd97010e8c8939f98767504d41771d6d072ef0fd174a6cdc4",
+   "r": "ec2cd1aa63220422003c929ebb29941c068cc6fbc9079506d7ca224ba5225b7e",
+   "d": "9eecc0ad1995232c32ecc083139a424e5f892fa1af0c1e2d1bd700f7bc32b7b2"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "9eecc0ad1995232c32ecc083139a424e5f892fa1af0c1e2d1bd700f7bc32b7b2",
+   "r": "5dba77e52970b6e0c80cd5a97d85e7646c3bfee7c81b0603089c2bfdfdb5bffb",
+   "d": "4ec7011debff59e375ed21da372d748b1b21c7f3482a3f1311d2906baa163318"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "4ec7011debff59e375ed21da372d748b1b21c7f3482a3f1311d2906baa163318",
+   "r": "ed098dacd7222052c24029ef5128ad241858f793f3dc9db000e0f6a6ddd77f54",
+   "d": "b78b4cb23f57021f0b1c42e7fd2ed369a0aa1f0fa2aba6183e8d0f70e5d5a8b8"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "b78b4cb23f57021f0b1c42e7fd2ed369a0aa1f0fa2aba6183e8d0f70e5d5a8b8",
+   "r": "94ea066b343a362e5e23ef5bad1763aecbe0d8b0a9aa4fa33c080b541fd4d908",
+   "d": "d6268dc3bd1790d00e3094b0290c2e2e7966141664cb0eb1f77a7b9a50f62be0"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "d6268dc3bd1790d00e3094b0290c2e2e7966141664cb0eb1f77a7b9a50f62be0",
+   "r": "2de1ef54ce0a4170bec3ed611c9a6c449559a02548db8700373149e64c260e01",
+   "d": "c5c8f31d0cc284025adb13cf8c4eb4c1597a001b370cca9c8968d3d5afc7cb0d"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "fa0e2cc99aad05318382e07b082502fb7dbc1e71522c27dc786f8211b6ed3958",
+   "r": "c5c8f31d0cc284025adb13cf8c4eb4c1597a001b370cca9c8968d3d5afc7cb0d",
+   "d": "6fe10149b8807da6cda00c9e7d26d4c12c50ad00a5e4b1bd38c1cfa06778640c"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "6fe10149b8807da6cda00c9e7d26d4c12c50ad00a5e4b1bd38c1cfa06778640c",
+   "r": "85b1f3b99bb98bc75fe8cd3f59872d9c59451b787942c8373a081976a3a6aeaf",
+   "d": "40c43c30e4db5102987d4cef1f0d680fe6bdc015b3747cc72c6114d1a1e5cc6e"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "40c43c30e4db5102987d4cef1f0d680fe6bdc015b3747cc72c6114d1a1e5cc6e",
+   "r": "c78c40f8995fec019adaff3bc6f87f408661b3c03ead9cdd0877932edb3a5abe",
+   "d": "46830f8f24050a86fd3073cbb2c2eaf5d04d67293068985ca9ffdac2da32ad4b"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "f6cd23aafcef81daacf4d0344fafca43d9fb527f89a236c744e262099b8c7899",
+   "r": "46830f8f24050a86fd3073cbb2c2eaf5d04d67293068985ca9ffdac2da32ad4b",
+   "d": "9a5404214d186db0b5706a9fc213f5ceeba67696d1beec4908a6b7f45819b296"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "655b2c695e2cab3d12937ccb5b7c1f8f4632b31ec1620a404b227c6d96cf3c8d",
+   "r": "9a5404214d186db0b5706a9fc213f5ceeba67696d1beec4908a6b7f45819b296",
+   "d": "480801fb61db13d398866f7eaf93eddccdf2a0729e582e72c503bd05901ae511"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "aa1130d538102ab9fa5e67aa1afb184b66ed475c58e356f2090311bef9920326",
+   "r": "480801fb61db13d398866f7eaf93eddccdf2a0729e582e72c503bd05901ae511",
+   "d": "4fe51ab2038adb80ec493cb83f3dc9c95b50cedf6394d3904b0339571f5e2c1c"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "4fe51ab2038adb80ec493cb83f3dc9c95b50cedf6394d3904b0339571f5e2c1c",
+   "r": "c1441eb94ce7b646168be0b5c3c4575755011e1266a03c8db4aecfa667feaf71",
+   "d": "99d01509333882d8ea0060878adb124566d9e54c60efaad7a59d8c4d3c081598"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "445e27805da184623fbaa5dff9e061840ee4b9e444699199f45ac09a05a67163",
+   "r": "99d01509333882d8ea0060878adb124566d9e54c60efaad7a59d8c4d3c081598",
+   "d": "38821d3626b41f2af8203a7492e5679ff2e7553772dc0e32bc6de527f3af39d4"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "38821d3626b41f2af8203a7492e5679ff2e7553772dc0e32bc6de527f3af39d4",
+   "r": "c2e26637542c2db1c1a77db6fa500bdc2cd6cf68e0b00fc4187455f7765b982e",
+   "d": "8b32d4f67caf3c18cf54a365bc3389872478b1a69c41e3a86914e84291080eed"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "8b32d4f67caf3c18cf54a365bc3389872478b1a69c41e3a86914e84291080eed",
+   "r": "0d9946f0d8d1ff2d55b5e7be5e1ca51b0ad5972250ed1df57e983b38b28ac63e",
+   "d": "a4ea9a72d6f03e268dbcb9177dd72d4844dc74fb915b2661d5a00bdbb7cba8e3"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "7334cfad496584aed3c2f6ce21822169982e8232f31c84e57716f5dc1c34eb1b",
+   "r": "a4ea9a72d6f03e268dbcb9177dd72d4844dc74fb915b2661d5a00bdbb7cba8e3",
+   "d": "0b7892865e699dd0eb6bf7a9438554a5c5bd0937713bcdd9ed7c4802d6163cc0"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "0b7892865e699dd0eb6bf7a9438554a5c5bd0937713bcdd9ed7c4802d6163cc0",
+   "r": "b38ca2e68f2b83ca5593ea2a41235be9f6d6253cbf2ad0fd6e0a0f880b734906",
+   "d": "905af95433647a0bf3b79a9915d0f27ffab9cc6c9d6212f0ba4a6177b51e7a2e"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "702d04db4a6ee62163a4189f2c050c4b9002ef42f2e22821cf9640a4b129db4f",
+   "r": "905af95433647a0bf3b79a9915d0f27ffab9cc6c9d6212f0ba4a6177b51e7a2e",
+   "d": "fc48c958e062d2b576c6838576a5e6017537cf7e15c8297ce45687e7081868cc"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "4966c58293332746370a77952e62905341db891b00de8f7cd7927f055cef50e8",
+   "r": "fc48c958e062d2b576c6838576a5e6017537cf7e15c8297ce45687e7081868cc",
+   "d": "492dcbaf741163646fa1480252daaab75ded6e72418a352e0eb3c8f0e0d61a98"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "3e0da4049a6acfdfcefb184a771f4a318fae3556b14fd53631925f5ba185be0a",
+   "r": "d185722434804fa3c64ab513bb0f3f9d0212a65063fcb4da8c4bf8e193c7acb5",
+   "d": "8f2e8fe1d3b4659440d8f2da284047156d844931cb053bf8a163dcf739337913"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "a16da68707066dbaf7647b30fb8b8789c27bdfcbf1d0e4bbb31d772abc8e23b5",
+   "r": "8f2e8fe1d3b4659440d8f2da284047156d844931cb053bf8a163dcf739337913",
+   "d": "7411b8e5f9a9453e52c3dbe363566e6db152fcf98a08690f2c48bff1411dbea5"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "7411b8e5f9a9453e52c3dbe363566e6db152fcf98a08690f2c48bff1411dbea5",
+   "r": "67e7f4f6c67cf0e6bd7698f072e582201ad93fd57633bba0dacc3c8ae080433e",
+   "d": "f50c6dd37373951072b1966de332396923436104f99c1c5f4aab2c69b3b2aa68"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "6876e708b5f50a6c4aec568835c7f4346c43374a8c5eb4afd96b4753982e4bad",
+   "r": "f50c6dd37373951072b1966de332396923436104f99c1c5f4aab2c69b3b2aa68",
+   "d": "415a12e23dc6a8a3bf920b3bdb0e771b2a48aa80b741b8e586e5496aa4968924"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "415a12e23dc6a8a3bf920b3bdb0e771b2a48aa80b741b8e586e5496aa4968924",
+   "r": "0f9b2d411edf560abea9a8f1cf2a58d72e6565a1cdf0abf3423f43cff4be4368",
+   "d": "480d6e649fc35b4de3018a4f443986c9aacb11b4548d2234cd89fdebb8cf5ad5"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "1c688e57b6c0b38b7050401968dfdb6ad6357e268b156c0523ef866c87eab2ce",
+   "r": "480d6e649fc35b4de3018a4f443986c9aacb11b4548d2234cd89fdebb8cf5ad5",
+   "d": "5a2752514ae21e02df3850eaaad59a10eddacea99a3a9a1a4d70a1b1f80653ed"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "22148867aa48339e0e20a98a48a4151b72cb52f3ff5e6e7345ddf601b12477bd",
+   "r": "5a2752514ae21e02df3850eaaad59a10eddacea99a3a9a1a4d70a1b1f80653ed",
+   "d": "1905ab02f32f264b53e5b039c9d34ac68f32d78c5586bded44e83c9447f558b2"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "1905ab02f32f264b53e5b039c9d34ac68f32d78c5586bded44e83c9447f558b2",
+   "r": "a226d4440c62f3960372aaf117e33e3276ce01771ab5b1b41c23e8d90501b2f0",
+   "d": "2ee8d9a1bc4e4a97e17b5dd3f46cfdee92dd50d699bf1b8e0e11e33130416e3a"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "2ee8d9a1bc4e4a97e17b5dd3f46cfdee92dd50d699bf1b8e0e11e33130416e3a",
+   "r": "4f5e30f6393de2be5cefd7570955f7f64fecbb9872a4f8aae7d6bd3863ae8e77",
+   "d": "735c2d667e397b51a578b474a0c44fc7d22e04d97f7dbbaf202ec6ad1a552050"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "735c2d667e397b51a578b474a0c44fc7d22e04d97f7dbbaf202ec6ad1a552050",
+   "r": "89699b2797ed227dd3f7a8539fbf329ce63d113f84e68c216321dd863b022f14",
+   "d": "811afefc6cb2456f781aadb10eff4a296abe65e19a29e241911bdb807ba06ad6"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "811afefc6cb2456f781aadb10eff4a296abe65e19a29e241911bdb807ba06ad6",
+   "r": "37e57d4486d008b7ca30c76aba012fa72904f72c402ec20d11289ba1f3400e20",
+   "d": "ab08bb602da77c306344e701229596bf2dc32df345414248460067506a448026"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "a866de7f1a1ca892a81baf6afc4443b4d0d90e33e9c047cfb00306d1e553cce0",
+   "r": "ab08bb602da77c306344e701229596bf2dc32df345414248460067506a448026",
+   "d": "6b075bdc632db3857e8253e02437b4757960f378935ae4a34bd3468b5e3e2535"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "6b075bdc632db3857e8253e02437b4757960f378935ae4a34bd3468b5e3e2535",
+   "r": "4d5a08b730dfd2da8a102c4bfdb4ae09f52f6679117c9ef70fbf9251b36fce03",
+   "d": "a66c25eae074e3a443e9a690d8efe98a44f51c3596133655ac6772b880441209"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "074810d6a187db20a7e9e46cb1eef941482c9e484d26b375cb18356c094ce58b",
+   "r": "a66c25eae074e3a443e9a690d8efe98a44f51c3596133655ac6772b880441209",
+   "d": "4a2082e60c1018e4bb03c67a8d225d9f6888a96b3e9a772d1c61b2e513a40138"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "c4ad16dd114b22fcb7fccb251fffffe5fd7213f9b5d23054472a02f0af6833db",
+   "r": "4a2082e60c1018e4bb03c67a8d225d9f6888a96b3e9a772d1c61b2e513a40138",
+   "d": "9b758b140cac48f2161cd96826ef519dfab8ac6a436ea2db61126d00cc236a67"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "659bdfe6df846676337e193d0b119b75dce8d55033073f48d4615b75bf1142cd",
+   "r": "9b758b140cac48f2161cd96826ef519dfab8ac6a436ea2db61126d00cc236a67",
+   "d": "dd12d69f9d8c128d7c20130e0a05c5c8403878ad0e8fa4c62d679a837f02369b"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "5bc5eef37fa409a04cdbe66a9fd5dde479bb818802fc6c940b9f41b97d96b50d",
+   "r": "dd12d69f9d8c128d7c20130e0a05c5c8403878ad0e8fa4c62d679a837f02369b",
+   "d": "4eaff8c03e815c979ca123f1fe3b3cddc3930676e53f420eb79fdfd8abdcbc1d"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "4eaff8c03e815c979ca123f1fe3b3cddc3930676e53f420eb79fdfd8abdcbc1d",
+   "r": "d05409c1d2da292e32acfc7d45a9b1588f88f163b8236291f851033ca9b90792",
+   "d": "2db547764c43cb1aa96b9a07c48a29adcda50c1d769e6c105f7e70cf6fcd45da"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "2db547764c43cb1aa96b9a07c48a29adcda50c1d769e6c105f7e70cf6fcd45da",
+   "r": "a299ef7d2e2018ff3308d8845d6ed40a4bd4ef99d4d382a9ff693353a6fbf173",
+   "d": "a318f68d729889ed7023df1793005a1b72fe0d120239d287cc3470c98fb65c40"
+  },
+  {
+   "cfg": "cf8ebe88802355fc0921fbbd3cc6aa770d01579b5750d1a88ab2d50cd0a5b118",
+   "l": "a318f68d729889ed7023df1793005a1b72fe0d120239d287cc3470c98fb65c40",
+   "r": "a74cda5b089ef017ba151a59de0f9851a2016151cd057527d6eef1516f97eec4",
+   "d": "c2e26637542c2db1c1a77db6fa500bdc2cd6cf68e0b00fc4187455f7765b982e"
+  }
+ ]
+}

@@ -1,0 +1,562 @@
+{
+  "Johnson/Desc/Block.lean::groupsOf": {
+    "path": "Johnson/Desc/Block.lean",
+    "name": "groupsOf",
+    "line": 232,
+    "source_sha256": "10876129a84de7763b67b07a4a115fab2ff56e61a683fe66cdb4b5d7c9112a7e",
+    "body_without_comments": "def groupsOf (firstTree : Nat) :\n    List Fmt.DeclaredRound → List Fmt.Drawn → List (List (Nat × Nat × Nat))\n  | d :: ds, R :: Rs =>\n    (d.stored.map fun s =>\n      (Fmt.listOf ((Fmt.partOf s R.poss).map (· % 2 ^ s.sh.a))).map fun x =>\n        (Fmt.storedKey s.item, x, s.sh.W)) ++\n    (d.opens.map fun o =>\n      (Fmt.listOf (R.poss.map (· % 2 ^ o.1.a))).map fun x => (o.1.tree - firstTree, x, o.1.W)) ++\n    groupsOf firstTree ds Rs\n  | _, _ => []",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Block.lean::Block.step": {
+    "path": "Johnson/Desc/Block.lean",
+    "name": "Block.step",
+    "line": 296,
+    "source_sha256": "10876129a84de7763b67b07a4a115fab2ff56e61a683fe66cdb4b5d7c9112a7e",
+    "body_without_comments": "def Block.step (firstTree : Nat) (b : Block S Cl) (s : S) (rs : List Fmt.RoundView) (cols : List OpenedColumn) :\n    Except String (S × Nat) := do\n  need \"the rounds\" (roundsFit b.rounds rs)\n  let groups := groupsOf firstTree b.rounds (rs.map (·.drawn))\n  let want := groups.flatMap id\n  let got := cols.take want.length\n  need \"the columns\" (got.map (fun c => (c.1, c.2.1, c.2.2.length)) == want)\n  let s' ← b.decide s (rs.map noDigest) (regroup (groups.map (·.length)) got)\n  pure (s', want.length)",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Block.lean::claimsInStep": {
+    "path": "Johnson/Desc/Block.lean",
+    "name": "claimsInStep",
+    "line": 391,
+    "source_sha256": "10876129a84de7763b67b07a4a115fab2ff56e61a683fe66cdb4b5d7c9112a7e",
+    "body_without_comments": "def claimsInStep (each : Nat × String → List Cl → S → Except String Unit) (bs : List (Block S Cl))\n    (x : List Cl × S) (o : Nat × String) : Except String (List Cl × S) :=\n  (named (o.2 ++ \": no such run\") ((bs[o.1]?).bind fun b => b.claims.lookup o.2)).bind fun run =>\n    match run x.1.length x.2 with\n    | .ok y =>\n      match each o y.1 y.2 with\n      | .ok _ => .ok (x.1 ++ y.1, y.2)\n      | .error e => .error (o.2 ++ \": behind the run: \" ++ e)\n    | .error e => .error (o.2 ++ \": \" ++ e)",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Block.lean::Link.blocksInOrder": {
+    "path": "Johnson/Desc/Block.lean",
+    "name": "Link.blocksInOrder",
+    "line": 451,
+    "source_sha256": "10876129a84de7763b67b07a4a115fab2ff56e61a683fe66cdb4b5d7c9112a7e",
+    "body_without_comments": "def Link.blocksInOrder (L : Link S Cl) : List (Block S Cl) :=\n  { roundlessBlock (L.name ++ \": laid\") L.chain (some L.number) 0 L.lay with\n      planOk := orderOk L.hear L.order && orderAfterOk L.hear L.orderAfter &&\n        L.close.all Block.hasNoClaimsAndNothingAfter && (L.batch (claimsInBy L.each L.hear L.order)).hasNoClaimsAndNothingAfter } ::\n    L.hear ++ [L.batch (claimsInBy L.each L.hear L.order),\n      roundlessBlock (L.name ++ \": behind the batching\") L.chain (some L.number) (L.hear.length + 2)\n        L.runBehind] ++ L.close ++\n    [roundlessBlock (L.name ++ \": cleared\") L.chain (some L.number) (L.hear.length + L.close.length + 3)\n      L.clear]",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Block.lean::chainAt": {
+    "path": "Johnson/Desc/Block.lean",
+    "name": "chainAt",
+    "line": 711,
+    "source_sha256": "10876129a84de7763b67b07a4a115fab2ff56e61a683fe66cdb4b5d7c9112a7e",
+    "body_without_comments": "def chainAt (name : String) (firstTree : Nat) (bs : List (Block S Cl)) (s : S) (v : Fmt.View) :\n    Except String S :=\n  if bs.isEmpty then .error (name ++ \": it has no block\") else\n  match foldBlocks firstTree bs s v.rounds v.opened with\n  | .ok (s', [], []) => .ok s'\n  | .ok (_, rs, cols) =>\n    .error (name ++ s!\": left over: {rs.length} rounds, {cols.length} columns\")\n  | .error e => .error (name ++ \": refused at \" ++ e)",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Block.lean::runCore": {
+    "path": "Johnson/Desc/Block.lean",
+    "name": "runCore",
+    "line": 736,
+    "source_sha256": "10876129a84de7763b67b07a4a115fab2ff56e61a683fe66cdb4b5d7c9112a7e",
+    "body_without_comments": "def runCore {S₁ S₂ S₃ : Type} (planWord : Option String) (okStart : Bool) (s₁ : S₁) (s₂ : S₂)\n    (start₃ : S₁ → S₂ → Except String S₃) (firstTree₃ : Nat) (b₁ : List (Block S₁ Cl))\n    (b₂ : List (Block S₂ Cl)) (b₃ : List (Block S₃ Cl)) (fin : S₁ → S₂ → S₃ → Bool)\n    (v₁ v₂ v₃ : Fmt.View) : Except String (S₁ × S₂ × S₃) := do\n  if let some w := planWord then throw w\n  need \"the test on the instance\" okStart\n  need \"a word of the first view is not below the prime\" (viewWordsBelowPrime v₁)\n  need \"a word of the second view is not below the prime\" (viewWordsBelowPrime v₂)\n  need \"a word of the third view is not below the prime\" (viewWordsBelowPrime v₃)\n  let e₁ ← chainAt \"the first chain\" 0 b₁ s₁ (withEmptySealRound v₁)\n  let e₂ ← chainAt \"the shared chain\" 0 b₂ s₂ v₂\n  let s₃ ← match start₃ e₁ e₂ with\n    | .ok s => pure s\n    | .error e => throw (\"the second chain's start: \" ++ e)\n  let e₃ ← chainAt \"the second chain\" firstTree₃ b₃ s₃ v₃\n  need \"the ends fail the last test\" (fin e₁ e₂ e₃)\n  pure (e₁, e₂, e₃)",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Key/Link.lean::lookupPlace": {
+    "path": "Johnson/Desc/Key/Link.lean",
+    "name": "lookupPlace",
+    "line": 79,
+    "source_sha256": "fb62181e963165c76c0d6162bb1ae6891ee8005991a43c8c5fa57c5df60c94be",
+    "body_without_comments": "def lookupPlace (set : Setting) (i : Nat) (x : Lookup) : PG :=\n  let f := faceOfLkp x\n  { name := s!\"look{i}.2.K3\", chain := 1, link := i, piece := 2, set := set, scope := .once,\n    face := f, first := 0, ns := f.slots }",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Key/Link.lean::lookupSeat": {
+    "path": "Johnson/Desc/Key/Link.lean",
+    "name": "lookupSeat",
+    "line": 105,
+    "source_sha256": "fb62181e963165c76c0d6162bb1ae6891ee8005991a43c8c5fa57c5df60c94be",
+    "body_without_comments": "def lookupSeat : SeatG FirstState Claim :=\n  { fork := (·.base.fork), owed := fun _ => none,\n    put := fun s g F => { s with base := { s.base with fork := some F, heard := some g } }\n    mark := fun s F => { s with base := { s.base with fork := some F } },\n    heard := (·.base.heard), claim := .inl, claimP := fun _ c => some (.inr c) }",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Key/Link.lean::caller": {
+    "path": "Johnson/Desc/Key/Link.lean",
+    "name": "caller",
+    "line": 116,
+    "source_sha256": "fb62181e963165c76c0d6162bb1ae6891ee8005991a43c8c5fa57c5df60c94be",
+    "body_without_comments": "def caller (one : OneTime) (i : Nat) (x : Lookup) : Block FirstState Claim :=\n  quietAt s!\"look{i}.1.caller\" ⟨1, some i, 1, .frame⟩ fun s => do\n    need \"the caller: a ledger is open\" s.base.fork.isNone\n    need \"the caller: the lookups come in their order\" (s.base.keys.length == i)\n    let f := faceOfLkp x\n    let msg := one.ranges.messageId\n    let o ← named \"the caller: the own message's ledger does not hand out the lookup's entries\"\n        (takeMasksP s.d msg (f.slots - 2 * f.parts.length))\n    let k ← named \"the caller: the index-mask message's ledger does not hand out the lookup's \\\n          entries\" (takeMasksP o.2 s.idx (2 * f.parts.length))\n    let home := homes f (o.1.map fun j => ⟨msg, j⟩) (k.1.map fun j => ⟨s.idx, j⟩)\n    need \"the caller: every hidden value has a home\" (home.size == f.slots)\n    pure\n      { s with d := k.2,\n               base := { s.base with fork := some (({} : Fork).slots f.slots), heard := none,\n                                     home := home } }",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Key/Link.lean::layerOrder": {
+    "path": "Johnson/Desc/Key/Link.lean",
+    "name": "layerOrder",
+    "line": 72,
+    "source_sha256": "fb62181e963165c76c0d6162bb1ae6891ee8005991a43c8c5fa57c5df60c94be",
+    "body_without_comments": "def layerOrder (n : Nat) : List (Bool × Nat × Bool) :=\n  ((List.range (n - 1)).map fun j => (false, j, true)) ++ [(true, 0, true), (false, n - 1, true),\n      (true, 1, false), (true, 2, true)]",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Key/Link.lean::rowsInOrder": {
+    "path": "Johnson/Desc/Key/Link.lean",
+    "name": "rowsInOrder",
+    "line": 144,
+    "source_sha256": "fb62181e963165c76c0d6162bb1ae6891ee8005991a43c8c5fa57c5df60c94be",
+    "body_without_comments": "def rowsInOrder (planesAt : OnBytes.Row → Tensor → OnBytes.Row) (tab : List (Bool × Nat × Bool))\n    (F : Fork) (home : Array Slot) (cls : List Claim) : Option (List OnBytes.Row) :=\n  let objects := cls.filter fun c => c.isLeft\n  let planes := cls.filter fun c => c.isRight\n  if planes.length != 3 || tab.length != cls.length then none\n  else tab.mapM fun t => ((if t.1 then planes else\n      objects)[t.2.1]?).bind (rowOfClaim planesAt F home t.2.2)",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Key/Link.lean::layer": {
+    "path": "Johnson/Desc/Key/Link.lean",
+    "name": "layer",
+    "line": 157,
+    "source_sha256": "fb62181e963165c76c0d6162bb1ae6891ee8005991a43c8c5fa57c5df60c94be",
+    "body_without_comments": "def layer (one : OneTime) (set : Setting) (i : Nat) (x : Lookup)\n    (claims : FirstState → Except String (List Claim × FirstState)) : Block FirstState Claim :=\n  quietAt s!\"look{i}.3.layer\" ⟨1, some i, 3, .frame⟩ fun s => do\n    let (cls, s') ← claims s\n    let F ← named \"the layer: no ledger is open\" s'.base.fork\n    let g ← named \"the layer: nothing was heard\" s'.base.heard\n    let rows ← named \"the layer: a claim has no row\"\n      (rowsInOrder (Wf.planesAt one.ranges one.codes i)\n        (layerOrder (cls.filter fun c => c.isLeft).length) F s'.base.home cls)\n    let keys ← named \"the layer: a part's form has no claim on its keys\"\n        (keyClaims x F s'.base.home g)\n    let F' := F.paid g.owedJoin\n    need \"the layer: something of the lookup is left open in the ledger (doneG)\"\n        (doneG (lookupPlace set i x) g F')\n    pure\n      { s' with base := { s'.base with fork := some F', rows := s'.base.rows ++ [rows],\n                                       keys := s'.base.keys ++ [keys] } }",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Key/Link.lean::lookupLink": {
+    "path": "Johnson/Desc/Key/Link.lean",
+    "name": "lookupLink",
+    "line": 180,
+    "source_sha256": "fb62181e963165c76c0d6162bb1ae6891ee8005991a43c8c5fa57c5df60c94be",
+    "body_without_comments": "def lookupLink (one : OneTime) (set : Setting) (i : Nat) (x : Lookup) : Link FirstState Claim :=\n  { name := s!\"look{i}\", chain := 1, number := i\n    lay := fun s => do need \"a lookup's link: a ledger is open\" s.base.fork.isNone; pure s\n    hear := [caller one i x, lookupKind lookupSeat [(1, 0), (1, 1)] 0 [] (lookupPlace set i x)]\n    order := [(1, \"objects\"), (1, \"planes\"), (1, \"guests\")]\n    each := fun _ _ _ => .ok ()\n    orderAfter := []\n    batch := layer one set i x\n    tests := fun _ => .ok ()\n    close := []\n    clear := fun s =>\n      pure { s with base := { s.base with fork := none, heard := none, home := #[] } } }",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Key/Link.lean::layRows": {
+    "path": "Johnson/Desc/Key/Link.lean",
+    "name": "layRows",
+    "line": 196,
+    "source_sha256": "fb62181e963165c76c0d6162bb1ae6891ee8005991a43c8c5fa57c5df60c94be",
+    "body_without_comments": "def layRows (one : OneTime) : Block FirstState Claim :=\n  quietAt \"rng.0.rows\" ⟨1, none, 4, .frame⟩ fun s => do\n    need \"rng.0.rows: all lookups have laid their rows\"\n        (s.base.rows.length == (lookupsOf one).length)\n    need \"rng.0.rows: the ranges' group holds no open row and its test has not begun\"\n        ((s.d.st.groups[s.grp]?).any fun G => G.rows.isEmpty && !G.inRun)\n    let d ← named \"rng.0.rows: a row does not fit the ranges' group\"\n        (addRowsP s.d s.grp s.base.rows.flatten)\n    pure { s with d := d }",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/First/Look/K3LookupGeneral.lean::lookupKind": {
+    "path": "Johnson/Desc/First/Look/K3LookupGeneral.lean",
+    "name": "lookupKind",
+    "line": 394,
+    "source_sha256": "c10be288b1daea914621bbf116ede6d2ee67f70def38d0cd1a8ee686668c5476",
+    "body_without_comments": "def lookupKind {S Cl : Type} (seat : SeatG S Cl) (before : List (Nat × Nat)) (bits : Nat)\n    (guests : List (First.Look.Guest S Cl)) (p : PG) : Block S Cl :=\n  { name := p.name\n    place := ⟨p.chain, some p.link, p.piece, .K3⟩\n    planOk := p.planOk before bits guests\n    rounds := (p.entries.getD []).map fun e => { entry := e }\n    oracles := (p.entries.getD []).map fun _ => []\n    before := before\n    decide := fun s rs _ => do\n      let F ← named \"K3: no ledger is open\" (seat.fork s)\n      need \"K3: rows are owed in front\" (seat.owed s).noneWaits\n      need \"K3: the ledger's count of slots\" (F.next == p.first)\n      need \"K3: the ledger's room\" (F.ns == p.ns)\n      let x ← named \"K3: the hearing\" (hearG p F rs)\n      pure (seat.put s x.1 x.2)\n    claims :=\n      [(\"objects\", fun _ s => do\n        let F ← named \"K3 objects: no ledger is open\" (seat.fork s)\n        let g ← named \"K3 objects: nothing was heard\" (seat.heard s)\n        pure (g.rows.toList.map seat.claim, seat.mark s (F.paid g.owedObjects))),\n       (\"planes\", fun _ s => do\n        let F ← named \"K3 planes: no ledger is open\" (seat.fork s)\n        let g ← named \"K3 planes: nothing was heard\" (seat.heard s)\n        need \"K3 planes: they are made once\" (unpaidG F g.owedPlanes)\n        let x ← named \"K3 planes: the leaves' claim\" (planesG p.face g F [])\n        let l ← named \"K3 planes: the caller's reader\" (x.1.mapM (seat.claimP s))\n        pure (l, seat.mark s (x.2.1.paid g.owedPlanes))),\n       (\"guests\", fun _ s =>\n        named \"K3 guests: a guest refuses\"\n          ((guests.mapM fun (g : First.Look.Guest S Cl) => g.form s).map fun l => (l, s)))]\n    after := [] }",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/First/Look/K3LookupGeneral.lean::hearG": {
+    "path": "Johnson/Desc/First/Look/K3LookupGeneral.lean",
+    "name": "hearG",
+    "line": 369,
+    "source_sha256": "c10be288b1daea914621bbf116ede6d2ee67f70def38d0cd1a8ee686668c5476",
+    "body_without_comments": "def hearG (p : PG) (F : Fork) (rs : List Fmt.RoundView) : Option (HeardG × Fork) :=\n  if p.face.ok then p.entries.bind fun es => First.Tape.flRun {} (messagesG p.face) es F rs\n  else none",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/First/Look/K3LookupGeneral.lean::planesG": {
+    "path": "Johnson/Desc/First/Look/K3LookupGeneral.lean",
+    "name": "planesG",
+    "line": 273,
+    "source_sha256": "c10be288b1daea914621bbf116ede6d2ee67f70def38d0cd1a8ee686668c5476",
+    "body_without_comments": "def planesG (f : Face) (g : HeardG) : Fl (List PlaneClaim) := do\n  let m := f.mu + f.d\n  let (row, _) ← Fl.pscRow g.leaves oneE\n  pure [\n    ⟨row, mulE g.leaves.eps (f.leaf g.theta g.alpha g.zb0), eqPairs m g.zb0⟩,\n    ⟨Aff.slot g.sBit, subE zeroE oneE, eqPairs m g.zb1⟩,\n    ⟨Aff.ofConst (subE zeroE (ofNat f.count)), oneE,\n      ((List.range f.mu).map fun t => (oneE, ofNat (2 ^ 2 ^ t))) ++\n        List.replicate f.d (oneE, oneE)⟩]",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Key/Chain1.lean::enterRanges": {
+    "path": "Johnson/Desc/Key/Chain1.lean",
+    "name": "enterRanges",
+    "line": 58,
+    "source_sha256": "8a96a7a4a1c3500f8303653a6e7e4a2e26b4c1b4083ee46a28c84d0950636cd1",
+    "body_without_comments": "def enterRanges (one : OneTime) (s : FirstState) : Except String RangesLaid := do\n  need \"the seat: a count of rows waits in front of the test\" s.noneWaits\n  need \"the seat: all lookups are laid\" (s.base.keys.length == (lookupsOf one).length)\n  need \"the seat: the ranges' test has begun before, or the lookups' rows do not lie on its group\"\n      ((s.d.st.groups[s.grp]?).any fun G => !G.inRun && G.rows.size == s.base.rows.flatten.length)\n  pure ⟨s.d, s.grp, s.rider⟩",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Key/Chain1.lean::leaveRanges": {
+    "path": "Johnson/Desc/Key/Chain1.lean",
+    "name": "leaveRanges",
+    "line": 67,
+    "source_sha256": "8a96a7a4a1c3500f8303653a6e7e4a2e26b4c1b4083ee46a28c84d0950636cd1",
+    "body_without_comments": "def leaveRanges (s : FirstState) (t : VerifiableInference.Desc.K12.T12) :\n    Except String FirstState :=\n  if testEnded t then\n    .ok { s with d := { s.d with st := t.st, book := t.book, roots := t.roots }, owed := none }\n  else .error \"the seat: the test has not run to its end\"",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Key/Chain1.lean::firstEndOk": {
+    "path": "Johnson/Desc/Key/Chain1.lean",
+    "name": "firstEndOk",
+    "line": 76,
+    "source_sha256": "8a96a7a4a1c3500f8303653a6e7e4a2e26b4c1b4083ee46a28c84d0950636cd1",
+    "body_without_comments": "def firstEndOk (one : OneTime) (s : FirstState) : Bool :=\n  firstChainEnded s && s.base.fork.isNone && s.base.keys.length == (lookupsOf one).length &&\n    decide (s.grp < s.d.st.groups.size) &&\n        (((s.d.st.groups.toList.drop s.grp).dropLast).all fun G => G.inRun && G.rows.isEmpty)",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Key/Chain1.lean::firstChain": {
+    "path": "Johnson/Desc/Key/Chain1.lean",
+    "name": "firstChain",
+    "line": 101,
+    "source_sha256": "8a96a7a4a1c3500f8303653a6e7e4a2e26b4c1b4083ee46a28c84d0950636cd1",
+    "body_without_comments": "def firstChain (one : OneTime) (D : List Fmt.DeclaredRound) (told : List ProofFile.Root) (set : Setting)\n    (N : H2U.PlaceNums) : Chain FirstState Claim :=\n  let sent := rootsBefore D (batchRound D)\n  let first : Block FirstState Claim := sendIndexMasks one pieces (groupsTold told 0 (rootsAt D 0))\n  let front : List (Block FirstState Claim) :=\n      [sendOwnMessage one pieces (groupsTold told (rootsBefore D 2) (rootsAt D 2))]\n  let links := (lookupsOf one).zipIdx.map fun x => lookupLink one set x.2 x.1\n  let rng : Block FirstState Claim := rangesTest (enterRanges one) leaveRanges N\n  let back₀ : List (Block FirstState Claim) :=\n    [layRows one, rng, batchTableRows (·.keys) one pieces sent] ++\n      (sendW one pieces sent\n        (groupsTold told (rootsBefore D (lastSendRound D)) (rootsAt D (lastSendRound D)))).toList\n  let inFront : List (Block FirstState Claim) := first :: front ++ links.flatMap Link.blocksInOrder ++ back₀\n  { first := first, front := front, links := links, back := back₀\n    last := firstChainEnd pieces (inFront.flatMap (·.rounds)) }",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Key/One.lean::sendIndexMasks": {
+    "path": "Johnson/Desc/Key/One.lean",
+    "name": "sendIndexMasks",
+    "line": 165,
+    "source_sha256": "69b3f362e441896aa8faf4989ffbb3a92fa5af6f8c8fe0c10caeb551a0aa554e",
+    "body_without_comments": "def sendIndexMasks (one : OneTime) (N : Pieces) (groups : List (List Nat)) :\n    Block (ChainState β) Cl :=\n  let P := sendingPar one N.idx \"the index masks\" #[one.indexMasks] groups\n  (sendingSeat \"K1: the index masks' sending\" P).andThen \"idx.1.send\"\n    (quietAt \"the index-mask message's number\" P.place fun s => do\n      let i ← named \"the sending has left no number\" s.sent[0]?\n      pure { s with idx := i })",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Key/One.lean::sendOwnMessage": {
+    "path": "Johnson/Desc/Key/One.lean",
+    "name": "sendOwnMessage",
+    "line": 174,
+    "source_sha256": "69b3f362e441896aa8faf4989ffbb3a92fa5af6f8c8fe0c10caeb551a0aa554e",
+    "body_without_comments": "def sendOwnMessage (one : OneTime) (N : Pieces) (groups : List (List Nat)) :\n    Block (ChainState β) Cl :=\n  let P := sendingPar one N.msg \"the lookups' own message and what rides with it\"\n    (Wf.messageOf one.ranges) groups\n  (sendingSeat \"K1: the own message's sending\" P).andThen \"msg.1.send\"\n    (quietAt \"the ranges' group\" P.place (openRangesGroup one))",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Key/One.lean::batchTableRows": {
+    "path": "Johnson/Desc/Key/One.lean",
+    "name": "batchTableRows",
+    "line": 182,
+    "source_sha256": "69b3f362e441896aa8faf4989ffbb3a92fa5af6f8c8fe0c10caeb551a0aa554e",
+    "body_without_comments": "def batchTableRows (keysOf : β → List (List Lkp.Keys)) (one : OneTime) (N : Pieces) (sent : Nat) :\n    Block (ChainState β) Cl :=\n  let p := batchWhere one N sent\n  let place : Place := ⟨1, none, p.piece, .K13⟩\n  (((quietAt \"the rows on the table\" place (layPile keysOf one)).andThen \"the rows and the front\"\n    (K13.frontB batchLens p)).andThen \"the rows, the front and the batching\"\n    (K13.claimCombinationBlock batchLens p)).andThen \"batt.1.batt\" (K13.quietB batchLens p)",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Key/One.lean::sendW": {
+    "path": "Johnson/Desc/Key/One.lean",
+    "name": "sendW",
+    "line": 191,
+    "source_sha256": "69b3f362e441896aa8faf4989ffbb3a92fa5af6f8c8fe0c10caeb551a0aa554e",
+    "body_without_comments": "def sendW (one : OneTime) (N : Pieces) (sent : Nat) (groups : List (List Nat)) :\n    Option (Block (ChainState β) Cl) :=\n  (linMessageW one.lin).map fun msg =>\n    let P := sendingPar one N.w \"W and what rides with it\" msg groups\n    (((quietAt \"what is announced\" P.place fun s => do\n        need \"K1: the record does not announce what ROUNDS says\" (s.msgW == P.sent)\n        pure s).andThen \"announced and sent\"\n      (sendingSeat \"K1: W's sending\" P)).andThen \"sent and numbered\"\n      (quietAt \"the numbers sent with W\" P.place fun s => pure { s with ids := s.sent })).andThen\n      \"w.1.send\" (K13.rowsB batchLens (batchWhere one N sent))",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Key/One.lean::firstChainEnd": {
+    "path": "Johnson/Desc/Key/One.lean",
+    "name": "firstChainEnd",
+    "line": 217,
+    "source_sha256": "69b3f362e441896aa8faf4989ffbb3a92fa5af6f8c8fe0c10caeb551a0aa554e",
+    "body_without_comments": "def firstChainEnd (N : Pieces) (inFront : List Fmt.DeclaredRound) : Block (ChainState β) Cl :=\n  { ChainEnd.chainEnd 1 N.sealAt true inFront\n      (fun s : ChainState β =>\n        [(\"end: no count of rows is owed\", s.noneWaits)] ++ untestedButOwn s) with name := \"seal\" }",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Key/Chains23.lean::sharedFrontClauses": {
+    "path": "Johnson/Desc/Key/Chains23.lean",
+    "name": "sharedFrontClauses",
+    "line": 54,
+    "source_sha256": "f1cb34b52cc640cb467106af78d4f28b0c30bd339cec2ea3de5229c2cf750744",
+    "body_without_comments": "def sharedFrontClauses (c : Model.Verify.Chains) : List (String × Bool) :=\n  let z := c.made.sized.key\n  [(\"one answer to a sample\", c.key.shared.given.plan.samples == 1),\n   (\"the test on the table can be sized\", (Params.linSizeOf z.codes z.once).isSome),\n   (\"the shape read back is the planner's\", decide (z.once.shape = c.key.shared.lin)),\n   (\"the codes read back are the planner's\", decide (z.codes = c.key.shared.codes)),\n   (\"the samples read back are the setting's\", z.set.samples == c.key.shared.given.plan.samples),\n   (\"the plan made anew is the plan read back\",\n     match Params.sharedPlan z.set z.codes z.once with\n     | .ok P => decide (P.plan.entries = c.key.shared.given.plan.entries)\n     | .error _ => false)]",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Key/Chains23.lean::sharedChain": {
+    "path": "Johnson/Desc/Key/Chains23.lean",
+    "name": "sharedChain",
+    "line": 88,
+    "source_sha256": "f1cb34b52cc640cb467106af78d4f28b0c30bd339cec2ea3de5229c2cf750744",
+    "body_without_comments": "def sharedChain (c : Model.Verify.Chains) (N : LaterPlaces) : Chain _root_.Desc.K14.St Unit :=\n  let inFront := _root_.Desc.K14.blocksOr (sharedPar c (beforeSharedPoint N)) ++ sharedTests N\n  { first := sharedFront c, front := [], links := [], back := inFront, last :=\n      VerifiableInference.Desc.K12.Seat.last inFront }",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Key/Chains23.lean::thirdChain": {
+    "path": "Johnson/Desc/Key/Chains23.lean",
+    "name": "thirdChain",
+    "line": 107,
+    "source_sha256": "f1cb34b52cc640cb467106af78d4f28b0c30bd339cec2ea3de5229c2cf750744",
+    "body_without_comments": "def thirdChain (c : Model.Verify.Chains) (N : LaterPlaces) : Chain S₃ Unit :=\n  VerifiableInference.Desc.Third.lastChainWithOwnTest (thirdPar c) (ownTest N)",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Key/Chains23.lean::beforeSharedPoint": {
+    "path": "Johnson/Desc/Key/Chains23.lean",
+    "name": "beforeSharedPoint",
+    "line": 74,
+    "source_sha256": "f1cb34b52cc640cb467106af78d4f28b0c30bd339cec2ea3de5229c2cf750744",
+    "body_without_comments": "def beforeSharedPoint (N : LaterPlaces) : List (Nat × Nat) :=\n  (H2U.proximityTestParametersAt ⟨3, none, 2, .K12⟩ N.W).before.filter fun x => x.1 == 1",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Key/Desc.lean::descriptionFromSource": {
+    "path": "Johnson/Desc/Key/Desc.lean",
+    "name": "descriptionFromSource",
+    "line": 47,
+    "source_sha256": "caa36b31b2a5bea1fcc87cf4c041e6017167da1f0c65d4543dc6e47c5d86f666",
+    "body_without_comments": "def descriptionFromSource (X : Source) (N : H2U.PlaceNums) (P : LaterPlaces) : FileDescription Xi :=\n  let Z := X.Y\n  let c := X.chains\n  let z := c.made.sized.key\n  let c₁ := firstChain Z.k.oneTime Z.D.1 Z.told.1 X.set N\n  let c₂ : Chain _root_.Desc.K14.St Claim := (sharedChain c P).retype\n  let c₃ : Chain VerifiableInference.Desc.Third.S₃ Claim := (thirdChain c P).retype\n  let len {σ : Type} (x : Chain σ Claim) : Nat := (x.blocksInOrder.flatMap (·.rounds)).length\n  { S₁ := FirstState, S₂ := _root_.Desc.K14.St, S₃ := VerifiableInference.Desc.Third.S₃, Cl := Claim\n    plans := Z.D\n    wanted := wantedFirst Z.k.oneTime ++ wantedShared Z.k.shared.lin ++ wantedSecond Z.k.shared.lin\n    owed := owedFirst Z.k.oneTime ++ owedShared Z.k.oneTime Z.k.shared.lin ++ owedSecond Z.k.oneTime\n    tableDepth := Z.k.shared.lin.fold.index.tree.a\n    fileOk := (fileClauses X N P (len c₁) (len c₂) (len c₃)).all (·.2) &&\n      openedInBlocks\n        [VerifiableInference.Desc.oraclesOf c₁.blocksInOrder, VerifiableInference.Desc.oraclesOf c₂.blocksInOrder,\n          VerifiableInference.Desc.oraclesOf c₃.blocksInOrder]\n        (c₁.blocksInOrder.flatMap (·.rounds), c₂.blocksInOrder.flatMap (·.rounds), c₃.blocksInOrder.flatMap (·.rounds))\n    okStart := fun x => instanceOk X.Y.k.shared.lin x &&\n        _root_.Desc.K14.okKey (sharedPar c []) x.key\n    XiPub := Xi, pub := id\n    start₁ := fun _ => chainStart Z.k.oneTime.codes {}\n    start₂ := fun x => _root_.Desc.K14.first z.codes x.key\n    start₃ := fun _ s₁ s₂ => do\n      let f := firstOf s₁\n      let l ← named \"the first chain's end names no W\" s₁.lin\n      let e₂ ← named \"the shared chain's end: something is untested\" (_root_.Desc.K14.ended s₂)\n      VerifiableInference.Desc.Third.start₃E z.codes z.once.shape f.1 f.2.1 f.2.2.1 l.w l.own\n          l.mask f.2.2.2 (VerifiableInference.Desc.Third.sharedOfEnd e₂)\n    first := c₁\n    shared := c₂\n    second := c₃\n    fin := fun _ s₁ _ s₃ => firstEndOk Z.k.oneTime s₁ && VerifiableInference.Desc.Third.fin₃ s₃ }",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Key/Slot.lean::keyDataAndDecisionOfDescription": {
+    "path": "Johnson/Desc/Key/Slot.lean",
+    "name": "keyDataAndDecisionOfDescription",
+    "line": 98,
+    "source_sha256": "c2ab9c915ed9473796ae66f6e451d50b4a5268a3de03a94953bfb0b123b3c07c",
+    "body_without_comments": "def keyDataAndDecisionOfDescription\n    (F : _root_.VerifiableInference.Desc.FileDescription _root_.VerifiableInference.Desc.Key.Xi) :\n    _root_.VerifiableInference.Desc.Key.KeyDataAndDecisionOrRefusal :=\n  match _root_.VerifiableInference.Desc.FileDescription.planWord F with\n  | _root_.Option.some w => _root_.Except.error (\"the key file's description: \" ++ w)\n  | _root_.Option.none =>\n    if !_root_.VerifiableInference.Desc.FileDescription.wantedOk F then\n      _root_.Except.error \"the key file's description: its places are not the wanted ones\"\n    else if !_root_.VerifiableInference.Desc.FileDescription.owedOk F then\n      _root_.Except.error \"the key file's description: a drawing block does not name what is owed\"\n    else\n      _root_.Except.map\n        (fun D => (D, _root_.VerifiableInference.Desc.FileDescription.run\n          (_root_.VerifiableInference.Desc.FileDescription.pull\n            _root_.VerifiableInference.Desc.Key.keyInstanceOfOutOfDomainSample F)))\n        (_root_.VerifiableInference.Desc.FileDescription.data F \"key file\")",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Key/FileOk.lean::fileClauses": {
+    "path": "Johnson/Desc/Key/FileOk.lean",
+    "name": "fileClauses",
+    "line": 214,
+    "source_sha256": "bb4aa7fc06d8014ac7a446b06043411a3a6b647ca4500b70858f201ddcfe4d15",
+    "body_without_comments": "def fileClauses (X : Source) (N : H2U.PlaceNums) (P : LaterPlaces)\n    (r₁ r₂ r₃ : Nat) : List (String × Bool) :=\n  let k := X.Y.k\n  let c := X.chains\n  sourceClauses X.Y ++ shapeClauses k c.made.sized.key.once.shape ++ planClauses k r₁ r₂ r₃ ++\n  [(\"prices: every round of the key's three plans holds at the target 128, with at most 32 bits of \\\n        work (Desc.keyOk, Desc/MadeOk.lean)\", VerifiableInference.Desc.keyOk c.made),\n   (\"priced: the plans that are priced are the plans in the parameter bytes, entry by entry\",\n       decide (c.made.key.map (·.plan.entries) = [k.oneTime.given.plan.entries,\n       k.shared.given.plan.entries, k.second.given.plan.entries])),\n   (\"opened: a sampled tenant as told joins just the groups whose tests' stages open its tree\",\n       openedAsTold X.Y),\n   (\"declared: the declared rounds' entries are the rounds of the plans in the parameter bytes\",\n      decide (X.Y.D.1.map (·.entry) = k.oneTime.given.rounds) &&\n          decide (X.Y.D.2.1.map (·.entry) = k.shared.given.rounds) &&\n          decide (X.Y.D.2.2.map (·.entry) = k.second.given.rounds)),\n   (\"stages.rng\", stagesAsSized k.oneTime.codes k.oneTime.ranges.stages N),\n   (\"stages.U\", stagesAsSized k.shared.codes k.shared.lin.testU P.U),\n   (\"stages.O\",\n      match P.O with\n      | some nO => stagesAsSized k.shared.codes k.shared.lin.testOmega nO\n      | none => k.shared.lin.testOmega.isEmpty),\n   (\"stages.own\", stagesAsSized k.shared.codes k.shared.lin.testOwn P.W),\n   (\"digest: the digest handed in is not 32 zero bytes (OnBytes/Key/Table.lean: tableOk)\",\n       k.oneTime.given.cfg != Fmt.zero32),\n   (\"k12.U: at the folded row's test's place, on the plan: what the ranges' test's seat asks on \\\n         the plan (Key.asksOnPlan)\", asksOnPlan (H2U.proximityTestParametersAt ⟨2, none, 9, .K12⟩ P.U)),\n   (\"k12.O: the same at Omega's test's place, where the shared chain has one\",\n      match P.O with\n      | some nO => asksOnPlan (H2U.proximityTestParametersAt ⟨2, none, 10, .K12⟩ nO)\n      | none => true),\n   (\"k12.own: the same at the own test's place\",\n      asksOnPlan (H2U.proximityTestParametersAt ⟨3, none, 2, .K12⟩ P.W))]",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Key/FileOk.lean::shapeClauses": {
+    "path": "Johnson/Desc/Key/FileOk.lean",
+    "name": "shapeClauses",
+    "line": 64,
+    "source_sha256": "bb4aa7fc06d8014ac7a446b06043411a3a6b647ca4500b70858f201ddcfe4d15",
+    "body_without_comments": "def shapeClauses (k : KeyChains) (made : LinShape) : List (String × Bool) :=\n  let a := k.oneTime\n  let S := k.shared.lin\n  let idx := a.indexMasks.shape\n  let split := ((linMessageOmega S)[1]?).map (·.shape)\n  [(\"the three plans' field is the one that the steps are typed at\",\n      a.given.plan.field == .two && k.shared.given.plan.field == .two &&\n      k.second.given.plan.field == .two),\n   (\"the program's own Key.admitted at the one-time chain's values\", Key.admitted a),\n   (\"the lookups' own message's answers are the plan's samples\",\n       a.ranges.message.shape.answers == a.given.plan.samples),\n   (\"the index-mask message fits the own group (memberRowsFit's public half)\",\n      idx.mainRows == 0 && decide (0 < idx.maskRows) && decide (0 < idx.answers) &&\n          idx.maskCode == S.ownMaskCode && decide (0 < S.kCol)),\n   (\"ioppOk at chain 3's test\", ioppOk k.shared.codes S.testOwn k.second.given.plan.samples),\n   (\"join: the lookups' own message and the ranges' group\",\n       (a.ranges.stages.head?.any fun t => joinsGroup t.code t.maskCode a.ranges.message.shape)),\n   (\"join: G_u and the split's message and the folded row's group\",\n       joinsGroup S.fold.u.code S.sharedMaskCode S.fold.u &&\n       split.any (joinsGroup S.fold.u.code S.sharedMaskCode)),\n   (\"join: Omega and the split's message and Omega's group\",\n       joinsGroup S.omega.code S.sharedMaskCode S.omega &&\n       split.any (joinsGroup S.omega.code S.sharedMaskCode)),\n   (\"join: the index-mask message, W and Omega and the own group\",\n       joinsGroup S.w.code S.ownMaskCode idx && joinsGroup S.w.code S.ownMaskCode S.w &&\n       joinsGroup S.w.code S.ownMaskCode S.omega),\n   (\"one setting in the three chains; the same items «codes» and «the test on the table» in chains \\\n         1 and 2; no record's entry in chains 2 | 3 (KeyChains.read's own tests)\",\n      sameSetting a.given k.shared.given && sameSetting a.given k.second.given &&\n          sameItem a.given k.shared.given \"codes\" &&\n          sameItem a.given k.shared.given \"the test on the table\" &&\n        k.shared.given.record.isNone && k.second.given.record.isNone),\n   (\"chains 1 and 2 hold the same codes and the same shape, by value\",\n       decide (a.codes = k.shared.codes) && decide (a.lin = S)),\n   (\"the shape off which the declared rounds and the tenants are made is that shape\",\n       decide (made = S))]",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Key/FileOk.lean::planClauses": {
+    "path": "Johnson/Desc/Key/FileOk.lean",
+    "name": "planClauses",
+    "line": 182,
+    "source_sha256": "bb4aa7fc06d8014ac7a446b06043411a3a6b647ca4500b70858f201ddcfe4d15",
+    "body_without_comments": "def planClauses (k : KeyChains) (r₁ r₂ r₃ : Nat) : List (String × Bool) :=\n  Plan.clausesAt k (r₁ - 1) (r₂ - 1) r₃ ++\n  [(\"plan.seal: chains 1 and 2 end in a round SEAL; chain 3 has none\",\n      (k.oneTime.given.rounds.getLast?).any (·.name == \"SEAL\") &&\n      (k.shared.given.rounds.getLast?).any (·.name == \"SEAL\") &&\n      !k.second.given.rounds.any (·.name == \"SEAL\"))]",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/K14/Blocks.lean::blocks": {
+    "path": "Johnson/Desc/K14/Blocks.lean",
+    "name": "blocks",
+    "line": 167,
+    "source_sha256": "3e5eb7a025d5d672078a82e070db8fb597dbf7d302c6ca5e63f56016d9787f8a",
+    "body_without_comments": "def blocks (P : P14) : Option (List (Block St Unit)) := do\n  let es := entries P\n  let p := P.par\n  let plain (n : String) (i : Nat) (kind : KindName) (first k : Nat) (oracles : List (List Sent))\n      (before : List (Nat × Nat)) (l : St → Clauses) (f : St → List Fmt.RoundView → Option St) :\n      Block St Unit :=\n    { name := n, place := ⟨2, none, i, kind⟩, planOk := OkD.At.ofBlock n P.codes P.S\n      rounds := ((es.drop first).take k).map fun e => { entry := e }\n      oracles := oracles, before := before, decide := fun d rs _ => why (l d) (f d rs)\n      claims := [], after := [] }\n  let split1 := if P.S.sharedSplitNeeded then 1 else 0\n  let both := if P.S.sharedSplitNeeded then [(2, 1), (2, 2)] else [(2, 1)]\n  pure\n    [{ plain \"LIN point\" 1 .K14 0 1 [[]] P.beforePoint (linPointL p) (linPoint p) with\n       planOk := OkD.At.ofBlock \"LIN point\" P.codes P.S && !P.beforePoint.isEmpty },\n     sendAt P \"send o_u\" (parK1 P 2 \"o_u and the first mask\" (← withU P.S)) es[0]? [[0], []]\n       (behindU p),\n     plain \"(rec_gamma)\" 3 .K14 0 0 [] [] (fun d => laysRecL p d.loc) (laysRec p),\n     { name := \"LOC\", place := ⟨2, none, 4, .K14⟩, planOk := OkD.At.ofBlock \"LOC\" P.codes P.S\n       rounds := ((es.drop 1).take 1).map fun e =>\n         { entry := e, stored := [readsAtLoc P.S.fold P.item] }\n       oracles := [[]], before := [(2, 0)], decide := fun d rs gs => why [] (loc p d rs gs)\n       claims := [], after := [] },\n     sendAt P \"send o_omega\" (parK1 P 5 \"o_omega and o_sp\" (withOmega P.S)) es[1]? [[1], [1, 0]]\n       (behindOmega p),\n     plain \"joins\" 6 .K14 0 0 [] [] joinsL (joins p),\n     plain \"LIN zeta\" 7 .K14 2 1 [[]] ((2, 0) :: both) (fun _ => []) linZeta,\n     plain \"SPLIT\" 8 .K14 3 split1 (List.replicate split1 []) (both.drop 1)\n       (fun d => foldL p.S d.loc ++\n         (((fold p.S d.loc (linLayOmega d.st.codes p.S)).map (splitL d)).getD []))\n       (split p)]",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/K14/Blocks.lean::sendAt": {
+    "path": "Johnson/Desc/K14/Blocks.lean",
+    "name": "sendAt",
+    "line": 151,
+    "source_sha256": "3e5eb7a025d5d672078a82e070db8fb597dbf7d302c6ca5e63f56016d9787f8a",
+    "body_without_comments": "def sendAt (P : P14) (n : String) (Q : VerifiableInference.Desc.K1.Par) (inFront : Option Fmt.Entry)\n    (groups : List (List Nat)) (behind : St → Array Nat → Option St) : Block St Unit :=\n  let own : Block (VerifiableInference.Desc.K1.Owing (DState (Array Nat))) Unit :=\n    VerifiableInference.Desc.K1.sendOwn Q\n  let b := Block.inside\n    (fun d : St => .ok { owed := none, held := { st := d.st, book := d.book, roots := d.roots,\n                                                 opened := d.opened, loc := #[] } })\n    own\n    (fun d t => named \"the messages just sent are not those that this place records\"\n      (behind { d with st := t.held.st, book := t.held.book, roots := t.held.roots,\n                       opened := t.held.opened } t.held.loc))\n  let ok := b.planOk && OkD.At.ofBlock n P.codes P.S && inFront.all (·.rows == 0)\n  { b with name := n, planOk := ok, oracles := [oraclesOf P.codes Q.sent groups, []] }",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/K14/Blocks.lean::oraclesOf": {
+    "path": "Johnson/Desc/K14/Blocks.lean",
+    "name": "oraclesOf",
+    "line": 127,
+    "source_sha256": "3e5eb7a025d5d672078a82e070db8fb597dbf7d302c6ca5e63f56016d9787f8a",
+    "body_without_comments": "def oraclesOf (codes : Codes) (sent : Array OracleNotice) (groups : List (List Nat)) :\n    List Sent :=\n  match VerifiableInference.Desc.Own.treesMade codes sent with\n  | none => []\n  | some l =>\n    l.shapes.toList.zipIdx.map fun (t, i) =>\n      { logLength := t.logN, words := t.mainWidth + t.maskWidth\n        tenants := ((sent.toList.zip groups).zipIdx.filter fun x => l.tree[x.2]? == some i).map\n          fun x =>\n            let s := x.1.1.shape\n            { main := s.mainRows * s.mainDeg, mask := s.maskRows * 3, degree := s.mainDeg\n              sampled := s.answers != 0, groups := x.1.2 } }",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/K14/Text.lean::linPoint": {
+    "path": "Johnson/Desc/K14/Text.lean",
+    "name": "linPoint",
+    "line": 233,
+    "source_sha256": "c7999897c20cca49a96d6e1814376438dc0e6e3ec0a84367eb7b78e3fe4352ae",
+    "body_without_comments": "def linPoint (p : Par) (d : St) : List Fmt.RoundView → Option St\n  | [r] => do\n    guard (ok (linPointL p d))\n    let (gU, d) ← newGroupP d p.S.fold.u.code p.S.sharedMaskCode\n    let (gO, d) ← if p.S.sharedSplitNeeded then newGroupP d p.S.omega.code p.S.sharedMaskCode\n      else some (gU, d)\n    some { d with loc := { d.loc with psiSh := drawn r, gU := gU, gOmega := gO } }\n  | _ => none",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/K14/Text.lean::laysRec": {
+    "path": "Johnson/Desc/K14/Text.lean",
+    "name": "laysRec",
+    "line": 250,
+    "source_sha256": "c7999897c20cca49a96d6e1814376438dc0e6e3ec0a84367eb7b78e3fe4352ae",
+    "body_without_comments": "def laysRec (p : Par) (d : St) (_ : List Fmt.RoundView) : Option St := do\n  let s := p.S.fold.index\n  let l := d.loc\n  guard (ok (laysRecL p l))\n  let d ← joinP d l.gU l.oU.oracle false\n  addRowsP d l.gU (← l.key.seeds.zipIdx.mapM fun x =>\n    recGamma s x.1 x.2 (weights p.S l) l.key.record l.oU)",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/K14/Text.lean::loc": {
+    "path": "Johnson/Desc/K14/Text.lean",
+    "name": "loc",
+    "line": 261,
+    "source_sha256": "c7999897c20cca49a96d6e1814376438dc0e6e3ec0a84367eb7b78e3fe4352ae",
+    "body_without_comments": "def loc (p : Par) (d : St) : List Fmt.RoundView → List (List (Nat × List UInt64)) → Option St\n  | [r], [cols] => do\n    let S := p.S.fold\n    let l := d.loc\n    addRowsP d l.gU (← (r.drawn.poss.map (· % 2 ^ S.index.code.logN)).mapM fun x => do\n      locX S x (weights p.S l) ((← cols.lookup x).toArray) l.oU)\n  | _, _ => none",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/K14/Text.lean::joins": {
+    "path": "Johnson/Desc/K14/Text.lean",
+    "name": "joins",
+    "line": 277,
+    "source_sha256": "c7999897c20cca49a96d6e1814376438dc0e6e3ec0a84367eb7b78e3fe4352ae",
+    "body_without_comments": "def joins (p : Par) (d : St) (_ : List Fmt.RoundView) : Option St := do\n  let l := d.loc\n  guard (ok (joinsL d))\n  let d ← joinP d l.gOmega l.oOmega false\n  if p.S.sharedSplitNeeded then joinP (← joinP d l.gOmega l.oSp false) l.gU l.oSp false else some d",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/K14/Text.lean::linZeta": {
+    "path": "Johnson/Desc/K14/Text.lean",
+    "name": "linZeta",
+    "line": 284,
+    "source_sha256": "c7999897c20cca49a96d6e1814376438dc0e6e3ec0a84367eb7b78e3fe4352ae",
+    "body_without_comments": "def linZeta (d : St) : List Fmt.RoundView → Option St\n  | [r] => some { d with loc := { d.loc with zFd := drawn r } }\n  | _ => none",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/K14/Text.lean::split": {
+    "path": "Johnson/Desc/K14/Text.lean",
+    "name": "split",
+    "line": 292,
+    "source_sha256": "c7999897c20cca49a96d6e1814376438dc0e6e3ec0a84367eb7b78e3fe4352ae",
+    "body_without_comments": "def split (p : Par) (d : St) (rs : List Fmt.RoundView) : Option St := do\n  let l := d.loc\n  let row ← fold p.S l (linLayOmega d.st.codes p.S)\n  match p.S.sharedSplitNeeded, rs with\n  | false, [] => addRowP d l.gU row\n  | true, [r] =>\n    let mu ← match r.vals with\n      | [.e x] => some (E.ofTriple x)\n      | _ => none\n    let inOmega := (← d.st.groups[l.gOmega]?).members\n    guard (ok (splitL d row))\n    let (kappa, d) ← takeMaskP d l.oSp\n    let d ← addRowP d l.gOmega\n      { (part row inOmega true).addUnit l.oSp .mask kappa oneE with target := mu }\n    addRowP d l.gU { (part row inOmega false).addUnit l.oSp .mask kappa (negE oneE) with\n      target := subE row.target mu }\n  | _, _ => none",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Third/TakenSources.lean::takenSources": {
+    "path": "Johnson/Desc/Third/TakenSources.lean",
+    "name": "takenSources",
+    "line": 67,
+    "source_sha256": "d665a8025449babb3b847c4a22ff7143fdcf942c350c2b3dd41ba9898681ce86",
+    "body_without_comments": "def takenSources {Cl : Type} (own : Block S₃ Cl) : Block S₃ Cl :=\n  roundlessBlock \"the taken trees' sources\" 3 none 1 fun s => do\n    let ts ← named \"every member of the own group, and the mask, has a tree in the book\" (takenOf s)\n    need \"every such tree is declared as taken from the chain that sent it\"\n      (ts.all fun x => opensTaken own.rounds x.1 x.2)\n    need \"no other tree is declared as taken\"\n      ((own.rounds.flatMap (·.opens)).all fun o =>\n        match o.2 with\n        | .own _ => true\n        | .taken c n => ts.contains (c, n))\n    pure s",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Third/Chain.lean::lastChainWithOwnTest": {
+    "path": "Johnson/Desc/Third/Chain.lean",
+    "name": "lastChainWithOwnTest",
+    "line": 48,
+    "source_sha256": "a62659c396ce484256358f33725ca6907ffcba6cb809a68179e80a2b1def563f",
+    "body_without_comments": "def lastChainWithOwnTest {Cl : Type} (p : P₁₄) (own : Block S₃ Cl) : Chain S₃ Cl :=\n  let f : Block S₃ Cl := batchLinearConstraintsSecondPart p\n  let b : List (Block S₃ Cl) := [takenSources own, ownAt own]\n  { first := f, front := [], links := [], back := b, last := end₃ (f :: b) }",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Third/K14BatchLinearConstraintsSecondPart.lean::batchLinearConstraintsSecondPart": {
+    "path": "Johnson/Desc/Third/K14BatchLinearConstraintsSecondPart.lean",
+    "name": "batchLinearConstraintsSecondPart",
+    "line": 116,
+    "source_sha256": "4f5a15221b248bdeea9e67380009237d04bb88236d058d2b726e35553535df8c",
+    "body_without_comments": "def batchLinearConstraintsSecondPart {Cl : Type} (p : P₁₄) : Block S₃ Cl :=\n  { name := \"K14, second part\", place := ⟨3, none, 0, .K14⟩\n    planOk := p.codes.lengthsOk && linOk p.codes p.S && plainArm p.S\n    rounds := [], oracles := [], before := []\n    decide := fun s _ _ => do\n      let x ← named \"the two ends are at hand\" s.loc.border\n      need \"the shape does not split the row (Dot)\" (plainArm p.S)\n      need \"no root is received yet, and the first own tree's number counts just one tree more\"\n        (firstStepB s.roots s.loc.firstTree s.book)\n      let a ← takeOver p.S s.loc.own x.shared (s.withCols [])\n      let dot ← named \"the row (Dot) can be made\"\n        (linDotRow p.S x.g x.shared.psi a.1 (linLayOmega a.2.st.codes p.S) s.loc.w\n          (linLayW a.2.st.codes p.S))\n      let b ← named \"the row (Dot) is laid\" (addRowP a.2 s.loc.own dot)\n      pure { st := b.st, book := b.book, roots := b.roots\n             loc := { s.loc with border := none, omega := a.1 } }\n    claims := [], after := [] }",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Link/LinkDesc.lean::frontBlock": {
+    "path": "Johnson/Desc/Link/LinkDesc.lean",
+    "name": "frontBlock",
+    "line": 164,
+    "source_sha256": "83a9b4641fd082c351ca0b487bb77a581008166e46d34657cb34226a352642c9",
+    "body_without_comments": "def frontBlock (P : P15) : Block St Unit :=\n  { roundlessBlock \"the link's front\" 1 none 0 .ok with\n      planOk := P.codes.lengthsOk && linkOk P.codes P.S P.set.samples }",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Link/LinkDesc.lean::enter": {
+    "path": "Johnson/Desc/Link/LinkDesc.lean",
+    "name": "enter",
+    "line": 190,
+    "source_sha256": "83a9b4641fd082c351ca0b487bb77a581008166e46d34657cb34226a352642c9",
+    "body_without_comments": "def enter (d : St) : Except String T12 :=\n  .ok { st := d.st, book := d.book, roots := d.roots, g := d.loc.g, pass := .nothing, mask :=\n        d.loc.firstMask }",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Link/LinkDesc.lean::leave": {
+    "path": "Johnson/Desc/Link/LinkDesc.lean",
+    "name": "leave",
+    "line": 195,
+    "source_sha256": "83a9b4641fd082c351ca0b487bb77a581008166e46d34657cb34226a352642c9",
+    "body_without_comments": "def leave (d : St) (t : T12) : Except String St :=\n  .ok { d with st := t.st, book := t.book, roots := t.roots }",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Link/LinkDesc.lean::testBlock": {
+    "path": "Johnson/Desc/Link/LinkDesc.lean",
+    "name": "testBlock",
+    "line": 199,
+    "source_sha256": "83a9b4641fd082c351ca0b487bb77a581008166e46d34657cb34226a352642c9",
+    "body_without_comments": "def testBlock (P : P15) : Block St Unit :=\n  let place : Place := ⟨1, none, 6, .K12⟩\n  Block.inside enter (proximityTestKind guardedProximityTestParts (((numsOf P).map (H2U.proximityTestParametersAt place)).getD (H2U.noP12 place)))\n      leave",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Link/LinkDesc.lean::linkProtocolChain": {
+    "path": "Johnson/Desc/Link/LinkDesc.lean",
+    "name": "linkProtocolChain",
+    "line": 205,
+    "source_sha256": "83a9b4641fd082c351ca0b487bb77a581008166e46d34657cb34226a352642c9",
+    "body_without_comments": "def linkProtocolChain (P : P15) : Chain St Unit :=\n  let inFront := blocksOrV P ++ [testBlock P]\n  { first := frontBlock P, front := [], links := []\n    back := inFront, last := chainEnd 1 7 false (inFront.flatMap (·.rounds)) fun d => untestedL d.st }",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Link/LinkDesc.lean::linkDescriptionAt": {
+    "path": "Johnson/Desc/Link/LinkDesc.lean",
+    "name": "linkDescriptionAt",
+    "line": 228,
+    "source_sha256": "83a9b4641fd082c351ca0b487bb77a581008166e46d34657cb34226a352642c9",
+    "body_without_comments": "def linkDescriptionAt (P : P15) (plan : List Fmt.DeclaredRound) (ok : Bool) : OneChainFileDescription (TableKey × TableKey) :=\n  { S := St, Cl := Unit, plan := plan, tableDepth := P.S.table.tree.a, tables := 2, fileOk := ok\n    okStart := fun x => okKey 0 x.1 && okKey 1 x.2\n    start := first P.codes, chain := linkProtocolChain P, fin := fun _ _ => true }",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Link/OneChainFileDescription.lean::OneChainFileDescription.planOk": {
+    "path": "Johnson/Desc/Link/OneChainFileDescription.lean",
+    "name": "OneChainFileDescription.planOk",
+    "line": 114,
+    "source_sha256": "e906a69dfeae005041616e1bf3128fb92835b64d489fcedcf29facc372d6930f",
+    "body_without_comments": "def OneChainFileDescription.planOk (F : OneChainFileDescription Xi) : Bool := F.asFile.planOkCore && F.storedOk",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/Link/OneChainFileDescription.lean::OneChainFileDescription.runEnd": {
+    "path": "Johnson/Desc/Link/OneChainFileDescription.lean",
+    "name": "OneChainFileDescription.runEnd",
+    "line": 125,
+    "source_sha256": "e906a69dfeae005041616e1bf3128fb92835b64d489fcedcf29facc372d6930f",
+    "body_without_comments": "def OneChainFileDescription.runEnd (F : OneChainFileDescription Xi) (x : Xi) (v : Fmt.View) : Except String F.S := do\n  if let some w := F.planWord then throw w\n  need \"the test on the instance\" (F.okStart x)\n  need \"a word of the view is not below the prime\" (viewWordsBelowPrime v)\n  let e ← chainAt \"the chain\" 0 F.chain.blocksInOrder (F.start x) v\n  need \"the end fails the last test\" (F.fin x e)\n  pure e",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/K15/K15.lean::point": {
+    "path": "Johnson/Desc/K15/K15.lean",
+    "name": "point",
+    "line": 134,
+    "source_sha256": "7bb30e0f9a57de7e5852a1eaecbfc709c973c7349ef4560178aefeaa0bc3edbf",
+    "body_without_comments": "def point (p : Par15) (d : St) : List Fmt.RoundView → Option St\n  | [r] => do\n    let (g, d) ← newGroupP d p.S.code p.S.maskCode\n    some { d with loc := { d.loc with gamma := drawn r, g := g } }\n  | _ => none",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/K15/K15.lean::laysRec": {
+    "path": "Johnson/Desc/K15/K15.lean",
+    "name": "laysRec",
+    "line": 157,
+    "source_sha256": "7bb30e0f9a57de7e5852a1eaecbfc709c973c7349ef4560178aefeaa0bc3edbf",
+    "body_without_comments": "def laysRec (p : Par15) (d : St) (_ : List Fmt.RoundView) : Option St := do\n  guard (ok (laysRecL p d.loc))\n  let d ← laysOne p d d.loc.key0 d.loc.o0\n  laysOne p d d.loc.key1 d.loc.o1",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/K15/K15.lean::link": {
+    "path": "Johnson/Desc/K15/K15.lean",
+    "name": "link",
+    "line": 172,
+    "source_sha256": "7bb30e0f9a57de7e5852a1eaecbfc709c973c7349ef4560178aefeaa0bc3edbf",
+    "body_without_comments": "def link (p : Par15) (d : St) : List Fmt.RoundView → List (List (Nat × List UInt64)) → Option St\n  | [r], [cols0, cols1] => do\n    let q := r.drawn.poss.map (· % 2 ^ p.S.table.code.logN)\n    let d ← locOne p d false (q.take p.S.columnsFirst) cols0 d.loc.o0\n    locOne p d true ((q.drop p.S.columnsFirst).take p.S.columnsFurther) cols1 d.loc.o1\n  | _, _ => none",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Desc/K15/K15.lean::phi": {
+    "path": "Johnson/Desc/K15/K15.lean",
+    "name": "phi",
+    "line": 180,
+    "source_sha256": "7bb30e0f9a57de7e5852a1eaecbfc709c973c7349ef4560178aefeaa0bc3edbf",
+    "body_without_comments": "def phi (p : Par15) (d : St) : List Fmt.RoundView → Option St\n  | [r] => do addRowP d d.loc.g (← eqPhi p.S (drawn r) d.loc.o0 d.loc.o1)\n  | _ => none",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "OnBytes/Params/KeyRec/OnceDefs.lean::keyOnceShape": {
+    "path": "OnBytes/Params/KeyRec/OnceDefs.lean",
+    "name": "keyOnceShape",
+    "line": 65,
+    "source_sha256": "7f8654313f8eebc612a69edc91156b703f64a65600006c932367715d5794d415",
+    "body_without_comments": "def keyOnceShape : LinShape :=\n  { fold :=\n      { index := ⟨⟨32, 402653184, 44040191⟩, 11, 1, 40⟩\n        u := { code := 0, mainRows := 107, mainDeg := 3, maskRows := 0, maskCode := noId,\n               answers := 1 }\n        rowsHigh := true, leafClass := 0, columns := 62 }\n    kLo := 7\n    matrixRows := 3076096\n    omega := { code := 5, mainRows := 12, mainDeg := 3, maskRows := 0, maskCode := noId,\n               answers := 1 }\n    w := { code := 5, mainRows := 1, mainDeg := 3, maskRows := 1, maskCode := 6, answers := 1 }\n    omegaRowsHigh := true\n    wRowsHigh := true\n    sharedSplit := { code := noId, mainRows := 0, mainDeg := 1, maskRows := 1, maskCode := 0,\n                     answers := 1 }\n    ownSplit := { code := noId, mainRows := 0, mainDeg := 1, maskRows := 0, maskCode := noId,\n                  answers := 1 }\n    omegaLeafClass := 1\n    sharedSplitLeafClass := 2\n    wLeafClass := 0\n    ownSplitLeafClass := 3\n    sharedMaskCode := 0\n    ownMaskCode := 6\n    masksAhead := true\n    testU := [⟨0, 0, 7, 0⟩, ⟨1, 1, 5, 2⟩, ⟨2, 1, 4, 2⟩, ⟨3, 1, 4, 2⟩, ⟨4, 2, 0, 0⟩]\n    testOmega := [⟨5, 0, 4, 0⟩, ⟨6, 3, 4, 3⟩, ⟨7, 4, 4, 3⟩, ⟨8, 5, 0, 0⟩]\n    testOwn := [⟨5, 6, 5, 1⟩, ⟨6, 7, 4, 3⟩, ⟨9, 8, 3, 3⟩, ⟨10, 9, 3, 3⟩, ⟨11, 10, 0, 0⟩]\n    testOwnOmega := []\n    choice := ⟨true⟩ }",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "OnBytes/Params/KeyRec/OnceDefs.lean::keyCodes1": {
+    "path": "OnBytes/Params/KeyRec/OnceDefs.lean",
+    "name": "keyCodes1",
+    "line": 102,
+    "source_sha256": "7f8654313f8eebc612a69edc91156b703f64a65600006c932367715d5794d415",
+    "body_without_comments": "def keyCodes1 : Codes where\n  base := #[⟨24, 4194304, 97⟩, ⟨21, 131072, 52⟩, ⟨17, 8192, 52⟩, ⟨13, 512, 52⟩, ⟨14, 512, 49⟩,\n    ⟨22, 262144, 98⟩, ⟨18, 16384, 49⟩, ⟨14, 1024, 49⟩, ⟨15, 1024, 39⟩, ⟨15, 2048, 49⟩,\n    ⟨13, 256, 41⟩, ⟨15, 256, 29⟩]\n  mask := #[⟨13, 64, 146⟩, ⟨12, 256, 52⟩, ⟨14, 1024, 49⟩, ⟨14, 128, 49⟩, ⟨13, 64, 49⟩,\n    ⟨15, 512, 39⟩, ⟨13, 256, 49⟩, ⟨15, 128, 49⟩, ⟨14, 64, 49⟩, ⟨13, 64, 41⟩, ⟨15, 256, 29⟩]",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Top/H/KeyRangesFull.lean::lk0Full": {
+    "path": "Johnson/Top/H/KeyRangesFull.lean",
+    "name": "lk0Full",
+    "line": 44,
+    "source_sha256": "0567d8786ee1f0675d8ded8bcc87135ff037fb9e378e43979f10c0e83e9f94bf",
+    "body_without_comments": "def lk0Full : WfLookup where\n  d := 8\n  mu := 6\n  live := 40\n  digitWeight := [1]\n  offset := 128\n  paddingKey := 0\n  parts := [\n    ⟨18, [\n      ⟨0, 0, 160, 0⟩, ⟨160, 320, 20, 0⟩, ⟨180, 360, 100, 0⟩, ⟨280, 560, 320, 0⟩,\n      ⟨600, 1200, 320, 0⟩, ⟨920, 1840, 320, 0⟩, ⟨1240, 2480, 160, 0⟩, ⟨1400, 2800, 20, 0⟩,\n      ⟨1420, 2840, 100, 0⟩, ⟨1520, 3040, 160, 0⟩, ⟨1680, 3360, 160, 0⟩, ⟨1840, 3680, 20480, 0⟩,\n      ⟨22320, 44640, 20480, 0⟩, ⟨42800, 85600, 160, 0⟩, ⟨42960, 85920, 20480, 0⟩,\n      ⟨63440, 126880, 5, 0⟩, ⟨63445, 126890, 160, 0⟩, ⟨63605, 127210, 20, 0⟩,\n      ⟨63625, 127250, 100, 0⟩, ⟨63725, 127450, 320, 0⟩, ⟨64045, 128090, 320, 0⟩,\n      ⟨64365, 128730, 320, 0⟩, ⟨64685, 129370, 160, 0⟩, ⟨64845, 129690, 20, 0⟩,\n      ⟨64865, 129730, 100, 0⟩, ⟨64965, 129930, 160, 0⟩, ⟨65125, 130250, 160, 0⟩,\n      ⟨65285, 130570, 20480, 0⟩, ⟨85765, 171530, 20480, 0⟩, ⟨106245, 212490, 160, 0⟩,\n      ⟨106405, 212810, 20480, 0⟩, ⟨126885, 253770, 5, 0⟩, ⟨126890, 253780, 160, 0⟩,\n      ⟨127050, 254100, 20, 0⟩, ⟨127070, 254140, 100, 0⟩, ⟨127170, 254340, 320, 0⟩,\n      ⟨127490, 254980, 320, 0⟩, ⟨127810, 255620, 320, 0⟩, ⟨128130, 256260, 160, 0⟩,\n      ⟨128290, 256580, 20, 0⟩, ⟨128310, 256620, 100, 0⟩, ⟨128410, 256820, 160, 0⟩,\n      ⟨128570, 257140, 160, 0⟩, ⟨128730, 257460, 2342, 0⟩, ⟨131072, 160, 160, 0⟩,\n      ⟨131232, 340, 20, 0⟩, ⟨131252, 460, 100, 0⟩, ⟨131352, 880, 320, 0⟩, ⟨131672, 1520, 320, 0⟩,\n      ⟨131992, 2160, 320, 0⟩, ⟨132312, 2640, 160, 0⟩, ⟨132472, 2820, 20, 0⟩,\n      ⟨132492, 2940, 100, 0⟩, ⟨132592, 3200, 160, 0⟩, ⟨132752, 3520, 160, 0⟩,\n      ⟨132912, 24160, 20480, 0⟩, ⟨153392, 65120, 20480, 0⟩, ⟨173872, 85760, 160, 0⟩,\n      ⟨174032, 106400, 20480, 0⟩, ⟨194512, 126885, 5, 0⟩, ⟨194517, 127050, 160, 0⟩,\n      ⟨194677, 127230, 20, 0⟩, ⟨194697, 127350, 100, 0⟩, ⟨194797, 127770, 320, 0⟩,\n      ⟨195117, 128410, 320, 0⟩, ⟨195437, 129050, 320, 0⟩, ⟨195757, 129530, 160, 0⟩,\n      ⟨195917, 129710, 20, 0⟩, ⟨195937, 129830, 100, 0⟩, ⟨196037, 130090, 160, 0⟩,\n      ⟨196197, 130410, 160, 0⟩, ⟨196357, 151050, 20480, 0⟩, ⟨216837, 192010, 20480, 0⟩,\n      ⟨237317, 212650, 160, 0⟩, ⟨237477, 233290, 20480, 0⟩, ⟨257957, 253775, 5, 0⟩,\n      ⟨257962, 253940, 160, 0⟩, ⟨258122, 254120, 20, 0⟩, ⟨258142, 254240, 100, 0⟩,\n      ⟨258242, 254660, 320, 0⟩, ⟨258562, 255300, 320, 0⟩, ⟨258882, 255940, 320, 0⟩,\n      ⟨259202, 256420, 160, 0⟩, ⟨259362, 256600, 20, 0⟩, ⟨259382, 256720, 100, 0⟩,\n      ⟨259482, 256980, 160, 0⟩, ⟨259642, 257300, 160, 0⟩, ⟨259802, 277940, 2342, 0⟩]⟩,\n    ⟨18, [\n      ⟨0, 259802, 18138, 0⟩, ⟨18138, 298420, 20480, 0⟩, ⟨38618, 339380, 160, 0⟩,\n      ⟨38778, 339700, 20480, 0⟩, ⟨59258, 380660, 5, 0⟩, ⟨59263, 380670, 160, 0⟩,\n      ⟨59423, 380990, 20, 0⟩, ⟨59443, 381030, 100, 0⟩, ⟨59543, 381230, 320, 0⟩,\n      ⟨59863, 381870, 320, 0⟩, ⟨60183, 382510, 320, 0⟩, ⟨60503, 383150, 160, 0⟩,\n      ⟨60663, 383470, 20, 0⟩, ⟨60683, 383510, 100, 0⟩, ⟨60783, 383710, 160, 0⟩,\n      ⟨60943, 384030, 160, 0⟩, ⟨61103, 384350, 20480, 0⟩, ⟨81583, 425310, 20480, 0⟩,\n      ⟨102063, 466270, 160, 0⟩, ⟨102223, 466590, 20480, 0⟩, ⟨122703, 507550, 5, 0⟩,\n      ⟨122708, 507560, 160, 0⟩, ⟨122868, 507880, 20, 0⟩, ⟨122888, 507920, 100, 0⟩,\n      ⟨122988, 508120, 320, 0⟩, ⟨123308, 508760, 320, 0⟩, ⟨123628, 509400, 320, 0⟩,\n      ⟨123948, 510040, 160, 0⟩, ⟨124108, 510360, 20, 0⟩, ⟨124128, 510400, 100, 0⟩,\n      ⟨124228, 510600, 160, 0⟩, ⟨124388, 510920, 160, 0⟩, ⟨124548, 511240, 6524, 0⟩,\n      ⟨131072, 280282, 18138, 0⟩, ⟨149210, 318900, 20480, 0⟩, ⟨169690, 339540, 160, 0⟩,\n      ⟨169850, 360180, 20480, 0⟩, ⟨190330, 380665, 5, 0⟩, ⟨190335, 380830, 160, 0⟩,\n      ⟨190495, 381010, 20, 0⟩, ⟨190515, 381130, 100, 0⟩, ⟨190615, 381550, 320, 0⟩,\n      ⟨190935, 382190, 320, 0⟩, ⟨191255, 382830, 320, 0⟩, ⟨191575, 383310, 160, 0⟩,\n      ⟨191735, 383490, 20, 0⟩, ⟨191755, 383610, 100, 0⟩, ⟨191855, 383870, 160, 0⟩,\n      ⟨192015, 384190, 160, 0⟩, ⟨192175, 404830, 20480, 0⟩, ⟨212655, 445790, 20480, 0⟩,\n      ⟨233135, 466430, 160, 0⟩, ⟨233295, 487070, 20480, 0⟩, ⟨253775, 507555, 5, 0⟩,\n      ⟨253780, 507720, 160, 0⟩, ⟨253940, 507900, 20, 0⟩, ⟨253960, 508020, 100, 0⟩,\n      ⟨254060, 508440, 320, 0⟩, ⟨254380, 509080, 320, 0⟩, ⟨254700, 509720, 320, 0⟩,\n      ⟨255020, 510200, 160, 0⟩, ⟨255180, 510380, 20, 0⟩, ⟨255200, 510500, 100, 0⟩,\n      ⟨255300, 510760, 160, 0⟩, ⟨255460, 511080, 160, 0⟩, ⟨255620, 531720, 6524, 0⟩]⟩,\n    ⟨18, [\n      ⟨0, 517764, 13956, 0⟩, ⟨13956, 552200, 20480, 0⟩, ⟨34436, 593160, 160, 0⟩,\n      ⟨34596, 593480, 20480, 0⟩, ⟨55076, 634440, 5, 0⟩, ⟨55081, 634450, 160, 0⟩,\n      ⟨55241, 634770, 20, 0⟩, ⟨55261, 634810, 100, 0⟩, ⟨55361, 635010, 320, 0⟩,\n      ⟨55681, 635650, 320, 0⟩, ⟨56001, 636290, 320, 0⟩, ⟨56321, 636930, 160, 0⟩,\n      ⟨56481, 637250, 20, 0⟩, ⟨56501, 637290, 100, 0⟩, ⟨56601, 637490, 160, 0⟩,\n      ⟨56761, 637810, 160, 0⟩, ⟨56921, 638130, 20480, 0⟩, ⟨77401, 679090, 20480, 0⟩,\n      ⟨97881, 720050, 160, 0⟩, ⟨98041, 720370, 20480, 0⟩, ⟨118521, 761330, 5, 0⟩,\n      ⟨118526, 761340, 160, 0⟩, ⟨118686, 761660, 20, 0⟩, ⟨118706, 761700, 100, 0⟩,\n      ⟨118806, 761900, 320, 0⟩, ⟨119126, 762540, 320, 0⟩, ⟨119446, 763180, 320, 0⟩,\n      ⟨119766, 763820, 160, 0⟩, ⟨119926, 764140, 20, 0⟩, ⟨119946, 764180, 100, 0⟩,\n      ⟨120046, 764380, 160, 0⟩, ⟨120206, 764700, 160, 0⟩, ⟨120366, 765020, 10706, 0⟩,\n      ⟨131072, 538244, 13956, 0⟩, ⟨145028, 572680, 20480, 0⟩, ⟨165508, 593320, 160, 0⟩,\n      ⟨165668, 613960, 20480, 0⟩, ⟨186148, 634445, 5, 0⟩, ⟨186153, 634610, 160, 0⟩,\n      ⟨186313, 634790, 20, 0⟩, ⟨186333, 634910, 100, 0⟩, ⟨186433, 635330, 320, 0⟩,\n      ⟨186753, 635970, 320, 0⟩, ⟨187073, 636610, 320, 0⟩, ⟨187393, 637090, 160, 0⟩,\n      ⟨187553, 637270, 20, 0⟩, ⟨187573, 637390, 100, 0⟩, ⟨187673, 637650, 160, 0⟩,\n      ⟨187833, 637970, 160, 0⟩, ⟨187993, 658610, 20480, 0⟩, ⟨208473, 699570, 20480, 0⟩,\n      ⟨228953, 720210, 160, 0⟩, ⟨229113, 740850, 20480, 0⟩, ⟨249593, 761335, 5, 0⟩,\n      ⟨249598, 761500, 160, 0⟩, ⟨249758, 761680, 20, 0⟩, ⟨249778, 761800, 100, 0⟩,\n      ⟨249878, 762220, 320, 0⟩, ⟨250198, 762860, 320, 0⟩, ⟨250518, 763500, 320, 0⟩,\n      ⟨250838, 763980, 160, 0⟩, ⟨250998, 764160, 20, 0⟩, ⟨251018, 764280, 100, 0⟩,\n      ⟨251118, 764540, 160, 0⟩, ⟨251278, 764860, 160, 0⟩, ⟨251438, 785500, 10706, 0⟩]⟩,\n    ⟨18, [\n      ⟨0, 775726, 9774, 0⟩, ⟨9774, 805980, 20480, 0⟩, ⟨30254, 846940, 160, 0⟩,\n      ⟨30414, 847260, 20480, 0⟩, ⟨50894, 888220, 5, 0⟩, ⟨50899, 888230, 160, 0⟩,\n      ⟨51059, 888550, 20, 0⟩, ⟨51079, 888590, 100, 0⟩, ⟨51179, 888790, 320, 0⟩,\n      ⟨51499, 889430, 320, 0⟩, ⟨51819, 890070, 320, 0⟩, ⟨52139, 890710, 160, 0⟩,\n      ⟨52299, 891030, 20, 0⟩, ⟨52319, 891070, 100, 0⟩, ⟨52419, 891270, 160, 0⟩,\n      ⟨52579, 891590, 160, 0⟩, ⟨52739, 891910, 20480, 0⟩, ⟨73219, 932870, 20480, 0⟩,\n      ⟨93699, 973830, 160, 0⟩, ⟨93859, 974150, 20480, 0⟩, ⟨114339, 1015110, 5, 0⟩,\n      ⟨114344, 1015120, 160, 0⟩, ⟨114504, 1015440, 20, 0⟩, ⟨114524, 1015480, 100, 0⟩,\n      ⟨114624, 1015680, 320, 0⟩, ⟨114944, 1016320, 320, 0⟩, ⟨115264, 1016960, 320, 0⟩,\n      ⟨115584, 1017600, 160, 0⟩, ⟨115744, 1017920, 20, 0⟩, ⟨115764, 1017960, 100, 0⟩,\n      ⟨115864, 1018160, 160, 0⟩, ⟨116024, 1018480, 160, 0⟩, ⟨116184, 1018800, 14888, 0⟩,\n      ⟨131072, 796206, 9774, 0⟩, ⟨140846, 826460, 20480, 0⟩, ⟨161326, 847100, 160, 0⟩,\n      ⟨161486, 867740, 20480, 0⟩, ⟨181966, 888225, 5, 0⟩, ⟨181971, 888390, 160, 0⟩,\n      ⟨182131, 888570, 20, 0⟩, ⟨182151, 888690, 100, 0⟩, ⟨182251, 889110, 320, 0⟩,\n      ⟨182571, 889750, 320, 0⟩, ⟨182891, 890390, 320, 0⟩, ⟨183211, 890870, 160, 0⟩,\n      ⟨183371, 891050, 20, 0⟩, ⟨183391, 891170, 100, 0⟩, ⟨183491, 891430, 160, 0⟩,\n      ⟨183651, 891750, 160, 0⟩, ⟨183811, 912390, 20480, 0⟩, ⟨204291, 953350, 20480, 0⟩,\n      ⟨224771, 973990, 160, 0⟩, ⟨224931, 994630, 20480, 0⟩, ⟨245411, 1015115, 5, 0⟩,\n      ⟨245416, 1015280, 160, 0⟩, ⟨245576, 1015460, 20, 0⟩, ⟨245596, 1015580, 100, 0⟩,\n      ⟨245696, 1016000, 320, 0⟩, ⟨246016, 1016640, 320, 0⟩, ⟨246336, 1017280, 320, 0⟩,\n      ⟨246656, 1017760, 160, 0⟩, ⟨246816, 1017940, 20, 0⟩, ⟨246836, 1018060, 100, 0⟩,\n      ⟨246936, 1018320, 160, 0⟩, ⟨247096, 1018640, 160, 0⟩, ⟨247256, 1039280, 14888, 0⟩]⟩,\n    ⟨18, [\n      ⟨0, 1033688, 5592, 0⟩, ⟨5592, 1059760, 20480, 0⟩, ⟨26072, 1100720, 160, 0⟩,\n      ⟨26232, 1101040, 20480, 0⟩, ⟨46712, 1142000, 5, 0⟩, ⟨46717, 1142010, 160, 0⟩,\n      ⟨46877, 1142330, 20, 0⟩, ⟨46897, 1142370, 100, 0⟩, ⟨46997, 1142570, 320, 0⟩,\n      ⟨47317, 1143210, 320, 0⟩, ⟨47637, 1143850, 320, 0⟩, ⟨47957, 1144490, 160, 0⟩,\n      ⟨48117, 1144810, 20, 0⟩, ⟨48137, 1144850, 100, 0⟩, ⟨48237, 1145050, 160, 0⟩,\n      ⟨48397, 1145370, 160, 0⟩, ⟨48557, 1145690, 20480, 0⟩, ⟨69037, 1186650, 20480, 0⟩,\n      ⟨89517, 1227610, 160, 0⟩, ⟨89677, 1227930, 20480, 0⟩, ⟨110157, 1268890, 5, 0⟩,\n      ⟨110162, 1268900, 160, 0⟩, ⟨110322, 1269220, 20, 0⟩, ⟨110342, 1269260, 100, 0⟩,\n      ⟨110442, 1269460, 320, 0⟩, ⟨110762, 1270100, 320, 0⟩, ⟨111082, 1270740, 320, 0⟩,\n      ⟨111402, 1271380, 160, 0⟩, ⟨111562, 1271700, 20, 0⟩, ⟨111582, 1271740, 100, 0⟩,\n      ⟨111682, 1271940, 160, 0⟩, ⟨111842, 1272260, 160, 0⟩, ⟨112002, 1272580, 19070, 0⟩,\n      ⟨131072, 1054168, 5592, 0⟩, ⟨136664, 1080240, 20480, 0⟩, ⟨157144, 1100880, 160, 0⟩,\n      ⟨157304, 1121520, 20480, 0⟩, ⟨177784, 1142005, 5, 0⟩, ⟨177789, 1142170, 160, 0⟩,\n      ⟨177949, 1142350, 20, 0⟩, ⟨177969, 1142470, 100, 0⟩, ⟨178069, 1142890, 320, 0⟩,\n      ⟨178389, 1143530, 320, 0⟩, ⟨178709, 1144170, 320, 0⟩, ⟨179029, 1144650, 160, 0⟩,\n      ⟨179189, 1144830, 20, 0⟩, ⟨179209, 1144950, 100, 0⟩, ⟨179309, 1145210, 160, 0⟩,\n      ⟨179469, 1145530, 160, 0⟩, ⟨179629, 1166170, 20480, 0⟩, ⟨200109, 1207130, 20480, 0⟩,\n      ⟨220589, 1227770, 160, 0⟩, ⟨220749, 1248410, 20480, 0⟩, ⟨241229, 1268895, 5, 0⟩,\n      ⟨241234, 1269060, 160, 0⟩, ⟨241394, 1269240, 20, 0⟩, ⟨241414, 1269360, 100, 0⟩,\n      ⟨241514, 1269780, 320, 0⟩, ⟨241834, 1270420, 320, 0⟩, ⟨242154, 1271060, 320, 0⟩,\n      ⟨242474, 1271540, 160, 0⟩, ⟨242634, 1271720, 20, 0⟩, ⟨242654, 1271840, 100, 0⟩,\n      ⟨242754, 1272100, 160, 0⟩, ⟨242914, 1272420, 160, 0⟩, ⟨243074, 1293060, 19070, 0⟩]⟩,\n    ⟨18, [\n      ⟨0, 1291650, 1410, 0⟩, ⟨1410, 1313540, 20480, 0⟩, ⟨21890, 1354500, 160, 0⟩,\n      ⟨22050, 1354820, 20480, 0⟩, ⟨42530, 1395780, 5, 0⟩, ⟨42535, 1395790, 160, 0⟩,\n      ⟨42695, 1396110, 20, 0⟩, ⟨42715, 1396150, 100, 0⟩, ⟨42815, 1396350, 320, 0⟩,\n      ⟨43135, 1396990, 320, 0⟩, ⟨43455, 1397630, 320, 0⟩, ⟨43775, 1398270, 160, 0⟩,\n      ⟨43935, 1398590, 20, 0⟩, ⟨43955, 1398630, 100, 0⟩, ⟨44055, 1398830, 160, 0⟩,\n      ⟨44215, 1399150, 160, 0⟩, ⟨44375, 1399470, 20480, 0⟩, ⟨64855, 1440430, 20480, 0⟩,\n      ⟨85335, 1481390, 160, 0⟩, ⟨85495, 1481710, 20480, 0⟩, ⟨105975, 1522670, 5, 0⟩,\n      ⟨105980, 1522680, 160, 0⟩, ⟨106140, 1523000, 20, 0⟩, ⟨106160, 1523040, 100, 0⟩,\n      ⟨106260, 1523240, 320, 0⟩, ⟨106580, 1523880, 320, 0⟩, ⟨106900, 1524520, 320, 0⟩,\n      ⟨107220, 1525160, 160, 0⟩, ⟨107380, 1525480, 20, 0⟩, ⟨107400, 1525520, 100, 0⟩,\n      ⟨107500, 1525720, 160, 0⟩, ⟨107660, 1526040, 160, 0⟩, ⟨107820, 1526360, 20480, 0⟩,\n      ⟨128300, 1567320, 2772, 0⟩, ⟨131072, 1312130, 1410, 0⟩, ⟨132482, 1334020, 20480, 0⟩,\n      ⟨152962, 1354660, 160, 0⟩, ⟨153122, 1375300, 20480, 0⟩, ⟨173602, 1395785, 5, 0⟩,\n      ⟨173607, 1395950, 160, 0⟩, ⟨173767, 1396130, 20, 0⟩, ⟨173787, 1396250, 100, 0⟩,\n      ⟨173887, 1396670, 320, 0⟩, ⟨174207, 1397310, 320, 0⟩, ⟨174527, 1397950, 320, 0⟩,\n      ⟨174847, 1398430, 160, 0⟩, ⟨175007, 1398610, 20, 0⟩, ⟨175027, 1398730, 100, 0⟩,\n      ⟨175127, 1398990, 160, 0⟩, ⟨175287, 1399310, 160, 0⟩, ⟨175447, 1419950, 20480, 0⟩,\n      ⟨195927, 1460910, 20480, 0⟩, ⟨216407, 1481550, 160, 0⟩, ⟨216567, 1502190, 20480, 0⟩,\n      ⟨237047, 1522675, 5, 0⟩, ⟨237052, 1522840, 160, 0⟩, ⟨237212, 1523020, 20, 0⟩,\n      ⟨237232, 1523140, 100, 0⟩, ⟨237332, 1523560, 320, 0⟩, ⟨237652, 1524200, 320, 0⟩,\n      ⟨237972, 1524840, 320, 0⟩, ⟨238292, 1525320, 160, 0⟩, ⟨238452, 1525500, 20, 0⟩,\n      ⟨238472, 1525620, 100, 0⟩, ⟨238572, 1525880, 160, 0⟩, ⟨238732, 1526200, 160, 0⟩,\n      ⟨238892, 1546840, 20480, 0⟩, ⟨259372, 1587800, 2772, 0⟩]⟩,\n    ⟨18, [\n      ⟨0, 1570092, 17708, 0⟩, ⟨17708, 1608280, 160, 0⟩, ⟨17868, 1608600, 20480, 0⟩,\n      ⟨38348, 1649560, 5, 0⟩, ⟨38353, 1649570, 160, 0⟩, ⟨38513, 1649890, 20, 0⟩,\n      ⟨38533, 1649930, 100, 0⟩, ⟨38633, 1650130, 320, 0⟩, ⟨38953, 1650770, 320, 0⟩,\n      ⟨39273, 1651410, 320, 0⟩, ⟨39593, 1652050, 160, 0⟩, ⟨39753, 1652370, 20, 0⟩,\n      ⟨39773, 1652410, 100, 0⟩, ⟨39873, 1652610, 160, 0⟩, ⟨40033, 1652930, 160, 0⟩,\n      ⟨40193, 1653250, 20480, 0⟩, ⟨60673, 1694210, 20480, 0⟩, ⟨81153, 1735170, 160, 0⟩,\n      ⟨81313, 1735490, 20480, 0⟩, ⟨101793, 1776450, 5, 0⟩, ⟨101798, 1776460, 160, 0⟩,\n      ⟨101958, 1776780, 20, 0⟩, ⟨101978, 1776820, 100, 0⟩, ⟨102078, 1777020, 320, 0⟩,\n      ⟨102398, 1777660, 320, 0⟩, ⟨102718, 1778300, 320, 0⟩, ⟨103038, 1778940, 160, 0⟩,\n      ⟨103198, 1779260, 20, 0⟩, ⟨103218, 1779300, 100, 0⟩, ⟨103318, 1779500, 160, 0⟩,\n      ⟨103478, 1779820, 160, 0⟩, ⟨103638, 1780140, 20480, 0⟩, ⟨124118, 1821100, 6954, 0⟩,\n      ⟨131072, 1590572, 17708, 0⟩, ⟨148780, 1608440, 160, 0⟩, ⟨148940, 1629080, 20480, 0⟩,\n      ⟨169420, 1649565, 5, 0⟩, ⟨169425, 1649730, 160, 0⟩, ⟨169585, 1649910, 20, 0⟩,\n      ⟨169605, 1650030, 100, 0⟩, ⟨169705, 1650450, 320, 0⟩, ⟨170025, 1651090, 320, 0⟩,\n      ⟨170345, 1651730, 320, 0⟩, ⟨170665, 1652210, 160, 0⟩, ⟨170825, 1652390, 20, 0⟩,\n      ⟨170845, 1652510, 100, 0⟩, ⟨170945, 1652770, 160, 0⟩, ⟨171105, 1653090, 160, 0⟩,\n      ⟨171265, 1673730, 20480, 0⟩, ⟨191745, 1714690, 20480, 0⟩, ⟨212225, 1735330, 160, 0⟩,\n      ⟨212385, 1755970, 20480, 0⟩, ⟨232865, 1776455, 5, 0⟩, ⟨232870, 1776620, 160, 0⟩,\n      ⟨233030, 1776800, 20, 0⟩, ⟨233050, 1776920, 100, 0⟩, ⟨233150, 1777340, 320, 0⟩,\n      ⟨233470, 1777980, 320, 0⟩, ⟨233790, 1778620, 320, 0⟩, ⟨234110, 1779100, 160, 0⟩,\n      ⟨234270, 1779280, 20, 0⟩, ⟨234290, 1779400, 100, 0⟩, ⟨234390, 1779660, 160, 0⟩,\n      ⟨234550, 1779980, 160, 0⟩, ⟨234710, 1800620, 20480, 0⟩, ⟨255190, 1841580, 6954, 0⟩]⟩,\n    ⟨18, [\n      ⟨0, 1828054, 13526, 0⟩, ⟨13526, 1862060, 160, 0⟩, ⟨13686, 1862380, 20480, 0⟩,\n      ⟨34166, 1903340, 5, 0⟩, ⟨34171, 1903350, 160, 0⟩, ⟨34331, 1903670, 20, 0⟩,\n      ⟨34351, 1903710, 100, 0⟩, ⟨34451, 1903910, 320, 0⟩, ⟨34771, 1904550, 320, 0⟩,\n      ⟨35091, 1905190, 320, 0⟩, ⟨35411, 1905830, 160, 0⟩, ⟨35571, 1906150, 20, 0⟩,\n      ⟨35591, 1906190, 100, 0⟩, ⟨35691, 1906390, 160, 0⟩, ⟨35851, 1906710, 160, 0⟩,\n      ⟨36011, 1907030, 20480, 0⟩, ⟨56491, 1947990, 20480, 0⟩, ⟨76971, 1988950, 160, 0⟩,\n      ⟨77131, 1989270, 20480, 0⟩, ⟨97611, 2030230, 5, 0⟩, ⟨97616, 2030240, 160, 0⟩,\n      ⟨97776, 2030560, 20, 0⟩, ⟨97796, 2030600, 100, 0⟩, ⟨97896, 2030800, 320, 0⟩,\n      ⟨98216, 2031440, 320, 0⟩, ⟨98536, 2032080, 320, 0⟩, ⟨98856, 2032720, 160, 0⟩,\n      ⟨99016, 2033040, 20, 0⟩, ⟨99036, 2033080, 100, 0⟩, ⟨99136, 2033280, 160, 0⟩,\n      ⟨99296, 2033600, 160, 0⟩, ⟨99456, 2033920, 20480, 0⟩, ⟨119936, 2074880, 11136, 0⟩,\n      ⟨131072, 1848534, 13526, 0⟩, ⟨144598, 1862220, 160, 0⟩, ⟨144758, 1882860, 20480, 0⟩,\n      ⟨165238, 1903345, 5, 0⟩, ⟨165243, 1903510, 160, 0⟩, ⟨165403, 1903690, 20, 0⟩,\n      ⟨165423, 1903810, 100, 0⟩, ⟨165523, 1904230, 320, 0⟩, ⟨165843, 1904870, 320, 0⟩,\n      ⟨166163, 1905510, 320, 0⟩, ⟨166483, 1905990, 160, 0⟩, ⟨166643, 1906170, 20, 0⟩,\n      ⟨166663, 1906290, 100, 0⟩, ⟨166763, 1906550, 160, 0⟩, ⟨166923, 1906870, 160, 0⟩,\n      ⟨167083, 1927510, 20480, 0⟩, ⟨187563, 1968470, 20480, 0⟩, ⟨208043, 1989110, 160, 0⟩,\n      ⟨208203, 2009750, 20480, 0⟩, ⟨228683, 2030235, 5, 0⟩, ⟨228688, 2030400, 160, 0⟩,\n      ⟨228848, 2030580, 20, 0⟩, ⟨228868, 2030700, 100, 0⟩, ⟨228968, 2031120, 320, 0⟩,\n      ⟨229288, 2031760, 320, 0⟩, ⟨229608, 2032400, 320, 0⟩, ⟨229928, 2032880, 160, 0⟩,\n      ⟨230088, 2033060, 20, 0⟩, ⟨230108, 2033180, 100, 0⟩, ⟨230208, 2033440, 160, 0⟩,\n      ⟨230368, 2033760, 160, 0⟩, ⟨230528, 2054400, 20480, 0⟩, ⟨251008, 2095360, 11136, 0⟩]⟩,\n    ⟨18, [\n      ⟨0, 2086016, 9344, 0⟩, ⟨9344, 2115840, 160, 0⟩, ⟨9504, 2116160, 20480, 0⟩,\n      ⟨29984, 2157120, 5, 0⟩, ⟨29989, 2157130, 160, 0⟩, ⟨30149, 2157450, 20, 0⟩,\n      ⟨30169, 2157490, 100, 0⟩, ⟨30269, 2157690, 320, 0⟩, ⟨30589, 2158330, 320, 0⟩,\n      ⟨30909, 2158970, 320, 0⟩, ⟨31229, 2159610, 160, 0⟩, ⟨31389, 2159930, 20, 0⟩,\n      ⟨31409, 2159970, 100, 0⟩, ⟨31509, 2160170, 160, 0⟩, ⟨31669, 2160490, 160, 0⟩,\n      ⟨31829, 2160810, 20480, 0⟩, ⟨52309, 2201770, 20480, 0⟩, ⟨72789, 2242730, 160, 0⟩,\n      ⟨72949, 2243050, 20480, 0⟩, ⟨93429, 2284010, 5, 0⟩, ⟨93434, 2284020, 160, 0⟩,\n      ⟨93594, 2284340, 20, 0⟩, ⟨93614, 2284380, 100, 0⟩, ⟨93714, 2284580, 320, 0⟩,\n      ⟨94034, 2285220, 320, 0⟩, ⟨94354, 2285860, 320, 0⟩, ⟨94674, 2286500, 160, 0⟩,\n      ⟨94834, 2286820, 20, 0⟩, ⟨94854, 2286860, 100, 0⟩, ⟨94954, 2287060, 160, 0⟩,\n      ⟨95114, 2287380, 160, 0⟩, ⟨95274, 2287700, 20480, 0⟩, ⟨115754, 2328660, 15318, 0⟩,\n      ⟨131072, 2106496, 9344, 0⟩, ⟨140416, 2116000, 160, 0⟩, ⟨140576, 2136640, 20480, 0⟩,\n      ⟨161056, 2157125, 5, 0⟩, ⟨161061, 2157290, 160, 0⟩, ⟨161221, 2157470, 20, 0⟩,\n      ⟨161241, 2157590, 100, 0⟩, ⟨161341, 2158010, 320, 0⟩, ⟨161661, 2158650, 320, 0⟩,\n      ⟨161981, 2159290, 320, 0⟩, ⟨162301, 2159770, 160, 0⟩, ⟨162461, 2159950, 20, 0⟩,\n      ⟨162481, 2160070, 100, 0⟩, ⟨162581, 2160330, 160, 0⟩, ⟨162741, 2160650, 160, 0⟩,\n      ⟨162901, 2181290, 20480, 0⟩, ⟨183381, 2222250, 20480, 0⟩, ⟨203861, 2242890, 160, 0⟩,\n      ⟨204021, 2263530, 20480, 0⟩, ⟨224501, 2284015, 5, 0⟩, ⟨224506, 2284180, 160, 0⟩,\n      ⟨224666, 2284360, 20, 0⟩, ⟨224686, 2284480, 100, 0⟩, ⟨224786, 2284900, 320, 0⟩,\n      ⟨225106, 2285540, 320, 0⟩, ⟨225426, 2286180, 320, 0⟩, ⟨225746, 2286660, 160, 0⟩,\n      ⟨225906, 2286840, 20, 0⟩, ⟨225926, 2286960, 100, 0⟩, ⟨226026, 2287220, 160, 0⟩,\n      ⟨226186, 2287540, 160, 0⟩, ⟨226346, 2308180, 20480, 0⟩, ⟨246826, 2349140, 15318, 0⟩]⟩,\n    ⟨18, [\n      ⟨0, 2343978, 5162, 0⟩, ⟨5162, 2369620, 160, 0⟩, ⟨5322, 2369940, 20480, 0⟩,\n      ⟨25802, 2410900, 5, 0⟩, ⟨25807, 2410910, 160, 0⟩, ⟨25967, 2411230, 20, 0⟩,\n      ⟨25987, 2411270, 100, 0⟩, ⟨26087, 2411470, 320, 0⟩, ⟨26407, 2412110, 320, 0⟩,\n      ⟨26727, 2412750, 320, 0⟩, ⟨27047, 2413390, 160, 0⟩, ⟨27207, 2413710, 20, 0⟩,\n      ⟨27227, 2413750, 100, 0⟩, ⟨27327, 2413950, 160, 0⟩, ⟨27487, 2414270, 160, 0⟩,\n      ⟨27647, 2414590, 20480, 0⟩, ⟨48127, 2455550, 20480, 0⟩, ⟨68607, 2496510, 160, 0⟩,\n      ⟨68767, 2496830, 20480, 0⟩, ⟨89247, 2537790, 5, 0⟩, ⟨89252, 2537800, 160, 0⟩,\n      ⟨89412, 2538120, 20, 0⟩, ⟨89432, 2538160, 100, 0⟩, ⟨89532, 2538360, 320, 0⟩,\n      ⟨89852, 2539000, 320, 0⟩, ⟨90172, 2539640, 320, 0⟩, ⟨90492, 2540280, 160, 0⟩,\n      ⟨90652, 2540600, 20, 0⟩, ⟨90672, 2540640, 100, 0⟩, ⟨90772, 2540840, 160, 0⟩,\n      ⟨90932, 2541160, 160, 0⟩, ⟨91092, 2541480, 20480, 0⟩, ⟨111572, 2582440, 19500, 0⟩,\n      ⟨131072, 2364458, 5162, 0⟩, ⟨136234, 2369780, 160, 0⟩, ⟨136394, 2390420, 20480, 0⟩,\n      ⟨156874, 2410905, 5, 0⟩, ⟨156879, 2411070, 160, 0⟩, ⟨157039, 2411250, 20, 0⟩,\n      ⟨157059, 2411370, 100, 0⟩, ⟨157159, 2411790, 320, 0⟩, ⟨157479, 2412430, 320, 0⟩,\n      ⟨157799, 2413070, 320, 0⟩, ⟨158119, 2413550, 160, 0⟩, ⟨158279, 2413730, 20, 0⟩,\n      ⟨158299, 2413850, 100, 0⟩, ⟨158399, 2414110, 160, 0⟩, ⟨158559, 2414430, 160, 0⟩,\n      ⟨158719, 2435070, 20480, 0⟩, ⟨179199, 2476030, 20480, 0⟩, ⟨199679, 2496670, 160, 0⟩,\n      ⟨199839, 2517310, 20480, 0⟩, ⟨220319, 2537795, 5, 0⟩, ⟨220324, 2537960, 160, 0⟩,\n      ⟨220484, 2538140, 20, 0⟩, ⟨220504, 2538260, 100, 0⟩, ⟨220604, 2538680, 320, 0⟩,\n      ⟨220924, 2539320, 320, 0⟩, ⟨221244, 2539960, 320, 0⟩, ⟨221564, 2540440, 160, 0⟩,\n      ⟨221724, 2540620, 20, 0⟩, ⟨221744, 2540740, 100, 0⟩, ⟨221844, 2541000, 160, 0⟩,\n      ⟨222004, 2541320, 160, 0⟩, ⟨222164, 2561960, 20480, 0⟩, ⟨242644, 2602920, 19500, 0⟩]⟩,\n    ⟨18, [\n      ⟨0, 2601940, 980, 0⟩, ⟨980, 2623400, 160, 0⟩, ⟨1140, 2623720, 20480, 0⟩,\n      ⟨21620, 2664680, 5, 0⟩, ⟨21625, 2664690, 160, 0⟩, ⟨21785, 2665010, 20, 0⟩,\n      ⟨21805, 2665050, 100, 0⟩, ⟨21905, 2665250, 320, 0⟩, ⟨22225, 2665890, 320, 0⟩,\n      ⟨22545, 2666530, 320, 0⟩, ⟨22865, 2667170, 160, 0⟩, ⟨23025, 2667490, 20, 0⟩,\n      ⟨23045, 2667530, 100, 0⟩, ⟨23145, 2667730, 160, 0⟩, ⟨23305, 2668050, 160, 0⟩,\n      ⟨23465, 2668370, 20480, 0⟩, ⟨43945, 2709330, 20480, 0⟩, ⟨64425, 2750290, 160, 0⟩,\n      ⟨64585, 2750610, 20480, 0⟩, ⟨85065, 2791570, 5, 0⟩, ⟨85070, 2791580, 160, 0⟩,\n      ⟨85230, 2791900, 20, 0⟩, ⟨85250, 2791940, 100, 0⟩, ⟨85350, 2792140, 320, 0⟩,\n      ⟨85670, 2792780, 320, 0⟩, ⟨85990, 2793420, 320, 0⟩, ⟨86310, 2794060, 160, 0⟩,\n      ⟨86470, 2794380, 20, 0⟩, ⟨86490, 2794420, 100, 0⟩, ⟨86590, 2794620, 160, 0⟩,\n      ⟨86750, 2794940, 160, 0⟩, ⟨86910, 2795260, 20480, 0⟩, ⟨107390, 2836220, 20480, 0⟩,\n      ⟨127870, 2877180, 160, 0⟩, ⟨128030, 2877500, 3042, 0⟩, ⟨131072, 2622420, 980, 0⟩,\n      ⟨132052, 2623560, 160, 0⟩, ⟨132212, 2644200, 20480, 0⟩, ⟨152692, 2664685, 5, 0⟩,\n      ⟨152697, 2664850, 160, 0⟩, ⟨152857, 2665030, 20, 0⟩, ⟨152877, 2665150, 100, 0⟩,\n      ⟨152977, 2665570, 320, 0⟩, ⟨153297, 2666210, 320, 0⟩, ⟨153617, 2666850, 320, 0⟩,\n      ⟨153937, 2667330, 160, 0⟩, ⟨154097, 2667510, 20, 0⟩, ⟨154117, 2667630, 100, 0⟩,\n      ⟨154217, 2667890, 160, 0⟩, ⟨154377, 2668210, 160, 0⟩, ⟨154537, 2688850, 20480, 0⟩,\n      ⟨175017, 2729810, 20480, 0⟩, ⟨195497, 2750450, 160, 0⟩, ⟨195657, 2771090, 20480, 0⟩,\n      ⟨216137, 2791575, 5, 0⟩, ⟨216142, 2791740, 160, 0⟩, ⟨216302, 2791920, 20, 0⟩,\n      ⟨216322, 2792040, 100, 0⟩, ⟨216422, 2792460, 320, 0⟩, ⟨216742, 2793100, 320, 0⟩,\n      ⟨217062, 2793740, 320, 0⟩, ⟨217382, 2794220, 160, 0⟩, ⟨217542, 2794400, 20, 0⟩,\n      ⟨217562, 2794520, 100, 0⟩, ⟨217662, 2794780, 160, 0⟩, ⟨217822, 2795100, 160, 0⟩,\n      ⟨217982, 2815740, 20480, 0⟩, ⟨238462, 2856700, 20480, 0⟩, ⟨258942, 2877340, 160, 0⟩,\n      ⟨259102, 2897980, 3042, 0⟩]⟩,\n    ⟨18, [\n      ⟨0, 2880542, 17438, 0⟩, ⟨17438, 2918460, 5, 0⟩, ⟨17443, 2918470, 160, 0⟩,\n      ⟨17603, 2918790, 20, 0⟩, ⟨17623, 2918830, 100, 0⟩, ⟨17723, 2919030, 320, 0⟩,\n      ⟨18043, 2919670, 320, 0⟩, ⟨18363, 2920310, 320, 0⟩, ⟨18683, 2920950, 160, 0⟩,\n      ⟨18843, 2921270, 20, 0⟩, ⟨18863, 2921310, 100, 0⟩, ⟨18963, 2921510, 160, 0⟩,\n      ⟨19123, 2921830, 160, 0⟩, ⟨19283, 2922150, 20480, 0⟩, ⟨39763, 2963110, 20480, 0⟩,\n      ⟨60243, 3004070, 160, 0⟩, ⟨60403, 3004390, 20480, 0⟩, ⟨80883, 3045350, 5, 0⟩,\n      ⟨80888, 3065840, 5120, 0⟩, ⟨86008, 3045360, 5120, 0⟩, ⟨91128, 3055600, 5120, 0⟩,\n      ⟨96248, 3076080, 1, 0⟩, ⟨96249, 3076082, 1, 0⟩, ⟨96250, 3076084, 1, 0⟩,\n      ⟨96251, 3076086, 1, 0⟩, ⟨96252, 3076088, 1, 0⟩, ⟨96253, 3076090, 1, 0⟩,\n      ⟨96254, 3076092, 1, 0⟩, ⟨96255, 3076094, 1, 0⟩, ⟨131072, 2901022, 17438, 0⟩,\n      ⟨148510, 2918465, 5, 0⟩, ⟨148515, 2918630, 160, 0⟩, ⟨148675, 2918810, 20, 0⟩,\n      ⟨148695, 2918930, 100, 0⟩, ⟨148795, 2919350, 320, 0⟩, ⟨149115, 2919990, 320, 0⟩,\n      ⟨149435, 2920630, 320, 0⟩, ⟨149755, 2921110, 160, 0⟩, ⟨149915, 2921290, 20, 0⟩,\n      ⟨149935, 2921410, 100, 0⟩, ⟨150035, 2921670, 160, 0⟩, ⟨150195, 2921990, 160, 0⟩,\n      ⟨150355, 2942630, 20480, 0⟩, ⟨170835, 2983590, 20480, 0⟩, ⟨191315, 3004230, 160, 0⟩,\n      ⟨191475, 3024870, 20480, 0⟩, ⟨211955, 3045355, 5, 0⟩, ⟨211960, 3070960, 5120, 0⟩,\n      ⟨217080, 3050480, 5120, 0⟩, ⟨222200, 3060720, 5120, 0⟩, ⟨227320, 3076081, 1, 0⟩,\n      ⟨227321, 3076083, 1, 0⟩, ⟨227322, 3076085, 1, 0⟩, ⟨227323, 3076087, 1, 0⟩,\n      ⟨227324, 3076089, 1, 0⟩, ⟨227325, 3076091, 1, 0⟩, ⟨227326, 3076093, 1, 0⟩,\n      ⟨227327, 3076095, 1, 0⟩]⟩]\n  firstBound := [2, 1, 0, 5, 4, 3, 8, 7, 6]",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Top/H/KeyRangesFull.lean::lk1Full": {
+    "path": "Johnson/Top/H/KeyRangesFull.lean",
+    "name": "lk1Full",
+    "line": 338,
+    "source_sha256": "0567d8786ee1f0675d8ded8bcc87135ff037fb9e378e43979f10c0e83e9f94bf",
+    "body_without_comments": "def lk1Full : WfLookup where\n  d := 13\n  mu := 6\n  live := 39\n  digitWeight := [1, 256]\n  offset := 4096\n  paddingKey := 0\n  parts := [\n    ⟨17, [\n      ⟨0, 0, 160, 160⟩, ⟨160, 320, 20, 20⟩, ⟨180, 360, 100, 100⟩, ⟨280, 560, 320, 320⟩,\n      ⟨600, 1200, 320, 320⟩, ⟨920, 1840, 320, 320⟩, ⟨1240, 2480, 160, 160⟩, ⟨1400, 2800, 20, 20⟩,\n      ⟨1420, 2840, 100, 100⟩, ⟨1520, 3040, 160, 160⟩, ⟨1680, 3360, 160, 160⟩,\n      ⟨1840, 3680, 20480, 20480⟩, ⟨22320, 44640, 20480, 20480⟩, ⟨42800, 85600, 160, 160⟩,\n      ⟨42960, 85920, 20480, 20480⟩, ⟨63440, 126880, 5, 5⟩, ⟨63445, 126890, 160, 160⟩,\n      ⟨63605, 127210, 20, 20⟩, ⟨63625, 127250, 100, 100⟩, ⟨63725, 127450, 320, 320⟩,\n      ⟨64045, 128090, 320, 320⟩, ⟨64365, 128730, 320, 320⟩, ⟨64685, 129370, 160, 160⟩,\n      ⟨64845, 129690, 20, 20⟩, ⟨64865, 129730, 100, 100⟩, ⟨64965, 129930, 160, 160⟩,\n      ⟨65125, 130250, 160, 160⟩, ⟨65285, 130570, 20480, 20480⟩, ⟨85765, 171530, 20480, 20480⟩,\n      ⟨106245, 212490, 160, 160⟩, ⟨106405, 212810, 20480, 20480⟩, ⟨126885, 253770, 5, 5⟩,\n      ⟨126890, 253780, 160, 160⟩, ⟨127050, 254100, 20, 20⟩, ⟨127070, 254140, 100, 100⟩,\n      ⟨127170, 254340, 320, 320⟩, ⟨127490, 254980, 320, 320⟩, ⟨127810, 255620, 320, 320⟩,\n      ⟨128130, 256260, 160, 160⟩, ⟨128290, 256580, 20, 20⟩, ⟨128310, 256620, 100, 100⟩,\n      ⟨128410, 256820, 160, 160⟩, ⟨128570, 257140, 160, 160⟩, ⟨128730, 257460, 2342, 20480⟩]⟩,\n    ⟨17, [\n      ⟨0, 259802, 18138, 20480⟩, ⟨18138, 298420, 20480, 20480⟩, ⟨38618, 339380, 160, 160⟩,\n      ⟨38778, 339700, 20480, 20480⟩, ⟨59258, 380660, 5, 5⟩, ⟨59263, 380670, 160, 160⟩,\n      ⟨59423, 380990, 20, 20⟩, ⟨59443, 381030, 100, 100⟩, ⟨59543, 381230, 320, 320⟩,\n      ⟨59863, 381870, 320, 320⟩, ⟨60183, 382510, 320, 320⟩, ⟨60503, 383150, 160, 160⟩,\n      ⟨60663, 383470, 20, 20⟩, ⟨60683, 383510, 100, 100⟩, ⟨60783, 383710, 160, 160⟩,\n      ⟨60943, 384030, 160, 160⟩, ⟨61103, 384350, 20480, 20480⟩, ⟨81583, 425310, 20480, 20480⟩,\n      ⟨102063, 466270, 160, 160⟩, ⟨102223, 466590, 20480, 20480⟩, ⟨122703, 507550, 5, 5⟩,\n      ⟨122708, 507560, 160, 160⟩, ⟨122868, 507880, 20, 20⟩, ⟨122888, 507920, 100, 100⟩,\n      ⟨122988, 508120, 320, 320⟩, ⟨123308, 508760, 320, 320⟩, ⟨123628, 509400, 320, 320⟩,\n      ⟨123948, 510040, 160, 160⟩, ⟨124108, 510360, 20, 20⟩, ⟨124128, 510400, 100, 100⟩,\n      ⟨124228, 510600, 160, 160⟩, ⟨124388, 510920, 160, 160⟩, ⟨124548, 511240, 6524, 20480⟩]⟩,\n    ⟨17, [\n      ⟨0, 517764, 13956, 20480⟩, ⟨13956, 552200, 20480, 20480⟩, ⟨34436, 593160, 160, 160⟩,\n      ⟨34596, 593480, 20480, 20480⟩, ⟨55076, 634440, 5, 5⟩, ⟨55081, 634450, 160, 160⟩,\n      ⟨55241, 634770, 20, 20⟩, ⟨55261, 634810, 100, 100⟩, ⟨55361, 635010, 320, 320⟩,\n      ⟨55681, 635650, 320, 320⟩, ⟨56001, 636290, 320, 320⟩, ⟨56321, 636930, 160, 160⟩,\n      ⟨56481, 637250, 20, 20⟩, ⟨56501, 637290, 100, 100⟩, ⟨56601, 637490, 160, 160⟩,\n      ⟨56761, 637810, 160, 160⟩, ⟨56921, 638130, 20480, 20480⟩, ⟨77401, 679090, 20480, 20480⟩,\n      ⟨97881, 720050, 160, 160⟩, ⟨98041, 720370, 20480, 20480⟩, ⟨118521, 761330, 5, 5⟩,\n      ⟨118526, 761340, 160, 160⟩, ⟨118686, 761660, 20, 20⟩, ⟨118706, 761700, 100, 100⟩,\n      ⟨118806, 761900, 320, 320⟩, ⟨119126, 762540, 320, 320⟩, ⟨119446, 763180, 320, 320⟩,\n      ⟨119766, 763820, 160, 160⟩, ⟨119926, 764140, 20, 20⟩, ⟨119946, 764180, 100, 100⟩,\n      ⟨120046, 764380, 160, 160⟩, ⟨120206, 764700, 160, 160⟩, ⟨120366, 765020, 10706, 20480⟩]⟩,\n    ⟨17, [\n      ⟨0, 775726, 9774, 20480⟩, ⟨9774, 805980, 20480, 20480⟩, ⟨30254, 846940, 160, 160⟩,\n      ⟨30414, 847260, 20480, 20480⟩, ⟨50894, 888220, 5, 5⟩, ⟨50899, 888230, 160, 160⟩,\n      ⟨51059, 888550, 20, 20⟩, ⟨51079, 888590, 100, 100⟩, ⟨51179, 888790, 320, 320⟩,\n      ⟨51499, 889430, 320, 320⟩, ⟨51819, 890070, 320, 320⟩, ⟨52139, 890710, 160, 160⟩,\n      ⟨52299, 891030, 20, 20⟩, ⟨52319, 891070, 100, 100⟩, ⟨52419, 891270, 160, 160⟩,\n      ⟨52579, 891590, 160, 160⟩, ⟨52739, 891910, 20480, 20480⟩, ⟨73219, 932870, 20480, 20480⟩,\n      ⟨93699, 973830, 160, 160⟩, ⟨93859, 974150, 20480, 20480⟩, ⟨114339, 1015110, 5, 5⟩,\n      ⟨114344, 1015120, 160, 160⟩, ⟨114504, 1015440, 20, 20⟩, ⟨114524, 1015480, 100, 100⟩,\n      ⟨114624, 1015680, 320, 320⟩, ⟨114944, 1016320, 320, 320⟩, ⟨115264, 1016960, 320, 320⟩,\n      ⟨115584, 1017600, 160, 160⟩, ⟨115744, 1017920, 20, 20⟩, ⟨115764, 1017960, 100, 100⟩,\n      ⟨115864, 1018160, 160, 160⟩, ⟨116024, 1018480, 160, 160⟩, ⟨116184, 1018800, 14888, 20480⟩]⟩,\n    ⟨17, [\n      ⟨0, 1033688, 5592, 20480⟩, ⟨5592, 1059760, 20480, 20480⟩, ⟨26072, 1100720, 160, 160⟩,\n      ⟨26232, 1101040, 20480, 20480⟩, ⟨46712, 1142000, 5, 5⟩, ⟨46717, 1142010, 160, 160⟩,\n      ⟨46877, 1142330, 20, 20⟩, ⟨46897, 1142370, 100, 100⟩, ⟨46997, 1142570, 320, 320⟩,\n      ⟨47317, 1143210, 320, 320⟩, ⟨47637, 1143850, 320, 320⟩, ⟨47957, 1144490, 160, 160⟩,\n      ⟨48117, 1144810, 20, 20⟩, ⟨48137, 1144850, 100, 100⟩, ⟨48237, 1145050, 160, 160⟩,\n      ⟨48397, 1145370, 160, 160⟩, ⟨48557, 1145690, 20480, 20480⟩, ⟨69037, 1186650, 20480, 20480⟩,\n      ⟨89517, 1227610, 160, 160⟩, ⟨89677, 1227930, 20480, 20480⟩, ⟨110157, 1268890, 5, 5⟩,\n      ⟨110162, 1268900, 160, 160⟩, ⟨110322, 1269220, 20, 20⟩, ⟨110342, 1269260, 100, 100⟩,\n      ⟨110442, 1269460, 320, 320⟩, ⟨110762, 1270100, 320, 320⟩, ⟨111082, 1270740, 320, 320⟩,\n      ⟨111402, 1271380, 160, 160⟩, ⟨111562, 1271700, 20, 20⟩, ⟨111582, 1271740, 100, 100⟩,\n      ⟨111682, 1271940, 160, 160⟩, ⟨111842, 1272260, 160, 160⟩, ⟨112002, 1272580, 19070, 20480⟩]⟩,\n    ⟨17, [\n      ⟨0, 1291650, 1410, 20480⟩, ⟨1410, 1313540, 20480, 20480⟩, ⟨21890, 1354500, 160, 160⟩,\n      ⟨22050, 1354820, 20480, 20480⟩, ⟨42530, 1395780, 5, 5⟩, ⟨42535, 1395790, 160, 160⟩,\n      ⟨42695, 1396110, 20, 20⟩, ⟨42715, 1396150, 100, 100⟩, ⟨42815, 1396350, 320, 320⟩,\n      ⟨43135, 1396990, 320, 320⟩, ⟨43455, 1397630, 320, 320⟩, ⟨43775, 1398270, 160, 160⟩,\n      ⟨43935, 1398590, 20, 20⟩, ⟨43955, 1398630, 100, 100⟩, ⟨44055, 1398830, 160, 160⟩,\n      ⟨44215, 1399150, 160, 160⟩, ⟨44375, 1399470, 20480, 20480⟩, ⟨64855, 1440430, 20480, 20480⟩,\n      ⟨85335, 1481390, 160, 160⟩, ⟨85495, 1481710, 20480, 20480⟩, ⟨105975, 1522670, 5, 5⟩,\n      ⟨105980, 1522680, 160, 160⟩, ⟨106140, 1523000, 20, 20⟩, ⟨106160, 1523040, 100, 100⟩,\n      ⟨106260, 1523240, 320, 320⟩, ⟨106580, 1523880, 320, 320⟩, ⟨106900, 1524520, 320, 320⟩,\n      ⟨107220, 1525160, 160, 160⟩, ⟨107380, 1525480, 20, 20⟩, ⟨107400, 1525520, 100, 100⟩,\n      ⟨107500, 1525720, 160, 160⟩, ⟨107660, 1526040, 160, 160⟩, ⟨107820, 1526360, 20480, 20480⟩,\n      ⟨128300, 1567320, 2772, 20480⟩]⟩,\n    ⟨17, [\n      ⟨0, 1570092, 17708, 20480⟩, ⟨17708, 1608280, 160, 160⟩, ⟨17868, 1608600, 20480, 20480⟩,\n      ⟨38348, 1649560, 5, 5⟩, ⟨38353, 1649570, 160, 160⟩, ⟨38513, 1649890, 20, 20⟩,\n      ⟨38533, 1649930, 100, 100⟩, ⟨38633, 1650130, 320, 320⟩, ⟨38953, 1650770, 320, 320⟩,\n      ⟨39273, 1651410, 320, 320⟩, ⟨39593, 1652050, 160, 160⟩, ⟨39753, 1652370, 20, 20⟩,\n      ⟨39773, 1652410, 100, 100⟩, ⟨39873, 1652610, 160, 160⟩, ⟨40033, 1652930, 160, 160⟩,\n      ⟨40193, 1653250, 20480, 20480⟩, ⟨60673, 1694210, 20480, 20480⟩, ⟨81153, 1735170, 160, 160⟩,\n      ⟨81313, 1735490, 20480, 20480⟩, ⟨101793, 1776450, 5, 5⟩, ⟨101798, 1776460, 160, 160⟩,\n      ⟨101958, 1776780, 20, 20⟩, ⟨101978, 1776820, 100, 100⟩, ⟨102078, 1777020, 320, 320⟩,\n      ⟨102398, 1777660, 320, 320⟩, ⟨102718, 1778300, 320, 320⟩, ⟨103038, 1778940, 160, 160⟩,\n      ⟨103198, 1779260, 20, 20⟩, ⟨103218, 1779300, 100, 100⟩, ⟨103318, 1779500, 160, 160⟩,\n      ⟨103478, 1779820, 160, 160⟩, ⟨103638, 1780140, 20480, 20480⟩,\n      ⟨124118, 1821100, 6954, 20480⟩]⟩,\n    ⟨17, [\n      ⟨0, 1828054, 13526, 20480⟩, ⟨13526, 1862060, 160, 160⟩, ⟨13686, 1862380, 20480, 20480⟩,\n      ⟨34166, 1903340, 5, 5⟩, ⟨34171, 1903350, 160, 160⟩, ⟨34331, 1903670, 20, 20⟩,\n      ⟨34351, 1903710, 100, 100⟩, ⟨34451, 1903910, 320, 320⟩, ⟨34771, 1904550, 320, 320⟩,\n      ⟨35091, 1905190, 320, 320⟩, ⟨35411, 1905830, 160, 160⟩, ⟨35571, 1906150, 20, 20⟩,\n      ⟨35591, 1906190, 100, 100⟩, ⟨35691, 1906390, 160, 160⟩, ⟨35851, 1906710, 160, 160⟩,\n      ⟨36011, 1907030, 20480, 20480⟩, ⟨56491, 1947990, 20480, 20480⟩, ⟨76971, 1988950, 160, 160⟩,\n      ⟨77131, 1989270, 20480, 20480⟩, ⟨97611, 2030230, 5, 5⟩, ⟨97616, 2030240, 160, 160⟩,\n      ⟨97776, 2030560, 20, 20⟩, ⟨97796, 2030600, 100, 100⟩, ⟨97896, 2030800, 320, 320⟩,\n      ⟨98216, 2031440, 320, 320⟩, ⟨98536, 2032080, 320, 320⟩, ⟨98856, 2032720, 160, 160⟩,\n      ⟨99016, 2033040, 20, 20⟩, ⟨99036, 2033080, 100, 100⟩, ⟨99136, 2033280, 160, 160⟩,\n      ⟨99296, 2033600, 160, 160⟩, ⟨99456, 2033920, 20480, 20480⟩, ⟨119936, 2074880, 11136, 20480⟩]⟩,\n    ⟨17, [\n      ⟨0, 2086016, 9344, 20480⟩, ⟨9344, 2115840, 160, 160⟩, ⟨9504, 2116160, 20480, 20480⟩,\n      ⟨29984, 2157120, 5, 5⟩, ⟨29989, 2157130, 160, 160⟩, ⟨30149, 2157450, 20, 20⟩,\n      ⟨30169, 2157490, 100, 100⟩, ⟨30269, 2157690, 320, 320⟩, ⟨30589, 2158330, 320, 320⟩,\n      ⟨30909, 2158970, 320, 320⟩, ⟨31229, 2159610, 160, 160⟩, ⟨31389, 2159930, 20, 20⟩,\n      ⟨31409, 2159970, 100, 100⟩, ⟨31509, 2160170, 160, 160⟩, ⟨31669, 2160490, 160, 160⟩,\n      ⟨31829, 2160810, 20480, 20480⟩, ⟨52309, 2201770, 20480, 20480⟩, ⟨72789, 2242730, 160, 160⟩,\n      ⟨72949, 2243050, 20480, 20480⟩, ⟨93429, 2284010, 5, 5⟩, ⟨93434, 2284020, 160, 160⟩,\n      ⟨93594, 2284340, 20, 20⟩, ⟨93614, 2284380, 100, 100⟩, ⟨93714, 2284580, 320, 320⟩,\n      ⟨94034, 2285220, 320, 320⟩, ⟨94354, 2285860, 320, 320⟩, ⟨94674, 2286500, 160, 160⟩,\n      ⟨94834, 2286820, 20, 20⟩, ⟨94854, 2286860, 100, 100⟩, ⟨94954, 2287060, 160, 160⟩,\n      ⟨95114, 2287380, 160, 160⟩, ⟨95274, 2287700, 20480, 20480⟩, ⟨115754, 2328660, 15318, 20480⟩]⟩,\n    ⟨17, [\n      ⟨0, 2343978, 5162, 20480⟩, ⟨5162, 2369620, 160, 160⟩, ⟨5322, 2369940, 20480, 20480⟩,\n      ⟨25802, 2410900, 5, 5⟩, ⟨25807, 2410910, 160, 160⟩, ⟨25967, 2411230, 20, 20⟩,\n      ⟨25987, 2411270, 100, 100⟩, ⟨26087, 2411470, 320, 320⟩, ⟨26407, 2412110, 320, 320⟩,\n      ⟨26727, 2412750, 320, 320⟩, ⟨27047, 2413390, 160, 160⟩, ⟨27207, 2413710, 20, 20⟩,\n      ⟨27227, 2413750, 100, 100⟩, ⟨27327, 2413950, 160, 160⟩, ⟨27487, 2414270, 160, 160⟩,\n      ⟨27647, 2414590, 20480, 20480⟩, ⟨48127, 2455550, 20480, 20480⟩, ⟨68607, 2496510, 160, 160⟩,\n      ⟨68767, 2496830, 20480, 20480⟩, ⟨89247, 2537790, 5, 5⟩, ⟨89252, 2537800, 160, 160⟩,\n      ⟨89412, 2538120, 20, 20⟩, ⟨89432, 2538160, 100, 100⟩, ⟨89532, 2538360, 320, 320⟩,\n      ⟨89852, 2539000, 320, 320⟩, ⟨90172, 2539640, 320, 320⟩, ⟨90492, 2540280, 160, 160⟩,\n      ⟨90652, 2540600, 20, 20⟩, ⟨90672, 2540640, 100, 100⟩, ⟨90772, 2540840, 160, 160⟩,\n      ⟨90932, 2541160, 160, 160⟩, ⟨91092, 2541480, 20480, 20480⟩, ⟨111572, 2582440, 19500, 20480⟩]⟩,\n    ⟨17, [\n      ⟨0, 2601940, 980, 20480⟩, ⟨980, 2623400, 160, 160⟩, ⟨1140, 2623720, 20480, 20480⟩,\n      ⟨21620, 2664680, 5, 5⟩, ⟨21625, 2664690, 160, 160⟩, ⟨21785, 2665010, 20, 20⟩,\n      ⟨21805, 2665050, 100, 100⟩, ⟨21905, 2665250, 320, 320⟩, ⟨22225, 2665890, 320, 320⟩,\n      ⟨22545, 2666530, 320, 320⟩, ⟨22865, 2667170, 160, 160⟩, ⟨23025, 2667490, 20, 20⟩,\n      ⟨23045, 2667530, 100, 100⟩, ⟨23145, 2667730, 160, 160⟩, ⟨23305, 2668050, 160, 160⟩,\n      ⟨23465, 2668370, 20480, 20480⟩, ⟨43945, 2709330, 20480, 20480⟩, ⟨64425, 2750290, 160, 160⟩,\n      ⟨64585, 2750610, 20480, 20480⟩, ⟨85065, 2791570, 5, 5⟩, ⟨85070, 2791580, 160, 160⟩,\n      ⟨85230, 2791900, 20, 20⟩, ⟨85250, 2791940, 100, 100⟩, ⟨85350, 2792140, 320, 320⟩,\n      ⟨85670, 2792780, 320, 320⟩, ⟨85990, 2793420, 320, 320⟩, ⟨86310, 2794060, 160, 160⟩,\n      ⟨86470, 2794380, 20, 20⟩, ⟨86490, 2794420, 100, 100⟩, ⟨86590, 2794620, 160, 160⟩,\n      ⟨86750, 2794940, 160, 160⟩, ⟨86910, 2795260, 20480, 20480⟩, ⟨107390, 2836220, 20480, 20480⟩,\n      ⟨127870, 2877180, 160, 160⟩, ⟨128030, 2877500, 3042, 20480⟩]⟩,\n    ⟨17, [\n      ⟨0, 2880542, 17438, 20480⟩, ⟨17438, 2918460, 5, 5⟩, ⟨17443, 2918470, 160, 160⟩,\n      ⟨17603, 2918790, 20, 20⟩, ⟨17623, 2918830, 100, 100⟩, ⟨17723, 2919030, 320, 320⟩,\n      ⟨18043, 2919670, 320, 320⟩, ⟨18363, 2920310, 320, 320⟩, ⟨18683, 2920950, 160, 160⟩,\n      ⟨18843, 2921270, 20, 20⟩, ⟨18863, 2921310, 100, 100⟩, ⟨18963, 2921510, 160, 160⟩,\n      ⟨19123, 2921830, 160, 160⟩, ⟨19283, 2922150, 20480, 20480⟩, ⟨39763, 2963110, 20480, 20480⟩,\n      ⟨60243, 3004070, 160, 160⟩, ⟨60403, 3004390, 20480, 20480⟩, ⟨80883, 3045350, 5, 5⟩,\n      ⟨80888, 3065840, 5120, 5120⟩]⟩]\n  firstBound := [2, 1, 0, 5, 4, 3, 8, 7, 6]",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Top/H/KeyRows.lean::csKey": {
+    "path": "Johnson/Top/H/KeyRows.lean",
+    "name": "csKey",
+    "line": 142,
+    "source_sha256": "3a4374370da97d344f210facf351be32e8419dfa8fc66a6004a1ce2c69313c92",
+    "body_without_comments": "def csKey : OnBytes.Codes where\n  base := #[⟨24, 4194304, 97⟩, ⟨21, 131072, 52⟩, ⟨17, 8192, 52⟩, ⟨13, 512, 52⟩, ⟨14, 512, 49⟩,\n    ⟨22, 262144, 98⟩, ⟨18, 16384, 49⟩, ⟨14, 1024, 49⟩, ⟨15, 1024, 39⟩, ⟨15, 2048, 49⟩,\n    ⟨13, 256, 41⟩, ⟨15, 256, 29⟩, ⟨22, 262144, 49⟩, ⟨19, 16384, 39⟩, ⟨17, 2048, 33⟩,\n    ⟨20, 2048, 25⟩]\n  mask := #[⟨13, 64, 146⟩, ⟨12, 256, 52⟩, ⟨14, 1024, 49⟩, ⟨14, 128, 49⟩, ⟨13, 64, 49⟩,\n    ⟨15, 512, 39⟩, ⟨13, 256, 49⟩, ⟨15, 128, 49⟩, ⟨14, 64, 49⟩, ⟨13, 64, 41⟩, ⟨15, 256, 29⟩,\n    ⟨16, 4096, 49⟩, ⟨17, 2048, 39⟩, ⟨17, 1024, 33⟩, ⟨20, 4096, 25⟩]",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Top/H/KeyRows.lean::shIdx": {
+    "path": "Johnson/Top/H/KeyRows.lean",
+    "name": "shIdx",
+    "line": 152,
+    "source_sha256": "3a4374370da97d344f210facf351be32e8419dfa8fc66a6004a1ce2c69313c92",
+    "body_without_comments": "def shIdx : OnBytes.OracleShape :=\n  { code := OnBytes.noId, mainRows := 0, mainDeg := 1, maskRows := 1, maskCode := 6, answers := 1 }",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Top/H/KeyRows.lean::shMul": {
+    "path": "Johnson/Top/H/KeyRows.lean",
+    "name": "shMul",
+    "line": 157,
+    "source_sha256": "3a4374370da97d344f210facf351be32e8419dfa8fc66a6004a1ce2c69313c92",
+    "body_without_comments": "def shMul : OnBytes.OracleShape :=\n  { code := 12, mainRows := 2, mainDeg := 1, maskRows := 9, maskCode := 11, answers := 1 }",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Goal/PlanValues/KeySizesAtPlan.lean::keyRangesLines": {
+    "path": "Johnson/Goal/PlanValues/KeySizesAtPlan.lean",
+    "name": "keyRangesLines",
+    "line": 60,
+    "source_sha256": "1330ed6e2a5d4f1ac890d236703a34529163ecfc040562e80113789a26c49a66",
+    "body_without_comments": "def keyRangesLines : RangesLines :=\n  ⟨18, 3076096, [Johnson.Pack.lk0Full, Johnson.Pack.lk1Full], recordLines.onceRanges, true, 1⟩",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Goal/PlanValues/KeySizedReturns.lean::keyX": {
+    "path": "Johnson/Goal/PlanValues/KeySizedReturns.lean",
+    "name": "keyX",
+    "line": 92,
+    "source_sha256": "397ef40bc1ad17b1b5487782c188ab0f14a893528fdf4a9c5f32463153cc3119",
+    "body_without_comments": "def keyX : WfPublic :=\n  rangesX recordSet keyRangesLines 1\n    [⟨12, 11, 4, 4⟩, ⟨13, 12, 4, 3⟩, ⟨14, 13, 3, 3⟩, ⟨15, 14, 0, 0⟩] ⟨12, 11, 4, 4⟩",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Goal/PlanValues/KeySizedReturns.lean::keyRanges": {
+    "path": "Johnson/Goal/PlanValues/KeySizedReturns.lean",
+    "name": "keyRanges",
+    "line": 146,
+    "source_sha256": "397ef40bc1ad17b1b5487782c188ab0f14a893528fdf4a9c5f32463153cc3119",
+    "body_without_comments": "def keyRanges : RangesSized :=\n  ⟨keyRangesLines, ⟨18, 3076096⟩, keyX, ⟨keyR1, 49, keyRStages⟩, 24⟩\n\nset_option maxRecDepth 1000000 in",
+    "status": "source text; no evaluation or proof claimed"
+  },
+  "Johnson/Goal/PlanValues/KeySizedReturns.lean::keyFull": {
+    "path": "Johnson/Goal/PlanValues/KeySizedReturns.lean",
+    "name": "keyFull",
+    "line": 172,
+    "source_sha256": "397ef40bc1ad17b1b5487782c188ab0f14a893528fdf4a9c5f32463153cc3119",
+    "body_without_comments": "def keyFull : KeySized := ⟨recordSet, keyOnceRec, keyRanges, csKey⟩",
+    "status": "source text; no evaluation or proof claimed"
+  }
+}

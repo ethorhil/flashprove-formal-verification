@@ -1,0 +1,39 @@
+FlashProve verifier circuit in Lean: an unfinished formal verification attempt
+
+This repository is licensed under the Apache License, Version 2.0; see LICENSE.
+It is published without any warranty.
+
+It contains material from, or derived from, the third-party works below.
+Each keeps its own copyright.
+
+1. FlashProve
+   Source:    https://github.com/anthropics/FlashProve, commit
+              9e2bdd8ff5bf9c62f18263d7dac189b0400b260c
+   Copyright: 2026 Anthropic PBC
+   License:   Apache-2.0
+   Notice:    This product includes software developed at Anthropic PBC
+              (https://www.anthropic.com/).
+   Here:      No upstream source file is copied whole. The Lean files under FlashVerify/
+              import upstream's Lean library, which tools/fetch-upstream.sh
+              fetches at the pinned commit; some of them restate upstream
+              definitions in order to prove facts about them, and comments
+              quote upstream names and file positions. The JSON and CSV files
+              under fixtures/ and evidence/census/ are data computed from
+              upstream's stored full-size example (examples/full-size) and
+              from upstream's Lean definitions;
+              evidence/census/source-definitions.json quotes the source text
+              of the upstream definitions that the census counted.
+
+2. CLean
+   Source:    https://github.com/Verified-zkEVM/clean, commit
+              f3abad7c099e49f847836c1883dd9e7c539f06f9
+   Copyright: (c) 2024-2025 zkSecurity, LLC
+   License:   MIT; the text is in vendor/clean/LICENSE
+   Here:      vendor/clean/ is a copy of CLean (the Lean library and its
+              Plonky3 backend), changed to build with Lean v4.29.1 and
+              FlashProve's Mathlib pin. backport/clean-to-lean-4.29.1.patch
+              is the change as a patch.
+
+Fetched at build time and not included: Mathlib and its dependencies
+(Apache-2.0), at the revisions in lake-manifest.json; the Rust crates named in
+the Cargo.lock files of the harness folders.

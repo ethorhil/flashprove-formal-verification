@@ -1,0 +1,4 @@
+mode tamper: positions [2, 5], root [cc, 60, d2, 54]
+witness 0.209s, heights [4, 4, 4, 4, 4, 8, 256, 65536], widths [201, 435, 435, 435, 113, 14113, 1, 1]
+tampered: component 2 (levelG1) row 0 column 217
+{"circuit_evidence":true,"components":["rootG","levelG2","levelG1","levelG0","slotG","vertex","bytes","byte_xor"],"error":"verify: Proof(Lookup(TerminalSumNonZero))","heights":[4,4,4,4,4,8,256,65536],"main_widths":[201,435,435,435,113,14113,1,1],"mode":"tamper","outcome":"rejected by verifier","positions":[2,5],"proof_bytes":37188453,"prove_s":27.369136291,"tampered_cell":[2,0,217],"verified":false,"verify_s":13.269581375,"witness_s":0.208964209}

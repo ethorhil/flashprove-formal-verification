@@ -1,0 +1,3 @@
+mode prove-wrong-root: positions [2, 5], root [cc, 60, d2, 54]
+witness 0.207s, heights [4, 4, 4, 4, 4, 8, 256, 65536], widths [201, 435, 435, 435, 113, 14113, 1, 1]
+{"circuit_evidence":true,"components":["rootG","levelG2","levelG1","levelG0","slotG","vertex","bytes","byte_xor"],"error":"verify: Proof(Lookup(TerminalSumNonZero))","heights":[4,4,4,4,4,8,256,65536],"main_widths":[201,435,435,435,113,14113,1,1],"mode":"prove-wrong-root","outcome":"rejected by verifier","positions":[2,5],"proof_bytes":37185445,"prove_s":27.20061525,"tampered_cell":null,"verified":false,"verify_s":13.37416375,"witness_s":0.207100417}

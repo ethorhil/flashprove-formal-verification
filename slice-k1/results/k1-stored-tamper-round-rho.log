@@ -1,0 +1,23 @@
+mode tamper=4,0,1: 98 public cells, 295 prover cells
+witness 6.092s, heights [4, 4, 4, 4, 4, 256, 4096, 32768, 65536, 256] main widths [1605, 7583, 1605, 63, 1879, 865, 25, 193, 1, 1] main cells 6764796
+tampered: component 4 (round:SEND seed) row 0 main column 1: 2418816192 -> 2418816193
+prove 108.350s, proof 12902845 bytes
+verify 2.356s: rejected
+      116.95 real       107.79 user         3.32 sys
+           765886464  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              355056  page reclaims
+                1012  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   3  voluntary context switches
+              409230  involuntary context switches
+        999350660811  instructions retired
+        344850756158  cycles elapsed
+          1309509096  peak memory footprint

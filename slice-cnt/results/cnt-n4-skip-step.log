@@ -1,0 +1,23 @@
+mode set=1,1,0,0: 98 public cells, 2 prover cells
+edited: component 1 row 1 column 0: 1 -> 0
+witness 0.056s, heights [4, 4, 4, 8, 128, 512, 65536, 256] main widths [77, 39, 77, 865, 25, 193, 1, 1] main cells 175500
+prove 0.560s, proof 2057464 bytes
+verify 0.054s: rejected
+        0.68 real         0.57 user         0.04 sys
+           223133696  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               14170  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                5353  involuntary context switches
+          7794373708  instructions retired
+          1956051277  cycles elapsed
+           220742208  peak memory footprint

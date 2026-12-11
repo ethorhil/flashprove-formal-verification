@@ -1,0 +1,4 @@
+fixtures/k8/preclaim.json (736,694,497 bytes) is not in git: too large.
+Made by tools/k8_preclaim.lean (Codex, build server commit 3de02b2 on lane/lookup-k87d).
+Copy on the build server: <repo>/fixtures/k8/preclaim.json
+sha256 b2f5c152f72804d33b265a92aca23c0242c9cd01ad6f4f458de2f5cde9bea1e2

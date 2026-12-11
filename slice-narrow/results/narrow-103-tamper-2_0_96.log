@@ -1,0 +1,23 @@
+mode tamper: 103 tuples (of 103 in <repo>/slice-narrow/rust/../../fixtures/vertex/vertices.json), 13184 public inputs
+witness 0.877s, heights [128, 256, 32768, 4096, 256, 65536] main widths [153, 865, 193, 25, 1, 1] main cells 6733440
+tampered: component 2 (blake2b_g) row 0 main column 96: 1 -> 2
+prove 6.743s, proof 2239062 bytes
+verify 0.085s: rejected
+        7.74 real         5.75 user         0.61 sys
+          1147699200  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              116411  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+               86663  involuntary context switches
+         81270059697  instructions retired
+         19692832932  cycles elapsed
+          1334920608  peak memory footprint

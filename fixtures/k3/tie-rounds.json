@@ -1,0 +1,349 @@
+{
+ "source": "upstream FlashProve examples/full-size (commit 9e2bdd8ff5bf9c62f18263d7dac189b0400b260c), proof file's first chain (label 0x46524d01 = Params.labelFirst; census chain 1, order-file chain 0)",
+ "place": "proof:c1:l0:p2 (K3, link 0 = layers group G0, piece 2; census rounds 2..1047 from 0, i.e. 3..1048 from 1)",
+ "hearing": "VerifiableInference.Desc.K3.messagesV: theta = drawV (shifted, NC = 8 calls), alpha = drawV, a = f.factor theta alpha, then tieV's first sumV (Aff.ofConst 0) (noVar 3 3): PSC epsilon, PSC Y, PSC values",
+ "chain": "proof file, first chain (rounds1 of proof.parsed.bin); same chain as fixtures/k7/reply-round.json",
+ "r_note": "r is the third field of Fmt.Chain <label, rho, round> going INTO the round (rounds done before it); queryW hashes round index r + 1 and returns counter r + 1. round_in_chain counts from 1; round_in_place from 0.",
+ "drawn_note": "drawn: Fmt.drawRound S.plan.field entry kind (Fmt.rowOf queryW's bytes) .elems, each element [c0, c1, c2] u64 words (E.ofTriple). Plain elements first, then the drawNZ never-0 ones (PSC Y's beta). msg_words: the message's u64 words, little-endian; every 3 words are one scalar of E.",
+ "rounds": [
+  {
+   "round_in_chain": 3,
+   "round_in_place": 0,
+   "entry": "LKP shift",
+   "lab": 1179798785,
+   "r": 2,
+   "round_index_hashed": 3,
+   "kind": "elems",
+   "work": 0,
+   "K_blocks": 5,
+   "msg_bytes": 0,
+   "drawE": 1,
+   "drawNZ": 0,
+   "rho_hex": "cd619f2b03a141a475b8c782c07b9d7113040af4d71681275279eba5e2bfc59c",
+   "msg_hex": "",
+   "msg_words": [],
+   "nonce": 0,
+   "next_hex": "1f515e57a77edfc82d79ec3f9dc33931748984808d576d11929baee83bc75df4",
+   "next_round_counter": 3,
+   "drawn": [
+    [
+     7607199628674798763,
+     8620282115792812072,
+     1908518011486455498
+    ]
+   ]
+  },
+  {
+   "round_in_chain": 4,
+   "round_in_place": 1,
+   "entry": "LKP",
+   "lab": 1179798785,
+   "r": 3,
+   "round_index_hashed": 4,
+   "kind": "elems",
+   "work": 0,
+   "K_blocks": 5,
+   "msg_bytes": 0,
+   "drawE": 1,
+   "drawNZ": 0,
+   "rho_hex": "1f515e57a77edfc82d79ec3f9dc33931748984808d576d11929baee83bc75df4",
+   "msg_hex": "",
+   "msg_words": [],
+   "nonce": 0,
+   "next_hex": "c6f22d3129dbe8d6ae92970c763ac1411c8ea2955d6fca89d40ad6567d063046",
+   "next_round_counter": 4,
+   "drawn": [
+    [
+     8606907411539412423,
+     17285152062136219331,
+     17659759933531346756
+    ]
+   ]
+  },
+  {
+   "round_in_chain": 5,
+   "round_in_place": 2,
+   "entry": "PSC epsilon",
+   "lab": 1179798785,
+   "r": 4,
+   "round_index_hashed": 5,
+   "kind": "join",
+   "work": 0,
+   "K_blocks": 5,
+   "msg_bytes": 24,
+   "drawE": 1,
+   "drawNZ": 0,
+   "rho_hex": "c6f22d3129dbe8d6ae92970c763ac1411c8ea2955d6fca89d40ad6567d063046",
+   "msg_hex": "ddb4a23bc090a8097f7ed8901f66ab6bf201e245d4f5a460",
+   "msg_words": [
+    695965297737381085,
+    7758407068835937919,
+    6963961215875940850
+   ],
+   "nonce": 0,
+   "next_hex": "b6306ecaadfe76e920b6d44faf378deb82790323207c539262e761cf0f9c90e7",
+   "next_round_counter": 5,
+   "drawn": [
+    [
+     8276501514366303218,
+     9233021927087350234,
+     8338833372272421388
+    ]
+   ]
+  },
+  {
+   "round_in_chain": 6,
+   "round_in_place": 3,
+   "entry": "PSC Y",
+   "lab": 1179798785,
+   "r": 5,
+   "round_index_hashed": 6,
+   "kind": "elems",
+   "work": 0,
+   "K_blocks": 9,
+   "msg_bytes": 72,
+   "drawE": 1,
+   "drawNZ": 1,
+   "rho_hex": "b6306ecaadfe76e920b6d44faf378deb82790323207c539262e761cf0f9c90e7",
+   "msg_hex": "2d7d657dbf82e167713e6910a572d9faa8bdaf6baad6828627bad4df616cd3d49019e269a150b6f50bbeb5f6aa100d2186ea543a616f3dba67e1e5522b64858ae7110937cf095118",
+   "msg_words": [
+    7485407814620642605,
+    18075604632698699377,
+    9692545375494192552,
+    15335720323749558823,
+    17705427639250065808,
+    2381578104418450955,
+    13420004928015100550,
+    9981494286373740903,
+    1752192515610055143
+   ],
+   "nonce": 0,
+   "next_hex": "a1364c0b1a1b5d29976318dc8401154f4a9018d78c75a3e0141e9cab397f2e1e",
+   "next_round_counter": 6,
+   "drawn": [
+    [
+     11428774820073090757,
+     5879980893216400559,
+     3041540715264337113
+    ]
+   ]
+  },
+  {
+   "round_in_chain": 7,
+   "round_in_place": 4,
+   "entry": "PSC values",
+   "lab": 1179798785,
+   "r": 6,
+   "round_index_hashed": 7,
+   "kind": "nothing",
+   "work": 0,
+   "K_blocks": 0,
+   "msg_bytes": 72,
+   "drawE": 0,
+   "drawNZ": 0,
+   "rho_hex": "a1364c0b1a1b5d29976318dc8401154f4a9018d78c75a3e0141e9cab397f2e1e",
+   "msg_hex": "fe961f338d0eb2127df3151e6cdcb2e36a66673ba26ca4b5b57eef9eb4505bc964e4b1ac6278eac1073c9005a65dc1f93406b56c1c143188f2252db7c173bd18160e9b2e142ee562",
+   "msg_words": [
+    1347155238148085502,
+    16407418749383471997,
+    13088705861082637930,
+    14509279361195015861,
+    13973113159069852772,
+    17996768553588505607,
+    9813647175332464180,
+    1782708303347656178,
+    7126152649599815190
+   ],
+   "nonce": 0,
+   "next_hex": "8bf77fbffdfd47b5009e307d77671836c1dda1f21113bc7fc0ebfbaf92e108f6",
+   "next_round_counter": 7,
+   "drawn": []
+  }
+ ],
+ "shifted": true,
+ "theta": [
+  7607199628674798763,
+  8620282115792812072,
+  1908518011486455498
+ ],
+ "alpha": [
+  8606907411539412423,
+  17285152062136219331,
+  17659759933531346756
+ ],
+ "a": [
+  17684466528240905274,
+  8695577205483743140,
+  10976646887094830749
+ ],
+ "lookup_shape": {
+  "NC": 8,
+  "NT": 16,
+  "dT": 26,
+  "rK": 4,
+  "kT": 16,
+  "cK": 3,
+  "emptyKeys": 0,
+  "padding": 225941504,
+  "pub": [
+   5040128,
+   4646912,
+   5040128,
+   4646912,
+   0,
+   0,
+   2097152,
+   2097152,
+   36306944,
+   36306944,
+   31326208,
+   31326208,
+   33553408,
+   33553408,
+   0,
+   0
+  ],
+  "callOf": [
+   3,
+   3,
+   3,
+   3,
+   0,
+   0,
+   1,
+   1,
+   2,
+   2,
+   4,
+   4,
+   5,
+   5,
+   6,
+   7
+  ]
+ },
+ "pad_keys": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   7607199628674798763,
+   8620282115792812072,
+   1908518011486455498
+  ],
+  [
+   15214399257349597526,
+   17240564231585624144,
+   3817036022972910996
+  ],
+  [
+   4374854816609811968,
+   7414102277963851895,
+   5725554034459366494
+  ],
+  [
+   11982054995040457387,
+   16034384393756663967,
+   7634072045945821992
+  ],
+  [
+   1142511104324921173,
+   6207922440134891718,
+   9542590057432277490
+  ],
+  [
+   8749710732731284480,
+   14828204555927703790,
+   11451108068918732988
+  ],
+  [
+   16356909261894422699,
+   5001742602305931541,
+   13359626080405188486
+  ]
+ ],
+ "F_next_at_tie_start": 0,
+ "ledger_ns": 4059,
+ "run1_hex": "460d47f622539c84a97ec18016aa98766784fe08be36b363385aa9619c486765",
+ "rho0_hex": "c0342c9091d2f3504df698d92028976726178ee778c415f888fd7adad20f4e48",
+ "rho_end_hex": "883383aa8f9653e334d79f1c74ba9c006b75131ca8efd0cbef242a524455ae9f",
+ "a_note": "a = Forest.draws' fold (OnBytes/Model/Look.lean, OnBytes model; written out in the script, same expression): (alpha - padKey 0)^emptyKeys * prod_{y < NT} (alpha - padKey(callOf y))^pub[y], padKey c = tau_c(t0_c) + c*theta, on Forest.shape y.cl y.h.lidb with pub := y.fo.pub (as Layer.hearLook calls Forest.pad). Not compared with a value from an upstream run: upstream notes alpha and theta (checked) but not a. Johnson's Face.factor (messagesV) is the same product in the Desc text; not evaluated here.",
+ "F_next_note": "Slot counter at the tie's start, read off the plan, not off a run: the link's fork starts as the plan's Fp (Stages.runLinkH), and before the tie only Fork.slots/fillL, form, owe x3 and the two draws run (Layer.runForkHidG2, Forest.pad, Forest.draws), none of which moves next. So F.next = p.built.links[0].Fp.next = X.G[0].Fp.next = 0 (checked equal). ledger_ns = the link's ns (Fork.slots hp.ns). The Desc block (K3 blockV) asks F.next == p.first at its start; p.first itself was not evaluated. The tie's first sumcheck takes slots 0..6 (pscBegin 1, PSC Y 3, ends 3; Face.slots' 7) - from code reading.",
+ "how_checked": {
+  "run": "tools/k3_tie_values.lean on the build server, compiled import closure (libk7.so from the K7 run) via lean --load-dynlib. Values from the K3_CHECK=0 run (1:49 wall, 1.3 GB). The K3_CHECK=1 run (same script, deterministic) passed every replay and readProof check (readProof at 261 s, peak 4.2 GB) and was stopped in its last step (firstNotes: the block run on the view) after it hit the 6 GB cap and thrashed in swap; its stdout was lost, so the values were re-made by the K3_CHECK=0 run.",
+  "checks_passed_output_run": [
+   "CHECK order file magic: ok",
+   "CHECK order file read to its end: ok",
+   "CHECK the proof's copy number is the entry's: ok",
+   "CHECK table root of the entry file = parsed proof's root: ok",
+   "CHECK rounds in description = rounds in parsed file: ok",
+   "CHECK order file's chain 0 label = description's label: ok",
+   "CHECK round names of description = order file's: ok",
+   "CHECK random bytes in proof file = order file's: ok",
+   "CHECK run value (Lean) = parsed run1 (Python parser): ok",
+   "link 0: name G0, kind 0, gid 1, Fp.next 0, ns 4059",
+   "CHECK link 0 is the layers' group G0 (kind 0): ok",
+   "CHECK link 0's planned fork = X.G[0].Fp (next, ns): ok",
+   "CHECK rounds 3.. of the first chain are [LKP shift, LKP, PSC epsilon, PSC Y, PSC values]: ok",
+   "CHECK round 2 (from 1) is not of the place (census: place starts at round index 2 from 0): ok",
+   "CHECK shape = layout's y.fo (dT kT NT rK first iota callOf), as hearLook asks: ok",
+   "CHECK shifted (round name) = (NC > 1), as Forest.draws: ok",
+   "lookup shape: NC 8 NT 16 dT 26 rK 4 kT 16 cK 3 emptyKeys 0 padding 225941504",
+   "CHECK round 3 (LKP shift): no positions, trits or digest drawn: ok",
+   "CHECK round 3 (LKP shift): drawn elements = entry's drawE: ok",
+   "CHECK round 3 (LKP shift): message = 24 bytes per scalar, all items elements of E: ok",
+   "CHECK round 4 (LKP): no positions, trits or digest drawn: ok",
+   "CHECK round 4 (LKP): drawn elements = entry's drawE: ok",
+   "CHECK round 4 (LKP): message = 24 bytes per scalar, all items elements of E: ok",
+   "CHECK round 5 (PSC epsilon): no positions, trits or digest drawn: ok",
+   "CHECK round 5 (PSC epsilon): drawn elements = entry's drawE: ok",
+   "CHECK round 5 (PSC epsilon): message = 24 bytes per scalar, all items elements of E: ok",
+   "CHECK round 6 (PSC Y): no positions, trits or digest drawn: ok",
+   "CHECK round 6 (PSC Y): drawn elements = entry's drawE: ok",
+   "CHECK round 6 (PSC Y): message = 24 bytes per scalar, all items elements of E: ok",
+   "CHECK round 7 (PSC values): no positions, trits or digest drawn: ok",
+   "CHECK round 7 (PSC values): drawn elements = entry's drawE: ok",
+   "CHECK round 7 (PSC values): message = 24 bytes per scalar, all items elements of E: ok",
+   "CHECK every own-tree opening of chain 0 checked: ok",
+   "CHECK binding root from Lean's seal = parsed bindRoot (Python parser): ok"
+  ],
+  "checks_passed_K3_CHECK_run": [
+   "CHECK readProof: first chain's rho0 = replay's: ok",
+   "CHECK readProof: first chain's run = replay's: ok",
+   "CHECK readProof: first chain's rho after the last round = replay's: ok",
+   "CHECK readProof: first chain's round count = description's: ok",
+   "CHECK readProof round 3 (LKP shift): message bytes, nonce, drawn = replay's: ok",
+   "CHECK view round 3: drawn = replay's: ok",
+   "CHECK readProof round 4 (LKP): message bytes, nonce, drawn = replay's: ok",
+   "CHECK view round 4: drawn = replay's: ok",
+   "CHECK readProof round 5 (PSC epsilon): message bytes, nonce, drawn = replay's: ok",
+   "CHECK view round 5: drawn = replay's: ok",
+   "CHECK readProof round 6 (PSC Y): message bytes, nonce, drawn = replay's: ok",
+   "CHECK view round 6: drawn = replay's: ok",
+   "CHECK readProof round 7 (PSC values): message bytes, nonce, drawn = replay's: ok",
+   "CHECK view round 7: drawn = replay's: ok"
+  ],
+  "summary": [
+   "chain start: run value = upstream Python parser's run1; random bytes and round names = parser's order file",
+   "replay of all 48,293 rounds of the first chain with upstream Fmt.Chain.queryW Fmt.formatHash; 81 opening positions = order file; binding root from the seal = parsed bindRoot",
+   "upstream's own strict reader (Proof.readProof ... fromStart, as Johnson/Desc/Shared/Main.lean inputOf): rho0, run, final rho after the last round and round count = replay; for each of rounds 3..7: message bytes, nonce and drawn elements = replay; view's drawn = replay",
+   "round names 3..7 = LKP shift, LKP, PSC epsilon, PSC Y, PSC values (K3.entriesV's first five for a shifted face); round 2 is SEND answer (not of the place), matching the census start",
+   "lookup shape recomputed = layout's y.fo (as hearLook asks); shifted = (NC > 1)"
+  ],
+  "not_checked": [
+   "a: computed by a copy of Forest.draws' expression, not read from an upstream run (upstream does not note it)",
+   "F_next_at_tie_start: from the plan plus code reading, not observed in a run",
+   "no Johnson Desc code (messagesV, MaskedSum.whole, Face) was run: it is outside the compiled closure; the OnBytes model's equivalents were used",
+   "the hidden-value relation of the tie (shown values minus factor times mask) cannot be checked without the mask row; not attempted",
+   "upstream's block notes ('layer: alpha'/'layer: theta' via Proof.firstNotes) were not compared: that step went over the 6 GB cap; alpha and theta are checked through readProof's drawn values instead",
+   "the whole proof's verdict (Proof.check / proofRefusal) was not computed in this run"
+  ]
+ },
+ "commands": [
+  "parsed files: from the K7 run (upstream tools/parser/parse_files.sh), build server copy k7reply/parsed (sha256 proof.parsed.bin b6c1f12e..., .order 8569777d..., same as the local scratch copy)",
+  "build server: W=<build-server-workdir>; source $W/env.sh; cd $W/flashprove-clean; K7_PARSED=$W/k7reply/parsed K7_EXAMPLE=$W/upstream/FlashProve/examples/full-size K3_CHECK=0 lake env lean --load-dynlib=$W/k7reply/libk7.so --tstack=4000000 $W/k3tie/run.lean  (run.lean = tools/k3_tie_values.lean; script $W/k3tie/run.sh under systemd-run --user --unit=fp-k3tie -p Nice=10 -p MemoryMax=6G); the check run: same with K3_CHECK=1",
+  "Mac (slow, interpreted, >20 min): cd flashprove-clean && lake env lean tools/k3_tie_values.lean"
+ ]
+}

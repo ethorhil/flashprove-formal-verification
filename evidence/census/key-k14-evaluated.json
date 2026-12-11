@@ -1,0 +1,390 @@
+[
+  {
+    "after": [],
+    "before": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        5
+      ]
+    ],
+    "chain": 2,
+    "claims": [],
+    "kind": "VerifiableInference.Desc.KindName.K14",
+    "link": null,
+    "name": "LIN point",
+    "oracles": [
+      []
+    ],
+    "piece": 1,
+    "rounds": [
+      {
+        "entry": [
+          "LIN point",
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      }
+    ]
+  },
+  {
+    "after": [],
+    "before": [],
+    "chain": 2,
+    "claims": [],
+    "kind": "VerifiableInference.Desc.KindName.K1",
+    "link": null,
+    "name": "send o_u",
+    "oracles": [
+      [
+        {
+          "depth": 24,
+          "tenants": [
+            {
+              "degree": 3,
+              "groups": [
+                0
+              ],
+              "main": 321,
+              "mask": 0,
+              "sampled": true
+            },
+            {
+              "degree": 1,
+              "groups": [],
+              "main": 0,
+              "mask": 3,
+              "sampled": false
+            }
+          ],
+          "words": 324
+        }
+      ],
+      []
+    ],
+    "piece": 2,
+    "rounds": [
+      {
+        "entry": [
+          "SEND seed",
+          [
+            1,
+            0,
+            32,
+            1,
+            0,
+            30,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "SEND answer",
+          [
+            1,
+            0,
+            24,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      }
+    ]
+  },
+  {
+    "after": [],
+    "before": [],
+    "chain": 2,
+    "claims": [],
+    "kind": "VerifiableInference.Desc.KindName.K14",
+    "link": null,
+    "name": "(rec_gamma)",
+    "oracles": [],
+    "piece": 3,
+    "rounds": []
+  },
+  {
+    "after": [],
+    "before": [
+      [
+        2,
+        0
+      ]
+    ],
+    "chain": 2,
+    "claims": [],
+    "kind": "VerifiableInference.Desc.KindName.K14",
+    "link": null,
+    "name": "LOC",
+    "oracles": [
+      []
+    ],
+    "piece": 4,
+    "rounds": [
+      {
+        "entry": [
+          "LOC",
+          [
+            1,
+            32,
+            0,
+            0,
+            0,
+            0,
+            0,
+            62,
+            32,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": [
+          {
+            "count": 62,
+            "item": 0,
+            "lo": 0,
+            "salt": 40,
+            "shape": [
+              32,
+              [
+                2048,
+                [
+                  true,
+                  0
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "after": [],
+    "before": [],
+    "chain": 2,
+    "claims": [],
+    "kind": "VerifiableInference.Desc.KindName.K1",
+    "link": null,
+    "name": "send o_omega",
+    "oracles": [
+      [
+        {
+          "depth": 22,
+          "tenants": [
+            {
+              "degree": 3,
+              "groups": [
+                1
+              ],
+              "main": 36,
+              "mask": 0,
+              "sampled": true
+            }
+          ],
+          "words": 36
+        },
+        {
+          "depth": 13,
+          "tenants": [
+            {
+              "degree": 1,
+              "groups": [
+                1,
+                0
+              ],
+              "main": 0,
+              "mask": 3,
+              "sampled": true
+            }
+          ],
+          "words": 3
+        }
+      ],
+      []
+    ],
+    "piece": 5,
+    "rounds": [
+      {
+        "entry": [
+          "SEND seed",
+          [
+            1,
+            0,
+            64,
+            2,
+            0,
+            23,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      },
+      {
+        "entry": [
+          "SEND answer",
+          [
+            1,
+            0,
+            48,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      }
+    ]
+  },
+  {
+    "after": [],
+    "before": [],
+    "chain": 2,
+    "claims": [],
+    "kind": "VerifiableInference.Desc.KindName.K14",
+    "link": null,
+    "name": "joins",
+    "oracles": [],
+    "piece": 6,
+    "rounds": []
+  },
+  {
+    "after": [],
+    "before": [
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "chain": 2,
+    "claims": [],
+    "kind": "VerifiableInference.Desc.KindName.K14",
+    "link": null,
+    "name": "LIN zeta",
+    "oracles": [
+      []
+    ],
+    "piece": 7,
+    "rounds": [
+      {
+        "entry": [
+          "LIN zeta",
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            22,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      }
+    ]
+  },
+  {
+    "after": [],
+    "before": [
+      [
+        2,
+        2
+      ]
+    ],
+    "chain": 2,
+    "claims": [],
+    "kind": "VerifiableInference.Desc.KindName.K14",
+    "link": null,
+    "name": "SPLIT",
+    "oracles": [
+      []
+    ],
+    "piece": 8,
+    "rounds": [
+      {
+        "entry": [
+          "SPLIT",
+          [
+            1,
+            0,
+            24,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "open_refs": [],
+        "opens": [],
+        "stored": []
+      }
+    ]
+  }
+]

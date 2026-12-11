@@ -1,0 +1,16 @@
+{
+  "key": {
+    "steps": 35,
+    "rounds": 18949,
+    "zero_round_steps": 17,
+    "claim_sites": 6,
+    "after_sites": 0
+  },
+  "link": {
+    "steps": 8,
+    "rounds": 41,
+    "zero_round_steps": 3,
+    "claim_sites": 0,
+    "after_sites": 0
+  }
+}

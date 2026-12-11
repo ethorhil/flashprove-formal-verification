@@ -1,0 +1,22 @@
+mode prove-wrong-pub=66: 98 public cells, 2 prover cells
+witness 0.062s, heights [4, 4, 4, 8, 128, 512, 65536, 256] main widths [77, 39, 77, 865, 25, 193, 1, 1] main cells 175500
+prove 0.719s, proof 2058936 bytes
+verify 0.097s: rejected
+        0.89 real         0.62 user         0.08 sys
+           196050944  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               16376  page reclaims
+                   2  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                9040  involuntary context switches
+          7843079313  instructions retired
+          2109714075  cycles elapsed
+           222495296  peak memory footprint

@@ -1,0 +1,51 @@
+# Chunk soundness roots for lane head (tools/soundness_closure.lean, main's copy).
+# Every Head module with a soundness-named theorem; the RC-2 grid's ensemble theorems are explicit
+# roots (their names are not soundness names).
+module FlashVerify.Lane.Head.K7Chunk
+module FlashVerify.Lane.Head.ExportK7
+module FlashVerify.Lane.Head.K6Chunk
+module FlashVerify.Lane.Head.K6HearRow
+module FlashVerify.Lane.Head.K6Pre
+module FlashVerify.Lane.Head.K6HaLocal
+module FlashVerify.Lane.Head.K11Chunk
+module FlashVerify.Lane.Head.K11Merge
+module FlashVerify.Lane.Head.K11MergeEpsC
+module FlashVerify.Lane.Head.K11HaLocal
+module FlashVerify.Lane.Head.K11Wire
+module FlashVerify.Lane.Head.K11WireLink
+module FlashVerify.Lane.Head.K11WireSound
+module FlashVerify.Lane.Head.K6WireSound
+# K6 at the stored block (top K6 exit chunkSoundR_wired6C), K6Front, K7 lens exits
+module FlashVerify.Lane.Head.K6Front
+module FlashVerify.Lane.Head.K6Stored
+# K7Lens / K7FromFront exits have no soundness-named theorem, so `module` would add no root: explicit
+import FlashVerify.Lane.Head.K7Lens
+FlashVerify.Lane.Head.K7Lens.k7_sound_lens
+import FlashVerify.Lane.Head.K7FromFront
+FlashVerify.Lane.Head.K7FromFront.front_sound_k7
+module FlashVerify.Lane.Head.RoundChannel.Tree
+module FlashVerify.Lane.Head.RoundChannel.Reader
+module FlashVerify.Lane.Head.MerkleGrid.RowCircuit
+module FlashVerify.Lane.Head.MerkleGrid.ReaderB
+# RC-2: the grid ensembles
+import FlashVerify.Lane.Head.MerkleGrid.Ensemble
+FlashVerify.Lane.Head.MerkleGrid.ens_opened
+FlashVerify.Lane.Head.MerkleGrid.k2_opened
+# RC-2W: the harness ensemble and its export
+import FlashVerify.Lane.Head.MerkleGrid.Harness
+FlashVerify.Lane.Head.MerkleGrid.ensR_opened
+import FlashVerify.Lane.Head.MerkleGrid.Export
+FlashVerify.Lane.Head.MerkleGrid.Export.exported_opened
+# RC-2E: the export to ForestMatch (ForestExport; names are not soundness names)
+import FlashVerify.Lane.Head.MerkleGrid.ForestExport
+FlashVerify.Lane.Head.MerkleGrid.forestSide
+FlashVerify.Lane.Head.MerkleGrid.forestMatchFromGrid
+FlashVerify.Lane.Head.MerkleGrid.ens_forestMatch
+# HeadFront: the origin step at 338 («H:1»'s front half): the kind and the tie to headFrontQ
+module FlashVerify.Lane.Head.HeadFront
+module FlashVerify.Lane.Head.HeadFrontTie
+FlashVerify.Lane.Head.HeadFrontTie.tie_front
+# Behind348: place 348 half A (k9Tests 24 + K8.lsTail): the kind and the tie
+module FlashVerify.Lane.Head.Behind348
+module FlashVerify.Lane.Head.Behind348Tie
+FlashVerify.Lane.Head.Behind348Tie.behindA_sound

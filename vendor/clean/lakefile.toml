@@ -1,0 +1,16 @@
+# Vendored CLean (Verified-zkEVM/clean @ f3abad7c), backported to Lean v4.29.1 and
+# FlashProve's Mathlib pin with backport/clean-to-lean-4.29.1.patch. See docs/lean-probe-results.md.
+name = "Clean"
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "5e932f97dd25535344f80f9dd8da3aab83df0fe6"
+
+[[lean_lib]]
+name = "Clean"
+globs = ["Clean.+"]

@@ -1,0 +1,182 @@
+{
+  "upstream_commit": "9e2bdd8ff5bf9c62f18263d7dac189b0400b260c",
+  "scope": "Full-size proof file only; excludes key and link file arms",
+  "steps": 374,
+  "rounds": 48391,
+  "zero_round_steps": 132,
+  "claim_list_sites": 215,
+  "after_check_sites": 62,
+  "by_kind": [
+    {
+      "kind": "K1",
+      "steps": 54,
+      "zero_round_steps": 0,
+      "rounds": 108,
+      "claim_list_sites": 0,
+      "after_check_sites": 0
+    },
+    {
+      "kind": "K2",
+      "steps": 25,
+      "zero_round_steps": 0,
+      "rounds": 50,
+      "claim_list_sites": 0,
+      "after_check_sites": 0
+    },
+    {
+      "kind": "K3",
+      "steps": 50,
+      "zero_round_steps": 0,
+      "rounds": 43730,
+      "claim_list_sites": 113,
+      "after_check_sites": 0
+    },
+    {
+      "kind": "K4",
+      "steps": 12,
+      "zero_round_steps": 0,
+      "rounds": 2018,
+      "claim_list_sites": 24,
+      "after_check_sites": 12
+    },
+    {
+      "kind": "K5",
+      "steps": 12,
+      "zero_round_steps": 0,
+      "rounds": 1944,
+      "claim_list_sites": 48,
+      "after_check_sites": 0
+    },
+    {
+      "kind": "K6",
+      "steps": 1,
+      "zero_round_steps": 0,
+      "rounds": 82,
+      "claim_list_sites": 4,
+      "after_check_sites": 0
+    },
+    {
+      "kind": "K7",
+      "steps": 1,
+      "zero_round_steps": 0,
+      "rounds": 1,
+      "claim_list_sites": 0,
+      "after_check_sites": 0
+    },
+    {
+      "kind": "K8",
+      "steps": 25,
+      "zero_round_steps": 0,
+      "rounds": 25,
+      "claim_list_sites": 25,
+      "after_check_sites": 50
+    },
+    {
+      "kind": "K9",
+      "steps": 75,
+      "zero_round_steps": 50,
+      "rounds": 25,
+      "claim_list_sites": 0,
+      "after_check_sites": 0
+    },
+    {
+      "kind": "K10",
+      "steps": 25,
+      "zero_round_steps": 0,
+      "rounds": 238,
+      "claim_list_sites": 0,
+      "after_check_sites": 0
+    },
+    {
+      "kind": "K11",
+      "steps": 1,
+      "zero_round_steps": 0,
+      "rounds": 22,
+      "claim_list_sites": 1,
+      "after_check_sites": 0
+    },
+    {
+      "kind": "K12",
+      "steps": 4,
+      "zero_round_steps": 0,
+      "rounds": 122,
+      "claim_list_sites": 0,
+      "after_check_sites": 0
+    },
+    {
+      "kind": "K13",
+      "steps": 1,
+      "zero_round_steps": 0,
+      "rounds": 20,
+      "claim_list_sites": 0,
+      "after_check_sites": 0
+    },
+    {
+      "kind": "K14",
+      "steps": 7,
+      "zero_round_steps": 3,
+      "rounds": 4,
+      "claim_list_sites": 0,
+      "after_check_sites": 0
+    },
+    {
+      "kind": "frame",
+      "steps": 81,
+      "zero_round_steps": 79,
+      "rounds": 2,
+      "claim_list_sites": 0,
+      "after_check_sites": 0
+    }
+  ],
+  "checks": [
+    "cutFirstFull: 358 rows and 48293 rounds match CutTestLaws",
+    "cutSharedFull: 12 rows and 68 rounds match CutTestLaws",
+    "cutSecondFull: 4 rows and 30 rounds match CutTestLaws",
+    "374 unique proof-arm places; sparse oracle indices and row shapes valid",
+    "All 358 first-chain places match independent flatPlacesOf/linksFull transcription",
+    "All 25 switch positions and tenant offsets match upstream switchCuts",
+    "All named claim-list and after-check sites resolve to a first-chain block"
+  ],
+  "not_claimed": [
+    "Runtime construction or execution of the full verifier",
+    "Lean verification of these Python calculations",
+    "All individual claims or decision closures mapped",
+    "K15 or complete key/link arms covered",
+    "Round counts predict circuit cost or worker time",
+    "before_pairs_literal form a resolved dependency graph"
+  ],
+  "sources": [
+    {
+      "path": "lean/Johnson/Desc/Ok/PlanWritten/CutLit.lean",
+      "sha256": "f76b0550c0a46a66069ad4f0a1c969b41d86e4541973d9547b0e7986f2352e57"
+    },
+    {
+      "path": "lean/Johnson/Desc/First/Driver/Chain.lean",
+      "sha256": "25444aafa859ea0bee3465f9db9b25269d88a1708a12bdb5d61ebc3364510f3c"
+    },
+    {
+      "path": "lean/Johnson/Desc/Ok/PlanWritten/CutTest.lean",
+      "sha256": "7c82af31e880c7257ec2b11d8dfd17804873867fc5e1d82d7a238432b1596a76"
+    },
+    {
+      "path": "lean/Johnson/Desc/Ok/PlanWritten/CutTestLaws.lean",
+      "sha256": "c5e6c5528e060b2ce44a82c348b6ca928ef68d90d720490df038bb55dbab0dbf"
+    },
+    {
+      "path": "lean/Johnson/Desc/Ok/PlanWritten/ToldTest.lean",
+      "sha256": "5386adc10c9a4d9076717c67069f83d548b9317b0efdd9f558fba1610a0e11ec"
+    },
+    {
+      "path": "lean/Johnson/Desc/Sound/AtDriver.lean",
+      "sha256": "f183c6c61e4e75d776f92f3a07e34aeaa11b9aa64149d0d33f7e36cd9ab1b829"
+    },
+    {
+      "path": "lean/Johnson/Desc/Laid/ProofAsks.lean",
+      "sha256": "45bcb5a11785cf5790886c1fe5d4d7d2c388fbcda295c0803b782fe2cb2427da"
+    },
+    {
+      "path": "lean/Johnson/Goal/Skeleton/CutIsOfLaid.lean",
+      "sha256": "1569e5b5b2a6b7aac219fcb94bd92cbe1d0200cc22f0b84da9cf364ad8ee942c"
+    }
+  ]
+}

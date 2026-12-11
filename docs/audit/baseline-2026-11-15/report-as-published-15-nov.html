@@ -1,0 +1,274 @@
+<title>Step 4.6 Progress Audit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<style>
+/* Layout: one reading column (max 46rem); wide tables scroll inside their own box. Audit-report feel: cool paper, ink, one data blue. */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --ink:#14181f; --ink-2:#4a5261; --ink-3:#737b8a;
+  --line:#dde1e8; --track:#e6e9ef; --accent:#2a78d6; --accent-ink:#1c5cab; --note:#eef3fb;
+  --font-head:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body:"IBM Plex Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-data:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12151a; --surface:#1a1e25; --ink:#eceef2; --ink-2:#b9c0cc; --ink-3:#8b93a1;
+    --line:#2c323c; --track:#2a303a; --accent:#3987e5; --accent-ink:#86b6ef; --note:#1c2532; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12151a; --surface:#1a1e25; --ink:#eceef2; --ink-2:#b9c0cc; --ink-3:#8b93a1;
+  --line:#2c323c; --track:#2a303a; --accent:#3987e5; --accent-ink:#86b6ef; --note:#1c2532; color-scheme:dark;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:2.5rem 4rem}
+.page{max-width:46rem;margin:0 auto;display:flex;flex-direction:column;gap:2.6rem}
+section{display:flex;flex-direction:column;gap:.9rem;min-width:0}
+h1,h2,h3{font-family:var(--font-head);font-weight:600;text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:2.05rem}
+h2{font-size:1.4rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;font-family:var(--font-body);font-weight:600}
+p{margin:0;max-width:65ch}
+ul{margin:0;padding-left:1.15rem;display:flex;flex-direction:column;gap:.35rem;max-width:65ch}
+.eyebrow{font-family:var(--font-data);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.lede{font-size:1.1rem;color:var(--ink-2)}
+.num,td.n,th.n{font-family:var(--font-data);font-variant-numeric:tabular-nums}
+.muted{color:var(--ink-3)}
+.small{font-size:.86rem;color:var(--ink-2)}
+b,strong{font-weight:600}
+code{font-family:var(--font-data);font-size:.88em}
+
+.headline{display:flex;flex-wrap:wrap;gap:1.2rem 2.2rem;align-items:flex-end;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1.3rem 1.4rem}
+.headline .big{font-family:var(--font-data);font-size:4rem;line-height:1;font-weight:500;color:var(--accent-ink)}
+.headline .side{display:flex;flex-direction:column;gap:.3rem;min-width:14rem;flex:1}
+.gauge{height:10px;background:var(--track);border-radius:5px;position:relative;margin-top:.4rem}
+.gauge i{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:5px 0 0 5px}
+.gauge u{position:absolute;top:-4px;bottom:-4px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);opacity:.55}
+
+.bars{display:flex;flex-direction:column;gap:.7rem}
+.bar{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) 3.4rem;gap:.2rem .8rem;align-items:center}
+.bar .lab{font-size:.92rem}
+.bar .lab small{display:block;color:var(--ink-3);font-size:.8rem;line-height:1.3}
+.bar .trk{height:14px;background:var(--track);border-radius:0 4px 4px 0;position:relative}
+.bar .trk i{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:0 4px 4px 0;min-width:2px}
+.bar .trk.best i{background:var(--accent-ink)}
+.bar .val{font-family:var(--font-data);font-size:.92rem;text-align:right;font-variant-numeric:tabular-nums}
+.bar.dim .trk i{opacity:.45}
+@media (max-width:560px){.bar{grid-template-columns:minmax(0,1fr) 3.4rem}.bar .lab{grid-column:1 / -1}}
+
+.stack{display:grid;grid-template-columns:minmax(0,8rem) minmax(0,1fr);gap:.3rem .8rem;align-items:center}
+.stack .row{display:flex;height:22px;gap:2px}
+.stack .row span{display:flex;align-items:center;font-family:var(--font-data);font-size:.76rem;padding:0 .35rem;white-space:nowrap;overflow:hidden}
+.stack .spent{background:var(--accent);color:#fff;border-radius:4px 0 0 4px}
+.stack .left{background:var(--track);color:var(--ink-2);border-radius:0 4px 4px 0}
+.legend{display:flex;gap:1.2rem;flex-wrap:wrap;font-size:.82rem;color:var(--ink-2)}
+.legend i{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;vertical-align:-1px;margin-right:.35rem}
+
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:.45rem .6rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-weight:600;font-size:.78rem;color:var(--ink-2);background:var(--surface);white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.h{text-align:center;font-family:var(--font-data);font-variant-numeric:tabular-nums;white-space:nowrap;
+  background:color-mix(in srgb, var(--accent) calc(var(--v) * 72%), transparent)}
+tr.lane td{background:var(--note);font-weight:600;font-size:.8rem}
+.note{background:var(--note);border-radius:6px;padding:.9rem 1.1rem;font-size:.94rem}
+.note p{max-width:none}
+dl{margin:0;display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:.5rem 1rem;font-size:.93rem}
+dt{font-weight:600}
+dd{margin:0;color:var(--ink-2)}
+@media (max-width:560px){dl{grid-template-columns:1fr;gap:.1rem}dd{margin-bottom:.5rem}}
+</style>
+
+<div class="page">
+
+<header style="display:flex;flex-direction:column;gap:.8rem">
+  <div class="eyebrow">FlashProve verifier · step 4.6 (the six lanes) · state at the pause, 15 Nov 2026</div>
+  <h1>How far along are the six lanes?</h1>
+  <p class="lede">An independent estimate of the share of step 4.6 that is finished, built from the plan, the code on every branch and the lane sessions themselves.</p>
+  <div class="headline">
+    <div class="big">26%</div>
+    <div class="side">
+      <div><b>Best estimate of work done in step 4.6.</b> Most likely between <span class="num">21%</span> and <span class="num">33%</span>.</div>
+      <div class="gauge" role="img" aria-label="26 percent, likely range 21 to 33 percent"><i style="width:26%"></i><u style="left:21%;width:12%"></u></div>
+      <div class="small">Bar: best estimate. Bracket: likely range.</div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <h2>The answer in five sentences</h2>
+  <ul>
+    <li>The six lanes have finished roughly <b>a quarter</b> of the work needed to complete step 4.6.</li>
+    <li>The early, easier layer is almost complete: about 84% of the individual rule proofs exist, in roughly 183,000 lines of machine-checked proof with no gaps.</li>
+    <li>The later layers have barely started: turning those proofs into finished, connected pieces of the checker stands between 7% and 39% depending on the layer.</li>
+    <li>No single one of the 15 kinds of check is finished end to end yet.</li>
+    <li>Counting by the original task list gives about 86%. That figure is misleading, because most of the work now sits inside tasks the 8 November plan priced at a few hours each.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>What is being measured</h2>
+  <p>The project builds a checker program for FlashProve proofs and proves, by machine, that it never accepts something the official checker would reject. The official checker performs <b>15 kinds of check</b> (called K1 to K15) over <b>417 steps</b>. Step 4.6 splits those kinds across <b>six lanes</b>, each run by its own agent session.</p>
+  <p>A kind is finished only when it has climbed six rungs. This ladder is the denominator of this report. It comes from the project's own rules: the lane template, the frozen interface between lanes, and the rule that the final theorem may assume nothing.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Rung</th><th>In plain words</th><th class="n">Share of total effort</th><th class="n">Done across all lanes</th></tr>
+    <tr><td>1 Rule proofs</td><td>Each small check is proven to match the official checker.</td><td class="n">12%</td><td class="n">84%</td></tr>
+    <tr><td>2 Piece built</td><td>The check exists as a real piece of the checker (a "chunk") with its own correctness proof.</td><td class="n">18%</td><td class="n">39%</td></tr>
+    <tr><td>3 Coverage</td><td>That proof is filled in for every place the check occurs, not just one example.</td><td class="n">10%</td><td class="n">30%</td></tr>
+    <tr><td>4 Assumptions paid off</td><td>Everything the piece takes for granted is proven and connected to the proof that uses it.</td><td class="n">30%</td><td class="n">13%</td></tr>
+    <tr><td>5 Joins its neighbours</td><td>The piece is proven against the shared boundary format, so pieces from different lanes plug together.</td><td class="n">18%</td><td class="n">7%</td></tr>
+    <tr><td>6 Exported and test-run</td><td>The piece is exported, run on the real stored proof, and rejects tampered inputs.</td><td class="n">12%</td><td class="n">26%</td></tr>
+  </table>
+  </div>
+  <p class="small">"Share of total effort" is my calibration from how the first week's effort was actually spent. The section on views shows what happens with other weights.</p>
+</section>
+
+<section>
+  <h2>Six ways to count, one picture</h2>
+  <p>Different denominators give different answers. The two in the middle are the ones I trust, and they agree to within five points.</p>
+  <div class="bars" role="img" aria-label="Progress under six counting methods">
+    <div class="bar dim" title="86 of 87 proof cards done, about 2.5 of 16 chunk cards done, out of 103"><div class="lab">Original task list of 8 Nov<small>103 cards, as defined then</small></div><div class="trk"><i style="width:86%"></i></div><div class="val">≈86%</div></div>
+    <div class="bar" title="Six rungs weighted equally"><div class="lab">Ladder, all rungs equal<small>treats easy and hard rungs alike</small></div><div class="trk"><i style="width:33%"></i></div><div class="val">33%</div></div>
+    <div class="bar" title="Six rungs weighted 12/18/10/30/18/12"><div class="lab"><b>Ladder, weighted by effort</b><small>rungs weighted by what they cost</small></div><div class="trk best"><i style="width:28%"></i></div><div class="val">28%</div></div>
+    <div class="bar" title="About 32 lane-days spent, about 102 estimated remaining"><div class="lab"><b>Effort spent vs. effort left</b><small>32 lane-days spent, about 100 left</small></div><div class="trk best"><i style="width:24%"></i></div><div class="val">24%</div></div>
+    <div class="bar" title="Rung weights rescaled to the cost per unit of progress observed on 13 and 14 Nov"><div class="lab">Ladder at the pace of 13–14 Nov<small>if the later rungs stay as slow as they were</small></div><div class="trk"><i style="width:21%"></i></div><div class="val">21%</div></div>
+    <div class="bar dim" title="0 of 15 kinds have all six rungs"><div class="lab">Finished end to end<small>kinds with all six rungs complete</small></div><div class="trk"><i style="width:0%"></i></div><div class="val">0 of 15</div></div>
+  </div>
+  <ul>
+    <li><b>Original task list.</b> Nearly every proof card is done (rung 1). The 16 "chunk" cards were planned at 4 to 10 hours each and have since absorbed rungs 3, 4 and 5. A list that is 86% ticked off therefore says little about what is left.</li>
+    <li><b>Ladder views.</b> Each kind is scored on each rung from the code, then weighted by the size the planners gave that kind. The headline number depends on how much the hard rungs weigh, which is why three variants are shown.</li>
+    <li><b>Effort view.</b> A lane-day is one lane session working for one day with its helpers. About 32 have been spent. The remaining figure is my bottom-up estimate from each lane's open list, using the lanes' own sizes where they wrote one down.</li>
+    <li><b>Finished end to end.</b> Not a percentage, but worth knowing: nothing has reached the finish line, so nothing has yet been tested against it.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Lane by lane</h2>
+  <p>Each figure is the midpoint of the two trusted methods. Treat single lanes as accurate to about ±8 points.</p>
+  <div class="bars" role="img" aria-label="Progress per lane">
+    <div class="bar"><div class="lab">Head and reply<small>6% of the work</small></div><div class="trk"><i style="width:36%"></i></div><div class="val">36%</div></div>
+    <div class="bar"><div class="lab">Encoding<small>20% of the work</small></div><div class="trk"><i style="width:35%"></i></div><div class="val">35%</div></div>
+    <div class="bar"><div class="lab">Layers<small>13% of the work</small></div><div class="trk"><i style="width:31%"></i></div><div class="val">31%</div></div>
+    <div class="bar"><div class="lab">Batch and close<small>18% of the work</small></div><div class="trk"><i style="width:24%"></i></div><div class="val">24%</div></div>
+    <div class="bar"><div class="lab">Lookup and range<small>20% of the work</small></div><div class="trk"><i style="width:22%"></i></div><div class="val">22%</div></div>
+    <div class="bar"><div class="lab">Proximity and link<small>24% of the work</small></div><div class="trk"><i style="width:19%"></i></div><div class="val">19%</div></div>
+  </div>
+  <div class="scroll">
+  <table>
+    <tr><th>Lane</th><th>What it checks</th><th>Furthest along</th><th>Main things still missing</th></tr>
+    <tr><td><b>Head and reply</b></td><td>The model's final output and the reply tokens</td><td>The reply check (K7) is built, exported and test-run. Shared hashing and reading parts are in use by other lanes.</td><td>K6 and K11 are not exported or run. K6 relies on facts from Lookup that no piece delivers yet. No join proof.</td></tr>
+    <tr><td><b>Encoding</b></td><td>Reading and decoding the proof data</td><td>K1 and part of K2 are built, exported and test-run.</td><td>K2's closing part still carries about 27 unproven conditions. Proven for 1 of 25 K2 places and 1 of 60 K1 places. One missing range check, ruled a real gap.</td></tr>
+    <tr><td><b>Layers</b></td><td>The model's layers and attention</td><td>Both kinds have built and exported pieces.</td><td>The pieces are not yet tied to the official decision. None of about 25 assumptions is connected. K4 covers 1 of 12 blocks. 72 small in-between steps were added on 13 Nov.</td></tr>
+    <tr><td><b>Batch and close</b></td><td>Combining claims and closing the books</td><td>The shared claim ledger is built and used by four other lanes.</td><td>K9 has no piece. The closing piece is proven only over placeholder parts. K13 is missing its rows. Holds the most open cross-lane items.</td></tr>
+    <tr><td><b>Lookup and range</b></td><td>Table lookups and range checks; the largest by volume</td><td>K3's hash chain is built, exported and partly run.</td><td>K3's arithmetic is not inside the piece yet (the lane calls this "far larger than one session"). The K8 "door" piece does not exist and is the largest unbuilt piece in the project.</td></tr>
+    <tr><td><b>Proximity and link</b></td><td>Consistency of the committed data</td><td>The most proof text of any lane (about 55,000 lines).</td><td>K14 and K15 have no piece on any branch. K12 has one for 1 of 9 tests, with parts unfilled, and 109 files of it sit unmerged on a side branch.</td></tr>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>The ladder, kind by kind</h2>
+  <p>Each cell is how far that kind has climbed that rung, in percent. Darker means further. The last column is the effort-weighted total for the row.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Kind</th><th class="n">Size</th><th>1 Rule proofs</th><th>2 Piece built</th><th>3 Coverage</th><th>4 Assumptions</th><th>5 Joins</th><th>6 Export, run</th><th class="n">Total</th></tr>
+    <tr class="lane"><td colspan="9">Encoding</td></tr>
+    <tr><td>K1 send</td><td class="n">52</td><td class="h" style="--v:1">100</td><td class="h" style="--v:.75">75</td><td class="h" style="--v:.15">15</td><td class="h" style="--v:.12">12</td><td class="h" style="--v:0">0</td><td class="h" style="--v:.9">90</td><td class="n">41%</td></tr>
+    <tr><td>K2 code switch</td><td class="n">61</td><td class="h" style="--v:1">100</td><td class="h" style="--v:.6">60</td><td class="h" style="--v:.3">30</td><td class="h" style="--v:.12">12</td><td class="h" style="--v:0">0</td><td class="h" style="--v:.47">47</td><td class="n">35%</td></tr>
+    <tr><td>Shared switch parts</td><td class="n">47</td><td class="h" style="--v:1">100</td><td class="h" style="--v:.5">50</td><td class="h" style="--v:.5">50</td><td class="h" style="--v:.15">15</td><td class="h" style="--v:.15">15</td><td class="h" style="--v:.5">50</td><td class="n">39%</td></tr>
+    <tr class="lane"><td colspan="9">Lookup and range</td></tr>
+    <tr><td>K3 lookups</td><td class="n">86</td><td class="h" style="--v:.7">70</td><td class="h" style="--v:.4">40</td><td class="h" style="--v:.15">15</td><td class="h" style="--v:.17">17</td><td class="h" style="--v:.2">20</td><td class="h" style="--v:.37">37</td><td class="n">30%</td></tr>
+    <tr><td>K8 range, door piece</td><td class="n">70</td><td class="h" style="--v:.8">80</td><td class="h" style="--v:.05">5</td><td class="h" style="--v:0">0</td><td class="h" style="--v:.08">8</td><td class="h" style="--v:0">0</td><td class="h" style="--v:0">0</td><td class="n">13%</td></tr>
+    <tr class="lane"><td colspan="9">Layers</td></tr>
+    <tr><td>K4 layer steps</td><td class="n">34</td><td class="h" style="--v:.5">50</td><td class="h" style="--v:.6">60</td><td class="h" style="--v:.2">20</td><td class="h" style="--v:.21">21</td><td class="h" style="--v:.05">5</td><td class="h" style="--v:.5">50</td><td class="n">32%</td></tr>
+    <tr><td>K5 attention</td><td class="n">66</td><td class="h" style="--v:.6">60</td><td class="h" style="--v:.65">65</td><td class="h" style="--v:.9">90</td><td class="h" style="--v:.16">16</td><td class="h" style="--v:.05">5</td><td class="h" style="--v:.45">45</td><td class="n">39%</td></tr>
+    <tr class="lane"><td colspan="9">Head and reply</td></tr>
+    <tr><td>K6 head</td><td class="n">27</td><td class="h" style="--v:.9">90</td><td class="h" style="--v:.6">60</td><td class="h" style="--v:1">100</td><td class="h" style="--v:.24">24</td><td class="h" style="--v:0">0</td><td class="h" style="--v:0">0</td><td class="n">39%</td></tr>
+    <tr><td>K7 reply</td><td class="n">4</td><td class="h" style="--v:1">100</td><td class="h" style="--v:.9">90</td><td class="h" style="--v:1">100</td><td class="h" style="--v:.25">25</td><td class="h" style="--v:0">0</td><td class="h" style="--v:1">100</td><td class="n">58%</td></tr>
+    <tr><td>K11</td><td class="n">16</td><td class="h" style="--v:1">100</td><td class="h" style="--v:.6">60</td><td class="h" style="--v:1">100</td><td class="h" style="--v:.33">33</td><td class="h" style="--v:0">0</td><td class="h" style="--v:0">0</td><td class="n">43%</td></tr>
+    <tr class="lane"><td colspan="9">Batch and close</td></tr>
+    <tr><td>K9 batch</td><td class="n">24</td><td class="h" style="--v:.9">90</td><td class="h" style="--v:.15">15</td><td class="h" style="--v:0">0</td><td class="h" style="--v:.05">5</td><td class="h" style="--v:0">0</td><td class="h" style="--v:0">0</td><td class="n">15%</td></tr>
+    <tr><td>K10 close</td><td class="n">25</td><td class="h" style="--v:.85">85</td><td class="h" style="--v:.5">50</td><td class="h" style="--v:.8">80</td><td class="h" style="--v:.09">9</td><td class="h" style="--v:.25">25</td><td class="h" style="--v:0">0</td><td class="n">34%</td></tr>
+    <tr><td>K13</td><td class="n">44</td><td class="h" style="--v:.9">90</td><td class="h" style="--v:.4">40</td><td class="h" style="--v:.2">20</td><td class="h" style="--v:.1">10</td><td class="h" style="--v:0">0</td><td class="h" style="--v:.1">10</td><td class="n">24%</td></tr>
+    <tr><td>Shared claim ledger</td><td class="n">51</td><td class="h" style="--v:1">100</td><td class="h" style="--v:.4">40</td><td class="h" style="--v:.4">40</td><td class="h" style="--v:.2">20</td><td class="h" style="--v:.2">20</td><td class="h" style="--v:.4">40</td><td class="n">38%</td></tr>
+    <tr class="lane"><td colspan="9">Proximity and link</td></tr>
+    <tr><td>K12 proximity test</td><td class="n">102</td><td class="h" style="--v:.9">90</td><td class="h" style="--v:.25">25</td><td class="h" style="--v:.11">11</td><td class="h" style="--v:.14">14</td><td class="h" style="--v:.1">10</td><td class="h" style="--v:0">0</td><td class="n">22%</td></tr>
+    <tr><td>K14</td><td class="n">65</td><td class="h" style="--v:.8">80</td><td class="h" style="--v:0">0</td><td class="h" style="--v:0">0</td><td class="h" style="--v:0">0</td><td class="h" style="--v:0">0</td><td class="h" style="--v:0">0</td><td class="n">10%</td></tr>
+    <tr><td>K15</td><td class="n">20</td><td class="h" style="--v:.6">60</td><td class="h" style="--v:0">0</td><td class="h" style="--v:0">0</td><td class="h" style="--v:0">0</td><td class="h" style="--v:0">0</td><td class="h" style="--v:0">0</td><td class="n">7%</td></tr>
+  </table>
+  </div>
+  <p class="small">"Size" is the planners' own estimate of 8 Nov in agent-hours (794 in total). It is used only as a relative weight between kinds. How each rung is scored: rung 1, share of the kind's variants with a proof; rung 2, full marks for a concrete piece covering the whole check, half if it covers part or rests on placeholders; rung 3, share of places or shapes filled in; rung 4, assumptions closed and connected, with half credit for proven but not connected; rung 5, full marks only for an unconditional join proof on the main branch; rung 6, exported, honest run accepted, tampered inputs rejected.</p>
+</section>
+
+<section>
+  <h2>How big the job is, in facts</h2>
+  <div class="scroll">
+  <table>
+    <tr><th>Measure</th><th class="n">Count</th><th>What it tells you</th></tr>
+    <tr><td>Proof text landed for the six lanes</td><td class="n">663 files, ≈183,000 lines, ≈9,460 proven statements</td><td>All machine-checked, no placeholders. This is real, finished material.</td></tr>
+    <tr><td>Kinds with a built piece on the main branch</td><td class="n">10 of 15</td><td>K8, K9, K14 and K15 have none anywhere. K12's exists only on an unmerged branch.</td></tr>
+    <tr><td>Kinds with a join proof</td><td class="n">1 of 15 on main, as a draft</td><td>Two more sit on side branches. All three still take conditions on trust. The shared boundary they must be proven against is itself not on the main branch yet.</td></tr>
+    <tr><td>Pieces exported, run and negative-tested</td><td class="n">4, plus 1 run accepted</td><td>K1, part of K2, a single-round K4 piece, K7. Roughly 20 pieces will need this.</td></tr>
+    <tr><td>Assumptions still open or not connected</td><td class="n">about 170</td><td>Fewer than 10 are fully closed. About 40 more are proven but not yet connected to the proof that needs them.</td></tr>
+    <tr><td>Places covered by an instance</td><td class="n">K1 1 of 60, K2 1 of 25, K3 3 of 52, K4 1 of 12, K12 1 of 9</td><td>Most kinds are proven on one example place. The rest need filling in.</td></tr>
+    <tr><td>Rulings since 8 Nov that added lane work</td><td class="n">at least 18</td><td>The largest: a shared boundary all lanes must re-prove against (9 and 13 Nov), about 50 in-between steps taken into scope (13 Nov), and "proven is not enough, it must be connected" (14 Nov).</td></tr>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Effort spent and effort left</h2>
+  <p>One lane-day is one lane session working for a day with its helpers. The lanes worked on 8, 9, 13 and 14 November and part of the 12th.</p>
+  <div class="legend"><span><i style="background:var(--accent)"></i>Spent</span><span><i style="background:var(--track)"></i>Estimated left (likely range in brackets)</span></div>
+  <div class="stack" role="img" aria-label="Lane-days spent and estimated remaining per lane">
+    <div>Encoding</div><div class="row"><span class="spent" style="flex:9">9</span><span class="left" style="flex:20">20 (15–27)</span></div>
+    <div>Lookup</div><div class="row"><span class="spent" style="flex:4.75">5</span><span class="left" style="flex:17">17 (13–22)</span></div>
+    <div>Layers</div><div class="row"><span class="spent" style="flex:4.25">4</span><span class="left" style="flex:13">13 (10–17)</span></div>
+    <div>Head</div><div class="row"><span class="spent" style="flex:4.25">4</span><span class="left" style="flex:10">10 (8–13)</span></div>
+    <div>Batch</div><div class="row"><span class="spent" style="flex:4.25">4</span><span class="left" style="flex:20">20 (15–26)</span></div>
+    <div>Proximity</div><div class="row"><span class="spent" style="flex:5.75">6</span><span class="left" style="flex:22">22 (17–28)</span></div>
+  </div>
+  <p>In total: about <b>32 lane-days spent</b> and about <b>100 left</b> (range 78 to 133). That is 24% done, with a range of 20% to 29%.</p>
+  <div class="note"><p><b>What this means for time, as arithmetic and not a forecast.</b> The first week delivered about 32 lane-days. At that rate, 100 lane-days is roughly three more weeks with all six lanes working and nothing blocked. Two things block today: the shared boundary from step 4.4 has not reached the main branch, so no lane can finish rung 5; and several cross-lane items have no owner.</p></div>
+</section>
+
+<section>
+  <h2>What could move the number</h2>
+  <ul>
+    <li><b>The scope is still growing.</b> At least 18 additions in six days. Four kinds have no piece yet, so their problems have not been discovered. This pushes the true figure down, and is the main reason my range leans low.</li>
+    <li><b>Proven but not connected.</b> About 40 assumptions are one step from closed. If connecting them goes quickly once the shared boundary lands, rung 4 could jump and the true figure is nearer 30%.</li>
+    <li><b>Where the lanes stop and step 4.7 starts.</b> Some open items could be ruled to belong to the later integration steps. That would raise the lanes' figure without any work being done.</li>
+    <li><b>My rung scores are judgement calls.</b> Shifting every score on rungs 2 to 6 by ten points either way moves the effort-weighted figure between 22% and 37%.</li>
+  </ul>
+  <p>Not included in any figure here: step 4.4 (the shared boundary), step 4.7 (plugging the lanes together) and step 4.8 (the final theorem). They come on top of step 4.6.</p>
+</section>
+
+<section>
+  <h2>How this was put together</h2>
+  <ul>
+    <li>Eight independent readers, one per lane session group plus one across lanes, each read the lane's latest session, its hand-off notes and the code on every relevant branch. They reported facts, not percentages.</li>
+    <li>Each fact was marked as seen in the code or as stated by a lane. I re-checked the load-bearing ones in the repository myself: join proofs on main (one), the shared boundary on main (absent), pieces for K8, K9, K14, K15 (none), and unproven placeholders (zero).</li>
+    <li>The scoring, the weights and the remaining-effort estimate are mine. Earlier progress write-ups were not used as inputs.</li>
+    <li>Limits: "lane-day" is a coarse unit; the remaining-effort figures are estimates, anchored on the lanes' own sizes only where they recorded one; session token totals were not available.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Terms</h2>
+  <dl>
+    <dt>Lane</dt><dd>One of six parallel work streams, each owning some kinds of check.</dd>
+    <dt>Kind (K1 to K15)</dt><dd>One type of check the official FlashProve checker performs. Each occurs at one or many places.</dd>
+    <dt>Chunk, or piece</dt><dd>A self-contained part of our checker that can be exported and run, with a proof that it is correct.</dd>
+    <dt>Assumption (premise)</dt><dd>Something a proof takes for granted. The final theorem may assume nothing, so each one must eventually be proven.</dd>
+    <dt>Connected (wired)</dt><dd>An assumption counts as paid off only when the proof that needs it actually uses the proof that supplies it.</dd>
+    <dt>Join proof (duty)</dt><dd>The proof that a piece starts and ends in the shared boundary format, so that pieces chain together.</dd>
+    <dt>Shared boundary</dt><dd>The one agreed format for the checker's state between blocks, owned by step 4.4.</dd>
+    <dt>Main branch</dt><dd>The single agreed copy of the code. Work on a side branch does not count as delivered until it lands there.</dd>
+    <dt>Lane-day</dt><dd>One lane session working for one day, including its helper agents.</dd>
+  </dl>
+</section>
+
+</div>

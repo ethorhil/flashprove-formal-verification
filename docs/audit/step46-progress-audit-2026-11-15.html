@@ -1,0 +1,347 @@
+<title>Step 4.6 Progress Audit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<style>
+/* Layout: one reading column (max 46rem); wide tables scroll inside their own box. Audit-report feel: cool paper, ink, one data blue; the earlier date is the lighter step of the same blue. */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --ink:#14181f; --ink-2:#4a5261; --ink-3:#737b8a;
+  --line:#dde1e8; --track:#e6e9ef; --accent:#2a78d6; --accent-ink:#1c5cab; --prev:#9ec5f4; --note:#eef3fb;
+  --up:#0b7a2f; --down:#b3261e;
+  --font-head:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body:"IBM Plex Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-data:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12151a; --surface:#1a1e25; --ink:#eceef2; --ink-2:#b9c0cc; --ink-3:#8b93a1;
+    --line:#2c323c; --track:#2a303a; --accent:#3987e5; --accent-ink:#86b6ef; --prev:#1c5cab; --note:#1c2532;
+    --up:#5ccf7f; --down:#f08a82; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12151a; --surface:#1a1e25; --ink:#eceef2; --ink-2:#b9c0cc; --ink-3:#8b93a1;
+  --line:#2c323c; --track:#2a303a; --accent:#3987e5; --accent-ink:#86b6ef; --prev:#1c5cab; --note:#1c2532;
+  --up:#5ccf7f; --down:#f08a82; color-scheme:dark;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:2.5rem 4rem}
+.page{max-width:46rem;margin:0 auto;display:flex;flex-direction:column;gap:2.6rem}
+section{display:flex;flex-direction:column;gap:.9rem;min-width:0}
+h1,h2,h3{font-family:var(--font-head);font-weight:600;text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:2.05rem}
+h2{font-size:1.4rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+p{margin:0;max-width:65ch}
+ul{margin:0;padding-left:1.15rem;display:flex;flex-direction:column;gap:.35rem;max-width:65ch}
+.eyebrow{font-family:var(--font-data);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.lede{font-size:1.1rem;color:var(--ink-2)}
+.num,td.n,th.n{font-family:var(--font-data);font-variant-numeric:tabular-nums}
+.small{font-size:.86rem;color:var(--ink-2)}
+b,strong{font-weight:600}
+code{font-family:var(--font-data);font-size:.88em}
+.d{font-family:var(--font-data);font-size:.82em;color:var(--up)}
+.d.neg{color:var(--down)} .d.zero{color:var(--ink-3)}
+
+.headline{display:flex;flex-wrap:wrap;gap:1.2rem 2.2rem;align-items:flex-end;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1.3rem 1.4rem}
+.headline .big{font-family:var(--font-data);font-size:4rem;line-height:1;font-weight:500;color:var(--accent-ink)}
+.headline .was{font-family:var(--font-data);font-size:1rem;color:var(--ink-2);padding-bottom:.4rem}
+.headline .side{display:flex;flex-direction:column;gap:.3rem;min-width:14rem;flex:1}
+.gauge{height:10px;background:var(--track);border-radius:5px;position:relative;margin-top:.4rem}
+.gauge i{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:5px 0 0 5px}
+.gauge s{position:absolute;top:-5px;bottom:-5px;width:0;border-left:2px dashed var(--ink)}
+.gauge u{position:absolute;top:-4px;bottom:-4px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);opacity:.5}
+
+.legend{display:flex;gap:1.2rem;flex-wrap:wrap;font-size:.82rem;color:var(--ink-2)}
+.legend i{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;vertical-align:-1px;margin-right:.35rem}
+.pairs{display:flex;flex-direction:column;gap:.75rem}
+.pair{display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr) 7.2rem;gap:.2rem .8rem;align-items:center}
+.pair .lab{font-size:.92rem}
+.pair .lab small{display:block;color:var(--ink-3);font-size:.8rem;line-height:1.3}
+.pair .trk{display:flex;flex-direction:column;gap:2px}
+.pair .trk div{height:9px;background:var(--track);border-radius:0 4px 4px 0;position:relative}
+.pair .trk i{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;min-width:2px}
+.pair .trk .o i{background:var(--prev)} .pair .trk .nw i{background:var(--accent)}
+.pair .val{font-family:var(--font-data);font-size:.86rem;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pair.dim{opacity:.75}
+@media (max-width:560px){.pair{grid-template-columns:minmax(0,1fr) 7.2rem}.pair .lab{grid-column:1 / -1}}
+
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:.45rem .6rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-weight:600;font-size:.78rem;color:var(--ink-2);background:var(--surface);white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap}
+th.grp{text-align:center;border-left:1px solid var(--line)}
+td.h{text-align:center;font-family:var(--font-data);font-variant-numeric:tabular-nums;white-space:nowrap;
+  background:color-mix(in srgb, var(--accent) calc(var(--v) * 72%), transparent)}
+td.h i{font-style:normal;font-size:.7em;margin-left:.15em}
+td.h.chg{font-weight:600;outline:2px solid var(--ink);outline-offset:-2px}
+tr.lane td{background:var(--note);font-weight:600;font-size:.8rem}
+tr.o td{border-bottom:0;padding-bottom:.15rem;color:var(--ink-2)}
+tr.nw td{padding-top:.15rem}
+td.w{font-family:var(--font-data);font-size:.74rem;color:var(--ink-3);white-space:nowrap;vertical-align:middle}
+td.k{vertical-align:middle;border-bottom:1px solid var(--line) !important;color:var(--ink) !important}
+tr.o td.n[rowspan]{vertical-align:middle;border-bottom:1px solid var(--line)}
+.note{background:var(--note);border-radius:6px;padding:.9rem 1.1rem;font-size:.94rem}
+.note p{max-width:none}
+dl{margin:0;display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:.5rem 1rem;font-size:.93rem}
+dt{font-weight:600} dd{margin:0;color:var(--ink-2)}
+@media (max-width:560px){dl{grid-template-columns:1fr;gap:.1rem}dd{margin-bottom:.5rem}}
+</style>
+
+<div class="page">
+
+<header style="display:flex;flex-direction:column;gap:.8rem">
+  <div class="eyebrow">FlashProve verifier · step 4.6 (the six lanes) · update 16 Nov 2026, 03:00 · compared with the pause state of 15 Nov</div>
+  <h1>How far along are the six lanes?</h1>
+  <p class="lede">An independent estimate of the share of step 4.6 that is finished, re-measured after one working day under the same rules as the first count. Every table shows 15 Nov beside 16 Nov.</p>
+  <div class="headline">
+    <div class="big">29%</div>
+    <div class="was">was 26%<br><span class="d">+3 points</span></div>
+    <div class="side">
+      <div><b>Best estimate of work done in step 4.6.</b> Most likely between <span class="num">23%</span> and <span class="num">35%</span> (was 21% to 33%).</div>
+      <div class="gauge" role="img" aria-label="29 percent now, 26 percent before, likely range 23 to 35 percent"><i style="width:29.3%"></i><u style="left:23%;width:12%"></u><s style="left:26.2%"></s></div>
+      <div class="small">Bar: 16 Nov. Dashed line: 15 Nov. Bracket: likely range now.</div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <h2>One working day, in short</h2>
+  <ul>
+    <li>The lanes worked from about 10:00 on 15 Nov to 03:30 on 16 Nov, and the headline moved from <b>26% to 29%</b>.</li>
+    <li><b>The percentage covers only the six lanes, and they were about half of the day's output.</b> About 42,900 lines landed in the checker's proof tree; about 21,900 of them are in the lanes' folders. The other 21,000 are the shared boundary, the composition and run-stack work, the "arm" proofs and audit lists, done by roughly half the seats. Whether that work belongs to step 4.6 is the lead's call; this number leaves it out.</li>
+    <li>The level still carries about ±6 points, but the change is measured item by item under frozen rules, so <b>+3 is good to about one point</b>. One scoring rule had to be extended for this update; without the extension the change is +2.9 instead of +3.1.</li>
+    <li>Most of the gain is in the stage that had been blocked: the shared boundary between lanes landed, and four more kinds of check now have a proof that they plug into it. All four still rest on conditions that are not yet met.</li>
+    <li>Three lanes moved clearly (Layers, Head, Lookup), two moved a little (Proximity, Batch), and Encoding stood still because its new work was matched by new requirements.</li>
+    <li>About 55 new assumptions were discovered while about 25 were paid off or proven, so the pile of open items grew even though real progress was made.</li>
+    <li>Still nothing is finished end to end, no new piece was test-run, and three kinds (K8, K14, K15) were not touched.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>What is being measured</h2>
+  <p>The project builds a checker program for FlashProve proofs and proves, by machine, that it never accepts something the official checker would reject. The official checker performs <b>15 kinds of check</b> (K1 to K15) over <b>417 steps</b>. Step 4.6 splits those kinds across <b>six lanes</b>, each run by its own agent session.</p>
+  <p>A kind is finished only when it has climbed six rungs. This ladder is the denominator of the report and has not changed since 15 Nov.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Rung</th><th>In plain words</th><th class="n">Share of effort</th><th class="n">Done 15 Nov</th><th class="n">Done 16 Nov</th><th class="n">Change</th></tr>
+    <tr><td>1 Rule proofs</td><td>Each small check is proven to match the official checker.</td><td class="n">12%</td><td class="n">84%</td><td class="n"><b>86%</b></td><td class="n"><span class="d">+2</span></td></tr>
+    <tr><td>2 Piece built</td><td>The check exists as a real piece of the checker (a "chunk") with its own correctness proof.</td><td class="n">18%</td><td class="n">39%</td><td class="n"><b>41%</b></td><td class="n"><span class="d">+2</span></td></tr>
+    <tr><td>3 Coverage</td><td>That proof is filled in for every place the check occurs, not just one example.</td><td class="n">10%</td><td class="n">30%</td><td class="n"><b>30%</b></td><td class="n"><span class="d zero">0</span></td></tr>
+    <tr><td>4 Assumptions paid off</td><td>Everything the piece takes for granted is proven and connected to the proof that uses it.</td><td class="n">30%</td><td class="n">13%</td><td class="n"><b>15%</b></td><td class="n"><span class="d">+2</span></td></tr>
+    <tr><td>5 Joins its neighbours</td><td>The piece is proven against the shared boundary format, so pieces from different lanes plug together.</td><td class="n">18%</td><td class="n">7%</td><td class="n"><b>11%</b></td><td class="n"><span class="d">+4</span></td></tr>
+    <tr><td>6 Exported and test-run</td><td>The piece is exported, run on the real stored proof, and rejects tampered inputs.</td><td class="n">12%</td><td class="n">26%</td><td class="n"><b>27%</b></td><td class="n"><span class="d">+1</span></td></tr>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Six ways to count, before and after</h2>
+  <p>The two bold views are the ones I trust. The headline is their midpoint.</p>
+  <div class="legend"><span><i style="background:var(--prev)"></i>15 Nov</span><span><i style="background:var(--accent)"></i>16 Nov</span></div>
+  <div class="pairs" role="img" aria-label="Progress under six counting methods, 15 November and 16 November">
+    <div class="pair dim"><div class="lab">Original task list of 8 Nov<small>103 cards, as defined then</small></div><div class="trk"><div class="o"><i style="width:86%"></i></div><div class="nw"><i style="width:86%"></i></div></div><div class="val">≈86 → ≈86</div></div>
+    <div class="pair"><div class="lab">Ladder, all rungs equal</div><div class="trk"><div class="o"><i style="width:33.1%"></i></div><div class="nw"><i style="width:35%"></i></div></div><div class="val">33 → 35 <span class="d">+2</span></div></div>
+    <div class="pair"><div class="lab"><b>Ladder, weighted by effort</b><small>what exists in the code</small></div><div class="trk"><div class="o"><i style="width:28.4%"></i></div><div class="nw"><i style="width:30.5%"></i></div></div><div class="val">28 → 31 <span class="d">+2</span></div></div>
+    <div class="pair"><div class="lab"><b>Effort spent vs. effort left</b><small>38 lane-days spent, about 98 left</small></div><div class="trk"><div class="o"><i style="width:24%"></i></div><div class="nw"><i style="width:28.1%"></i></div></div><div class="val">24 → 28 <span class="d">+4</span></div></div>
+    <div class="pair"><div class="lab">Ladder at the pace of 13–14 Nov</div><div class="trk"><div class="o"><i style="width:20.7%"></i></div><div class="nw"><i style="width:23%"></i></div></div><div class="val">21 → 23 <span class="d">+2</span></div></div>
+    <div class="pair dim"><div class="lab">Finished end to end<small>kinds with all six rungs complete</small></div><div class="trk"><div class="o"><i style="width:0%"></i></div><div class="nw"><i style="width:0%"></i></div></div><div class="val">0 → 0 of 15</div></div>
+  </div>
+  <div class="scroll">
+  <table>
+    <tr><th>Way of counting</th><th class="n">15 Nov</th><th class="n">16 Nov</th><th class="n">Change</th></tr>
+    <tr><td>Original task list of 8 Nov</td><td class="n">≈86%</td><td class="n">≈86%</td><td class="n"><span class="d zero">0</span></td></tr>
+    <tr><td>Ladder, all rungs equal</td><td class="n">33.1%</td><td class="n">35.0%</td><td class="n"><span class="d">+1.9</span></td></tr>
+    <tr><td><b>Ladder, weighted by effort</b></td><td class="n">28.4%</td><td class="n"><b>30.5%</b></td><td class="n"><span class="d">+2.2</span></td></tr>
+    <tr><td><b>Effort spent vs. effort left</b></td><td class="n">24.0%</td><td class="n"><b>28.1%</b></td><td class="n"><span class="d">+4.1</span></td></tr>
+    <tr><td>Ladder at the pace of 13–14 Nov</td><td class="n">20.7%</td><td class="n">23.0%</td><td class="n"><span class="d">+2.3</span></td></tr>
+    <tr><td>Finished end to end</td><td class="n">0 of 15</td><td class="n">0 of 15</td><td class="n"><span class="d zero">0</span></td></tr>
+    <tr><td><b>Headline (midpoint of the two bold rows)</b></td><td class="n">26.2%</td><td class="n"><b>29.3%</b></td><td class="n"><span class="d">+3.1</span></td></tr>
+    <tr><td>Ladder, weighted by effort, scored with the 15 Nov rules only</td><td class="n">28.4%</td><td class="n">30.1%</td><td class="n"><span class="d">+1.7</span></td></tr>
+    <tr><td>Headline, scored with the 15 Nov rules only</td><td class="n">26.2%</td><td class="n">29.1%</td><td class="n"><span class="d">+2.9</span></td></tr>
+  </table>
+  </div>
+  <p class="small">The ladder is the stricter measure of a single day, because it only moves when something new exists in the code. The effort view also rises simply because a day was worked, so read its +4 as an upper bound and the ladder's +2 as a lower bound.</p>
+</section>
+
+<section>
+  <h2>Lane by lane</h2>
+  <p>Each figure is the midpoint of the two trusted methods. Changes are computed before rounding.</p>
+  <div class="legend"><span><i style="background:var(--prev)"></i>15 Nov</span><span><i style="background:var(--accent)"></i>16 Nov</span></div>
+  <div class="pairs" role="img" aria-label="Progress per lane, 15 November and 16 November">
+    <div class="pair"><div class="lab">Head and reply<small>6% of the work</small></div><div class="trk"><div class="o"><i style="width:35.8%"></i></div><div class="nw"><i style="width:40.5%"></i></div></div><div class="val">36 → 41 <span class="d">+5</span></div></div>
+    <div class="pair"><div class="lab">Layers<small>13% of the work</small></div><div class="trk"><div class="o"><i style="width:30.6%"></i></div><div class="nw"><i style="width:37.7%"></i></div></div><div class="val">31 → 38 <span class="d">+7</span></div></div>
+    <div class="pair"><div class="lab">Encoding<small>20% of the work</small></div><div class="trk"><div class="o"><i style="width:34.7%"></i></div><div class="nw"><i style="width:35.1%"></i></div></div><div class="val">35 → 35 <span class="d zero">0</span></div></div>
+    <div class="pair"><div class="lab">Lookup and range<small>20% of the work</small></div><div class="trk"><div class="o"><i style="width:22.1%"></i></div><div class="nw"><i style="width:25.8%"></i></div></div><div class="val">22 → 26 <span class="d">+4</span></div></div>
+    <div class="pair"><div class="lab">Batch and close<small>18% of the work</small></div><div class="trk"><div class="o"><i style="width:23.4%"></i></div><div class="nw"><i style="width:25.7%"></i></div></div><div class="val">24 → 26 <span class="d">+2</span></div></div>
+    <div class="pair"><div class="lab">Proximity and link<small>24% of the work</small></div><div class="trk"><div class="o"><i style="width:18.5%"></i></div><div class="nw"><i style="width:21.3%"></i></div></div><div class="val">19 → 21 <span class="d">+3</span></div></div>
+  </div>
+  <div class="scroll">
+  <table>
+    <tr><th>Lane</th><th class="n">15 Nov</th><th class="n">16 Nov</th><th class="n">Change</th><th>What moved in the day</th><th>Main things still missing</th></tr>
+    <tr><td><b>Layers</b></td><td class="n">31%</td><td class="n"><b>38%</b></td><td class="n"><span class="d">+7</span></td><td>The attention check (K5) is now tied to the official step and has a join proof on the main branch. Two assumptions that were gaps are proven.</td><td>That join proof needs two small entry and exit circuits that do not exist yet. K4 was not touched: still 1 of 12 blocks, no join proof, no run.</td></tr>
+    <tr><td><b>Head and reply</b></td><td class="n">36%</td><td class="n"><b>41%</b></td><td class="n"><span class="d">+5</span></td><td>K11 now has its full circuit bundle and an export theorem. K6 is anchored to the real stored chain.</td><td>No run for K6 or K11. No join proof for any of the three. K6 still relies on facts from Lookup that nothing delivers. Five new assumptions appeared.</td></tr>
+    <tr><td><b>Lookup and range</b></td><td class="n">22%</td><td class="n"><b>26%</b></td><td class="n"><span class="d">+4</span></td><td>A new K3 piece that carries a log of what was sent, and a local run that links it to the official decision.</td><td>K3's arithmetic is still outside any piece. The K8 "door" piece was parked by a ruling and has not started. Much of this lane's day went into work for the later integration step, which is not counted here.</td></tr>
+    <tr><td><b>Proximity and link</b></td><td class="n">19%</td><td class="n"><b>21%</b></td><td class="n"><span class="d">+3</span></td><td>K12's piece and its join proof moved from a side branch onto the main branch (47 files). Two assumptions were removed.</td><td>The K12 piece still has unfilled parts and covers 1 of 9 tests. K14 and K15 have no piece and saw no work. Thirteen new assumptions were listed.</td></tr>
+    <tr><td><b>Batch and close</b></td><td class="n">24%</td><td class="n"><b>26%</b></td><td class="n"><span class="d">+2</span></td><td>Join proofs for the closing steps of K10 and K9 are on the main branch. A long-open design question about the closing piece was ruled.</td><td>Those join proofs rest on circuits that are not built. K9's main block is on hold. K13 was not touched. 26 of this lane's 116 files are used by nothing yet.</td></tr>
+    <tr><td><b>Encoding</b></td><td class="n">35%</td><td class="n"><b>35%</b></td><td class="n"><span class="d zero">0</span></td><td>The missing "below the prime" range check is now inside K2's closing circuit and used by its proof.</td><td>A ruling requires K2 to be restated on a new record format, with new entry and exit pieces. K1 and the shared switch parts were not touched. Still 1 of 25 K2 places and 1 of 60 K1 places.</td></tr>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>The ladder, kind by kind</h2>
+  <p>Each kind has two rows: 15 Nov above, 16 Nov below. Cells are percent of that rung; darker means further. Outlined cells changed. The last column is the effort-weighted total for the row.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Kind</th><th class="n">Size</th><th>When</th><th>1 Rule proofs</th><th>2 Piece built</th><th>3 Coverage</th><th>4 Assumptions</th><th>5 Joins</th><th>6 Export, run</th><th class="n">Total</th></tr>
+<tr class="lane"><td colspan="10">Encoding</td></tr>
+<tr class="o"><td rowspan="2" class="k">K1 send</td><td rowspan="2" class="n">52</td><td class="w">15 Nov</td><td class="h" style="--v:1.0">100</td><td class="h" style="--v:0.75">75</td><td class="h" style="--v:0.15">15</td><td class="h" style="--v:0.12">12</td><td class="h" style="--v:0.0">0</td><td class="h" style="--v:0.9">90</td><td class="n">41%</td></tr>
+<tr class="nw"><td class="w">16 Nov</td><td class="h" style="--v:1.0">100</td><td class="h" style="--v:0.75">75</td><td class="h" style="--v:0.15">15</td><td class="h chg" style="--v:0.11">11<i>▼</i></td><td class="h" style="--v:0.0">0</td><td class="h" style="--v:0.9">90</td><td class="n"><b>41%</b></td></tr>
+<tr class="o"><td rowspan="2" class="k">K2 code switch</td><td rowspan="2" class="n">61</td><td class="w">15 Nov</td><td class="h" style="--v:1.0">100</td><td class="h" style="--v:0.6">60</td><td class="h" style="--v:0.3">30</td><td class="h" style="--v:0.12">12</td><td class="h" style="--v:0.0">0</td><td class="h" style="--v:0.47">47</td><td class="n">35%</td></tr>
+<tr class="nw"><td class="w">16 Nov</td><td class="h" style="--v:1.0">100</td><td class="h chg" style="--v:0.63">63<i>▲</i></td><td class="h" style="--v:0.3">30</td><td class="h" style="--v:0.12">12</td><td class="h" style="--v:0.0">0</td><td class="h" style="--v:0.47">47</td><td class="n"><b>36%</b> <span class=d>+1</span></td></tr>
+<tr class="o"><td rowspan="2" class="k">Shared switch parts</td><td rowspan="2" class="n">47</td><td class="w">15 Nov</td><td class="h" style="--v:1.0">100</td><td class="h" style="--v:0.5">50</td><td class="h" style="--v:0.5">50</td><td class="h" style="--v:0.15">15</td><td class="h" style="--v:0.15">15</td><td class="h" style="--v:0.5">50</td><td class="n">39%</td></tr>
+<tr class="nw"><td class="w">16 Nov</td><td class="h" style="--v:1.0">100</td><td class="h" style="--v:0.5">50</td><td class="h" style="--v:0.5">50</td><td class="h" style="--v:0.15">15</td><td class="h" style="--v:0.15">15</td><td class="h" style="--v:0.5">50</td><td class="n"><b>39%</b></td></tr>
+<tr class="lane"><td colspan="10">Lookup and range</td></tr>
+<tr class="o"><td rowspan="2" class="k">K3 lookups</td><td rowspan="2" class="n">86</td><td class="w">15 Nov</td><td class="h" style="--v:0.7">70</td><td class="h" style="--v:0.4">40</td><td class="h" style="--v:0.15">15</td><td class="h" style="--v:0.17">17</td><td class="h" style="--v:0.2">20</td><td class="h" style="--v:0.37">37</td><td class="n">30%</td></tr>
+<tr class="nw"><td class="w">16 Nov</td><td class="h chg" style="--v:0.72">72<i>▲</i></td><td class="h chg" style="--v:0.47">47<i>▲</i></td><td class="h" style="--v:0.15">15</td><td class="h chg" style="--v:0.18">18<i>▲</i></td><td class="h" style="--v:0.2">20</td><td class="h" style="--v:0.37">37</td><td class="n"><b>32%</b> <span class=d>+2</span></td></tr>
+<tr class="o"><td rowspan="2" class="k">K8 range, door piece</td><td rowspan="2" class="n">70</td><td class="w">15 Nov</td><td class="h" style="--v:0.8">80</td><td class="h" style="--v:0.05">5</td><td class="h" style="--v:0.0">0</td><td class="h" style="--v:0.08">8</td><td class="h" style="--v:0.0">0</td><td class="h" style="--v:0.0">0</td><td class="n">13%</td></tr>
+<tr class="nw"><td class="w">16 Nov</td><td class="h" style="--v:0.8">80</td><td class="h" style="--v:0.05">5</td><td class="h" style="--v:0.0">0</td><td class="h" style="--v:0.08">8</td><td class="h" style="--v:0.0">0</td><td class="h" style="--v:0.0">0</td><td class="n"><b>13%</b></td></tr>
+<tr class="lane"><td colspan="10">Layers</td></tr>
+<tr class="o"><td rowspan="2" class="k">K4 layer steps</td><td rowspan="2" class="n">34</td><td class="w">15 Nov</td><td class="h" style="--v:0.5">50</td><td class="h" style="--v:0.6">60</td><td class="h" style="--v:0.2">20</td><td class="h" style="--v:0.21">21</td><td class="h" style="--v:0.05">5</td><td class="h" style="--v:0.5">50</td><td class="n">32%</td></tr>
+<tr class="nw"><td class="w">16 Nov</td><td class="h" style="--v:0.5">50</td><td class="h" style="--v:0.6">60</td><td class="h" style="--v:0.2">20</td><td class="h" style="--v:0.21">21</td><td class="h" style="--v:0.05">5</td><td class="h" style="--v:0.5">50</td><td class="n"><b>32%</b></td></tr>
+<tr class="o"><td rowspan="2" class="k">K5 attention</td><td rowspan="2" class="n">66</td><td class="w">15 Nov</td><td class="h" style="--v:0.6">60</td><td class="h" style="--v:0.65">65</td><td class="h" style="--v:0.9">90</td><td class="h" style="--v:0.16">16</td><td class="h" style="--v:0.05">5</td><td class="h" style="--v:0.45">45</td><td class="n">39%</td></tr>
+<tr class="nw"><td class="w">16 Nov</td><td class="h chg" style="--v:0.8">80<i>▲</i></td><td class="h chg" style="--v:0.68">68<i>▲</i></td><td class="h" style="--v:0.9">90</td><td class="h chg" style="--v:0.27">27<i>▲</i></td><td class="h chg" style="--v:0.4">40<i>▲</i></td><td class="h" style="--v:0.45">45</td><td class="n"><b>52%</b> <span class=d>+13</span></td></tr>
+<tr class="lane"><td colspan="10">Head and reply</td></tr>
+<tr class="o"><td rowspan="2" class="k">K6 head</td><td rowspan="2" class="n">27</td><td class="w">15 Nov</td><td class="h" style="--v:0.9">90</td><td class="h" style="--v:0.6">60</td><td class="h" style="--v:1.0">100</td><td class="h" style="--v:0.24">24</td><td class="h" style="--v:0.0">0</td><td class="h" style="--v:0.0">0</td><td class="n">39%</td></tr>
+<tr class="nw"><td class="w">16 Nov</td><td class="h" style="--v:0.9">90</td><td class="h chg" style="--v:0.63">63<i>▲</i></td><td class="h" style="--v:1.0">100</td><td class="h chg" style="--v:0.2">20<i>▼</i></td><td class="h" style="--v:0.0">0</td><td class="h" style="--v:0.0">0</td><td class="n"><b>38%</b> <span class=d>-1</span></td></tr>
+<tr class="o"><td rowspan="2" class="k">K7 reply</td><td rowspan="2" class="n">4</td><td class="w">15 Nov</td><td class="h" style="--v:1.0">100</td><td class="h" style="--v:0.9">90</td><td class="h" style="--v:1.0">100</td><td class="h" style="--v:0.25">25</td><td class="h" style="--v:0.0">0</td><td class="h" style="--v:1.0">100</td><td class="n">58%</td></tr>
+<tr class="nw"><td class="w">16 Nov</td><td class="h" style="--v:1.0">100</td><td class="h" style="--v:0.9">90</td><td class="h" style="--v:1.0">100</td><td class="h" style="--v:0.25">25</td><td class="h" style="--v:0.0">0</td><td class="h" style="--v:1.0">100</td><td class="n"><b>58%</b></td></tr>
+<tr class="o"><td rowspan="2" class="k">K11</td><td rowspan="2" class="n">16</td><td class="w">15 Nov</td><td class="h" style="--v:1.0">100</td><td class="h" style="--v:0.6">60</td><td class="h" style="--v:1.0">100</td><td class="h" style="--v:0.33">33</td><td class="h" style="--v:0.0">0</td><td class="h" style="--v:0.0">0</td><td class="n">43%</td></tr>
+<tr class="nw"><td class="w">16 Nov</td><td class="h" style="--v:1.0">100</td><td class="h chg" style="--v:0.75">75<i>▲</i></td><td class="h" style="--v:1.0">100</td><td class="h chg" style="--v:0.37">37<i>▲</i></td><td class="h" style="--v:0.0">0</td><td class="h chg" style="--v:0.35">35<i>▲</i></td><td class="n"><b>51%</b> <span class=d>+8</span></td></tr>
+<tr class="lane"><td colspan="10">Batch and close</td></tr>
+<tr class="o"><td rowspan="2" class="k">K9 batch</td><td rowspan="2" class="n">24</td><td class="w">15 Nov</td><td class="h" style="--v:0.9">90</td><td class="h" style="--v:0.15">15</td><td class="h" style="--v:0.0">0</td><td class="h" style="--v:0.05">5</td><td class="h" style="--v:0.0">0</td><td class="h" style="--v:0.0">0</td><td class="n">15%</td></tr>
+<tr class="nw"><td class="w">16 Nov</td><td class="h" style="--v:0.9">90</td><td class="h" style="--v:0.15">15</td><td class="h" style="--v:0.0">0</td><td class="h chg" style="--v:0.1">10<i>▲</i></td><td class="h chg" style="--v:0.1">10<i>▲</i></td><td class="h" style="--v:0.0">0</td><td class="n"><b>18%</b> <span class=d>+3</span></td></tr>
+<tr class="o"><td rowspan="2" class="k">K10 close</td><td rowspan="2" class="n">25</td><td class="w">15 Nov</td><td class="h" style="--v:0.85">85</td><td class="h" style="--v:0.5">50</td><td class="h" style="--v:0.8">80</td><td class="h" style="--v:0.09">9</td><td class="h" style="--v:0.25">25</td><td class="h" style="--v:0.0">0</td><td class="n">34%</td></tr>
+<tr class="nw"><td class="w">16 Nov</td><td class="h" style="--v:0.85">85</td><td class="h chg" style="--v:0.45">45<i>▼</i></td><td class="h" style="--v:0.8">80</td><td class="h chg" style="--v:0.18">18<i>▲</i></td><td class="h chg" style="--v:0.3">30<i>▲</i></td><td class="h" style="--v:0.0">0</td><td class="n"><b>37%</b> <span class=d>+3</span></td></tr>
+<tr class="o"><td rowspan="2" class="k">K13</td><td rowspan="2" class="n">44</td><td class="w">15 Nov</td><td class="h" style="--v:0.9">90</td><td class="h" style="--v:0.4">40</td><td class="h" style="--v:0.2">20</td><td class="h" style="--v:0.1">10</td><td class="h" style="--v:0.0">0</td><td class="h" style="--v:0.1">10</td><td class="n">24%</td></tr>
+<tr class="nw"><td class="w">16 Nov</td><td class="h" style="--v:0.9">90</td><td class="h" style="--v:0.4">40</td><td class="h" style="--v:0.2">20</td><td class="h" style="--v:0.1">10</td><td class="h" style="--v:0.0">0</td><td class="h" style="--v:0.1">10</td><td class="n"><b>24%</b></td></tr>
+<tr class="o"><td rowspan="2" class="k">Shared claim ledger</td><td rowspan="2" class="n">51</td><td class="w">15 Nov</td><td class="h" style="--v:1.0">100</td><td class="h" style="--v:0.4">40</td><td class="h" style="--v:0.4">40</td><td class="h" style="--v:0.2">20</td><td class="h" style="--v:0.2">20</td><td class="h" style="--v:0.4">40</td><td class="n">38%</td></tr>
+<tr class="nw"><td class="w">16 Nov</td><td class="h" style="--v:1.0">100</td><td class="h" style="--v:0.4">40</td><td class="h" style="--v:0.4">40</td><td class="h" style="--v:0.2">20</td><td class="h" style="--v:0.2">20</td><td class="h" style="--v:0.4">40</td><td class="n"><b>38%</b></td></tr>
+<tr class="lane"><td colspan="10">Proximity and link</td></tr>
+<tr class="o"><td rowspan="2" class="k">K12 proximity test</td><td rowspan="2" class="n">102</td><td class="w">15 Nov</td><td class="h" style="--v:0.9">90</td><td class="h" style="--v:0.25">25</td><td class="h" style="--v:0.11">11</td><td class="h" style="--v:0.14">14</td><td class="h" style="--v:0.1">10</td><td class="h" style="--v:0.0">0</td><td class="n">22%</td></tr>
+<tr class="nw"><td class="w">16 Nov</td><td class="h" style="--v:0.9">90</td><td class="h chg" style="--v:0.32">32<i>▲</i></td><td class="h" style="--v:0.11">11</td><td class="h chg" style="--v:0.21">21<i>▲</i></td><td class="h chg" style="--v:0.16">16<i>▲</i></td><td class="h" style="--v:0.0">0</td><td class="n"><b>27%</b> <span class=d>+5</span></td></tr>
+<tr class="o"><td rowspan="2" class="k">K14</td><td rowspan="2" class="n">65</td><td class="w">15 Nov</td><td class="h" style="--v:0.8">80</td><td class="h" style="--v:0">0</td><td class="h" style="--v:0">0</td><td class="h" style="--v:0">0</td><td class="h" style="--v:0">0</td><td class="h" style="--v:0">0</td><td class="n">10%</td></tr>
+<tr class="nw"><td class="w">16 Nov</td><td class="h" style="--v:0.8">80</td><td class="h" style="--v:0">0</td><td class="h" style="--v:0">0</td><td class="h" style="--v:0">0</td><td class="h" style="--v:0">0</td><td class="h" style="--v:0">0</td><td class="n"><b>10%</b></td></tr>
+<tr class="o"><td rowspan="2" class="k">K15</td><td rowspan="2" class="n">20</td><td class="w">15 Nov</td><td class="h" style="--v:0.6">60</td><td class="h" style="--v:0">0</td><td class="h" style="--v:0">0</td><td class="h" style="--v:0">0</td><td class="h" style="--v:0">0</td><td class="h" style="--v:0">0</td><td class="n">7%</td></tr>
+<tr class="nw"><td class="w">16 Nov</td><td class="h" style="--v:0.6">60</td><td class="h" style="--v:0">0</td><td class="h" style="--v:0">0</td><td class="h" style="--v:0">0</td><td class="h" style="--v:0">0</td><td class="h" style="--v:0">0</td><td class="n"><b>7%</b></td></tr>
+  </table>
+  </div>
+  <p class="small">"Size" is the planners' estimate of 8 Nov in agent-hours (794 in total), used only as a relative weight. Scoring rules are unchanged: rung 1, share of variants with a proof; rung 2, full marks for a concrete piece covering the whole check, about half if partial or resting on placeholders; rung 3, share of places filled in; rung 4, assumptions closed and connected, half credit for proven but not connected; rung 5, full marks only for an unconditional join proof on the main branch; rung 6, exported, honest run accepted, tampered inputs rejected.</p>
+  <p class="small">One rule had to be extended, because the situation did not exist on 15 Nov: a join proof that is on the main branch and stated against the shared boundary, but still has open conditions, scores 40% on rung 5 (30% if the circuit under it is only assumed), scaled down where it covers only some of the kind's blocks. On 15 Nov the only rule for a conditional join proof was 25%, written for drafts on side branches. How much rests on the extension: with 25% kept throughout, rung 5 goes from 7% to 9% instead of 11%, the effort-weighted ladder gains 1.7 points instead of 2.2, and the headline gains 2.9 instead of 3.1. A rung can also fall: new assumptions lower rung 4, and a piece that a ruling takes off the planned route lowers rung 2.</p>
+</section>
+
+<section>
+  <h2>How big the job is, in facts</h2>
+  <div class="scroll">
+  <table>
+    <tr><th>Measure</th><th class="n">15 Nov</th><th class="n">16 Nov</th><th>What it tells you</th></tr>
+    <tr><td>Proof files for the six lanes</td><td class="n">663</td><td class="n"><b>759</b></td><td>96 new files in the day.</td></tr>
+    <tr><td>Lines of proof</td><td class="n">≈183,000</td><td class="n"><b>≈204,000</b></td><td>About 21,000 more on the main branch, all machine-checked, no placeholders on either date. Not all of it was written in the day: see the next two rows.</td></tr>
+    <tr><td>&nbsp;&nbsp;of the increase: newly written in the day</td><td class="n">n/a</td><td class="n"><b>about 13,000</b></td><td>The lanes' own new writing.</td></tr>
+    <tr><td>&nbsp;&nbsp;of the increase: landed from a side branch</td><td class="n">n/a</td><td class="n"><b>about 8,000</b></td><td>Proximity's K12 files. 46 of its 47 new files already existed on a side branch on 15 Nov, where they held about 62,800 lines against 54,600 on main.</td></tr>
+    <tr><td>Lines landed in the day, inside the six lanes' folders</td><td class="n">n/a</td><td class="n"><b>≈21,900</b></td><td>What the percentage in this report measures.</td></tr>
+    <tr><td>Lines landed in the day, outside the lanes' folders</td><td class="n">n/a</td><td class="n"><b>≈21,000</b></td><td>Shared boundary and composition 6,000, "arm" proofs 5,400, audit lists 3,400, run stack 3,100, record formats 2,700, other 400. Not in the percentage.</td></tr>
+    <tr><td>Proven statements</td><td class="n">≈9,460</td><td class="n"><b>≈10,330</b></td><td>About 860 added.</td></tr>
+    <tr><td>Shared boundary on the main branch</td><td class="n">no</td><td class="n"><b>yes</b></td><td>The largest single change. It is the work of step 4.4, so it is not in the percentage, but it unblocks rung 5 for every lane. Parts of it are still open parameters.</td></tr>
+    <tr><td>Kinds with a built piece on the main branch</td><td class="n">10 of 15</td><td class="n"><b>11 of 15</b></td><td>K12 arrived. K8, K9, K14 and K15 still have none.</td></tr>
+    <tr><td>Kinds with a join proof on the main branch</td><td class="n">1 (draft)</td><td class="n"><b>5</b></td><td>New: K5, K10, K12 and one of K9's three sub-steps. All five still take conditions on trust, and nothing uses them yet.</td></tr>
+    <tr><td>Pieces with an export theorem</td><td class="n">12</td><td class="n"><b>13</b></td><td>K11 added.</td></tr>
+    <tr><td>Pieces exported, run and negative-tested</td><td class="n">4, plus 1 run</td><td class="n">4, plus 1 run</td><td>No new prover runs. Roughly 20 pieces will need this.</td></tr>
+    <tr><td>Places covered by an instance</td><td class="n">K1 1/60, K2 1/25, K3 3/52, K4 1/12, K12 1/9</td><td class="n">unchanged</td><td>No kind was filled in for more places.</td></tr>
+    <tr><td>Assumption items in my per-kind list</td><td class="n">about 180</td><td class="n"><b>about 230</b></td><td>About 55 newly found, mostly from the new record format and the new entry and exit pieces.</td></tr>
+    <tr><td>&nbsp;&nbsp;of which fully closed</td><td class="n">fewer than 10</td><td class="n"><b>about 18</b></td><td></td></tr>
+    <tr><td>&nbsp;&nbsp;of which proven, not yet connected</td><td class="n">about 40</td><td class="n"><b>about 55</b></td><td>Several finished pieces are deliberately held on side branches until something uses them.</td></tr>
+    <tr><td>Rows in the project's own register of open items</td><td class="n">10</td><td class="n"><b>226</b></td><td>The register was started on 14 Nov, so most of this growth is bookkeeping catching up. 137 open, 54 assigned, 20 closed, 13 ruled; about 40 have no owner.</td></tr>
+    <tr><td>Rulings that added lane work</td><td class="n">at least 18 (8–14 Nov)</td><td class="n"><b>about 25 more</b></td><td>321 rulings were logged on 15–16 Nov in total. About six removed or parked lane work.</td></tr>
+    <tr><td>Landings on the main branch in the day</td><td class="n">n/a</td><td class="n"><b>about 100</b></td><td>No landing was reverted. Nothing on the main branch is recorded as broken.</td></tr>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Effort spent and effort left</h2>
+  <p>One lane-day is one lane session working for a day with its helpers. The day added about 6 lane-days on lane scope. The estimate of what is left fell by about 4, because new requirements took back part of what was finished.</p>
+  <div class="scroll">
+  <table>
+    <tr><th rowspan="2">Lane</th><th class="grp" colspan="2">Lane-days spent</th><th class="grp" colspan="2">Lane-days left (range)</th><th class="grp" colspan="2">Share done</th></tr>
+    <tr><th class="n">15 Nov</th><th class="n">16 Nov</th><th class="n">15 Nov</th><th class="n">16 Nov</th><th class="n">15 Nov</th><th class="n">16 Nov</th></tr>
+    <tr><td>Encoding</td><td class="n">9.0</td><td class="n"><b>10.0</b></td><td class="n">20 (15–27)</td><td class="n"><b>21.5</b> (16–29)</td><td class="n">31%</td><td class="n"><b>32%</b></td></tr>
+    <tr><td>Lookup and range</td><td class="n">4.8</td><td class="n"><b>6.3</b></td><td class="n">17 (13–22)</td><td class="n"><b>16</b> (12–21)</td><td class="n">22%</td><td class="n"><b>28%</b></td></tr>
+    <tr><td>Layers</td><td class="n">4.3</td><td class="n"><b>5.3</b></td><td class="n">13 (10–17)</td><td class="n"><b>12</b> (9–16)</td><td class="n">25%</td><td class="n"><b>30%</b></td></tr>
+    <tr><td>Head and reply</td><td class="n">4.3</td><td class="n"><b>5.3</b></td><td class="n">10 (8–13)</td><td class="n"><b>9</b> (7–12)</td><td class="n">30%</td><td class="n"><b>37%</b></td></tr>
+    <tr><td>Batch and close</td><td class="n">4.3</td><td class="n"><b>4.9</b></td><td class="n">20 (15–26)</td><td class="n"><b>18</b> (14–24)</td><td class="n">18%</td><td class="n"><b>21%</b></td></tr>
+    <tr><td>Proximity and link</td><td class="n">5.8</td><td class="n"><b>6.6</b></td><td class="n">22 (17–28)</td><td class="n"><b>21</b> (16–27)</td><td class="n">21%</td><td class="n"><b>24%</b></td></tr>
+    <tr><td><b>All six</b></td><td class="n">32</td><td class="n"><b>38</b></td><td class="n">102 (78–133)</td><td class="n"><b>98</b> (74–129)</td><td class="n">24%</td><td class="n"><b>28%</b></td></tr>
+  </table>
+  </div>
+  <div class="note"><p><b>What this means for time, as arithmetic and not a forecast.</b> On the ladder, the day bought about 2 points for about 6 lane-days. At that rate the remaining 70 points would take a long time, so the rate has to rise. There is a reason to expect it can: the shared boundary only landed during the day, and much of the lanes' time went into restating existing pieces on it. Whether the rate rises is the thing to watch in the next update.</p></div>
+</section>
+
+<section>
+  <h2>Scope that changed in the day, kept apart from work done</h2>
+  <div class="scroll">
+  <table>
+    <tr><th>Change</th><th>Lanes</th><th>Effect</th></tr>
+    <tr><td>A new record format at every cut of the first chain</td><td>Encoding, Head, Batch</td><td>Added: K2, K6 and K11 must be restated on it. Head has already done so; Encoding has not started in code.</td></tr>
+    <tr><td>Entry and exit adaptor pieces around each block</td><td>Encoding, Layers, Proximity, Lookup</td><td>Added: two small extra circuits per kind, none built yet. The join proofs of K5 and K12 assume them.</td></tr>
+    <tr><td>A shared "opener" for the per-block ledger</td><td>Lookup, with Layers and Head depending on it</td><td>Added: design settled by ruling, no code yet.</td></tr>
+    <tr><td>Proofs that erasing certain data changes nothing, one per writing step</td><td>Encoding, Batch, Layers</td><td>Added: partly proven, mostly held on side branches.</td></tr>
+    <tr><td>Design of the closing piece's core (hashed handle)</td><td>Batch</td><td>Settled: an item that had no owner is now ruled. The old closing piece is off the planned route; its replacement circuit is not built.</td></tr>
+    <tr><td>Shape bounds at the entry of K12; a shared frame record</td><td>Proximity, Layers</td><td>Removed from the lanes and given to the composition seat.</td></tr>
+    <tr><td>The K8 "door" piece</td><td>Lookup, Batch</td><td>Parked by ruling. It stays in the denominator, so it holds both lanes back until it is resumed.</td></tr>
+    <tr><td>The "arm lemma" of the later integration step</td><td>Lookup's seat</td><td>Given to this seat, but it belongs to step 4.7. It is not counted in any figure here, in either direction.</td></tr>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>What could move the number</h2>
+  <ul>
+    <li><b>Proven but not used.</b> The project now holds finished pieces on side branches until something uses them, and about 55 assumptions are proven but not connected. If these connect quickly, rung 4 and rung 5 can jump. If the first user keeps not arriving, they stay worth half.</li>
+    <li><b>The scope is still growing.</b> About 25 rulings added lane work in one day. Three kinds have no piece at all, so their problems are still undiscovered. This keeps the risk on the low side.</li>
+    <li><b>Where the lanes stop and step 4.7 starts.</b> Work moved across that line in both directions during the day. I kept the line where it was on 15 Nov so the two dates are comparable.</li>
+    <li><b>My rung scores are judgement calls.</b> Shifting every score on rungs 2 to 6 by ten points either way moves the level by about 7 points. It barely moves the day's change, because both dates shift together.</li>
+  </ul>
+  <p>Not included in any figure: step 4.4 (the shared boundary), step 4.7 (plugging the lanes together) and step 4.8 (the final theorem).</p>
+</section>
+
+<section>
+  <h2>How this was put together</h2>
+  <ul>
+    <li>15 Nov: eight independent readers, one per lane session group plus one across lanes, read each lane's latest session, its hand-off notes and the code on every relevant branch. They reported facts, not percentages.</li>
+    <li>16 Nov: seven readers repeated this against the frozen 15 Nov state (main branch at <code>e9b3b19c</code>) and the new state (<code>6865ab4c</code>, 16 Nov 02:58). Each was given the 15 Nov facts for its lane and asked what changed, with evidence.</li>
+    <li>I moved a score only where a reader showed a change in the code, and counted every newly found assumption against rung 4. Mechanical counters (files, lines, statements, join proofs, exports) were re-run by script.</li>
+    <li>The scoring, the weights and the remaining-effort estimates are mine. Other progress write-ups were not used as inputs.</li>
+    <li>Limits: gate results are taken from the project's records, not re-run; work that existed only inside a session and was not committed is not counted.</li>
+    <li>After publication the project's wiring session checked the fact table, arithmetic and timeline against the main branch and found them correct. It asked for three additions, all made here: the split of landed lines inside and outside the lanes, the split of the lanes' lines into written and landed, and the size of the change without the extended rung 5 rule.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Terms</h2>
+  <dl>
+    <dt>Lane</dt><dd>One of six parallel work streams, each owning some kinds of check.</dd>
+    <dt>Kind (K1 to K15)</dt><dd>One type of check the official FlashProve checker performs. Each occurs at one or many places.</dd>
+    <dt>Chunk, or piece</dt><dd>A self-contained part of our checker that can be exported and run, with a proof that it is correct.</dd>
+    <dt>Assumption (premise)</dt><dd>Something a proof takes for granted. The final theorem may assume nothing, so each one must eventually be proven.</dd>
+    <dt>Connected (wired)</dt><dd>An assumption counts as paid off only when the proof that needs it actually uses the proof that supplies it.</dd>
+    <dt>Join proof (duty)</dt><dd>The proof that a piece starts and ends in the shared boundary format, so that pieces chain together.</dd>
+    <dt>Shared boundary</dt><dd>The one agreed format for the checker's state between blocks, owned by step 4.4. It reached the main branch on 15 Nov.</dd>
+    <dt>Main branch</dt><dd>The single agreed copy of the code. Work on a side branch does not count as delivered until it lands there.</dd>
+    <dt>Ruling</dt><dd>A decision by the lead session that settles a design question or assigns work.</dd>
+    <dt>Lane-day</dt><dd>One lane session working for one day, including its helper agents.</dd>
+  </dl>
+</section>
+
+</div>

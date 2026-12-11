@@ -1,0 +1,45 @@
+{
+  "status": "tested",
+  "default_build": {
+    "command": "lake build",
+    "exit_code": 0,
+    "completed_line": "Build completed successfully (7922 jobs).",
+    "no_sorry": true,
+    "only_allowed_printed_axioms": true,
+    "monitor": {
+      "max_lean_processes": 1,
+      "max_namespace_total_rss_KiB": 10165896,
+      "samples": 534,
+      "limit_total_rss_KiB": 20971520,
+      "serial_wrapper": "<census-workdir>/serial-lean/bin/lean",
+      "exit_code": 0,
+      "wall_seconds": 267.67885224102065
+    }
+  },
+  "census_targets": [
+    {
+      "module": "FlashVerify.Census.Proof",
+      "status": "passed"
+    },
+    {
+      "module": "FlashVerify.Census.Key",
+      "status": "passed"
+    },
+    {
+      "module": "FlashVerify.Census.Link",
+      "status": "passed"
+    },
+    {
+      "module": "FlashVerify.Census.Draws",
+      "status": "passed"
+    },
+    {
+      "module": "FlashVerify.Census.Axioms",
+      "status": "passed"
+    }
+  ],
+  "individual_tie_checks": 36,
+  "axiom_entries": 36,
+  "resource_note": "Initial broad default build was manually interrupted (exit 130) after additional invalidated dependents appeared. Its aggregate concurrency/RSS were not measured. Final default build used an enforced one-Lean semaphore and aggregate RSS monitor. No resource failure was observed; limits were not raised.",
+  "logs": "Task workspace logs/; raw profiler logs in logs/census-ties/"
+}

@@ -1,0 +1,326 @@
+[
+  {
+    "theorem": "FlashVerify.Census.proofFirst_tie",
+    "module": "Proof",
+    "kernel_type_check_seconds": 0.749,
+    "process_wall_seconds": 8.14,
+    "process_peak_rss_KiB": 3859852,
+    "body_sha256": "cf136fb31322fb87e60b93f847e2f40103b8e626787cebf72a28b1a0e0f2fd2c",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.proofFirst_size",
+    "module": "Proof",
+    "kernel_type_check_seconds": 0.0785,
+    "process_wall_seconds": 7.92,
+    "process_peak_rss_KiB": 3809632,
+    "body_sha256": "86d4eaad6bf19c0d1ddaea4571f4fe47ac003c9ec7be16be4c30a672831e7c1c",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.proofShared_tie",
+    "module": "Proof",
+    "kernel_type_check_seconds": 0.018000000000000002,
+    "process_wall_seconds": 6.93,
+    "process_peak_rss_KiB": 3805336,
+    "body_sha256": "b7c7c0950802cad266bc8cc9c471702cc849b09c714e86bec03c58565ca7e030",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.proofShared_size",
+    "module": "Proof",
+    "kernel_type_check_seconds": 0.0040999999999999995,
+    "process_wall_seconds": 6.88,
+    "process_peak_rss_KiB": 3803348,
+    "body_sha256": "712d19fb44df2dd0f15ecdeb727bf51c9060c1349cd1c1faabaa29a1b5aa54cf",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.proofThird_tie",
+    "module": "Proof",
+    "kernel_type_check_seconds": 0.00751,
+    "process_wall_seconds": 6.95,
+    "process_peak_rss_KiB": 3802236,
+    "body_sha256": "5e104cb926ad031c87a7307fcc93856c78ce7b91bcddd61f619a742ead595c35",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.proofThird_size",
+    "module": "Proof",
+    "kernel_type_check_seconds": 0.00229,
+    "process_wall_seconds": 7.19,
+    "process_peak_rss_KiB": 3798824,
+    "body_sha256": "8c08abb2e7cc78f7551ef99f54e9b5fa5c772516901f595cca5add4daec58d19",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.proofClaims_tie",
+    "module": "Proof",
+    "kernel_type_check_seconds": 0.257,
+    "process_wall_seconds": 7.87,
+    "process_peak_rss_KiB": 3824900,
+    "body_sha256": "877c42685d2564a79706e609020a0f0d6dd9ce9548684f5bff2891f2528b530d",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.proofClaims_size",
+    "module": "Proof",
+    "kernel_type_check_seconds": 0.0171,
+    "process_wall_seconds": 7.1,
+    "process_peak_rss_KiB": 3803480,
+    "body_sha256": "062d30e2c4735b534f433451890de6eda88b2436ff5afdb5cf4167a65871bd56",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.proofAfter_tie",
+    "module": "Proof",
+    "kernel_type_check_seconds": 0.0941,
+    "process_wall_seconds": 7.16,
+    "process_peak_rss_KiB": 3810852,
+    "body_sha256": "7a9dc40217ac45b30b2fe45617e7758cf558a75ee56881d332eb17362d0180e3",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.proofAfter_size",
+    "module": "Proof",
+    "kernel_type_check_seconds": 0.006690000000000001,
+    "process_wall_seconds": 7.95,
+    "process_peak_rss_KiB": 3802896,
+    "body_sha256": "174b981c1dbb07e85231c5c9f7fe8cca537f3cb15cb2e7450b48751f24a019a8",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.proof_of_cut",
+    "module": "Proof",
+    "kernel_type_check_seconds": 0.00172,
+    "process_wall_seconds": 7.85,
+    "process_peak_rss_KiB": 3797912,
+    "body_sha256": "b80a1c471ff3f41ff8db094f99199d76a0c88811e6345feafda3177b22ee0f33",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.proof_total",
+    "module": "Proof",
+    "kernel_type_check_seconds": 0.16,
+    "process_wall_seconds": 7.29,
+    "process_peak_rss_KiB": 3811796,
+    "body_sha256": "9d91d0ee88c1e360d05d7e917835f61c4e9a2d08104ff3b2400ffd524b49072e",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.key_first_wanted",
+    "module": "Key",
+    "kernel_type_check_seconds": 0.012,
+    "process_wall_seconds": 8.41,
+    "process_peak_rss_KiB": 4110624,
+    "body_sha256": "1bd523f223f3768019a2efb43e83c5704defa137a14ea4392c13d956b97e12e5",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.key_shared_wanted",
+    "module": "Key",
+    "kernel_type_check_seconds": 0.00364,
+    "process_wall_seconds": 7.68,
+    "process_peak_rss_KiB": 4104112,
+    "body_sha256": "5fa678e02796be2f446651dd4fa86d0cd52488e1894fbf0ad6231127486701ae",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.key_third_wanted",
+    "module": "Key",
+    "kernel_type_check_seconds": 0.0008010000000000001,
+    "process_wall_seconds": 7.56,
+    "process_peak_rss_KiB": 4104160,
+    "body_sha256": "2aba7536b285743358a366a438139f8eb812ec83f83f1c7d6c42d5d840981385",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.key_shared_typed",
+    "module": "Key",
+    "kernel_type_check_seconds": 0.030600000000000002,
+    "process_wall_seconds": 7.96,
+    "process_peak_rss_KiB": 4106976,
+    "body_sha256": "e446f3bf30fc81597fd7e704e0eb27c371791e2f39353ed47436b9c233bf19d4",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.key_third_typed",
+    "module": "Key",
+    "kernel_type_check_seconds": 0.00621,
+    "process_wall_seconds": 8.36,
+    "process_peak_rss_KiB": 4106684,
+    "body_sha256": "e4e7caae449cff1eaa439b7fc28e55eb85868dd558dc7f0f47667c0b1ee5c013",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.key_k14_blocks",
+    "module": "Key",
+    "kernel_type_check_seconds": 0.0289,
+    "process_wall_seconds": 7.72,
+    "process_peak_rss_KiB": 4108400,
+    "body_sha256": "61cd0f7178092af6dc33ef05f2134910bac67ab8ab11825d33ca877cc7c9e572",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.key_k14_before",
+    "module": "Key",
+    "kernel_type_check_seconds": 0.00941,
+    "process_wall_seconds": 7.65,
+    "process_peak_rss_KiB": 4104944,
+    "body_sha256": "964eb311231aeb5055da45faa9ec817c99a300096ae4c386ab080aef539da49b",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.key_k14_claims_after",
+    "module": "Key",
+    "kernel_type_check_seconds": 0.009800000000000001,
+    "process_wall_seconds": 8.3,
+    "process_peak_rss_KiB": 4106584,
+    "body_sha256": "93e7748cb4e0e5aa0ed973019bcd5479f7094eeabbe71a7038dec7a65743d707",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.key_size",
+    "module": "Key",
+    "kernel_type_check_seconds": 0.0132,
+    "process_wall_seconds": 8.41,
+    "process_peak_rss_KiB": 4105452,
+    "body_sha256": "ae2eff1a105ff0c79409335d9c56ae4b3d7f13eb3fccc6259c6f0bb0006ac752",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.key_written_rounds",
+    "module": "Key",
+    "kernel_type_check_seconds": 0.00025100000000000003,
+    "process_wall_seconds": 8.33,
+    "process_peak_rss_KiB": 4102756,
+    "body_sha256": "f6087c99b4643a26b7a3452192989410b4feb382886561b84167c2d1533d3e24",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.key_lookup_sites",
+    "module": "Key",
+    "kernel_type_check_seconds": 0.000379,
+    "process_wall_seconds": 7.68,
+    "process_peak_rss_KiB": 4104104,
+    "body_sha256": "c1711321c34eb5e6475d7c377dbddb8911cd117e83cf6bd26537d8220be17f61",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.key_lookup_claim_names",
+    "module": "Key",
+    "kernel_type_check_seconds": 0.00147,
+    "process_wall_seconds": 8.04,
+    "process_peak_rss_KiB": 4104460,
+    "body_sha256": "72f05093fdd49486f3bad2737f52379a36a838aa02f1397d21b0fd0dc752572c",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.key_lookup_steps",
+    "module": "Key",
+    "kernel_type_check_seconds": 0.0030099999999999997,
+    "process_wall_seconds": 7.83,
+    "process_peak_rss_KiB": 4101868,
+    "body_sha256": "ae470f5d4b0f51a2804ed26c71fc0948a942788bc9594716a569d09a57b3ccd6",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.key_of_wanted",
+    "module": "Key",
+    "kernel_type_check_seconds": 0.000674,
+    "process_wall_seconds": 8.09,
+    "process_peak_rss_KiB": 4104580,
+    "body_sha256": "cce7819018d630fcbfbddf405526fc4adcabd13021b7788e48797f937a1ce8a2",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.link_schedule",
+    "module": "Link",
+    "kernel_type_check_seconds": 0.111,
+    "process_wall_seconds": 9.48,
+    "process_peak_rss_KiB": 4571476,
+    "body_sha256": "6d87cfa06b9657b715eb284746687a3e59bfcfdd47679c36e3493f91eca56936",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.link_before",
+    "module": "Link",
+    "kernel_type_check_seconds": 0.0866,
+    "process_wall_seconds": 8.41,
+    "process_peak_rss_KiB": 4565768,
+    "body_sha256": "3a47a2ef9a13b99e6b53d41c6a4e49f02910d2b54a397f0a64f32b8ddc29d016",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.link_claims_after",
+    "module": "Link",
+    "kernel_type_check_seconds": 0.0439,
+    "process_wall_seconds": 9.08,
+    "process_peak_rss_KiB": 4557880,
+    "body_sha256": "3db510c3b1693f5113fc44d0e7147025f1d8deb415891090fd7f0db5fddc854f",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.link_size",
+    "module": "Link",
+    "kernel_type_check_seconds": 0.257,
+    "process_wall_seconds": 10.68,
+    "process_peak_rss_KiB": 4547564,
+    "body_sha256": "4f6a02058bdbcf033aca55a2a0c744bdd64ebe078bba227d85c72ff032e66951",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.link_stored_reads",
+    "module": "Link",
+    "kernel_type_check_seconds": 0.00552,
+    "process_wall_seconds": 10.25,
+    "process_peak_rss_KiB": 4559556,
+    "body_sha256": "412a5fedae1bb99f6f5b24290b97781eb8a15d5ea7d049d629753dd8be4560c0",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.link_fin",
+    "module": "Link",
+    "kernel_type_check_seconds": 0.000242,
+    "process_wall_seconds": 9.92,
+    "process_peak_rss_KiB": 4547124,
+    "body_sha256": "f24f8499961388128d0c4658d3f6aa8d392d9e14b4b092a00785a08728fa27dc",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.k8_written_count",
+    "module": "Draws",
+    "kernel_type_check_seconds": 0.000264,
+    "process_wall_seconds": 9.05,
+    "process_peak_rss_KiB": 3933416,
+    "body_sha256": "7a61865ddd9f65f1df89c5a9fdca7da374cd3b39f631768ad44c3f85953cd910",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.k8_written_sorts",
+    "module": "Draws",
+    "kernel_type_check_seconds": 0.000337,
+    "process_wall_seconds": 8.53,
+    "process_peak_rss_KiB": 3942184,
+    "body_sha256": "58dc1446fdc3674ad9adbdbbc5b752c155d7825b7177950e0bf50b7f3508ab87",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.k8_written_shape",
+    "module": "Draws",
+    "kernel_type_check_seconds": 0.000665,
+    "process_wall_seconds": 7.6,
+    "process_peak_rss_KiB": 3939148,
+    "body_sha256": "aef3088f6797c954a56c9b4a628d56a30377b366452aad3b3c33169aeafce040",
+    "status": "passed; original body rechecked under measured_ name"
+  },
+  {
+    "theorem": "FlashVerify.Census.k8_word_arithmetic",
+    "module": "Draws",
+    "kernel_type_check_seconds": 0.000824,
+    "process_wall_seconds": 9.17,
+    "process_peak_rss_KiB": 3931732,
+    "body_sha256": "2d49d47d9f91f48c326e5725c7ae23045a5a7801f65c8209da1391ca51bce87f",
+    "status": "passed; original body rechecked under measured_ name"
+  }
+]
