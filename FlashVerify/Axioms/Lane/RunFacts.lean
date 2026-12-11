@@ -2,11 +2,11 @@ import FlashVerify.Contract.RunFacts
 import FlashVerify.Contract.RunKeep
 import FlashVerify.Contract.JoinTable
 
-/-! Axiom audit for `Contract/RunFacts.lean` (the run's phase spans over `Q`, rulings 260/264, step 1),
+/-! Axiom audit for `Contract/RunFacts.lean` (the run's phase spans over `Q`, step 1),
 Composition (3), step 4.6.
 
 A focused audit on the `Cut353.lean` pattern: its import closure is `RunFacts`'s. Not imported by
-`FlashVerify/Axioms.lean` (a shared file); the integrator may add it there. -/
+`FlashVerify/Axioms.lean` (a shared file); it may be added there. -/
 
 #print axioms FlashVerify.Front.RunSt.Slot.armStep_inPhase
 #print axioms FlashVerify.Front.RunSt.step_of_segment_one
@@ -91,7 +91,7 @@ A focused audit on the `Cut353.lean` pattern: its import closure is `RunFacts`'s
 #print axioms FlashVerify.Front.RunSt.makes_lE
 #print axioms FlashVerify.Front.RunSt.makes_fin
 
--- the join table (Composition (4), rulings 166/230): Contract/JoinTable.lean
+-- the join table (Composition (4)): Contract/JoinTable.lean
 #print axioms FlashVerify.Contract.JoinB.Meets.ofBreaksFrom
 #print axioms FlashVerify.Contract.JoinB.Meets.ofBreaks
 #print axioms FlashVerify.Contract.JoinB.joinTable

@@ -7,7 +7,7 @@ import Johnson.Desc.Kinds.Law.K6Returns
 # K6's hearing at rounds READ by RC-1: `Canonical`'s draws half discharged
 
 `K6HeardCoef.hearAt6_decide` / `forms6_decide` take `Canonical rs` with `rs` a free binder, and
-(14 Nov) neither has a caller. This file composes them with K6's read, in the form
+before this file neither had a caller. This file composes them with K6's read, in the form
 `K6Chunk.k6_blockStep` takes it: `readRounds … = some (rs, c')` and `K6Decided … (rs.map noDigest) …`.
 At those rounds `Canonical`'s draws half is a theorem (`canonical_noDigest_of_readRounds`, from the
 draw rules), so only its **vals half** (`.e` items of the witness's values: Prox's third of `wordsOK`,
@@ -68,7 +68,7 @@ theorem forms6_read (h : OnBytes.Model.Head.Shape) (iU3 work link piece : ℕ) (
 
 `hG` (the ledger's `next ≤ P` at K6's exit) splits into: (i) the hearing takes its count inside the
 ledger's room, so the returned ledger's `next ≤ ns` — Head's, below; (ii) the ledger's `ns` is the
-stored plan's `X.H.ns` — producer is K3-lay's exit (lead to rule the owner); (iii) `X.H.ns ≤ P` —
+stored plan's `X.H.ns` — producer is K3-lay's exit (open which part owes it); (iii) `X.H.ns ≤ P` —
 Batch's stored-sizes family (upstream `plan_in_scope` gives `X.H.ns = 3570`). Here (ii)+(iii) arrive
 as the one hypothesis `hns : ledger.ns ≤ P`. -/
 

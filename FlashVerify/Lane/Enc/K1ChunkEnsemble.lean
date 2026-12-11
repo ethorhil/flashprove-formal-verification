@@ -140,7 +140,7 @@ def compAns : Component (F P) where
 
 theorem hE : 0 < e1.drawE := by decide
 
-/-! ## The send circuit (a parameter until K1-1's `Send.circuit` lands)
+/-! ## The send circuit (a parameter standing for K1-1's `Send.circuit`)
 
 `SC` takes the seed round's drawn elements and the answer words (`SendIn`); its soundness is
 `SendTie` (⇒ `sendP … = some`). Its lookups must be on the chips (`hSCg`); it pushes nothing (`hSCr`).

@@ -33,7 +33,7 @@ did, but keeps every proof against FlashProve's definitions. Status words: prove
 
 ## New lemmas (estimate about 1,500 Lean lines; about 500 proved)
 All proved pieces are in `FlashVerify/Narrow/GChip.lean` (checked with `lake env lean`, no
-`sorry`, axioms `propext`, `Classical.choice`, `Quot.sound`; not yet in `lake build`, not committed).
+`sorry`, axioms `propext`, `Classical.choice`, `Quot.sound`; not yet in `lake build`).
 1. G chip with its channel: `Narrow.gok_of`, `Narrow.row`, `Narrow.gComponent`. **Proved.**
 2. `GPull.circuit`: a `FormalCircuit` on limbs that witnesses `G` in u64 witness IR (14 shared
    `letU` steps) and pulls one fact. Soundness is the guarantee; completeness uses
@@ -76,7 +76,7 @@ Built layout (differs from the plan above): the `vertex` row pulls **one** `blak
 (`FPull`) instead of 96 G facts; the `blake2b_f` chip (`fRow`, 865 columns) pulls 96 G facts and
 20 `xor64` facts. Ensemble `Narrow.NVertex.ensemble` = `[vertex, blake2b_f, blake2b_g, xor64,
 bytes, byte_xor]`, same public input as the slice (103 tuples of 128 bytes). Soundness proved
-(`NVertex.ensemble_soundness`, commit b0429a2). Harness: `slice-narrow/rust` (copy of
+(`NVertex.ensemble_soundness`). Harness: `slice-narrow/rust` (copy of
 `slice/rust`, same config: Goldilocks, blowup 4, 64 queries, 16-bit PoW, degree-5 extension,
 single-threaded). Results and `/usr/bin/time -l` logs: `slice-narrow/results/`.
 - **Export** (`lake exe export_narrow N`, ~3–5 s): `slice-narrow/out/narrow.rs` (N = 103) 769 KB,
@@ -100,7 +100,7 @@ single-threaded). Results and `/usr/bin/time -l` logs: `slice-narrow/results/`.
   LogUp sum non-zero (circuit evidence). `--wrong-d` (honest proof, checked against the wrong d) →
   rejected at the query PoW check: that shows binding of the public input, not a constraint check.
   `--gen-wrong-d` not run (a generator refusal is not evidence).
-- **Why f and g are one power of two too high (checked 7 Nov).** `vertex-narrow --stats` (rows
+- **Why f and g are one power of two too high.** `vertex-narrow --stats` (rows
   per table, distinct rows, count of the most frequent row = the padding row;
   `slice-narrow/results/narrow-103-stats.json`): vertex 128 rows = 103 real + 25 padding;
   blake2b_f 256 = 103 real + **1** (the all-zero vertex's compression) + 152 padding; blake2b_g

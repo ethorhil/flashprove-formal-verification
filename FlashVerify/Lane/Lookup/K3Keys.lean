@@ -1,7 +1,7 @@
 import FlashVerify.Lane.Lookup.K3Prod
 
 /-!
-# Lane Lookup, card K3-3: the parts' key trees (`keysV`)
+# Lane Lookup, K3-3: the parts' key trees (`keysV`)
 
 Spec: upstream's own text, `K3.keysV` (Johnson/Desc/First/Look/Via/Rounds.lean:187): for each part
 `(v, i)` with root `C`, one `ProdV.run 0 v (f.orders i)` from the empty point, the rows carried on.

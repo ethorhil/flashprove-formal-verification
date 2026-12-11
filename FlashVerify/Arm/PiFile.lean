@@ -4,10 +4,10 @@ import OnBytes.Prover.Print.Whole
 import FlashVerify.Arm.AtFull
 
 /-!
-# Arm ties, `pi_of_file` (review run 2, hard lemma 1): the typed proof string of the file made from
+# Arm ties, `pi_of_file`: the typed proof string of the file made from
 the witnesses
 
-Route (lane note `docs/lanes/arm-ties.md`, 10 Nov):
+Route:
 
 1. The witnesses give three chains' rounds as read (`outsOf`, A5a), laid as a `Proof.TailRead` `r`
    (the first chain with its bare sealing round behind).

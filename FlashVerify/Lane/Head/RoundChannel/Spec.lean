@@ -8,7 +8,7 @@ set_option relaxedAutoImplicit false
 /-!
 # RC-1, stage 1: the round-channel and forest-channel gadgets at the chunk level (the spec)
 
-Card RC-1 (lead, step4-status.md 3de322c; Head lane). Every chunk kind that runs an upstream block
+RC-1.Every chunk kind that runs an upstream block
 must show `Block.step`'s two tests before `decide` (Johnson/Desc/Block.lean:296):
 
 * **`roundsFit b.rounds rs`**: each round view has the items its entry cuts (no roots), the
@@ -28,7 +28,7 @@ Generic: nothing here is K12's. The hash of cut state is a parameter (`CutHashI`
 protocol's own hashes (`Fmt.formatHash` for the transcript and the leaves, the vertex hash inside
 `ForestGTP`) are FlashProve's and fixed.
 
-## Names (stable; docs/lanes/head/RC-1-spec.md says how a chunk kind uses them)
+## Names (stable)
 
 1. **The block's reads** (value level, what Prox's parts cite): `colShape`, `wantCols`, `Fits`,
    `ColsMatch`, `StepReady`, `groupedCols`; facts `StepOfReadyFact` (Prox's K12-8 T3),

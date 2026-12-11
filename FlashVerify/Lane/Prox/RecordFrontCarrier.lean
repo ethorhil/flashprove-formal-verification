@@ -22,7 +22,7 @@ are counts and canonical numbers."* It is `FrontFits` that carries `t.st.oracles
 **So nothing here claims the carrier is large enough for anything.** That is `FrontFits`' content and
 it stays open. The split is exactly the one `RowCapacity` (bounds) and `RowStorage` (coverage) already
 draw for rows, and it is why discharging the bounds at a constructed carrier is honest rather than a
-card made to go green: the bounds are true of any sensible counts, and the content lives next door.
+shortcut to a passing check: the bounds are true of any sensible counts, and the content lives next door.
 
 **The eight counts are left as parameters on purpose.** Deriving them would mean choosing numbers
 that make `FrontFits` provable at the stored front, and that needs the stored front's actual oracle,

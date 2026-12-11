@@ -7,8 +7,7 @@ set_option relaxedAutoImplicit false
 /-!
 # Place 348, half A: link 24's tests behind the adding and `K8.lsTail` (a Head chunk kind)
 
-Design: `docs/lanes/head/frame348-survey.md`, cuts `docs/lanes/head/frame348-cuts.md`. Upstream:
-`Link.runBehind` (`Johnson/Desc/Block.lean:441`) at link 24 runs `k9Tests Z 24`
+Upstream: `Link.runBehind` (`Johnson/Desc/Block.lean:441`) at link 24 runs `k9Tests Z 24`
 (`Desc/ProofFile/Lot/K9.lean:75`) and then the after runs `[(5,"K8.lsTail"),(5,"K8.tests")]`. Half A
 is `k9Tests 24` and `K8.lsTail`; half B (`K8.tests` = `testsP`) is not here. Nothing hashes.
 

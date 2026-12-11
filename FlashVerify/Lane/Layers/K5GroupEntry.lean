@@ -5,7 +5,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# K5 group Duty, piece P4: the entry converter e₀ at SPEC level (ruling 260, Option B of ruling 291)
+# K5 group Duty, piece P4: the entry converter e₀ at SPEC level (Option B)
 
 **Layer: the block-duty layer over the run `Q`**, from a CHUNK-SPEC hypothesis. No circuit here.
 This file states `E0Spec`, the abstract statement e₀'s circuit will prove about its public cells
@@ -15,14 +15,14 @@ This file states `E0Spec`, the abstract statement e₀'s circuit will prove abou
   `ChunkFwd (Bnd D.qB Fs k) ((mfG D A rhoC hc lab r0 wk n0).cut 0) k k`
 
 at `A := AG C e` (chain 1's cut, `ChainCut.At`), `rhoC := rhoG e` (the carry's chain value) and
-`hc := fun _ => hc0` (a constant hearing start, plan §5).
+`hc := fun _ => hc0` (a constant hearing start).
 
-## Option B (ruling 291)
+## Option B
 
 e₀ checks NOTHING about the seat: no `SeatOk`, `n0`, `FreeIn`, size or `r0` check (those are e₁'s,
 P5). `A := C.At`, so `QBlock.frameQ_of_cutQ` applies unchanged with `hB := hBB`.
 
-## What e₀ proves (`E0Spec`), step by step (plan §3, steps 1–3, 6, 7)
+## What e₀ proves (`E0Spec`), step by step (steps 1–3, 6, 7)
 
 1. opens its input digest `digIn` into a chain digest `di₀` and handle cells `hnd`:
    `W digIn di₀ (digestOf hnd)`;
@@ -35,8 +35,8 @@ P5). `A := C.At`, so `QBlock.frameQ_of_cutQ` applies unchanged with `hB := hBB`.
 
 ## Hypotheses, by provenance
 
-* `hWB : QBlock.WBind D.W` — **Composition's object** (concrete `QFrameData`, ruling 291(1); the
-  proposed `wrapF` has a ~15-line `WBind`, plan §1).
+* `hWB : QBlock.WBind D.W` — **Composition's object** (concrete `QFrameData`; the
+  proposed `wrapF` has a ~15-line `WBind`).
 * `hBB : ∀ i pub di t, (D.BB .one).ArmCut i pub di t → C.At di (e t)` — **Composition's object**
   (chain 1's `BFrame` is `armB` at some `C`, where this is `Iff.rfl`, ArmCut.lean:264-276); `e` is
   the cast `(St.C.LB .one).σ → ChainSt S` (`qChains_LB_one`, identity at `qChains`).
@@ -46,10 +46,10 @@ P5). `A := C.At`, so `QBlock.frameQ_of_cutQ` applies unchanged with `hB := hBB`.
 * `hph : ∀ s, Fs.Inv k s → PhaseAt y St.C k s` — **Composition's object** (the run's fact family
   contains `phaseFacts`; then it is `inv_phaseFacts`, Q.lean:615).
 * `h1 : y.lb < k`, `h2 : k < y.c12` — **Composition / `BlocksDecomp`** (block `k` is inside chain 1,
-  so `qCut k` is chain 1's cut, `qCut_proofOne`; plan §0, INFERRED true for every group).
+  so `qCut k` is chain 1's cut, `qCut_proofOne`; INFERRED true for every group).
 * `E0Spec …` itself — **class (a) checks of the future e₀ circuit** (each conjunct is a hash or a
   copy the circuit performs on cells it holds; none is a property of prover-supplied data that the
-  circuit does not check). `hc0` is a static constant (plan §5); `rd` is a static cell selector.
+  circuit does not check). `hc0` is a static constant; `rd` is a static cell selector.
 
 ## Non-vacuity
 
@@ -113,7 +113,7 @@ variable (D : QFrameData nP nO y BW inhB St) {S : Type} (C : ChainCut S)
 /-- **`A` (Option B)**: chain 1's digest meaning is its cut `C.At`, read through the cast `e`. -/
 def AG : Digest32 (F P) → (St.C.LB .one).σ → Prop := fun di t => C.At di (e t)
 
-/-- **`rhoC`** (plan §5): the carry's chain value, read through the cast `e`. -/
+/-- **`rhoC`**: the carry's chain value, read through the cast `e`. -/
 def rhoG : (St.C.LB .one).σ → ByteArray := fun t => (e t).1.2.rho
 
 /-- **The entry converter's forward fact, pointwise** (block-duty layer, from e₀'s chunk spec):

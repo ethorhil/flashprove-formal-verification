@@ -6,7 +6,7 @@ import FlashVerify.Lane.Prox.K12BaseValue
 import FlashVerify.Lane.Prox.K12Front
 
 /-!
-# Closure listing for the Prox lane (merge evidence, commit 356e72a)
+# Closure listing for the Prox lane
 
 Walks `getUsedConstants` transitively (types and values, opaque values too; constructors of inductives)
 from the Prox step theorems (K12Kind `*_step`, K12Stages.k12_step_of_parts, K12Adapters `*_step_of_circuit`,

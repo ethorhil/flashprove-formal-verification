@@ -5,10 +5,10 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# The run's phase spans over `Q` (ruling 260, 264; Composition (3), 15 Nov 2026): step 1 of `RunFacts`
+# The run's phase spans over `Q`: step 1 of `RunFacts`
 
-Plan: `docs/lane-notes/composition-facts-keep-plan.md` on `composition/notes` (§3 item 2, §5 step 1), ruled by Lead 6
-(264: phase-SPAN intervals REPLACE `phaseFacts`). **Why:** `PhaseAt` is `True` at a boundary position
+The step numbers below (steps 1-7) are the stages of `RunFacts`.
+Design decision: phase-SPAN intervals REPLACE `phaseFacts`. **Why:** `PhaseAt` is `True` at a boundary position
 (`Q.lean`, `PhaseAt`), `cutQ` has no phase conjunct and `QLens.get` is total, yet the boundary steps refuse unless the
 arm is in the old chain's phase (`BndSteps.stepC12`, `stepFin`). So `Bnd k` at a boundary gave the boundary duty
 nothing to run its step on. A phase SPAN is made at the chain's first block position and used up to and including its
@@ -28,14 +28,14 @@ END position `hi` (the boundary that ends it), so `Facts.Inv hi` carries the pha
 discharge `spanIds_qSteps`; the family **`phaseSpans`**; **`phaseAt_of_inv`** and `phaseAt_of_inv_sum`.
 
 **Steps 3-4 (Composition (4)):** `ChainPos` (the chains' local position families, data; `ChainPos.trivial` is the
-NAMED placeholder), `liftR` (guard + clamp, plan F3), **`chainFacts`** with `chainFacts_key` / `_link` / `_proof` (block
+NAMED placeholder), `liftR` (guard + clamp), **`chainFacts`** with `chainFacts_key` / `_link` / `_proof` (block
 positions) and `_keyEnd` / `_linkEnd` / `_proofEnd` (END positions, what boundary duties read), and the run family
 **`runFacts hI Pc G := phaseSpans ⊕ chainFacts ⊕ G`** with `inv_runFacts`, `phaseAt_of_runFacts`.
 
-**Not here (§5 steps 5-7, owed by the Composition seat):** `keepOf` / `QFrameData.ofLocal` (with Front run stack's
-`Front.RunSt.SlotsDisjoint`, `Front/QChains.lean`, on main), the run-level `makes`/`keeps` lemmas, `inv_total`.
+**Not here (steps 5-7, owed by the Composition part):** `keepOf` / `QFrameData.ofLocal` (with
+`Front.RunSt.SlotsDisjoint`, `Front/QChains.lean`), the run-level `makes`/`keeps` lemmas, `inv_total`.
 
-**First caller (rulings 216/218/220):** the run `Facts` family (§5 step 4) and through it the six boundary duties'
+**First caller:** the run `Facts` family (step 4) and through it the six boundary duties'
 instances (`Contract/QBoundary.lean`, `QFrameData.<k>Duty`). Until then, PROVED, NOT WIRED.
 -/
 
@@ -175,11 +175,11 @@ theorem phaseSpanProof_one_live (hle : y.lb + 1 ≤ y.c12) :
 
 end Spans
 
-/-! ## Step 2 (ruling 264): `posAt` read backwards, the span family, `phaseAt_of_inv`
+/-! ## Step 2: `posAt` read backwards, the span family, `phaseAt_of_inv`
 
-Composition (4), 15 Nov 2026. `phaseSpans` is the seven spans as one `Facts` family; `phaseAt_of_inv` gives
+`phaseSpans` is the seven spans as one `Facts` family; `phaseAt_of_inv` gives
 `Q.PhaseAt` from its `Inv`, so `QBlock.ph_of_phaseAt_proof` keeps working once `phaseSpans` replaces `phaseFacts`
-in the run family (§5 step 4). The two identity steps (`lE`, `fin`) are a named hypothesis `SpanIds`, discharged at
+in the run family (step 4). The two identity steps (`lE`, `fin`) are a named hypothesis `SpanIds`, discharged at
 the concrete `Bnd.qSteps` by `spanIds_qSteps`. -/
 
 namespace Layout
@@ -333,7 +333,7 @@ def phaseSpanAt (hI : SpanIds y BW inhB St) : SpanIx → FlashVerify.Contract.Jo
   | .proof .three => phaseSpanOfId (phaseSpanProof (y := y) (BW := BW) (inhB := inhB) (St := St) .three)
       (fun s s' w h => hI.fin s s' w h)
 
-/-- **The run's phase spans as one family** (ruling 264: this REPLACES `phaseFacts` in the run family). -/
+/-- **The run's phase spans as one family** (this REPLACES `phaseFacts` in the run family). -/
 def phaseSpans (hI : SpanIds y BW inhB St) : FlashVerify.Contract.JoinB.Facts (Q y BW inhB St) :=
   ⟨SpanIx, phaseSpanAt hI⟩
 
@@ -362,7 +362,7 @@ theorem phaseAt_of_inv (hI : SpanIds y BW inhB St) {k : ℕ} {s : RunSt} (h : (p
     · exact h (SpanIx.proof .three) h1 (Nat.le_succ_of_le h2.le)
   all_goals exact True.intro
 
-/-- The same for any family with the spans as its left summand (the run family of §5 step 4). -/
+/-- The same for any family with the spans as its left summand (the run family of step 4). -/
 theorem phaseAt_of_inv_sum (hI : SpanIds y BW inhB St) {G : FlashVerify.Contract.JoinB.Facts (Q y BW inhB St)}
     {k : ℕ} {s : RunSt} (h : ((phaseSpans hI).sum G).Inv k s) : PhaseAt y St.C k s :=
   phaseAt_of_inv hI (FlashVerify.Contract.JoinB.Facts.inv_sum.mp h).1
@@ -387,10 +387,10 @@ theorem spanIds_qSteps {WF WS₁ WJ WS₂ WTl WLb W₁ W₂ WJB : Type}
 
 end SpanFamily
 
-/-! ## Steps 3-4 (ruling 264): the chains' position facts lifted to the run, and the run family
+/-! ## Steps 3-4: the chains' position facts lifted to the run, and the run family
 
-Composition (4), 15 Nov 2026. Each chain's LOCAL position family (`ChainPos`) is lifted with a range guard and a
-clamp (plan F3): at run position `j` inside `[lo, end]` it reads `R (min (j - lo) n)` of the lens's state; outside
+Each chain's LOCAL position family (`ChainPos`) is lifted with a range guard and a
+clamp: at run position `j` inside `[lo, end]` it reads `R (min (j - lo) n)` of the lens's state; outside
 it is vacuous, so a duty outside the chain owes nothing about a junk state. `end` is the span's `used` (`lb` for the
 link chain, `total` for proof chain 3); the clamp `n` (the block count) keeps the index at the chain's last one
 there. `runFacts` is the run family: `phaseSpans ⊕ chainFacts ⊕ G`, with `G` the run-level set-once facts. -/
@@ -416,14 +416,14 @@ theorem proofHi_eq (c : Ch) : y.proofHi c = y.proofLo c + y.proofCount c := by
 end Layout
 
 /-- **The chains' LOCAL position families** (data, no proofs): `R j t` is what the chain's state `t` satisfies at
-its local index `j` (proof chain 1 on main: `posR₁ (roundsBefore bs) j ∘ fst`, `ArmCut.facts₁`). -/
+its local index `j` (proof chain 1: `posR₁ (roundsBefore bs) j ∘ fst`, `ArmCut.facts₁`). -/
 structure ChainPos (C : QChains) where
   RT : (c : Ch) → ℕ → (C.LT c).σ → Prop
   RL : ℕ → C.LL.σ → Prop
   RB : (c : Ch) → ℕ → (C.LB c).σ → Prop
 
-/-- **PLACEHOLDER, named as such**: every chain family `True`. A chain gets its real family when its law lands;
-on main only proof chain 1 has one (`ArmCut.facts₁`, stated at `Lk K lab ch`, not yet at `St.C.LB .one`). -/
+/-- **PLACEHOLDER, named as such**: every chain family `True`. A chain gets its real family once its law is proved;
+only proof chain 1 has one so far (`ArmCut.facts₁`, stated at `Lk K lab ch`, not yet at `St.C.LB .one`). -/
 def ChainPos.trivial (C : QChains) : ChainPos C :=
   ⟨fun _ _ _ => True, fun _ _ => True, fun _ _ _ => True⟩
 
@@ -511,9 +511,9 @@ theorem chainFacts_proofEnd (Pc : ChainPos St.C) (c : Ch) {s : RunSt}
   rw [show y.proofHi c - y.proofLo c = y.proofCount c by omega, Nat.min_self] at hR
   exact hR
 
-/-- **The run's facts family** (plan §3 item 4): the phase spans, the chains' lifted families, and a run-level
-set-once family `G` (for `harm`; ruling 264 Q4 named none yet, so a caller passes `Facts.ofList []` until one
-does). The free parameters are all pub-free predicates on the state (plan §4). -/
+/-- **The run's facts family**: the phase spans, the chains' lifted families, and a run-level
+set-once family `G` (for `harm`; none is named yet, so a caller passes `Facts.ofList []` until one
+does). The free parameters are all pub-free predicates on the state. -/
 def runFacts (hI : SpanIds y BW inhB St) (Pc : ChainPos St.C)
     (G : FlashVerify.Contract.JoinB.Facts (Q y BW inhB St)) : FlashVerify.Contract.JoinB.Facts (Q y BW inhB St) :=
   (phaseSpans hI).sum ((chainFacts Pc).sum G)

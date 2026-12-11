@@ -58,9 +58,8 @@ structure Slot where
   root : Option ByteArray
   saltB : ℕ
 
-/-- **One slot's path check, on values** (the body of Head's `MerkleGrid.PathOK`, lane/head
-83e1df7): a 32-byte leaf digest, `d` path digests of 32 bytes, `pos < 2^d`, and the path folds from
-the leaf to `root` under the vertex hash `GridRowT.vhT cfg`. -/
+/-- **One slot's path check, on values** (the body of Head's `MerkleGrid.PathOK`): a 32-byte leaf
+digest, `d` path digests of 32 bytes, `pos < 2^d`, and the path folds from the leaf to `root` under the vertex hash `GridRowT.vhT cfg`. -/
 def pathOKB (cfg root : ByteArray) (d pos : ℕ) (lf : ByteArray) (path : List ByteArray) : Bool :=
   decide (lf.size = 32) && decide (path.length = d) && path.all (fun x => decide (x.size = 32)) &&
     decide (pos < 2 ^ d) &&
@@ -171,7 +170,7 @@ theorem opensOK_nil (X : BCtx) (roots : List ByteArray) (ds : List Fmt.DeclaredR
 /-- The column a leaf hands the block: key (`tree`), position, words. -/
 def colOfLeaf (l : OpenedLeaf) : OpenedColumn := (l.tree, l.pos, l.column)
 
-/-- **The block's words below the prime** (4.4 decision, 13 Nov): FlashProve's `viewWordsBelowPrime`
+/-- **The block's words below the prime**: FlashProve's `viewWordsBelowPrime`
 on the view made of this block's rounds and columns alone. `runCore` asks it of each whole view; it
 splits over `++` (`viewWordsBelowPrime_append`), so the blocks' checks give the whole view's. -/
 def wordsOK (vs : List _root_.Fmt.RoundView) (cols : List OpenedColumn) : Bool :=

@@ -4,7 +4,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# K9's `shut` (close[2]) respects erasure (D8, close[2] case; Batch (8), ruling 243)
+# K9's `shut` (close[2]) respects erasure (D8, close[2] case; Batch (8))
 
 Close[2] of every link is upstream's `K9.shut p piece` (`Johnson/Desc/First/Batch/Place.lean:56-67`): with a
 link open (`s.link? = some L`) it writes `s.putLink (K9.closed L L.check.frame)`; `K9.closed`
@@ -16,14 +16,14 @@ link open (`s.link? = some L`) it writes `s.putLink (K9.closed L L.check.frame)`
 * **`shut_erasedCore`**: with a link open, the erased core after the write is `shutCore` of the erased core
   before. Proof by cases on the mark.
 
-(`closed` copies `L.check.frame` unchanged, so the frame's forms are the same forms: the copy half of ruling
-294/299's frame form-fits row for `shut`, at the erased-core layer only. The form-fits statement itself is
+(`closed` copies `L.check.frame` unchanged, so the frame's forms are the same forms: the copy half of the
+frame form-fits obligation for `shut`, at the erased-core layer only. The form-fits statement itself is
 `ShapeOk`'s and is NOT proved here.)
 
 **Not covered:** `Inv s'` for the state after `shut`; close[0] (`oneEquation`).
 
-**First caller (ruling 216):** Batch's close[2] one-chunk duty at each link (the K9 zero-round block after
-chunk D, `docs/lane-notes/batch8-chunkD-q-plan.md` §3/§9), for its record write. Until it cites this file,
+**First caller:** Batch's close[2] one-chunk duty at each link (the K9 zero-round block after
+chunk D), for its record write. Until it cites this file,
 PROVED, NOT WIRED.
 -/
 

@@ -4,16 +4,14 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# DRAFT (12 Nov 2026, branch `draft/laneduty`): the join table as a Lean structure
+# DRAFT: the join table as a Lean structure
 
-**Not frozen.** A head start for the 4.4 session and the Fable review (design: docs/lane-notes/
-sp1-duties-for-lanes.md section 3, docs/reviews/fable52-4-7-design.md sections 2–3; notes on this
-draft: docs/lane-notes/laneduty-draft.md).
+**Not frozen.** A head start for step 4.4 and its design review.
 
 * `ChunkFwd` / `ChunkProd`: what one chunk proves, at the digest level (`B pub d s`: "digest `d`
   stands for state `s`"); no cell types in the composition.
 * `JoinFrame`: what 4.4 owns: the block-cut layout (`Cells`, `sb`), the value law `Rel` (a
-  **parameter** until the value law lands), the per-position facts `PosInv`, the chain-wide
+  **parameter** until the value law is available), the per-position facts `PosInv`, the chain-wide
   conjuncts `Keep`, the start predicate `Init`.
 * `ArmCut k` / `BlockCut k`: the one cross-lane cut.
 * `LaneDuty J k k'`: what one lane owes for the span of blocks `k … k'`.

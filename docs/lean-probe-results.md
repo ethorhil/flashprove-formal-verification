@@ -6,7 +6,7 @@ FlashProve's older Lean and Mathlib after small, mechanical changes. The Lean
 version gap is no longer the biggest risk.
 
 ## The run
-- **Machine:** one rented machine (30 CPUs, 222 GiB RAM).
+- **Machine:** one server (30 CPUs, 222 GiB RAM).
 - **Duration:** 28.5 min from launch to shutdown.
 - **Receipts:** the run logs are not part of this package.
 
@@ -19,10 +19,10 @@ version gap is no longer the biggest risk.
 - **Axioms:** all 3,635 `#print axioms` lines in the closure show only Lean's
   standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no
   `native_decide` or `ofReduceBool`.
-- **What it means:** day-to-day development does not need a big machine. The build server
-  (about 64 GB) is enough; a 16 GB laptop may be too, but slowly. Only FlashProve's
+- **What it means:** day-to-day development does not need a big machine. A machine
+  with about 64 GB is enough; one with 16 GB may be too, but slowly. Only FlashProve's
   *full* check (the `sound` proof and the rest, 4.5 h on 84 cores / 960 GiB)
-  needs a large rented machine, and only at the end.
+  needs a large machine, and only at the end.
 
 ## 2. CLean on Lean 4.29.1 + FlashProve's Mathlib (measured)
 CLean at `f3abad7c` normally targets Lean 4.35. The changes, in the order they
@@ -71,5 +71,5 @@ syntax strip). The probe's Lake config is in
   or a branch of CLean pinned to Lean 4.29.1), so updates can be re-applied.
 
 ## Problems found and fixed in our tooling
-- The first two CLean attempts failed because of my probe config, not CLean: a
+- The first two CLean attempts failed because of the probe config, not CLean: a
   stale CLean example file, and Lake's `roots` setting not building imports.

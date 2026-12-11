@@ -13,7 +13,7 @@ The target is `guardedProximityTestParts.switch`, not K2's LOC switch. The
 CS element survives the adapter; L9 sees LOC with no element draw. Schedule
 checks are circuit constants; message lengths are bound natural counts.
 
-Missing Encoding gadgets have explicit card-named specs: `SW2Spec`,
+Missing Encoding gadgets have explicit named specs: `SW2Spec`,
 `SW3Spec`, `SW4Spec`, `SW5Spec`, `K1_1Spec`. `RecordOk` is the PX-R boundary,
 on the actual intermediate statements, including row coefficients on pads.
 There are no Boolean verdict-cell bindings and no assumed batching sum.
@@ -35,7 +35,7 @@ open OnBytes (Statement SingleRows SwitchTarget OracleNotice Positions Row Switc
 open VerifiableInference.Desc
 open VerifiableInference.Desc.K12
 
--- (SW-0b `Layout.decode` removed 9 Nov: SwitchState no longer has the SW-0b width API after SW-0e/0g; option A replay carries the form, see K12-6d.)
+-- (SW-0b `Layout.decode` removed: SwitchState no longer has the SW-0b width API after SW-0e/0g; option A replay carries the form, see K12-6d.)
 
 /-! ## c1-c6: constants of the schedule and counts of actual drawn lists -/
 
@@ -158,7 +158,7 @@ theorem csDecode_soundness :
   obtain ⟨hs, hreq⟩ := csDecode.soundness offset env input_var input hi ha hh
   exact ⟨cs_decode hs, hreq⟩
 
-/-! ## The exact SwIn adapter and missing Encoding-card boundaries -/
+/-! ## The exact SwIn adapter and missing Encoding boundaries -/
 
 def swInput (s : H2K.PS) (old : SingleRows) (T : SwitchTarget) (dst : Nat)
     (ids : Array Nat) (took : Nat) (d₂ : Desc.Plain.DState Unit)
@@ -177,7 +177,7 @@ theorem swInput_adapter (s : H2K.PS) (old : SingleRows) (T : SwitchTarget) (dst 
     (swInput s old T dst ids took d₂ e₂ r₂).drawn.poss = r₂.drawn.poss ∧
     (swInput s old T dst ids took d₂ e₂ r₂).settled = true := ⟨rfl, rfl, rfl, rfl, rfl⟩
 
-/-- SW-4, Encoding: the target guard (the gadget is absent on this branch). -/
+/-- SW-4, Encoding: the target guard (the gadget is not in this tree). -/
 def SW4Spec (s : H2K.PS) (old : SingleRows) (T : SwitchTarget) : Prop :=
   Tw.L9.switchGuard s.d.st old T = true
 
@@ -413,7 +413,7 @@ def Witness.swIn (w : Witness) (s : H2K.PS) (old : SingleRows) (T : SwitchTarget
 def Witness.swOut (w : Witness) (i : Tw.L9.SwIn) : Tw.L9.SwOut :=
   swOutput i w.pos w.book w.left w.rows
 
-/-- Each field names its card owner. `recordOk` is the single PX-R obligation. -/
+/-- Each field names the part that owes it. `recordOk` is the single PX-R obligation. -/
 structure Dependencies (s : H2K.PS) (old : SingleRows) (T : SwitchTarget) (dst : Nat)
     (others : Array OracleNotice) (e₂ : Fmt.Entry) (r₁ r₂ : Fmt.RoundView)
     (w : Witness) : Prop where

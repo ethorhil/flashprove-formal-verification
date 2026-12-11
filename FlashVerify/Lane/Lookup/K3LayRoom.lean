@@ -24,7 +24,7 @@ K6 (Head lane, `K6Hear.FromK3Lay6`) needs at its entry `Room6 lt lPd (L.ledger s
   behind. Upstream's general laws only (`MaskedSum.whole_freeAbove`/`hear_freeAbove`,
   `hear_keeps`/`whole_keeps`, `ProdV.run_succ_spec`); no honest-run premise.
 * **`room6_of_room`**: `Room F n` with `41 + 8 lt + 4 lPd ≤ n` gives `Room6 lt lPd F` (`Room6`
-  restated with K6Hear's body, lane/head).
+  restated with the body of Head's `K6Hear`).
 * **`room_of_leftQ`**: the link's opened ledger (`LeftQ ns`, upstream) with `next + k ≤ ns` has
   `Room k`.
 * **`decideVia_first`**: the K3 block's decide (`decideVia`) checks `F.next = p.first`.
@@ -34,8 +34,6 @@ K6 (Head lane, `K6Hear.FromK3Lay6`) needs at its entry `Room6 lt lPd (L.ledger s
 * **`head_room_of_pub`**: upstream's public test `k6PubC` (closed at the stored files by
   `InScope.k6Pub_in_scope`) gives `p3.first + elems h3 + takesOf … ≤ p3.ns` at segment 24's
   lookup on the calls: the amount K6 needs is a public-file fact.
-
-Where the room comes from: docs/lane-notes/K3-lay-room.md.
 -/
 
 namespace FlashVerify.Lane.Lookup.K3LayRoom
@@ -218,7 +216,7 @@ theorem course_room {f : Face} {F G : Fork} {rs : List Fmt.RoundView} {g : Heard
 
 open VerifiableInference.Desc.Kinds.Head.Law (WellLaid Fresh)
 
-/-- K6Hear's `Room6` (lane/head, `FlashVerify/Lane/Head/K6Hear.lean`), body copied: the ledger is
+/-- K6Hear's `Room6` (Head, `FlashVerify/Lane/Head/K6Hear.lean`), body copied: the ledger is
 well laid and has room `41 + 8 lt + 4 lPd` from `next` on. -/
 def Room6 (lt lPd : ℕ) (F0 : Fork) : Prop := WellLaid F0 ∧ Fresh F0 (41 + 8 * lt + 4 * lPd)
 

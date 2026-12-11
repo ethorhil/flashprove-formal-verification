@@ -9,8 +9,8 @@ import Johnson.Desc.Kinds.Law.ReadsAre
 
 * the **count part** `FormCounts6 f`: `f.ents.size < P ∧ f.slots.size < P`. No lemma upstream or here
   bounds a form's sizes (the forms' arithmetic `Aff.addMul` adds them; a bound needs a new additive
-  size measure). Carried as the named premise `FormCounts6`, label **(c?) unowned, needs additive
-  size measure (lead/owner)**.
+  size measure). Carried as the named premise `FormCounts6`, label **(c?) open, needs additive
+  size measure**.
 * the **index/slot part** `FormIdx6 f`: the const and every coefficient canonical, every entry's
   numbers and every slot number below `P`.
 
@@ -45,8 +45,8 @@ open FlashVerify.Lane.Head.K6Step (FormOK IdxOK foldl_push_eq)
 def FormIdx6 (f : Aff) : Prop :=
   canonE f.const ∧ (∀ e ∈ f.ents.toList, canonEnt e) ∧ ∀ q ∈ f.slots.toList, canonSlot q
 
-/-- **The count part** of `FormOK`. Named premise, label **(c?) unowned, needs additive size
-measure (lead/owner)**: no lemma bounds `ents.size`/`slots.size` of a form (upstream or here). -/
+/-- **The count part** of `FormOK`. Named premise, label **(c?) open, needs additive size
+measure**: no lemma bounds `ents.size`/`slots.size` of a form (upstream or here). -/
 def FormCounts6 (f : Aff) : Prop :=
   f.ents.size < FlashVerify.Contract.P ∧ f.slots.size < FlashVerify.Contract.P
 
@@ -294,8 +294,7 @@ theorem reads_stored (h : OnBytes.Model.Head.Shape) (iU3 : ℕ) (s : First.S)
 
 The premises, at the letters `(g, bh, x)` of `lettersAt p (seatAt h iU3) s`:
 
-* `Counts6`: `FormCounts6` of each of the 35. **(c?) unowned, needs additive size measure
-  (lead/owner).**
+* `Counts6`: `FormCounts6` of each of the 35. **(c?) open, needs additive size measure.**
 * `HearAt6 g bh`: the heard letters `bh` are what `Head.hear` returned from a `WellLaid` ledger `F`
   to `G`, with `G.next ≤ P`. **(a)** K6's decision (`K6Step.k6_decide`: the hearing runs on the
   ledger, `setHeard` lays it, `lettersAt` reads it back; the seat's get/set tie not yet written) and
@@ -341,7 +340,7 @@ def HeardCoef6 (g : Given) (bh : Behind) (x : Places) : Prop :=
 def EntsFit6 (g : Given) (bh : Behind) (x : Places) : Prop :=
   ∀ name fs, claims.lookup name = some fs → ∀ f, f ∈ fs → EntsFit f
 
-/-- **(c?) unowned, needs additive size measure (lead/owner).** -/
+/-- **(c?) open, needs additive size measure.** -/
 def Counts6 (g : Given) (bh : Behind) (x : Places) : Prop :=
   ∀ name fs, claims.lookup name = some fs → ∀ f, f ∈ fs → FormCounts6 f
 

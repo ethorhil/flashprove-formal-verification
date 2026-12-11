@@ -238,7 +238,7 @@ theorem p4 : 1 + 2 < P := by rw [show (P : ℕ) = Code.pGold from rfl, Code.pGol
 
 /-- **The K1 send chunk kind**: chunk 0 of `cuts1`, one step of two positions, chain `chain:k1`,
 cut digests through the gadget `G` (hash `H`, a parameter), the send decision through the send
-circuit `SC` (K1-1's `Send.circuit`, a parameter until it lands; `SendTie` is its soundness). -/
+circuit `SC` (K1-1's `Send.circuit`, kept as a parameter; `SendTie` is its soundness). -/
 def kind : Kind nP nO (R1 nR e1 nA nW).toR (cuts1 lab r0 nR e1 e2 K1 nA dec) (sb1 nR e1 nA nW)
     (fun _ _ => True) (fun _ _ => True) (0 : Fin 1) (K1Cells nR e1 nW) (R1 nR e1 nA nW).toR.Rel 2 1
     chainName :=

@@ -9,7 +9,7 @@ import FlashVerify.Lane.Batch.K10RowIn
 /-!
 # K10-C, part 3: chunk D's part sequence, its `StepOK` and its base cut relation (kind: K10ChunkSound)
 
-The template's chunk kind (docs/lane-template.md sections 2-4): (i) the part sequence, (ii) the cut
+The template's chunk kind: (i) the part sequence, (ii) the cut
 relation (4.4's ready-made `Serial.FirstBlockRel`: core cells for `firstCore`, the rest in one side
 log, `unique` by log injectivity), (iii) a step circuit whose spec gives `ChunkVm.StepOK`, (iv) the
 `ChunkVm.Kind` and its ensemble soundness to `ChunkSpecR`.
@@ -17,7 +17,7 @@ log, `unique` by log injectivity), (iii) a step circuit whose spec gives `ChunkV
 * `seqD P ft`: one position, the first chain's member at chunk D (`guardMark (K9.closing P)` under
   the driver's reply guard), stepped on its round views and columns (upstream's `Block.step`).
 * `BeforeD P s`: the entry facts. `closeShapeB P (recOf s)` and `closeOrdB s` are (a) **checks of
-  chunk D's circuit** (lead's soundness fix, 9 Nov: `closeBaseB` is not carried); no mark and
+  chunk D's circuit** (soundness fix: `closeBaseB` is not carried); no mark and
   `WrittenGroups` are (b) guarantees of the earlier chunk through the cut relation (4.4 / 4.7).
   `ValsAt P s rs`: the step's (a) check on its round views (shape, `closeValsB`). `AfterD s`:
   nothing owed, no mark, `WrittenGroups`.
@@ -39,7 +39,7 @@ log, `unique` by log injectivity), (iii) a step circuit whose spec gives `ChunkV
 **Limit (named).** `seqD`'s state is the block state `S` without the chain carry: the round views are
 the step's witness, so they are not bound to the transcript here. In the arm sequence (`ArmSeq`,
 `Ledger.ArmIsFold`, 4.4's `FirstChainRel`) the carry and the `roundChannel` facts bind them (contract
-`Chunking.lean` items 1-3; owner: the arm sequence, 4.3/4.7, with RC-1 for the round facts). The
+`Chunking.lean` items 1-3; they belong to the arm sequence, 4.3/4.7, with RC-1 for the round facts). The
 BAT/FOLD/`d[0]` gadgets (`K10.k10_sound`, `k10_mask`, `K10Step.batch_of_sparse`) are what
 `K10ChunkSound.OutTransport` asks of the output core cells; they are not laid as table rows here.
 -/
@@ -74,7 +74,7 @@ def seqD (P : Par) (ft : ℕ) : SeqSpec where
   len := 1
   inh _ := ⟨([], [])⟩
 
-/-- **Chunk D's entry facts**, each marked by how it is closed (lead's standing rule): `shape`, `ord`
+/-- **Chunk D's entry facts**, each marked by how it is closed: `shape`, `ord`
 are (a) checks of chunk D's circuit (Bool gadgets: upstream's `closeShapeB`, `closeOrdB`);
 `unmarked` and `written` are (b) guarantees of the earlier chunk through the cut relation. -/
 structure BeforeD (P : Par) (s : S) : Prop where
@@ -262,7 +262,7 @@ open FlashVerify.Lane.Batch.K10Cells (ShapeCells absShape shapeV)
 variable (Q : Par) (ft : ℕ) (CC : TypeMap) [ProvableType CC]
   (absCore : CC (F P) → Serial.FirstCore) (mS : ℕ)
 
-/-- **The closeShapeB row at chunk D** (`K10ShapeRow.shapeC`, e71c27d): where the row's spec holds on
+/-- **The closeShapeB row at chunk D** (`K10ShapeRow.shapeC`): where the row's spec holds on
 shape cells `y` and `y` reads the state's shape view, upstream's `closeShapeB` says yes at the state's
 record (`K10Checks.closeShape_iff`). This is `K10ShapeRow.shape_row_sound` with its cut relation
 `relShape` replaced by the bare tie `absShape y = shapeV (recOf s)`, which is all it uses. -/
@@ -273,7 +273,7 @@ theorem shape_of_row {y : ShapeCells (mS + 1) (F P)} {u} {d : ProverData (F P)} 
   rw [ht] at h
   exact (K10Checks.closeShape_iff Q _).2 h
 
-/-- **The groupOkB row at chunk D** (`K10RowIn.groupC`, c6f71ab): with the shape row's spec on the
+/-- **The groupOkB row at chunk D** (`K10RowIn.groupC`): with the shape row's spec on the
 same cells and the tie, upstream's `groupOkB` says yes at the frame's group
 (`K10RowIn.group_row_sound` with `relShape` replaced by the bare tie). It is the `groupOkB` premise
 of `K10Seq.begin_of_inB` (BX-1's `Fits`); `K10Wire.batch_some` uses the same route. -/

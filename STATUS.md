@@ -112,7 +112,11 @@ A theorem in this tree therefore proves what its statement says, hypotheses incl
 ## What this package leaves out
 
 The working repository also held the agents' process files: instructions, status logs, hand-offs,
-rulings, lane progress notes, a register of open obligations, working notes per lane, build and
-cloud tooling. They are not here. Comments in the Lean files and passages in `docs/` still refer
-to some of them (for example `docs/lane-notes/…`, `docs/obligations.md`, `docs/step4-status.md`,
-"ruling 203"); those references point outside this package.
+numbered decision records, progress notes, a register of open obligations, working notes per part
+of the work, and build and cloud tooling. They are not here.
+
+The comments in the Lean files and the documents in `docs/` used to cite those files, and named
+the sessions, internal commits and branches a piece came from. These references were removed in a
+separate pass over comments and documents; no Lean code changed (README, "What was checked").
+Where a comment leaned on a working note for a detail, the citation is gone and the detail is not
+in this package. Labels of work pieces such as `K3-7`, `HA-1` or `RC-2` were kept as names.

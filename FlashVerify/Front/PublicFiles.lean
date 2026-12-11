@@ -15,8 +15,8 @@ Each fact is closed by an upstream theorem, never by a number from Python:
   `size_cThru`/`size_sevenThru` (Johnson/Goal/Tie/TieSteps.lean:227). Nothing about the stored
   files is evaluated.
 * `tiePrem_stored`: the five tie premises at the stored files from `LiveStored` and the decoding.
-  `LiveStored` itself is upstream's `AtFullSide.Top.theLive_zFull`, in a module this Mac has not
-  built (`AtFullSide.Top.LiveAtFull`; the build server is building it): it stays a premise here.
+  `LiveStored` itself is upstream's `AtFullSide.Top.theLive_zFull`, in the module
+  `AtFullSide.Top.LiveAtFull`, which is not built here: it stays a premise here.
 
 **The request shape (Q2).** The stored full-size example (`examples/full-size`, README and the
 `result-v1` line of `cp_verify`) has `r = 23`, `e = 1024`, `T = 1024`: a prompt of 24 tokens (positions
@@ -67,7 +67,7 @@ theorem sevenStoredSize : Ledger.SevenStoredSize :=
   sevenOf_size storedPublicFiles _root_.Fmt.oracle _root_.Fmt.size_oracle
 
 /-- **The five tie premises at the stored files**, from `LiveStored` (upstream `theLive_zFull`,
-not built on this Mac) and the decoding. -/
+not built here) and the decoding. -/
 theorem tiePrem_stored (hlive : Ledger.LiveStored) {B : FormBytes} {d : DecodedProof}
     (hd : decodeD cStored B = some d) :
     FlashProve.tiePremB (PV.Ride.letsThe.live Zk) storedPublicFiles _root_.Fmt.oracle B = true :=

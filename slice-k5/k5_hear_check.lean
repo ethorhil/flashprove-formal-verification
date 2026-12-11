@@ -10,7 +10,7 @@ import Lean.Data.Json
 * the declared entries against the file's round names, message sizes and draw counts;
 * K5's `hear` on the 162 round views (scalars as `.e` triples, the drawn elements) from a ledger with
   room (`ns = slotsOf (script own)`, all free): it must return with every round used and no lead.
-Run: `lake env lean slice-k5/k5_hear_check.lean` from the worktree root. -/
+Run: `lake env lean slice-k5/k5_hear_check.lean` from the repository root. -/
 open Lean
 open VerifiableInference.Desc.First.Att.P
 

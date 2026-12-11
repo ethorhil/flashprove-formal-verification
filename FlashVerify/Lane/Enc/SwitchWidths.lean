@@ -5,7 +5,7 @@ import Johnson.Desc.Own.Send
 /-!
 # SW-0c/SW-0e: the rows' sizes and the hand-off's layout at the stored files
 
-Every row's numbers are bounded by plan constants here, and the lead's SW-0e layout (cells, blobs,
+Every row's numbers are bounded by plan constants here, and the SW-0e layout (cells, blobs,
 recipes; `SwitchState`, section SW-0e) is discharged at the stored inputs.
 
 * **Generator rows** (the class `position`, 657 rows). Their shape is a function of the switch's
@@ -45,8 +45,8 @@ with `R.rel i c'` is `fragW s`. **`fits_stored`**: it fits (`g < 2^64`, `TenantA
 `SwitchState.frag_of_cellsW_stored` at `recipesW`: equal cells give `frag`s that agree up to the
 carried form (`FragAgreeR`), or a collision of the cut/blob hash.
 
-**Plug-in at the call site** (SW-0f, lead decision 3; lane/batch's `MaskCarry` is not on this
-branch): `bD := MaskCarry.d0Blob` (`SwitchState.CanonD` is `MaskCarry.CanonArr`), `v :=` the
+**Plug-in at the call site** (SW-0f): `bD := MaskCarry.d0Blob` (`SwitchState.CanonD` is
+`MaskCarry.CanonArr`), `v :=` the
 `CanonArr` of `old.d[0]` (canonical by `MaskCarry.d0_canon`), `hv : old.d[0]? = some v.1` (as in
 `MaskCarry.Carried`).
 

@@ -1,7 +1,7 @@
 import FlashVerify.Lane.Batch.K10ChunkSound
 
 /-!
-# Closure listing for chunk D's soundness (lead rule for chunk-kind merges)
+# Closure listing for chunk D's soundness
 
 Walks `getUsedConstants` transitively (types and values, opaque values too; inductives' constructors)
 from `K10ChunkSound.soundnessD` and `K10ChunkSound.kindD` (chunk D on the enlarged cut), and lists every constant whose name contains

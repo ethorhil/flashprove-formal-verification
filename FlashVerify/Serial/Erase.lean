@@ -4,7 +4,7 @@ import FlashVerify.Serial.FirstChainV
 /-!
 # Erasing the stored forms of the first chain's state (4.4, contract 18 r2b §1, §9)
 
-`docs/lane-notes/value-law-r2.md` §0/§1: the first chain's E is **`ErasedEq s s' := eraseForms s =
+The first chain's E is **`ErasedEq s s' := eraseForms s =
 eraseForms s'`**, equality after erasing every stored `OnBytes.Form` (set to the empty form `{}`;
 `stErase`/`groupRowErase` from `FirstChainV` set `default`, the same form: `form_default`). Erasure
 keeps every array length and every other field, `oracle` included.

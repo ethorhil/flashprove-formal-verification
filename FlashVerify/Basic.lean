@@ -1,6 +1,5 @@
 /-!
 Placeholder. Real modules (Spec, Gadgets, Ensemble) follow PLAN.md.
-Not yet built: no Lean toolchain on this Mac.
 -/
 namespace FlashVerify
 

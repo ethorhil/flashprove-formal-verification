@@ -23,7 +23,7 @@ step row is `K2ChunkStep.step` with the log gadget `G`. Both gadgets are for the
   grid witnesses can be generated.
 
 The rounds chunk (position 0) and the close chunk (position `m + 1`, upstream's `Block.step`) are
-not here: they need the record in cells (see docs/lane-notes/K2-C.md).
+not here: they need the record in cells.
 -/
 
 namespace FlashVerify.Lane.Enc.K2Chunk
@@ -303,7 +303,7 @@ theorem chunkSoundR :
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hc'
     rcases hc' with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> trivial)
 
-/-- **Balance independence** (ruling 172): the ensemble's verifier and tables do not depend on the
+/-- **Balance independence**: the ensemble's verifier and tables do not depend on the
 balance it is built at. -/
 theorem ensemble_indep (b b' : Balance (F P)) :
     (ensemble Lc T hT hLc encS' encO' fr' hS' hO' Start Finish cuts i n pl sPad b).ensemble = (ensemble Lc T hT hLc encS' encO' fr' hS' hO' Start Finish cuts i n pl sPad b').ensemble := rfl
@@ -464,7 +464,7 @@ theorem chunkSoundR (_hB : ∀ cfg : ByteArray, VertexCollision cfg → Blake2bC
       (ChunkSpecR (boundRel p encS' encO' fr' V hS' hO') cuts sb Start Finish i) :=
   chunkSpecR p encS' encO' fr' V hfr hS' hO' Start Finish cuts i n pl lhHint sPad balance
 
-/-- **Balance independence** (ruling 172), K2-Cg's ensemble. -/
+/-- **Balance independence**, K2-Cg's ensemble. -/
 theorem ensemble_indep (b b' : Balance (F P)) :
     (ensemble p encS' encO' fr' V hfr hS' hO' Start Finish cuts i n pl lhHint sPad b).ensemble = (ensemble p encS' encO' fr' V hfr hS' hO' Start Finish cuts i n pl lhHint sPad b').ensemble := rfl
 

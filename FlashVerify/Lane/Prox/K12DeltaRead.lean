@@ -206,7 +206,7 @@ theorem secLength_eq (s : DeltaShape) : secLength s =
     Function.comp_def, tensorLayout_length]
   ring
 
-/-- The shape of the whole Δ_i blob (Batch's c7a3779 layout): the `c` section, then the kept
+/-- The shape of the whole Δ_i blob (Batch's layout): the `c` section, then the kept
 section, one sub-section per kept form. With Batch's plan-fixed padding (`DeltaPlan`,
 `DeltaRaw.pad`) every count here is a plan constant. -/
 structure BlobShape where

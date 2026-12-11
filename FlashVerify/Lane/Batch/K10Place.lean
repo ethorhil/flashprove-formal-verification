@@ -6,7 +6,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# Chunk D's block in the chain: close[1] of a driver-built link (D2; Batch (8), ruling 243)
+# Chunk D's block in the chain: close[1] of a driver-built link (D2; Batch (8))
 
 Upstream's driver builds link `l` (`First.linkAt`, `Johnson/Desc/First/Driver/Chain.lean:217`) with a
 closing of three blocks at `First.closeAddresses l n` (`closeKinds = [.K9, .K10, .K9]`), each
@@ -26,9 +26,8 @@ closing of three blocks at `First.closeAddresses l n` (`closeKinds = [.K9, .K10,
 closing of the plan's `P` at link `l`'s close[1] place; the plan's `P` per link) and `hsame` (the
 driver's guard is `sameReply`). Both concern public data (the block list built from the plan).
 
-**First caller (ruling 216):** Batch's chunk D duty (`Duty.oneChunk` at each link's close[1], D6 of
-`docs/lane-notes/batch8-chunkD-q-plan.md`), through `QBlock.segmentQ_of_plainBlock`'s `hb`. Until
-then PROVED, NOT WIRED.
+**First caller:** Batch's chunk D duty (`Duty.oneChunk` at each link's close[1], D6),
+through `QBlock.segmentQ_of_plainBlock`'s `hb`. Until then PROVED, NOT WIRED.
 -/
 
 namespace FlashVerify.Lane.Batch.K10Place

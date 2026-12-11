@@ -18,8 +18,7 @@ distinct IDs, and `lengths` code sizes. No field tests any element of `old.d`.
 `ShapeFacts.with_d` makes this independence explicit for arbitrary new arrays; `ShapeFacts.with_c`
 likewise for a new main form `c'`, needing only `mainVars` for it.
 
-`Enc/K2Join.lean` is absent on this branch but was inspected at
-`origin/lane/enc-k12` (0be07e41). Its `AddFits.check`, `restMain`, `fits`,
+In `Enc/K2Join.lean` (not imported here), `AddFits.check`, `restMain`, `fits`,
 `keptPos`, `seated`, `lengths`, `logC`, `logZ`, and `stored` are shape-only.
 `AddFits.make` supplies upstream `MakeFits`: `gIn`/`copiesIn` are membership,
 `bitsG`/`bitsKept` bit bounds. Its `claimMain`/`claimKept` and `stored` also

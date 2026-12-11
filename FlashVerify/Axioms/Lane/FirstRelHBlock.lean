@@ -1,10 +1,10 @@
 import FlashVerify.Serial.FirstRelHBlock
 
-/-! Axiom audit for `Serial/FirstRelHBlock.lean` (relF's lemmas on `firstRelH`, rulings 214 and 218),
+/-! Axiom audit for `Serial/FirstRelHBlock.lean` (relF's lemmas on `firstRelH`),
 Front 4.4 (4), step (1).
 
 A focused audit on the `Cut353.lean` pattern: its import closure is `FirstRelHBlock`'s. Not imported by
-`FlashVerify/Axioms.lean` (a shared file); the integrator may add it there. -/
+`FlashVerify/Axioms.lean` (a shared file); it may be added there. -/
 
 #print axioms FlashVerify.Serial.firstRelH_core_eq
 #print axioms FlashVerify.Serial.firstRelH_read

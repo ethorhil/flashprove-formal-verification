@@ -8,7 +8,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# K11's two plan hypotheses, closed at their public values (ruling 250 follow-up, Lead 6)
+# K11's two plan hypotheses, closed at their public values
 
 `K11Ensemble` and `ExportK11` carry two hypotheses on static data. Both are configuration/plan data
 (instantiation obligations), and both close at the value the public files fix:
@@ -24,7 +24,7 @@ set_option relaxedAutoImplicit false
   value is the format constant `OnBytes.Params.labelFirst = 0x46524d01` (upstream `OnBytes/Params/Chains.lean:36`;
   `proofFormOk` forces it). So `hlab_first` holds by `decide`.
 
-**Wired (head-6, ruling 288):** `chunkSoundR_plan` is `K11Ensemble.chunkSoundR` at `mp := K11.parOf Z G`
+**Wired:** `chunkSoundR_plan` is `K11Ensemble.chunkSoundR` at `mp := K11.parOf Z G`
 and `lab := labelFirst`, with `hwk := hwk_parOf hS hZ hG` and `hlab := hlab_first` cited, so the two
 hypotheses are no longer bound there. What stays open: `chunkSoundR_plan` has no consumer outside Head
 (K11 is not yet reachable from mainB), and `Z`, `G` are the public files' (an instantiation obligation at the
@@ -56,7 +56,7 @@ theorem hwk_parOf {ly : ByteArray} {P : VerifierAndGoals.PublicFiles} {Z : _root
 /-- **`K11Ensemble`'s `hlab` at the first chain's label** (the format constant). -/
 theorem hlab_first : OnBytes.Params.labelFirst < 2 ^ 48 := by decide
 
-/-! ## K11's decision keeps `InvF` (ruling 300) -/
+/-! ## K11's decision keeps `InvF` -/
 
 section InvKeep
 
@@ -82,7 +82,7 @@ theorem sameForms_decide {mp : HeadMergeP} {s s' : S} {rs : List Fmt.RoundView}
   | finRowC => rw [heq]; try simp [formAt, ha]
   | finRowKept k => rw [heq]; try simp [formAt, ha]
 
-/-- **`K11Chunk.InvKept` at `Inv := InvF ShapeOk RowsValid`** (ruling 300), from the two parameter
+/-- **`K11Chunk.InvKept` at `Inv := InvF ShapeOk RowsValid`**, from the two parameter
 properties alone. -/
 theorem invKept_invF {mp : HeadMergeP} {ShapeOk : S → FPos → OnBytes.Form → Prop}
     {RowsValid : S → Prop} (hS : ShapeStable ShapeOk) (hR : RowsStable RowsValid) :
@@ -91,7 +91,7 @@ theorem invKept_invF {mp : HeadMergeP} {ShapeOk : S → FPos → OnBytes.Form �
 
 end InvKeep
 
-/-! ## The K11 chunk at the plan's values (ruling 288: the first caller of `hwk_parOf`, `hlab_first`) -/
+/-! ## The K11 chunk at the plan's values (the first caller of `hwk_parOf`, `hlab_first`) -/
 
 section Wired
 
@@ -118,7 +118,7 @@ local notation "LB" => OnBytes.Params.labelFirst
 /-- **K11's chunk soundness at the plan's merge numbers and the first chain's label**, at every
 balance check: `K11Ensemble.chunkSoundR` with `hwk := hwk_parOf hS hZ hGr` (the merge's work at the
 public files is 0) and `hlab := hlab_first` (the format constant), and the relation's `Inv` fixed to
-`InvF ShapeOk RowsValid` (ruling 300) with `InvKept` proved (`invKept_invF`) from the two parameter
+`InvF ShapeOk RowsValid` with `InvKept` proved (`invKept_invF`) from the two parameter
 properties `ShapeStable`/`RowsStable`. The record premises, their channels and the side conditions
 stay as in `chunkSoundR`. -/
 theorem chunkSoundR_plan (hS : VerifierAndGoals.InScope Pf = true)

@@ -3,7 +3,7 @@ import FlashVerify.Lane.Batch.K10ChunkSound
 /-!
 # K10-C: the door order on chunk D's side (`DoorOrder`, `doorOrder_of_closeOrdB`)
 
-Lead decision (step4-status, "K8 and the C/D cut"): `DoorExit.order` (Lookup `K8CutD`) is not a
+Design decision: `DoorExit.order` (Lookup `K8CutD`) is not a
 chunk-C exit premise; chunk D checks `closeOrdB` and derives the order. This file holds the order
 lemmas on Batch's side (so Lookup's `K8CutD` can import them instead of stating them):
 
@@ -24,7 +24,7 @@ order (and `closeOrdB`) come from the handle tie in `relRV` plus `StepDuty.read`
 the producer's (chunk C's) exit duty `absHandle hd = rowHandleV K s`, and for the constant handle it
 is equivalent to `Gate K s ∧ DoorOrder s` (`const_iff`). Chunk D cannot check the order without that
 tie: the run rows' pair bits reach D only through the handle. So `DoorExit.order` cannot be dropped
-from C's constant route by moving lemmas alone. Sound ways to supply it (lead's call):
+from C's constant route by moving lemmas alone. Sound ways to supply it:
 * (b) carry the order as an invariant in the chain's cut relations from the tensor makers that test
   it (upstream's makers check `InOrder` at creation; the retired `StoreOrder`-in-`Rel` design,
   Prox `K12ShapeStores.StoreOrder`, `storeOrder_runRows` gives `DoorOrder`), so `DoorExit.order`

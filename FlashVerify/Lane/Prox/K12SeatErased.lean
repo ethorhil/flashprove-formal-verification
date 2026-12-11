@@ -1,18 +1,18 @@
 import FlashVerify.Lane.Prox.K12ShapeNine
 import FlashVerify.Lane.Prox.K12SourceTransfer
 
-/-! # The seat certificate at the cut's edge state (prox-6, 14 Nov)
+/-! # The seat certificate at the cut's edge state
 
 `seat_zero_cell_certificate` (`K12ShapeNine`) needs `EntryProvenance i t.st` for the EXACT
 statement the K12 block sees. Across the 353/354 cut, that statement is pinned only up to `stErase`
-(the cut relation's `ErasedEq`). Lead's ruling: leave the seven `K12Shape` theorems alone and transfer
+(the cut relation's `ErasedEq`). Design decision: leave the seven `K12Shape` theorems alone and transfer
 at the single consumer. This is that consumer form: provenance on the reached statement `S`, the
 edge statement `t.st` erased-equal to it, and the **cut's obligation** `CutFormObligation t.st`
-(unowned payer: the `FirstRelW` instantiation, on the lead ledger).
+(payer: the `FirstRelW` instantiation, open).
 
 `lengthsOk` needs no obligation: `stErase` leaves `codes` untouched (`codes_of_erase`).
 
-**Not yet consumed**: the export of the 353/354 cut (export-cut lane) is the intended caller. -/
+**Not yet consumed**: the export of the 353/354 cut is the intended caller. -/
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

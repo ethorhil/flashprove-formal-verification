@@ -4,7 +4,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# Chunk D's duty from the driver's facts (close[1] block identification by `close1_step`; Batch (8), ruling 309)
+# Chunk D's duty from the driver's facts (close[1] block identification by `close1_step`; Batch (8))
 
 `K10QDuty.closeDuty` takes the chain's block `b` at chunk D's position abstractly (`hb`, `hplain`). Here it is
 identified from the driver: in a link built from `H`, behind the guard, close[1] is a block whose step is

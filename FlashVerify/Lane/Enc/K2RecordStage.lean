@@ -4,12 +4,12 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# K2-A1: K2's record in stage-part form (option A, K2-CTQ1 §3A, lead-approved 13 Nov)
+# K2-A1: K2's record in stage-part form (option A)
 
 Today's K2 record (`K2RecordSplit.k2Parts`) is `d[0]` handle ++ rest handle ++ 657 row handles ++ core;
 the rest handle hashes `Serial.cellsOf (erase s)`, which no circuit can write. Here the rest is split
 by **switch stage** `j < nSt` (K2: `nSt = nSeg + 1`, one stage per group), so a K2 block re-hashes only
-the parts its switch writes (docs/lane-notes/K2-A1.md lists them):
+the parts its switch writes (listed below):
 
 * `G_j = grpE j s`: group `j`, rows erased;
 * `O_j = orcl e j s`: the oracles with ids in `[oB j, oB (j+1))` (plan-fixed boundaries);
@@ -529,7 +529,7 @@ end Rec
 
 end FlashVerify.Lane.Enc.K2RecordStage
 
-section AxCheck  -- axiom listing for the card check (K2-A1)
+section AxCheck  -- axiom listing (K2-A1)
 open FlashVerify.Lane.Enc.K2RecordStage
 #print axioms ofFn_flatten_take
 #print axioms RecParts.handle_eq_blob

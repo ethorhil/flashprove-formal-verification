@@ -32,7 +32,7 @@ gives upstream's `hear K5.ownC` on the run's views, with the result read off the
     exactly `laid s a (heardOf5 n0 …) (applyW {a.F with next := n0 + 1072} …)`.
   - `decide_iff_hrun`, `group_decide` and `blockStep_of_hrun` (the live route's tops) are in
     `K5GroupStored.lean`, stated at the stored plan `K5.parAt W l before A` and citing
-    `K5.own_stored` for `p.own = K5.ownC` (D7) instead of binding it (15 Nov). `decide_of_hrun`
+    `K5.own_stored` for `p.own = K5.ownC` (D7) instead of binding it. `decide_of_hrun`
     stays generic here; every user of it cites `own_stored`.
 -/
 

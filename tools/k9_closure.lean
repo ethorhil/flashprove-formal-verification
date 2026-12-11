@@ -11,7 +11,7 @@ import FlashVerify.Lane.Batch.K9UpdateFold
 import FlashVerify.Lane.Batch.K9PhysicalAdds
 import FlashVerify.Lane.Batch.K9SourceUpdate
 
-/-! Lead's used-constant closure check, following tools/k10_closure.lean. These are component
+/-! Used-constant closure check, following tools/k10_closure.lean. These are component
 theorems, not a chunk soundness theorem. Types, opaque values and constructors are included. -/
 
 open Lean Elab Command

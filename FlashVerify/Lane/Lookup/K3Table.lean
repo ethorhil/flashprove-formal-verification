@@ -2,7 +2,7 @@ import FlashVerify.Lane.Lookup.K3Prod
 import FlashVerify.Contract.Channels
 
 /-!
-# Lane Lookup, card K3-6: the table side (`ProdV.run mu d`), the leaves' variables, the leaf value
+# Lane Lookup, K3-6: the table side (`ProdV.run mu d`), the leaves' variables, the leaf value
 
 Spec: upstream's own text, `K3.messagesV` (Johnson/Desc/First/Look/Via/Rounds.lean:245-259) and
 `faceOf` (K3LookupGeneral.lean:286).

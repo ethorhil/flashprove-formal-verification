@@ -4,7 +4,7 @@ import Johnson.Desc.First.Base.Ground
 /-!
 # The first chain's `ShapeOk`: kept by the ground functions (part 1, `addRowP`)
 
-Front 4.4, `FirstRelW` instantiation; design in `docs/lane-notes/firstrelw-inst.md`.
+Front 4.4, `FirstRelW` instantiation.
 `StOk st` (`FirstShapeOk.lean`) is the `ShapeOk` part of `InvF` as a fact about `st` alone.
 
 * **`tableBits_eq_of_shape`**: `tableBits o` reads only `codes` and oracle `o`'s shape.

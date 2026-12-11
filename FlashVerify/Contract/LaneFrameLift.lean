@@ -4,7 +4,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# The frame wrapper lifted to the whole run (Layers; 4.7 review task 7, items 4 and 5)
+# The frame wrapper lifted to the whole run (Layers; step 4.7, items 4 and 5)
 
 The whole run `Q` is block-level; a lane's local positions may be finer, so a mid-block cut of a
 lane sits at one whole position (a block `k`) and a local position `j` past the block's start.

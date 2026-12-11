@@ -34,10 +34,10 @@ Things found while building this circuit that could help CLean upstream. Nothing
 | 27 | Upstream FlashProve (note only) | A named leaf law for the executable family (`LeafRow (famFQ … (prepF …)) Fmt.oracle …`), next to the per-file `leafRow_proof_oBits` / `leafRow_key_oBits`. | `FlashVerify/Merkle/LeafLawExec.lean` |
 | 28 | Perf (applied locally) | Plonky3 printer: long interaction messages as `vec![row[i].clone(), …]` make x86-64 builds take 17.5 min (1,120-cell message) vs 58 s with `extend_from_slice` runs (`messageToRust`); arm64 unaffected. Also a valid-padding note for demand tables that pull (padding rows run constraints and pull). | `vendor/clean/Clean/Backends/Plonky3/Print.lean`, `FlashVerify/Pilot/K7Ensemble.lean` |
 
-## CLean Rust printer: quadratic rustc lint cost on big single files (Layers, 9 Nov 2026)
+## CLean Rust printer: quadratic rustc lint cost on big single files
 Exporting a large ensemble (K5 group step, 24.9 MB in one `k5g.rs`) makes rustc spend ~37+ min single-threaded in the early lint pass (`UnusedParens` → `span_to_prev_source`, cost quadratic in one file's size). Measured on synthetic code: 8.4 MB in one file 56 s vs the same split into 6 files 17 s; `--cap-lints allow` does not help. Suggestion: have the printer write one file per component (path modules), and/or drop redundant parentheses. Not sent upstream.
 
-## `List.all` of a conjunction splits (Prox, 14 Nov 2026)
+## `List.all` of a conjunction splits
 
 `FlashVerify/Lane/Prox/RecordWordBridges.lean`, `all_and_iff`:
 
@@ -46,7 +46,7 @@ theorem all_and_iff {α : Type} (l : List α) (f g : α → Bool) :
     (l.all fun x => f x && g x) = true ↔ (l.all f = true) ∧ (l.all g = true)
 ```
 
-Nothing lane-specific, nothing FlashProve-specific — a general `List`/`Bool` fact. **Searched first
+Nothing FlashProve-specific — a general `List`/`Bool` fact. **Searched first
 and it is absent:** core's `Init/Data/List/Lemmas.lean` has `all_eq_true`, `all_eq_false`, `all_map`,
 `all_filter`, `all_congr` and friends but no distribution over `&&`; Batteries and Mathlib have
 nothing matching either (only `forall_and` / `imp_and` at the logic level). Proved here in one

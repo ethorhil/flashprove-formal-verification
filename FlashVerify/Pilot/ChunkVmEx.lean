@@ -24,8 +24,8 @@ open Air.Flat.WitnessGeneration (Cell)
 
 /-! ## Channel lists of a chunk kind's VM (generic)
 
-Generic in the relation's `E` (head-6, ruling 300's ChunkVmEx composite): `Kind`/`Std.kind` are generic in
-`E` since ruling 218 step 2; stated for `E = Eq` these lemmas could not serve a kind up to `ErasedEqC` (K11 on
+Generic in the relation's `E`: `Kind`/`Std.kind` are generic in
+`E`; stated for `E = Eq` these lemmas could not serve a kind up to `ErasedEqC` (K11 on
 `firstRelHS`: unifying `ErasedEqC` with `Eq` timed out at `whnf`). `E` is implicit, so `E = Eq` callers are
 unchanged. -/
 

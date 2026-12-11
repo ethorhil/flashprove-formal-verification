@@ -10,7 +10,7 @@ carrier the front then runs rowLGeneral on every row: no fixed-layout fallback.
 What is proved here versus assumed: the representation, the dispatch and the
 store-level attachment of the K14 LAYS/LOC producers are proved. Per-entry
 storage, canonical words and the skeleton counts at the nine seats enter as
-the named premise `StoredEntryCarrier`; see docs/lane-notes/PX-R.md for owners. -/
+the named premise `StoredEntryCarrier`; the part that owes each is named at its fields. -/
 namespace FlashVerify.Lane.Prox.PartState
 open FlashVerify.E3 VerifiableInference.Desc VerifiableInference.Desc.K12
 open OnBytes (Oracle Group Row)
@@ -66,10 +66,10 @@ theorem frontFits_of {w : FrontSize} {codes : OnBytes.Codes} {t : T12}
   small := hs.small
 
 /-- **The remaining premise of stored carrier coverage at one front entry.**
-`storage`: owner PX-R (storage induction along K12-6S's `EntryProvenance`,
+`storage`: belongs to PX-R (storage induction along K12-6S's `EntryProvenance`,
 whose producers are bounded here and in `RecordProducerStorage`).
-`canon`: owner Enc (canonical carried words, as SW-3's `< P` column premise).
-`skeleton`: owner PX-R with K12-6S (seat counts of the public shape). -/
+`canon`: belongs to Enc (canonical carried words, as SW-3's `< P` column premise).
+`skeleton`: belongs to PX-R with K12-6S (seat counts of the public shape). -/
 structure StoredEntryCarrier (w : FrontSize) (codes : OnBytes.Codes) (t : T12) : Prop where
   storage : RowsHold (RowStorage w.row) t.st
   canon : RowsHold RowCanon t.st

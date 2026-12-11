@@ -6,7 +6,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# `lb`'s two instantiation obligations, discharged from field equations (Front run stack (4), ruling 305)
+# `lb`'s two instantiation obligations, discharged from field equations
 
 `Front/LbFacts.lean`'s `lb_makes_posR₁` takes two hypotheses on `ArmLbPub`, both instantiation obligations
 (facts about public fields). This file turns each into the field equation an instance construction states:
@@ -25,8 +25,8 @@ set_option relaxedAutoImplicit false
 **Non-vacuity.** `lbZ_stored` would be false for a `Z` other than the stored public part (e.g. `S.blank`-based
 junk), and `lbOkReq_of_okBy` for an `okStart` that does not test `okBy` (e.g. `fun _ => true`).
 
-**First caller (ruling 216): none yet.** Owed by whoever instantiates `ArmLbPub` at the stored files (Front run
-stack, with the boundary records) and by Composition's `PrefixReach` consumer.
+**First caller: none yet.** Owed by whoever instantiates `ArmLbPub` at the stored files (with the
+boundary records) and by Composition's `PrefixReach` consumer.
 -/
 
 namespace FlashVerify.Front.RunSt.Bnd

@@ -18,8 +18,8 @@ open VerifiableInference.Desc.First (S)
 
 /-- **K3-lay's entry, on the record before the decide** (both class (b)):
 * `reply`: a next token was heard (`out.reply`), laid at the head link's first place by the reply
-  block and carried by every block up to K3 (owner: the reply block's exit + carries, Head/Batch);
-* `left`: the ledger at K3's seat is the link's opened ledger `LeftQ p3.ns` (owner: the chunk that
+  block and carried by every block up to K3 (belongs to the reply block's exit + carries, Head/Batch);
+* `left`: the ledger at K3's seat is the link's opened ledger `LeftQ p3.ns` (belongs to the chunk that
   opens segment 24's link, Layers/Batch; upstream has `opened_leftQ` only for links `< 24`). -/
 structure Entry3 (p3 : VerifiableInference.Desc.First.Look.P) (s : S) : Prop where
   reply : s.out.reply.isSome = true

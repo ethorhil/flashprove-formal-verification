@@ -1,4 +1,4 @@
--- Imported from Codex 4.6 prep (build server codex/4-6-lanes @ 9a6362d, Job2/Encoding.lean).
+-- Imported from the step-4.6 preparation (Job2/Encoding.lean).
 import FlashVerify.Pilot.Ser
 import OnBytes.Slice.ProgMle
 import Johnson.Desc.First.Base.Ground
@@ -188,4 +188,4 @@ theorem begun_groups (S : Statement) (g : Nat) (G : Group) :
 
 end FlashVerify.Lane.Prep.Carried.Encoding
 
--- Job 2 axiom audit (kept local to the owned lane).
+-- Axiom audit.

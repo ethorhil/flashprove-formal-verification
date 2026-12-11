@@ -5,7 +5,7 @@ import FlashVerify.Lane.Prox.K12ChunkSeqG
 /-!
 # K12-DUTY: K12-C's chunks as one `JoinB.Duty` over chain 1's `L_c` (instance `proof_1_2`)
 
-**Re-typed onto the run stack (Gate C; rulings 134/184, route (A), route (i)).** Chain 1's sequence
+**Re-typed onto the run stack (route (A), route (i)).** Chain 1's sequence
 is `Lc₁ FD K lab` with static `K : Arm.BCfg`; its state is `(S₁ × ChainCarry) × Arm.RunCtx`, the
 per-proof context (run value, statement, taken trees, `decl`) in the STATE. K12's local sequence is
 the guarded `Lloc₁₂ K lab := K12ChunkSeqG.seqGR .proof_1_2 K lab 0` (state
@@ -26,13 +26,13 @@ Its `N` chunks (stage chunks, then BASE) all run inside that block.
   `chainSeq_step_iff`); `wholeStepS_of_lift`: the whole-step lemma from the named lift `K12ArmLift`.
 * `k12Duty₁ : Duty (Q := Lc₁ FD K lab) B Fs (k₁₂ FD) (k₁₂ FD + 1)` and `k12Duty₁_sound`.
 
-Named premises (`docs/lane-notes/PROX-GATEC-STATE.md`): `hK` (the guarded chunk soundness: K12-C's
-forward clause over `seqGR`, (a) owner Prox; **discharged** by the guarded `chunkSoundR` twin in
-`K12ChunkSoundG.hK_of_twin`, wired as `K12ChunkSoundG.k12Duty₁_sound_twin`, ruling 252), `hFr` (frame copy),
+Named premises: `hK` (the guarded chunk soundness: K12-C's
+forward clause over `seqGR`, (a) belongs to Prox; **discharged** by the guarded `chunkSoundR` twin in
+`K12ChunkSoundG.hK_of_twin`, wired as `K12ChunkSoundG.k12Duty₁_sound_twin`), `hFr` (frame copy),
 `hb` (stored chain 1's back slot 1), `hlift` (`K12ArmLift`, discharged by `K12DutyEns.k12ArmLift_of`),
 `hE` (entry tie), `hX` (exit tie), `hkeep`, `hmakes`; and the context law `Ctx`.
 
-**The context law `Ctx` (ruling 252 Q2, sharpened by ruling 261).** Because the K12-C kind's type
+**The context law `Ctx`.** Because the K12-C kind's type
 mentions `Ctx`, `Ctx` is in effect a CIRCUIT-FAMILY parameter, and it is sound only as the STATIC
 relation `Ctx := fun x R => x.ctx.Holds E R` (the `ArmCut.RunCtxH` handle read from the cells,
 `E : ArmCut.CtxEnc` the public context encoding). That is the instantiation obligation. `hCtx`
@@ -43,7 +43,7 @@ K12ChunkValueLaw.ctxLaw_inj` (from `RunCtxH.holds_inj`, given `E.H.InStatement`)
 `K12Duty.relERctx` and `K12ChunkSoundG.k12Duty₁_sound_ctx`. Still open, at the CIRCUIT layer: that
 K12-C's cells really carry the chain's handle (the `KC` rows' (a) duty: the handle cells are copied
 from the cut, so `ctxLaw` holds at every cut), and which `CtxEnc` is used (ArmCut's instantiation
-obligation on main).
+obligation).
 The generic statements (`mf₁₂`/`FwdR`/`k12Duty₁`/`k12Duty₁_sound`) keep `Ctx` as a THEOREM VARIABLE;
 the per-proof `R` lives in the STATE (`(… ) × Arm.RunCtx`), never in `Ctx`.
 -/
@@ -139,7 +139,7 @@ def relER (Ctx : K12ChunkValueLaw.Cells R (F P) → Arm.RunCtx → Prop)
       (fun a b => K12ChunkViewParts.stateEquiv K12ChunkValueLaw.ErasedEq12 a.1 b.1 ∧ a.2 = b.2) :=
   withCtx (K12ChunkValueLaw.relE RB R H hH HL) Ctx hCtx
 
-/-- **`relER` at K12's context law** (ruling 252 Q2 / 261): `Ctx := K12ChunkValueLaw.ctxLaw R E`
+/-- **`relER` at K12's context law**: `Ctx := K12ChunkValueLaw.ctxLaw R E`
 (`fun x R => x.ctx.Holds E R`, the `ArmCut.RunCtxH` handle read from the cells), `hCtx` from
 `K12ChunkValueLaw.ctxLaw_inj`. `E` is the public context encoding (static). -/
 def relERctx (E : ArmCut.CtxEnc) (hEH : E.H.InStatement) :

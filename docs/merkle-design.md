@@ -144,7 +144,7 @@ That suggests R7.14 needs **no memory and no Vm.lean**:
 - **Open:** confirm from the pinned schedule which openings share a root, and that the `Seen` record
   spans exactly one session (`readChain`'s `seen` argument, `Fmt/Rules8.lean:468`).
 
-**Fable:** with this pattern, the memory question in section 4 is
+With this pattern, the memory question in section 4 is
 moot unless the schedule shows roots shared in ways that are not static.
 
 ## 6. Which openings share a root, and the span of `Seen` (read-only check, 7 Nov 2026)

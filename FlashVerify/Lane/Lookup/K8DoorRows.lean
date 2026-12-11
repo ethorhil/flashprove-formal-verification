@@ -19,7 +19,7 @@ parameter is the public numbers `P`). Its premises on the second test:
 to the parameter bytes the strict reader hashes; tracing each P field to R4.3/R4.9 at the stored
 files is STILL OPEN.
 `hS`, a CLASS (b) tie. It is NOT checkable inside this circuit, because sizes fix the layout;
-it is discharged by the cut that carries the K8 record (UNOWNED). The verifier's own shape
+it is discharged by the cut that carries the K8 record (open). The verifier's own shape
 guards establish it only on the verifier's run, which may not be cited.
 `binds`, the CLASS (b) cut obligations of `SecondBindingR` for the plan `secondPlanOf P`, whose
 field-element operands are all source cells (`secondPlanOf_sources`); and `hsecond`, the

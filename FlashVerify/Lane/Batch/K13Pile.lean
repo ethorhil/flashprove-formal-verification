@@ -5,7 +5,7 @@ import Johnson.Desc.First.Walk.Frame
 import Johnson.Desc.First.Pend.Row
 
 /-!
-# K13-5: the pile's side log (option (a), lead 8 Nov; docs/lane-notes/K13-0.md, section 4)
+# K13-5: the pile's side log (option (a))
 
 The pile `s.out.pending : List TensorRow` gets one row per link at the link's closing
 (`clearWith`, `First/Walk/Frame.lean:189-202`, row by `pendingRowO`, laid by `pendingKept`) and is
@@ -13,7 +13,7 @@ read once, by K13 at the chain's end. It crosses cuts, so it goes to a hash-chai
 CL-1's gadget (`ClaimCut`, `blocksOf`, `withClaimsView`, `holds_unique`), one log for its one
 consumer (contract 14.8).
 
-**Payload (lead, 8 Nov): one recipe per link**, written by K10-C at the closing, **as a witness
+**Payload: one recipe per link**, written by K10-C at the closing, **as a witness
 inside the relation** (no upstream field): `Rel x s := rest ∧ ∃ qs, s.out.pending = qs.map interp ∧
 cut cells = digest/count of enc qs`. Logs that are not functions of the state need the relational
 split `Contract.LogSplitR` (`FlashVerify/Contract/LogSplitR.lean`, contract 16.6 item 6).

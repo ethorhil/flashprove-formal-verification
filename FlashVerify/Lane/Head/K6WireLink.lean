@@ -17,7 +17,7 @@ The K11-W link (`K11WireLink.lean`, `K11WireSound.lean` §1) for K6's 82 rounds:
   `PlainL`, Y's two coefficients, beta, **beta not 0** by `NzInv`, the end values);
 * `tlC6`: the link row; its spec is `TSpec6` (`tl6Soundness`).
 
-**beta not 0** (the design decision in `docs/lanes/head/K6-D-premises.md`, "TapeLink6 port"): the
+**beta not 0** (a design decision): the
 tape rule also asks that a PSC Y round's drawn element is not 0; the link row checks it on the
 transcript cell `beta` (which `ExtEq` ties to Y's drawn cell) with `NzInv` (3 witness cells, 3
 constraints, soundness with no assumption). `NzInv` here is a copy of `Lane.Layers.HA.NonZero.NzInv`

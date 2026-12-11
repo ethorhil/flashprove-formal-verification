@@ -3,7 +3,6 @@
 > other kinds and for the key and link arms (`k6/`, `k9/`–`k15/`, the rest of `key/`, `link/`, about 22 MB) are
 > described below but not included; `lanes-index.json` still lists their hashes.
 
-<!-- Imported from Codex 4.6 prep job 4 (build server codex/4-6-lanes @ 9a6362d, out/job4/fixtures/README.md). Extraction tools (Extract.lean, K8Words.lean) and validation stay on the build server under out/job4/. -->
 # Stored full-size reference payloads
 
 `k<N>/payload.json` holds the first proof-arm instance of each requested kind except K15,
@@ -36,20 +35,11 @@ layouts: those layouts and each kind's compact state have not yet been implement
 is the separately stored `example.y` token; the older K7 fixture's 1000 output tokens exclude it.
 Each payload's `public_claim` path is relative to that payload's directory.
 
-Reproduce from the workspace root:
+The payloads were generated offline from the original immutable upstream files, with a
+source-matched copy of upstream's K7 native library. The extraction and validation scripts,
+the source hashes, the strict-reader and replay checks and the process measurements are not
+part of this package.
 
-```
-python3 out/job4/prepare.py
-bash out/job4/run.sh
-bash out/job4/post.sh
-python3 out/job4/finalize.py
-```
-
-The run is offline, under `logs/lean.lock`, using original immutable upstream files.
-Scripts load the copied source-matched K7 native library in `../evidence/libk7.so`
-(the source match and binary hash are recorded in `native-library.json`). Full source
-hashes, strict-reader/replay checks and process measurements are in `../evidence/`.
-
-`K8/draw-words.json` adds the packed words returned by upstream queryW.
-`K8Words.lean` checks their complete signed-trit decoding against the strict reader
-and their next rho against the payload. They are derived output, not stored message bytes.
+`K8/draw-words.json` adds the packed words returned by upstream queryW. Their complete
+signed-trit decoding was checked against the strict reader, and their next rho against
+the payload. They are derived output, not stored message bytes.

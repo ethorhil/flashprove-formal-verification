@@ -4,9 +4,9 @@ import Johnson.Desc.K13.FirstEnd
 import Johnson.Desc.K1.Own
 
 /-!
-# `NoForms` at the c12 cut, and chains 2/3 keep it (4.4, value law r2b; Prox audit lane/prox 562f2b2)
+# `NoForms` at the c12 cut, and chains 2/3 keep it (4.4, value law r2b)
 
-`docs/lane-notes/prox-chain-forms-audit.md`: at every block boundary of chains 2 and 3 the
+At every block boundary of chains 2 and 3 the
 statements hold no forms. Here, with "no forms" in the sense of `Erase.lean`'s positions
 (`stFormAt` on paths 1–2, `ValueLaw.StNoForms`):
 
@@ -20,7 +20,7 @@ statements hold no forms. Here, with "no forms" in the sense of `Erase.lean`'s p
   (b) sample rows are form-free (`SampleFree`; `sampleRow_forms` here: the builder makes none).
 * **Steps.** `rowsFree_of_sub` (every row after is a row before, a row of a second form-free
   statement, or form-free: covers Omega's rows copied from `border.shared.st`), and the step
-  shapes the audit names: `beginRun`'s group update (`rowsFree_beginRunG`, `beginRun_rowsFree` on
+  shapes that lay rows: `beginRun`'s group update (`rowsFree_beginRunG`, `beginRun_rowsFree` on
   the `Blk` itself), `closeLedger`, `addRow` of a form-free row, a new group / oracle, sample rows
   laid; the builders `Row.add`/`addUnit`/`addRun` keep `forms`, `sampleRow_forms`.
 * **S₃.** `NoForms₃` counts `.loc.border?.shared.st` too (paths 3–4 of S₃).

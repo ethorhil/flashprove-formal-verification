@@ -5,10 +5,10 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# `InitRun`: the run's start state of a public input (Front run stack (3), ruling 257)
+# `InitRun`: the run's start state of a public input
 
 The run-level `Init` of the frame `qB` (`QFrameData.Init`) for `Q`. Consumer: Lookup and range's
-arm_lemma (`docs/lane-notes/arm-lemma-plan.md` §1, §5 item 5, lane/lookup 9b996eac), whose
+arm_lemma, whose
 `SoundSpec` needs `PubOk pub` (nothing in the run gives it) and the front record's tie to `pub`.
 
 `InitRun pub s₀` has three parts, each a named field:
@@ -22,8 +22,7 @@ The front record's other fields (`cm`, `rcd`, `leafCm`, `leafRcd`) are left FREE
 **Provenance.** `InitRun` reads `pub` only; no configuration-, plan- or proof-level value. **Who
 establishes it:** the front chunk, as the class (a) output of its `ChunkProd`/`FrontSpec` (`PubOk` is
 a range check on the 32 commitment cells; the tie is a copy of the public cells into the front
-record's cells). That is item 4 of `docs/lane-notes/front-run-stack.md` § "front_exported route,
-seat (3)".
+record's cells).
 -/
 
 namespace FlashVerify.Front.RunSt

@@ -9,14 +9,13 @@ set_option relaxedAutoImplicit false
 /-!
 # K3-lay piece 2: the finishing step from gadgets, entry facts and a record write
 
-Notes: `docs/lane-notes/K3-lay-finish.md`. `K3LayRefine.finish` (the step at position `n` of
-`layQ'`) splits into three parts (lead ruling, 13 Nov: extend K3-C; the four record tests are
-entry facts):
+`K3LayRefine.finish` (the step at position `n` of `layQ'`) splits into three parts (K3-C is
+extended; the four record tests are entry facts):
 
-1. **Entry facts** (class (b), the block owner): `LayEntry seat p3 s` on the record `s`: the fork is
+1. **Entry facts** (class (b), from the block): `LayEntry seat p3 s` on the record `s`: the fork is
    open, its slot counter is `p3.first`, nothing is heard at the seat, no rows are owed.
    `K3LayEntry p3 s` is the same on upstream's record `S` at `seatCalls` (`fork?`, `lookHeard?`,
-   `rowsOwed`): the words the block owner exports and K3-C consumes (`K3LayEntry.lay`).
+   `rowsOwed`): the words the block exports and K3-C consumes (`K3LayEntry.lay`).
    `entry_carry`: the round positions of `layQ'` keep the record, so the entry facts at `j₀` hold at
    the finish.
 2. **What the finish still checks**, split by kind:
@@ -141,8 +140,8 @@ open FlashVerify.Lane.Lookup.K3LayRefine (LayS' CW Tail gOf finish Inv finish_de
   checks)
 open FlashVerify.Lane.Lookup.K3Bridge (callsOk mkHeard toHeard_iff)
 
-/-- **K3-lay's entry facts** on the record before the decide (class (b), the block owner): the
-four record tests of `decideVia`, moved out of `finish` (lead ruling, 13 Nov). -/
+/-- **K3-lay's entry facts** on the record before the decide (class (b), from the block): the
+four record tests of `decideVia`, moved out of `finish`. -/
 structure LayEntry {R Cl : Type} (seat : Seat R Cl) (p3 : VerifiableInference.Desc.First.Look.P)
     (s : R) : Prop where
   /-- a sub-proof is open -/
@@ -155,7 +154,7 @@ structure LayEntry {R Cl : Type} (seat : Seat R Cl) (p3 : VerifiableInference.De
   noneWaits : (seat.owed s).noneWaits = true
 
 /-- **`K3LayEntry`**: the entry facts in the words of upstream's record `S` (the seat
-`seatCalls`): what the block owner's chunk exports at K3's entry `j₀`, and K3-C consumes. -/
+`seatCalls`): what the block's chunk exports at K3's entry `j₀`, and K3-C consumes. -/
 structure K3LayEntry (p3 : VerifiableInference.Desc.First.Look.P)
     (s : VerifiableInference.Desc.First.S) : Prop where
   opened : ∃ F, s.fork? = some F
@@ -261,8 +260,8 @@ theorem callsOk_of_size (h : Shape) {a : Array E} {m : ℕ} (hs : a.size = m)
 def heardOf (h : Shape) (c : CW) (point : Array E) (form : Aff) : Heard :=
   mkHeard h (toHeardG (gOf (faceOf h) c)) point form
 
-/-- **The finish from its parts.** Premises (class; owner):
-* `he` (b): the entry facts at the finish's record (`entry_carry` from `j₀`; block owner);
+/-- **The finish from its parts.** Premises (class; source):
+* `he` (b): the entry facts at the finish's record (`entry_carry` from `j₀`; from the block);
 * `htie` (a): the course's entry ledger is the record's open ledger (K3-C's witness choice for
   `cw.F0`, piece 4);
 * `hs`, `hn`, `hok`, `hpart`, `hcalls`, `hb` (c): plan facts at the place's shape (decide on the plan);
@@ -333,7 +332,7 @@ theorem finish_decide_of_gadgets {R Cl : Type} (seat : Seat R Cl)
 /-! ## 3. The record write `put` needs -/
 
 /-- **The record-handle write the finish needs** (blocker 1: no chunk reads or writes the record
-`S` yet; the lead routes it). The record is carried as a handle `Hd`; `Names a s`: handle `a`
+`S` yet; open). The record is carried as a handle `Hd`; `Names a s`: handle `a`
 names record `s` (the cut relation's reading). `Write a H G b`: the write gadget's spec on the
 old handle `a`, the heard record `H` and ledger `G` (as its cells decode) and the new handle `b`.
 `write_names`: a write from a handle naming `s` gives a handle naming `seat.put s H G`, or a

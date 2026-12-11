@@ -4,14 +4,14 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# The run-level boundary frame over `Q` (`qB`; Front run stack, rulings 140, 166)
+# The run-level boundary frame over `Q` (`qB`; Front run stack)
 
 `Q` (`Q.lean`) is the run's one `SeqSpec`; `ArmCut.armB` is a frame of ONE chain. `mainB`'s join
-table (`MeetsSpans.lean`, ruling 166) needs **one** `BFrame` over `Q` for its one duty per position
-`k … k + 1`: the block duties (~~each a chain duty lifted by `liftChain`~~ STRUCK, ruling 213: nothing produces
+table (`MeetsSpans.lean`) needs **one** `BFrame` over `Q` for its one duty per position
+`k … k + 1`: the block duties (~~each a chain duty lifted by `liftChain`~~ STRUCK: nothing produces
 `liftChain`'s `hwrap` wrappers; a block duty is `ChainSeq.blockDutyPlaced` built directly over `Q` with this frame,
 `Contract/QBlock.lean`; framed-chunk lanes use `Duty.ofFramedConvQ`) and the six boundary duties
-`tc12, tc23, tl, lb, c12, c23` (owner of record: this seat; builder: Composition (2)). This file is
+`tc12, tc23, tl, lb, c12, c23` (part of the Front run stack, built in Composition (2)). This file is
 that frame.
 
 **The cut at index `k`** is the state before step `k`. By `Layout`'s order:
@@ -33,8 +33,8 @@ So a boundary duty at `k ∈ {tc12, tc23, tl, lb, c12, c23}` reads the previous 
 writes the next chain's START cut (`qB_bnd_*` below give both sides). Each chain's local frame is a
 parameter (`D.BB c` etc.); for the proof chains it is `ArmCut.armB C K lab F.… Keep Init`, whose cut
 `ChainCut.At` includes `RunCtxH.Holds E ctx`: so **the boundary chunk that starts a chain writes the
-context's handle cells**, and what that context must be is the RISK-3 table of
-`docs/lane-notes/front-run-stack.md` (a class (a) check in that chunk).
+context's handle cells**, and checking what that context must be is a class (a) check in that
+chunk.
 
 **`cutQ` carries no phase conjunct** (unlike `JoinB.liftQ`): `LiftQData.hout` gets no phase at the
 exit, so a frame whose cut demanded the phase could not be met there. The phase comes from `Bnd`'s
@@ -247,7 +247,7 @@ theorem qCut_total : D.qCut y.total = D.cB .three y.b₃ := by
     if_neg (show ¬ (y.total ≤ y.lb) by omega), if_neg (show ¬ (y.total ≤ y.c12) by omega),
     if_neg (show ¬ (y.total ≤ y.c23) by omega), hl, Nat.min_eq_right (Nat.le_succ _)]
 
-/-! ### The two sides of each boundary duty (ruling 166's six positions)
+/-! ### The two sides of each boundary duty (the six positions)
 
 A boundary duty at `k` spans `k … k + 1`: its entry is the run cut at `k` (the previous chain's END,
 local index = that chain's block count), its exit the run cut at `k + 1` (the next chain's START,

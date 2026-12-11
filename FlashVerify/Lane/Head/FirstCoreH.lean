@@ -5,12 +5,12 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# Head's record form: `firstRelHS` (rulings 242, 250, 251; head-6, 15 Nov 2026)
+# Head's record form: `firstRelHS`
 
 Head's chunks (K11 now, K6 next) state the first chain's record through `Serial.FirstSplit.firstRelHS`
 (chain 1's one record form, composite 4): the core `(st, rowsOwed, failed, check, here)` behind ONE
 handle at the k = 3 split, on the erased view; the rest `(book, roots, out, req)` in its log
-(`RestCut`); `Inv` a parameter. `encS`/`RecBinds`/K11's `BlobFor S` are retired (ruling 242).
+(`RestCut`); `Inv` a parameter. `encS`/`RecBinds`/K11's `BlobFor S` are retired.
 
 * **`coreHdl H s`**: the handle of `s`'s erased core at the one split. This is what Head's gadget
   premises (`K11Merge.RecOpen`/`ADot`/`Lay`, `K11Chunk.Merge`) read and write in place of the retired

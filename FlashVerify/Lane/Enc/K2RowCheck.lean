@@ -4,16 +4,15 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# K2-Cw: `rowL` for every added row, checked in the circuit (lead audit fix)
+# K2-Cw: `rowL` for every added row, checked in the circuit
 
 `K2Join.add_of_fits` gets `addRowsG S3 grp rows = .ok (withRows S3 grp rows)` from upstream's
 `madeRows_pass`, whose premises (`AddFits`: `fits`, `seatNew`/`seatOld`, `stored`, `make`, and `check`, stated at the front statement `S0` and carried to S3 by `checkAt`)
-hold only for an honest frame. The lead's audit (docs/step4-status.md, 9 Nov) asks for them never
-to be assumed in the end result. Here they are not needed:
+hold only for an honest frame. They are not to be assumed in the end result. Here they are not needed:
 
 * `RowL.circuit n`: one Bool cell per added row, each constrained to 1 (`n` = the number of made
   rows, a plan-fixed parameter; the rows are never unrolled). The gadget is a copy of Prox's
-  `K12Front.values n 1` (lane/prox @ 824460f, `FlashVerify/Lane/Prox/K12Front.lean`), the same
+  `K12Front.values n 1` (`FlashVerify/Lane/Prox/K12Front.lean`), the same
   Bool-cells-bound-to-the-record pattern as Prox's `Bindings.checks`.
 * `RowLTie c S g rows`: the cells are the bits of upstream's `ok (rowL S g r)`, one per row, in order.
 * Sound against upstream: `rowL_of_cells` (every row passes `rowL`), then `add_of_rows`
@@ -24,7 +23,7 @@ to be assumed in the end result. Here they are not needed:
 * `behind_of_rows'`: `K2Join.behind_of_rows` with `AddFits` replaced by the rowL cells (G23–G29)
   and SW-5's `Lt` row for the ledger (G31, `K2Join.ledger_of_lt`; `behind_of_rows` got G31 from
   `maskRows_zero`, which needs `AddFits`'s `check`/`checkAt`/`fits`/`seatNew`/`seatOld`). No `targetOk` at S3 is used, so
-  the transport `TargetAlike x.st S3` (SW-3e, lane/enc-sw) is not a premise here.
+  the transport `TargetAlike x.st S3` (SW-3e) is not a premise here.
 -/
 
 namespace FlashVerify.Lane.Enc.K2RowCheck

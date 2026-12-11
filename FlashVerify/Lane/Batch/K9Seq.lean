@@ -15,8 +15,7 @@ uniqueness law of a `StateRelR Part`: the enclosing chunk must also carry the le
 link context and statement. In particular, the two test flags in `K9Batch.Rel` must be tied to
 the actual context and empty ledger, not supplied as independent witness flags.
 
-The validation status and remaining component obligations are recorded in ../out/REPORT.md
-from the repo root. The full-state relation for shut is in K9ShutState.lean.
+The full-state relation for shut is in K9ShutState.lean.
 -/
 
 set_option autoImplicit false

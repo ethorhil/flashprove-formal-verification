@@ -20,7 +20,7 @@ unchanged, on the state and on its erasure; `formAt` reads the statement and tho
 **Still bound:** `hI` (the rest of `InvF` after `shut`: `ShapeOk`, `RowsValid`, parameters of `InvF`),
 `hpend`/`hahead`/`hother` (`ClaimIface` laws).
 
-**First caller (ruling 216):** close[2]'s one-chunk duty (as `K9ShutExit`). Until it cites
+**First caller:** close[2]'s one-chunk duty (as `K9ShutExit`). Until it cites
 `exit_claimRelD_shut'`, PROVED, NOT WIRED; inside the file, `formTie_shut` is cited by
 `exit_claimRelD_shut'`.
 -/

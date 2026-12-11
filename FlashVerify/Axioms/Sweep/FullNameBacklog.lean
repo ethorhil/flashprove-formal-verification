@@ -151,23 +151,22 @@ import FlashVerify.Transcript.Query
 import FlashVerify.Transcript.QueryC
 import FlashVerify.Transcript.Rounds
 
-/-! Axiom audit backlog: the full-name credit fix and the `:582` masked set (infra, 15 Nov).
+/-! Axiom audit backlog: the full-name credit fix and the masked set.
 
 **A deliberate standalone, on the `Lane/Cut353.lean` pattern.** It is NOT imported by
 `FlashVerify/Axioms.lean`; the full-set regression (`tools/all-modules`) builds it. Its import
-closure is large on purpose (152 modules imported), so no lane gate should import it.
+closure is large on purpose (152 modules imported), so no lane audit should import it.
 
-What it audits: every PUBLIC declaration that `tools/branch-check` used to count as audited only
+What it audits: every PUBLIC declaration that the audit tool used to count as audited only
 because a DIFFERENT declaration with the same last name had a `#print axioms` line --
-  * the 381 names of `docs/lane-notes/full-name-credit-newly-unaudited.tsv` (infra/full-name), and
-  * the masked set of `docs/lane-notes/masked-582-set.txt` (register-verify),
-resolved to full names on main `5cf909b9` (comment-stripped source, namespace stack), deduplicated,
+  * the 381 names newly found unaudited once full names are required, and
+  * the set masked by the audit tool's last-name substring match,
+resolved to full names (comment-stripped source, namespace stack), deduplicated,
 minus the 15 `private` ones (a `#print axioms` line cannot name a private declaration), the 3 already
-audited elsewhere by full name, and 1 prose phantom (`only`, K12CoeffIndep): 489 names, all gated
-(chk-sorry-quotes-20261115-142244-12374, PASS: every name resolved; 0 non-standard axioms, 0 sorryAx).
-Then, by exact name (Lead 3's ruling), the 22 that in-flight Lookup branches audit themselves: the 10
-already printed in `Axioms/Lane/K3Chunk.lean` on cd9140ba, and the 12 Lookup and range adds. 467 lines.
-Record of every population: `docs/lane-notes/fullname-backlog-landing.md`.
+audited elsewhere by full name, and 1 prose phantom (`only`, K12CoeffIndep): 489 names, all checked
+(every name resolved; 0 non-standard axioms, 0 sorryAx).
+Then, by exact name, the 22 that Lookup's own audit files print: the 10
+already printed in `Axioms/Lane/K3Chunk.lean`, and the 12 Lookup and range adds. 467 lines.
 
 One line per declaration, grouped by module, sorted. A line whose constant does not exist is an
 `unknown constant` error at that line: that is a scanner phantom, to be removed, not a proof gap. -/

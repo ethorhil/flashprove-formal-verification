@@ -19,8 +19,8 @@ SW sub-rows pull nothing, `sw_guar`).
 * `close_chunkSoundRK`: the same at every balance implementation.
 * `close_capCuts`: the close chunk `c + 1` of `capCuts` meets the position facts (`hpos`, `hlen`).
 
-Remaining hypotheses: `hT` (the close's `Ties` for every row, `K2ChunkCloseCirc.TiesFor`; see the
-lane note), and the public-file parameters (`Ly`, `e`, `hk`, `Sl`, the switch sizes `w`).
+Remaining hypotheses: `hT` (the close's `Ties` for every row, `K2ChunkCloseCirc.TiesFor`), and the
+public-file parameters (`Ly`, `e`, `hk`, `Sl`, the switch sizes `w`).
 Unfused close only (`nR = 0`).
 -/
 

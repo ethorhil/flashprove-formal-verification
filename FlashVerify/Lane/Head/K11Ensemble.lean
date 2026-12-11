@@ -7,7 +7,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-**RE-STATED on `firstRelHS` (head-6, 15 Nov; rulings 242/250/251).** K11's record is chain 1's one
+**Stated on `firstRelHS`.** K11's record is chain 1's one
 form (`K11Chunk.rel R Inv H hH`, the erased core's handle plus the rest's log); `encS` is gone. The
 relation's `Inv` is a parameter, kept by K11's decision under the named hypothesis
 `K11Chunk.InvKept mp Inv`.
@@ -18,7 +18,7 @@ relation's `Inv` is a parameter, kept by K11's decision under the named hypothes
 K7 pattern (`K7Chunk.ensemble`): `ensemble` is `below` (the hash chips, `ChipBase.base`, plus one
 round-fact table per round shape the rounds gadget pulls) with the K11 kind's VM added (`addVm`);
 `hv` is `rfl` and `hA` is proved. Then `ensemble_soundness` (at `balance`), `ensemble_indep`
-(`rfl`) and `chunkSoundR` (at every `balance'`, ruling 172).
+(`rfl`) and `chunkSoundR` (at every `balance'`).
 
 **The round-fact tables.** `wired`'s circuit (`roundsC`) pulls `roundChannelOf d k` for the five
 declared rounds `dB` (`.elems`), `dE` (`.join`), `dP` (`.elems`, the `lk` plain rounds share it),
@@ -42,8 +42,8 @@ asks, for each: every guarantee channel is one of the five hash-chip channels `c
 balance and `ensemble_indep` stays `rfl`), and no requirement channel (`= []`). That is the weakest
 form under which `addVm`'s two channel obligations hold with only the chips below the premises, and
 a BLAKE2b-based record-blob circuit meets it (it pulls `bytes`/`xor64`/`blake2b_f`, as the cut
-digest does, and pushes nothing). It is a hypothesis, not proved: it is discharged when the
-record-form ruling gives the instances. `K11Merge`'s premise structures are unchanged.
+digest does, and pushes nothing). It is a hypothesis, not proved: it is discharged once the
+record form's instances exist. `K11Merge`'s premise structures are unchanged.
 
 **Names.** `name` stays a parameter (as in `soundness_today_wired`); `addVm` needs the chain name
 and the VM tables' names (`name ++ ":entry"` …) fresh against `below`'s, which is `hnm : ∀ s, name
@@ -450,7 +450,7 @@ theorem merge_guar {lab : ℕ} {mp : HeadMergeP} {u : WsUnit} [NeZero mp.lay.lk]
   · exact Or.inr (Or.inr (Or.inr h))
 
 /-- **The record premises' channels** (the hypothesis this ensemble asks of `RO`, `AD`, `LY`;
-discharged when the record-form ruling gives instances): every guarantee is a hash-chip channel,
+discharged once the record form's instances exist): every guarantee is a hash-chip channel,
 and no requirement. -/
 structure PremChans {mp : HeadMergeP} {u : WsUnit}
     (RO : RecOpen stateHashI mp u) (AD : ADot stateHashI mp u) (LY : Lay stateHashI mp) :
@@ -600,7 +600,7 @@ for. -/
 theorem ensemble_indep (b b' : Balance (F P)) : (EN b).ensemble = (EN b').ensemble := rfl
 
 /-- **K11's chunk soundness at every balance check** on the ensemble built for any balance `b`
-(ruling 172; not `Ledger.ChunkSoundR`, which needs every chunk of `cuts2`). -/
+(not `Ledger.ChunkSoundR`, which needs every chunk of `cuts2`). -/
 theorem chunkSoundR (b : Balance (F P)) : ∀ balance' : Balance (F P),
     (EN b).ensemble.Soundness balance' (fun _ _ => True)
       (ChunkSpecR (rel R Inv stateHashI stateHashI_inStatement)

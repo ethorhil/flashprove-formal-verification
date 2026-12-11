@@ -7,7 +7,7 @@ import FlashVerify.Arm.Parts
 import FlashVerify.Contract.Ledger
 
 /-!
-# Arm ties, seat L: the link arm's A1/A2 (`theArmL` down to B's six checks)
+# Arm ties, arm L: the link arm's A1/A2 (`theArmL` down to B's six checks)
 
 The link arm `armLE` runs upstream's `stagesWL` (one chain at `.link`, under `Ask.runOk`, then the
 fourteen lines `behindSteps`). This file shows, **with no premise**, that it is exactly the proof
@@ -15,7 +15,7 @@ arm's verifier `verifyBSX` at the link's own arguments (`stagesWL_eq_verifyBSX`)
 is `.det F` (`Ask.runOk_fst`), the chain over full wire records is `chainBX` over `lessS` of them
 (`chainBX_eq`), and the fourteen lines say yes just where `strictBBL && afterBOL` does
 (`behindSteps_yes`, `strictBBX_eq`, `afterBOX_eq`). So B's `verifyBSX_of_parts` and every X-form
-lemma of seat B (ForestOwn, ForestFrom, Forest, ForestBounds G part, Req G part) apply to L as they
+lemma of arm B (ForestOwn, ForestFrom, Forest, ForestBounds G part, Req G part) apply to L as they
 stand, at `sl := lessS _ _ shW`.
 
 * `stagesWL_eq_verifyBSX`: the equation (generic over the letters `C ds a xs dec K chal L …`).
@@ -29,7 +29,7 @@ stand, at `sl := lessS _ _ shW`.
 
 Premises: none in the equations. `theArmL_of_armLAt`'s `hc : cStored.size = 32` is (c), closed at the stored
 files by `Front.cStoredSize`. The six facts of `stagesWL_of_parts` are its decomposition, owed by later L
-pieces (see `docs/lanes/arm-l.md` §2).
+pieces.
 -/
 
 set_option autoImplicit false
@@ -128,7 +128,7 @@ theorem stagesWL_eq_verifyBSX
 
 /-- **A1-L. The link arm's yes from B's six checks** at the link's arguments (the request part
 replaced by the chain's phase having no slot value, `reqPart_none`). Each fact is in the X-form of
-`verifyBSX_of_parts`, so seat B's X-form lemmas discharge them as they stand. -/
+`verifyBSX_of_parts`, so arm B's X-form lemmas discharge them as they stand. -/
 theorem stagesWL_of_parts
     (F : Fam (TypedOracleCompiler.Compile.Batch.typedOracleFamily 256 (K + 1) L))
     (cms : List (Dig 256)) (x : X) (π : OneProtocolProof 256 QL) (tab tx : Tab)
@@ -294,7 +294,7 @@ theorem armLFullAllAt_eq (hc : c.size = 32) (cm : Dig 256) (rcd : RecFull) (e : 
   rw [dif_pos hc]
 
 /-- **`armLFullAllAt` from `armLAt`** at a 32-byte `c`, where the proof data `DP` is `WholeD.of a₀ W`
-and the proof run `runP` is a file description's `Fd.run` (the form of seat B's `armBFullAllAt_of`;
+and the proof run `runP` is a file description's `Fd.run` (the form of arm B's `armBFullAllAt_of`;
 generic over the files and the oracle). -/
 theorem armLFullAllAt_of (a₀ : ℕ) (W : OnBytes.Three.Whole)
     (Fd : VerifiableInference.Desc.FileDescription (LPFD.Full.XF × RecFull))
@@ -321,7 +321,7 @@ open OnBytes.Flat (RecFull)
 
 /-- **`theArmL = some true`** from `armLAt` at the stored files, where the stored proof data is
 `WholeD.of a₀ W` (`hDP`) and the stored proof run is `Fd.run` (`hFd`). `hDP`, `hFd`, `hc`: (c) public
-facts at the stored files, closed by seat B's `hDP_stored`, the stored description, and
+facts at the stored files, closed by arm B's `hDP_stored`, the stored description, and
 `FlashVerify.Front.cStoredSize` (`hc32_stored`, Arm/Stored.lean) — the same three as `theArmB_of_armBAt`.
 (Stated at the variable `WholeD.of a₀ W` and passed by `exact`: at the stored `DP` itself the kernel
 times out.) -/

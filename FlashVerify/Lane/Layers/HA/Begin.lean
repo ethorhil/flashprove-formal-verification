@@ -6,9 +6,9 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# HA-1 G4 `Begin`, the plain rounds `Plain n`, G5 `EndRound n` (lifted from lane/head c727439)
+# HA-1 G4 `Begin`, the plain rounds `Plain n`, G5 `EndRound n` (lifted from Head's K11-D)
 
-**Lifted as-is from Head's K11-D** (lane/head c727439, `FlashVerify/Lane/Head/K11HaLocal.lean`,
+**Lifted as-is from Head's K11-D** (`FlashVerify/Lane/Head/K11HaLocal.lean`,
 generic in the sizes, no K11 import), with Head's names kept; only the namespace is HA-1's
 (`FlashVerify.Lane.Layers.HA`), so the two copies do not clash at integration:
 
@@ -238,7 +238,7 @@ theorem endRound_tie {n : ℕ} {i : EndIn n (F P)} {o : Ext (F P)} (h : (EndRoun
     round_tie _ (equality_fixedInv _ _), end_tie_spec h, hs, hc, hr]
   simp [OnBytes.Psc.Weight.atZero, OnBytes.Psc.Weight.equality, tw_zero, tw_one]
 
-/-! ## Additions (HA-1, lane/layers) -/
+/-! ## Additions (HA-1) -/
 
 theorem begin_localLength (i : Var Triple (F P)) : Begin.localLength i = 3 := by
   simp only [Begin, MAdd, circuit_norm]

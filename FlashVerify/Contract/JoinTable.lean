@@ -5,10 +5,10 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# The run's join table: `Meets.ofBreaks`, `joinTable`, `meets_run` (rulings 166, 230; Composition (4), 15 Nov 2026)
+# The run's join table: `Meets.ofBreaks`, `joinTable`, `meets_run` (Composition (4))
 
-`mainStatementB_ofList` (`LaneBnd.lean`) takes `hm : Meets k₀ l Q.len`. Ruling 166 fixed the plan: the front ends at
-`k₀ = 1` and the duties tile `1 … Q.len`. Ruling 230: a duty may span SEVERAL positions (Lookup's door chunk C spans
+`mainStatementB_ofList` (`LaneBnd.lean`) takes `hm : Meets k₀ l Q.len`. The plan: the front ends at
+`k₀ = 1` and the duties tile `1 … Q.len`. A duty may span SEVERAL positions (Lookup's door chunk C spans
 K9's batching block and `Link.runBehind`), so the table is indexed by DUTIES with breakpoints `b`, not by positions.
 `Meets.ofSpans` (`MeetsSpans.lean`) is the case `b i = a + i`.
 
@@ -18,10 +18,10 @@ K9's batching block and `Link.runBehind`), so the table is indexed by DUTIES wit
 * `meets_run_unit`: the one-position plan (`b i = 1 + i`, `n = y.total - 1`).
 
 **Layer.** Equations of block indices only (the `Meets` predicate): nothing about any duty's chunks. The proofs are by
-induction; no plan is evaluated. **First caller:** MainB's assembly (`mainStatementB_ofList`'s `hm`), not yet on main;
+induction; no plan is evaluated. **First caller:** MainB's assembly (`mainStatementB_ofList`'s `hm`), which does not use it yet;
 until then PROVED, NOT WIRED.
 
-**Location note:** `MeetsSpans.lean:15-17` and `QBoundary.lean:30` name `MeetsSpans.lean` as the planned home of
+**Location note:** `MeetsSpans.lean:14-16` and `QBoundary.lean:29` name `MeetsSpans.lean` as the planned home of
 `joinTable` / `meets_run`; they live HERE instead, so that file and its importers stay unchanged.
 -/
 
@@ -44,7 +44,7 @@ theorem Meets.ofBreaksFrom (dAt : ℕ → DutyAt B Fs) (b : ℕ → ℕ) :
     rw [h2, show a + (n + 1) = a + 1 + n by omega]
     exact Meets.ofBreaksFrom dAt b n (a + 1) (fun i hi hi' => h i (by omega) (by omega))
 
-/-- **`Meets.ofBreaks`** (ruling 230): duties `0 … n - 1` with spans `b i … b (i + 1)` meet from `b 0` to `b n`. -/
+/-- **`Meets.ofBreaks`**: duties `0 … n - 1` with spans `b i … b (i + 1)` meet from `b 0` to `b n`. -/
 theorem Meets.ofBreaks (dAt : ℕ → DutyAt B Fs) (b : ℕ → ℕ) (n : ℕ)
     (h : ∀ i, i < n → (dAt i).k = b i ∧ (dAt i).k' = b (i + 1)) :
     Meets (b 0) ((List.range n).map dAt) (b n) := by
@@ -74,7 +74,7 @@ theorem meets_run {B : JoinB.BFrame nP nO (Q y BW inhB St)} {Fs : JoinB.Facts (Q
   rw [hb0, hbn] at hm
   exact hm
 
-/-- **The one-position plan** (ruling 166): duty `i` spans `1 + i … 2 + i`, for `i < y.total - 1`. -/
+/-- **The one-position plan**: duty `i` spans `1 + i … 2 + i`, for `i < y.total - 1`. -/
 theorem meets_run_unit {B : JoinB.BFrame nP nO (Q y BW inhB St)} {Fs : JoinB.Facts (Q y BW inhB St)}
     (dAt : ℕ → DutyAt B Fs) (h : ∀ i, i < y.total - 1 → (dAt i).k = 1 + i ∧ (dAt i).k' = 1 + (i + 1)) :
     Meets 1 (joinTable dAt (y.total - 1)) (Q y BW inhB St).len := by

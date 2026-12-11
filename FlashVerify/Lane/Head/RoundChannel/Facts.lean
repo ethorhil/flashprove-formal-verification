@@ -9,7 +9,7 @@ set_option relaxedAutoImplicit false
 /-!
 # RC-1, stage 2a: the value-level facts of the round-channel spec
 
-Card RC-1 stage 2a (Head lane). One theorem per `…Fact` of `RoundChannel/Spec.lean`, named after
+RC-1 stage 2a.One theorem per `…Fact` of `RoundChannel/Spec.lean`, named after
 it (`stepOfReady : StepOfReadyFact`, …). The circuits (`RoundReader`, `TreeReader`) are stage 2b.
 
 * §1 `stepOfReady` (Prox's K12-8 T3), `readyOfStep`, `fitsAppend`, `colsMatchAppend`.

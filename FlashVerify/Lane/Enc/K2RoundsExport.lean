@@ -20,7 +20,7 @@ the rounds kind's entry/step/exit tables on `k2a`. Its hint cells come from two 
 * **`exported_rounds`**: the printed ensemble is sound to `ChunkSpecR` (record relation `relA` on
   `k2PartsB tailOf ts`) for any chunk `i ≠ 0` with `cuts.pos i = 0` and one step.
 * **`exported_rounds_cap`**: at the cap schedule `capCuts`, the rounds are chunk `0`; the kind
-  proves the forward clause only (lead 4.7 b: the start clause is the run front's). Chunk `0` of
+  proves the forward clause only (the start clause is the run front's). Chunk `0` of
   `capCuts` is chunk `1` of `shiftCuts (capCuts …)` (an empty chunk `0` put in front), so the printed
   ensemble at that schedule gives **the forward clause of chunk `0` of `capCuts`** (`ChunkFwdR`).
 -/
@@ -175,7 +175,7 @@ abbrev printedCap (bal : Balance (F P)) :=
 schedule is sound, and at every balance check each public tuple meets the **forward clause** of
 `ChunkSpecR` for chunk `0` of `capCuts` (every record behind `digIn` goes, by `seq`'s position 0, to
 an opened state behind `digOut`), up to a BLAKE2b collision. The start clause is not claimed: the
-K2 block's entry is the previous chunk's exit, so the run's front chunk gives it (lead 4.7 b). -/
+K2 block's entry is the previous chunk's exit, so the run's front chunk gives it. -/
 theorem exported_rounds_cap (bal balance : Balance (F P)) :
     (printedCap tailOf ts ft lay cap c hc stepPad entryPad exitPad bal (nP := nP) (nO := nO)
       (Cl := Cl)).ensemble.Soundness balance (fun _ _ => True)

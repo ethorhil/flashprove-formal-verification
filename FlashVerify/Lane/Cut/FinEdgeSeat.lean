@@ -8,9 +8,9 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# The 353/354 export's first consumers (Lead 3, 15 Nov)
+# The 353/354 export's first consumers
 
-`FinEdge.lean` states the 353/354 export; this file feeds it into the two K12 consumers on `main`,
+`FinEdge.lean` states the 353/354 export; this file feeds it into the two K12 consumers,
 editing no Prox or Front file.
 
 * **`seat_zero_cell_at_edge`** (step 1): the reached record `s` (where Prox's `EntryProvenance` holds
@@ -20,16 +20,16 @@ editing no Prox or Front file.
   **`CutFormObligation s'.st` is a NAMED hypothesis, needed only for a partner `s' ≠ s`.** `stErase`
   blanks exactly the forms' `c` it reads, so no fact at `s` pays it at an arbitrary partner; that case
   would need it carried with `s'` (an `Inv` of the cut relation). **No consumer of the partner case
-  exists (Lead 6 ruling 246): the certificate is needed at the REACHED entry**, where it is
+  exists: the certificate is needed at the REACHED entry**, where it is
   `FinEdgeReached.seat_zero_cell_at_reached` (no `hob`), and where `hob` at `s' := s` is discharged by
   `FinEdgeReached.cutFormObligation_at_reached` (from `entry`, via `cutFormObligation_of_sourceValid`).
-  (STRUCK, ruling 246: the earlier text named `FirstShapeOk.cutFormObligation_of_invF` as `hob`'s payer; no fact at
+  (STRUCK: an earlier text named `FirstShapeOk.cutFormObligation_of_invF` as `hob`'s payer; no fact at
   `s` can pay it at an erased-equal partner.)
 * **`openClaims_of_export`** (step 2): the export plus one run of Prox's row circuit per exported row
   give the K12 front's open-claims test at the reached entry, `Ground.openClaimsE t.st t.g = .ok ()`,
   through `seatRows_of_export` and Prox's `RecordFront.openClaims_of_rows`
   (`Lane/Prox/RecordFrontFacts.lean:23`), the consumer of upstream `SeatLaws.lean:132-133`'s row shape.
-* **`frontE_of_export`** (step 3, Lead 3 ruling (B), 15 Nov): the K12 front's whole test
+* **`frontE_of_export`** (step 3): the K12 front's whole test
   `K12.frontE t.st t.book t.g t.mask = .ok ()` on the REACHED record `t`, from step 2 and one run of
   Prox's front circuit (`FrontChecked`), whose `frontL` clauses (`frontL_of_spec`) are tied to `t`
   through the `frontStatement` view (`frontL_frontStatement`) by four named ties.
@@ -78,9 +78,8 @@ cells `x` (`frontSpec`, `frontL_of_spec`, a statement about `frontAbs codes fram
 through the `frontStatement` view (`frontL` reads nothing else of the Statement:
 `frontL_frontStatement`) and through `book`, `g`, `mask` by the four named ties below.
 These ties are class (a). Whether they hold for the cells the 354 chunk actually holds is the
-cell-binding design question (register row "cell-binding design: raw public cells vs hashed handle",
-UNOWNED). Register row: "FrontChecked's ties at the 354 chunk", which also covers the equivalent
-ties of `RowChecked` (`FinEdge.lean`: context frame, group cell, row cells). -/
+cell-binding design question (raw public cells vs hashed handle; open), which also covers the
+equivalent ties of `RowChecked` (`FinEdge.lean`: context frame, group cell, row cells). -/
 structure FrontChecked {w : FrontSize} (p : K12.P12) (codes : OnBytes.Codes) (frame : K12.T12)
     (x : FrontCells w (F P)) (t : K12.T12) : Prop where
   /-- The front circuit's Spec on the cells. -/

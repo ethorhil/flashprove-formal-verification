@@ -8,11 +8,10 @@ set_option relaxedAutoImplicit false
 /-!
 # K4-front skeleton law (CL-1e, Layers' part)
 
-Lead decision (option 2, 13 Nov): `SkelLaw` with `Inv := PlanEnv` alone is false (counterexample:
-`docs/lane-notes/K4-skel-cx.lean`). Two facts on the plan `chainSh s` enter at the K4-front run:
-(i) the ledger's shape is sized (`sizedB`); (ii) the owner's two late sumchecks (`H.tV.p`,
-`H.fo.leaves`) have all degrees ≥ 1. Both are Batch's `K4FrontP.FrontP` (accessors `.sized`, `.degV`,
-`.degL`).
+Design decision (option 2): `SkelLaw` with `Inv := PlanEnv` alone is false. Two facts on the
+plan `chainSh s` enter at the K4-front run: (i) the ledger's shape is sized (`sizedB`);
+(ii) the owner's two late sumchecks (`H.tV.p`, `H.fo.leaves`) have all degrees ≥ 1. Both are
+Batch's `K4FrontP.FrontP` (accessors `.sized`, `.degV`, `.degL`).
 
 * `openB_of_ownClaim`: a sumcheck's own claim that returns, at a sized ledger shape, with degrees
   ≥ 1, passes `openB` (then `open_of_B` gives `Open`).

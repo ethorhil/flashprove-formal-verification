@@ -6,7 +6,7 @@ set_option relaxedAutoImplicit false
 /-!
 # RC-1, stage 2b (2): the tree-reader circuit
 
-Card RC-1 stage 2b (Head lane). `tree … : TreeReader cfg start sh key N` (`RoundChannel/Spec.lean`
+RC-1 stage 2b.`tree … : TreeReader cfg start sh key N` (`RoundChannel/Spec.lean`
 §5): one opened tree of a round, `N` slots (`N = d.entry.poss`, one slot per drawn position, sorted
 with repeats, Prox's Q2). Its cells (`TIn`): the slots (`ColCells`), their salts, the forest
 message's own cells (position bits, paths, the root), the leaf digests as 4 byte words per slot, the
@@ -219,7 +219,7 @@ theorem slotCompleteness (ha : sh.a < 32) :
 whose leaves hash under the configuration's digest (STORED trees, FORMAT.md hash table entry 174).
 A SENT (own) tree's start is its chain's run value, per-proof and prover-chosen (FORMAT.md R4.5 case
 (a)), while `MainStatementB` fixes one circuit family for all proofs: **sent trees MUST use the
-start-from-cells variants in `RoundChannel/SlotStart.lean`** (lead's ruling, 14 Nov). -/
+start-from-cells variants in `RoundChannel/SlotStart.lean`**. -/
 def slotC (ha : sh.a < 32) : GeneralFormalCircuit (F P) (SlotIn sh.W s8 sh.a) unit where
   main := slotMain sh s8 key sw h4 h64
   elaborated := slotElaborated sh s8 key sw h4 h64
@@ -511,7 +511,7 @@ theorem treeCompleteness :
 whose leaves hash under the configuration's digest (STORED trees, FORMAT.md hash table entry 174).
 A SENT (own) tree's start is its chain's run value, per-proof and prover-chosen (FORMAT.md R4.5 case
 (a)), while `MainStatementB` fixes one circuit family for all proofs: **sent trees MUST use the
-start-from-cells variants in `RoundChannel/SlotStart.lean`** (lead's ruling, 14 Nov). -/
+start-from-cells variants in `RoundChannel/SlotStart.lean`**. -/
 def treeC : GeneralFormalCircuit (F P) (TIn sh.W s8 sh.a nb N) unit where
   main := treeMain sh s8 key nb N sw cv h4 h64 ha
   elaborated := treeElaborated sh s8 key nb N sw cv h4 h64 ha

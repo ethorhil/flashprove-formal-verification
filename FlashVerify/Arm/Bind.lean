@@ -8,8 +8,7 @@ import FlashVerify.Contract.Statement
 
 Two openings that pass the arm's checks at one slot and one position open the same leaf. Each
 lemma takes "no collision" as a **premise** (`¬ VertexCollision cfg`, `¬ Blake2bCollision`) and
-returns a plain fact; the caller does one `by_cases` on the collision at the top
-(docs/lane-notes/compstark-for-arm-ties.md, section 2).
+returns a plain fact; the caller does one `by_cases` on the collision at the top.
 
 1. `foldPath_bind`, `pathOK_bind`: one root, one depth, one position ⇒ one leaf digest, one path
    (induction on the path with `MerkleGrid.vtx_inj`, as CompStark's node-collision step).

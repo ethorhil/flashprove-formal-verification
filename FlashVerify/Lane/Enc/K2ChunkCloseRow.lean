@@ -8,8 +8,8 @@ set_option relaxedAutoImplicit false
 # K2-C, part 6: the close chunk as a `ChunkVm.Kind` over a close gadget
 
 The close (position `m + 1`) is one row. Its circuit is the **close gadget** `CloseG`: the interface
-the assembled `decide` circuit (record blob opened, gathered columns read back, the SW gadgets; see
-docs/lane-notes/K2-C.md) must meet. Its duty, on cut cells of an opened state (`tag = 1`): the
+the assembled `decide` circuit (record blob opened, gathered columns read back, the SW gadgets) must meet.
+Its duty, on cut cells of an opened state (`tag = 1`): the
 record behind the output's handle is upstream's `blockStep` of the record behind the input's, on its
 rounds and the logged columns, or a collision. `K2ChunkClose.close_of_decide` (and `close_link` /
 `close_head` / `close_finish`) turn the K2 lemma rows into that `blockStep`.
@@ -36,8 +36,8 @@ variable {S Cl : Type} (ft : ℕ) (b : Block S Cl) (lay : List Slot) (H : CutHas
 
 /-- **The close gadget**: what the assembled close circuit proves (hint cells `HC`: the record's
 cells, the rounds' cells, the logged columns, the SW gadgets' cells). `sound` concludes the block's
-words below the prime (`Arm.wordsOK` on the rounds and the logged columns, register row
-"circuit-layer `wordsOK`") beside upstream's block step: the circuit performs that check, and the
+words below the prime (`Arm.wordsOK` on the rounds and the logged columns, the
+circuit-layer `wordsOK`) beside upstream's block step: the circuit performs that check, and the
 sequence's close (`K2ChunkSeq.step_close`) asks it. -/
 structure CloseG (HC : TypeMap) [ProvableType HC] where
   circuit : GeneralFormalCircuit (F P) (KX Cut HC) Cut

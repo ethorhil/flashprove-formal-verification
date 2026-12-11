@@ -4,7 +4,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# A one-chunk block at a proof-chain-1 boundary, read through its lens (D3; Batch (8), ruling 243)
+# A one-chunk block at a proof-chain-1 boundary, read through its lens (D3; Batch (8))
 
 `QBlock.Duty.oneChunk` asks for `ChunkFwd (Bnd qB Fs k) (qB.ArmCut (k+1) ∧ Out) k (k+1)`. At an index
 of proof chain 1 (`y.lb + 1 ≤ k`, `k + 1 ≤ y.c12`) both cuts are `cutQ (lensProof .one) …` of the
@@ -27,8 +27,7 @@ opened and re-hashed. The segment comes from `QBlockStep.segmentQ_of_block` (D1)
 local index, i.e. `D.BB .one = armB C …`, where `armB`'s cut ignores the index) and `hph` (the facts at
 `k` give the chain's phase, as `phaseFacts` does).
 
-**First caller (ruling 216):** Batch's chunk D duty (`Duty.oneChunk` at each link's close[1], D6 of
-`docs/lane-notes/batch8-chunkD-q-plan.md`). Generic in the block, so K9's close[0]/close[2] and Head's
+**First caller:** Batch's chunk D duty (`Duty.oneChunk` at each link's close[1], D6). Generic in the block, so K9's close[0]/close[2] and Head's
 chain-1 one-chunk blocks may use it too. Until a duty cites it, PROVED, NOT WIRED.
 
 **Layer.** Digest/state layer: nothing here is about a circuit's cells beyond the cut's own cells.

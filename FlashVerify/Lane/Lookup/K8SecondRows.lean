@@ -3,8 +3,8 @@ import FlashVerify.Lane.Lookup.K8Pieces
 /-! A single shared-source circuit for all piece and plane weights (`weightRules`). The whole second
 self-test is discharged from a circuit by `K8SecondShape.secondP_soundness` (it derives
 `rkSelfTestP = .ok ()` under `hP`, `hS` and `SecondBindingR`). The former `Remaining` premise and
-`rk_of_weight_rows`/`rk_iff_weight_rows`, which assumed the executable's own guards, were retired
-(Lead 5 ruling 234); nothing consumed them. -/
+`rk_of_weight_rows`/`rk_iff_weight_rows`, which assumed the executable's own guards, were retired;
+nothing consumed them. -/
 namespace FlashVerify.Lane.Lookup.K8Claims.Weights
 open FlashVerify.E3 OnBytes OnBytes.Model OnBytes.Model.HTailF2 Arith Checks
 open VerifiableInference.Desc.First.TailClaims

@@ -5,14 +5,14 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# DRAFT (12 Nov 2026, branch `draft/laneduty`): the generic frame lift, block-level `Q`, K3 → K6
+# DRAFT: the generic frame lift, block-level `Q`, K3 → K6
 
-**Not frozen.** Notes: docs/lane-notes/laneduty-draft.md ("Frame lift" section).
+**Not frozen.**
 
 1. `Lens Q L`: a lane's local `SeqSpec L` inside the whole run `Q`: `get`, a frame `frame` (the
    rest of the state), `put`, and the **lens law** `law`: a local segment at the lane's positions is
    a whole-run segment of `put s ·`, the frame fixed. `get_put` holds for the `t` the local
-   sequence REACHES from `ℓ.get s`, not for every `t` (4.4's K7 ruling, 14 Nov; see the field's
+   sequence REACHES from `ℓ.get s`, not for every `t` (forced by 4.4's K7; see the field's
    docstring, and `LensDerived.lean` for the way to meet it). `Lens.split`: the whole-run
    `PartSplit` with one frame blob; `Lens.partRel_put`: the frame blob carries over (via
    `partRel_frame`).
@@ -38,8 +38,8 @@ structure Lens (Q L : SeqSpec) where
   Fr : Type
   frame : Q.σ → Fr
   put : Q.σ → L.σ → Q.σ
-  /-- **`get` recovers a `t` that the local sequence can reach from `get s`** (weakened 14 Nov
-  2026; 4.4's K7 ruling). The unconditional form `∀ s t, get (put s t) = t` is FALSE for a lens
+  /-- **`get` recovers a `t` that the local sequence can reach from `get s`** (weakened for 4.4's K7).
+  The unconditional form `∀ s t, get (put s t) = t` is FALSE for a lens
   whose `get` derives a field from state OUTSIDE the lens image: K7's `ent` comes from `s.here`
   (`Lane/Head/K7Tie.entS`), so `get` is not surjective and no `put` can meet the universal law.
   The alternative -- letting `put` rewrite `here` -- would break `frame_put` for every lens whose
@@ -144,9 +144,9 @@ def blockQ (A : Type) (nB nBd : ℕ) (Wb : ℕ → Type) (Wd : ℕ → Type)
 /-! ## 4. The K3 → K6 handover -/
 
 /-- **The K3 → K6 handover at K6's entry block `k₆`** over a block-level whole run `Q`.
-`recOf : Q.σ → R` reads the record (`S` on `lane/head`); `FromK3Lay6 : R → Prop` is
+`recOf : Q.σ → R` reads the record (Head's `S`); `FromK3Lay6 : R → Prop` is
 `K6Hear.FromK3Lay6 p L lt lPd` (seat `∃ g, Head.given p L s = .ok g` and `Room6 lt lPd (L.ledger s)`),
-a parameter here because `lane/head` is not on this branch. `ℓ3`, `ℓ6`: K3's lens (local state `TS`)
+a parameter here because Head's `K6Hear` is not imported here. `ℓ3`, `ℓ6`: K3's lens (local state `TS`)
 and K6's (`ChainCarry × S`). -/
 structure Handover (Q L3 L6 : SeqSpec) (R : Type) where
   ℓ3 : Lens Q L3
@@ -170,7 +170,7 @@ span `lpos lo … lpos hi` from a K3-entry local state ends in a record with `Fr
 (`seat : ∃ g, given … = .ok g`, `room : Room6 lt lPd (ledger)`). It is premise (b) for K6
 (an earlier chunk's guarantee) and must be proved by K3-lay from its circuit checks (a):
 the lay of the lookup points (seat) and the ledger room check (`Room6`). Not proved here:
-no K3-lay chunk exists on `lane/lookup` or `lane/head` yet. -/
+no K3-lay chunk exists yet. -/
 structure K3LayOwes {Q L3 L6 : SeqSpec} {R : Type} (h : Handover Q L3 L6 R) (Entry3 : L3.σ → Prop)
     where
   rec3 : L3.σ → R
@@ -181,14 +181,13 @@ structure K3LayOwes {Q L3 L6 : SeqSpec} {R : Type} (h : Handover Q L3 L6 R) (Ent
 /-- **The handover through the lens.** A local K3 segment over its span, lifted by the lens law,
 is a whole-run segment `lo … k₆` ending in `put s t'`, and that state has K6's `PosInv` at `k₆`.
 
-**⚠️ TRAP: do NOT use this to wire `K3LayOwes` to K6's `PosInv`** (lead-2's ruling, 15 Nov 2026;
-`docs/obligations.md`, row "`Handover.posInv_of_owes` is a TRAP"). The theorem is correct for any
+**⚠️ TRAP: do NOT use this to wire `K3LayOwes` to K6's `PosInv`**. The theorem is correct for any
 `L3` that carries the chain. But at the K3 instantiation `L3 = layQ` (record only, no chain) its
 `h.ℓ3.law` can never be met: the chain sits in the frame, `frame_put` keeps it fixed, and K3's
 positions are rounds, which advance it. So a `Handover` at `L3 = layQ` that this theorem could take
 cannot be built. It type-checks and carries an audit line, and that is exactly why it is a trap.
 **Nothing uses it.** The live route is `Handover.posInv_of_bnd` → `Handover.posInv_of_liftB`
-(`Contract/LaneBnd.lean`), which does not use the law. Do not delete it (ruled): the warning is the
+(`Contract/LaneBnd.lean`), which does not use the law. Do not delete it: the warning is the
 remedy. -/
 theorem Handover.posInv_of_owes {Q L3 L6 : SeqSpec} {R : Type} (h : Handover Q L3 L6 R)
     {Entry3 : L3.σ → Prop} (ho : K3LayOwes h Entry3) (hlo : h.ℓ3.lo ≤ h.k₆)

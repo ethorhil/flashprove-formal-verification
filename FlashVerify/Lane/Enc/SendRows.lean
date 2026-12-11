@@ -19,7 +19,7 @@ Row `i` of a message reads seed `i` (drawn cells `i (bits + 1) ..`, limbs read a
 wiring (`loopRows_targets`), so `Target.circuit` costs nothing here and is not called.
 
 The rows stay cells: they are sample rows (a few per sending, `≤ 2k` cells over the run), which
-contract 16.2 keeps in the core across a cut (rule 4: "sample rows, roots (core)"; lead, SW-0b/0c:
+contract 16.2 keeps in the core across a cut (rule 4: "sample rows, roots (core)"; SW-0b/0c:
 "sample-0 rows and positions stay cells"); the `BlobFor` rule is for the frozen big vectors
 (`d[0]`, the door row, generator rows).
 -/

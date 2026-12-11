@@ -323,7 +323,7 @@ theorem frontL_of_spec {w : FrontSize} (p : P12) (codes : OnBytes.Codes) (frame 
       simpa only [hm'] using at_tree_of_spec false codes frame x 1 x.mask
         one_ne_zero (maskAt hx)
 
-/-- PX-R owns the row checker. This is the single approved temporary gap,
+/-- The row checker belongs to PX-R. This is the single temporary gap,
 stated on the decoded row data and the very same decoded statement. -/
 def RowLOk {w : FrontSize} (codes : OnBytes.Codes) (frame : T12)
     (x : FrontCells w (F P)) : Prop :=

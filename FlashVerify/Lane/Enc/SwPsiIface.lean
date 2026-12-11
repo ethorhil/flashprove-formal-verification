@@ -4,7 +4,7 @@ import Johnson.Desc.Own.Send
 /-!
 # SW-PSI interface: Ψ of a row (definitions and open specs)
 
-Statements and status: `docs/lane-notes/SW-PSI.md` §8, §9. Upstream (read-only, pinned `9e2bdd8f`):
+Upstream (read-only, pinned `9e2bdd8f`):
 `OnBytes/Iop/Cs.lean` (`switchLift`, `switchGenerators`), `OnBytes/Iop/Ground.lean`
 (`addToGroupRow`, `addFormTo`, `addTermTo`, `addEntryTo`), `OnBytes/Iop/Fold.lean` (`foldOutput`),
 `Johnson/Desc/Own/Send.lean` (`formMade`, `padMade`).
@@ -226,9 +226,8 @@ share at the finish switch's input reads as the pieces' Ψ on its `2^N` entries 
 column count; units are single entries, not periodic, so the read is bounded). Premises: layout and
 plan facts (c), unit group indices inside the table (c), `γ_n.length = L.k` (decl format, (c)/(a)), and **`rowBits o .main ≤ mainBits`** — the member's
 main row bits fit the sample cube's main bits, a plan fact (c) since both come from the same shape.
-**That premise was MISSING when this spec was first published (865ce712) and the spec was FALSE
-without it** (the owner approved adding it, 13 Nov; counterexample and proof in `SW-PSI.md` §10): with
-`L.k > nv` a main pad unit sits below `2^k`, upstream's `fixLow` weights it by `eqWeight` over all
+**That premise was MISSING when this spec was first published and the spec was FALSE
+without it**: with `L.k > nv` a main pad unit sits below `2^k`, upstream's `fixLow` weights it by `eqWeight` over all
 k coordinates of γ, and the recipe's `fixK (choiceK nv gi)` stops after `nv` and drops the
 `(1 − γ_t)` factors.
 The mask parts (to `d`) are not in it. -/

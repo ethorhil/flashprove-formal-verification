@@ -1,9 +1,9 @@
 /-
-Transitive dependency listing of the Head lane's chunk soundness theorems (lead e0640d9).
+Transitive dependency listing of the Head lane's chunk soundness theorems.
 
 Walks `getUsedConstants` of each root's type and value, transitively, and reports any constant whose
 name marks an honest-direction lemma: `close_yes_of`, `YesFree`, a `_of_yes` suffix, an `Honest`
-name component, or upstream's `heardBy_returns` (K6-D merge condition 3). Gadget `completeness` fields (part of every CLean circuit object) are counted
+name component, or upstream's `heardBy_returns`. Gadget `completeness` fields (part of every CLean circuit object) are counted
 separately as information, not as hits.
 
 Run: lake env lean tools/head_soundness_deps.lean

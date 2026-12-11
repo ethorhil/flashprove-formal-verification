@@ -6,7 +6,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# K5 group Duty, piece P5: the exit converter e₁ at SPEC level (ruling 260, Option B of ruling 291)
+# K5 group Duty, piece P5: the exit converter e₁ at SPEC level (Option B)
 
 **Layer: the block-duty layer over the run `Q`**, from a CHUNK-SPEC hypothesis. No circuit here.
 This file states `E1Spec`, the abstract statement e₁'s circuit will prove about its public cells
@@ -20,9 +20,9 @@ at the SAME `mfG` instance as P4's `entry_fwd` (`A := AG C e`, `rhoC := rhoG e`,
 here with the concrete chains `StG J Pc bnd` (where chain 1's state type is `CS`, so the cast `e` is
 `id`) and chain 1's cut `C := ArmCut.cut₁ …` (the template `cutOf` with chain 1's law `claimRelD`).
 
-**`Out := fun _ => True` is a NAMED PLACEHOLDER** (ruling 291(5); register row owned by Composition):
+**`Out := fun _ => True` is a NAMED PLACEHOLDER** (belongs to the Composition part):
 it is NOT counted as carried. When the run's `Facts` family names what K5 owes later blocks, `Out`
-is strengthened (plan §4: `∃ a, s.here = .att a ∧ a.heard5.isSome`, cheap on the new blob 1).
+is strengthened (to `∃ a, s.here = .att a ∧ a.heard5.isSome`, cheap on the new blob 1).
 
 ## What it CITES (the point of P5: first citer of each)
 
@@ -34,7 +34,7 @@ is strengthened (plan §4: `∃ a, s.here = .att a ∧ a.heard5.isSome`, cheap o
   `u` (`K5LawKeep.lean`);
 * `QBlock.cutQ_put_of_frame` and `QFrameData.qCut_proofOne` for the exit cut at `k + 1`.
 
-## What e₁ proves (`E1Spec`), step by step (plan §4)
+## What e₁ proves (`E1Spec`), step by step
 
 1. opens its input digest into the mid record `xo` (`frameSb`), the frame object `fr = ⟨run, hnd⟩`
    behind `xo.handle` (`bfG`) and K5's local cells `g` behind `xo.inner` (`sbG`);
@@ -53,21 +53,20 @@ determine the opened state only up to a collision (`ChainCut.at_open`).
 
 ## Hypotheses, by provenance (each NAMED)
 
-* `hWB : WBind D.W` — **Composition** (concrete `QFrameData`, ruling 291(1); `wrapF_bind` at
-  `composition/wrapf` c89e083e once `D.W = wrapF`, a format-only instantiation obligation).
+* `hWB : WBind D.W` — **Composition** (concrete `QFrameData`; `wrapF_bind`, not in this tree, once
+  `D.W = wrapF`, a format-only instantiation obligation).
 * `hBB : ∀ i pub di t, C.At di t → (D.BB .one).ArmCut i pub di t` — **Composition** (chain 1's
   `BFrame` is `armB` at `C`, where this is `Iff.rfl`; P4 uses the other direction).
 * `h1 : y.lb < k`, `h2 : k < y.c12` — **Composition / `BlocksDecomp`** (both `k` and `k+1` are chain-1
-  cuts, `qCut_proofOne`; plan §0).
+  cuts, `qCut_proofOne`).
 * `hlab`, `hbs`, `hD`, `hj`, `hLk`, `hb`, `hlo`, `hhi`, `hpos` — **Composition / run stack** (K5's block
   `b` is link `2g+1`'s third hearing block of chain 1, at lens position `k`); as in `wholeStepG`.
 * `hS : SeatStep n0 b` — closed at the stored files by `seatStep_stored` (Layers, `K5GroupStep.lean`).
 * `p`, `hp : p.own = K5.ownW`, `hwk : p.work = wk`, `hrd : b.rounds = rounds p` — **Layers'
   instantiation obligations** (`wk` = the stored work value; `rounds_stored`/`viewTie_stored`).
 * `hSK : ShapeKeepK5 ShapeOk`, `hRK : RowsKeepK5 RowsValid`, `hCK : ClaimKeepK5 pl I` — **LawKeepK5's
-  three named laws** (ruling 291(4): bound hypotheses; owners and dischargers in the register row,
-  `docs/obligations.md`). If `I.ahead`/`I.pendingDoor` read `heard5`/`F`, `ClaimKeepK5` is false and
-  a moved-witness variant is needed (plan §12).
+  three named laws** (bound hypotheses). If `I.ahead`/`I.pendingDoor` read `heard5`/`F`,
+  `ClaimKeepK5` is false and a moved-witness variant is needed.
 * `E1Spec …` itself — **class (a) checks of the future e₁ circuit** (hashes, copies and checks on
   cells it holds). `W`, the cut parameters, `lab r0 wk n0` are static.
 
@@ -177,7 +176,7 @@ variable {Pl : Type} {NL : Nat} {StageH : Type} {ops : ValOps}
 
 /-- **The exit converter's forward fact, pointwise** (block-duty layer, from e₁'s chunk spec): a
 chunk whose public cells meet `E1Spec` carries K5's mid cut at local `162` behind its input digest
-to `ArmCut (k+1) ∧ True` (`Out := True`, the NAMED placeholder of ruling 291(5)) behind its output
+to `ArmCut (k+1) ∧ True` (`Out := True`, the NAMED placeholder) behind its output
 digest, over one step of `Q` (`k … k+1`), or a BLAKE2b collision. Hypotheses and non-vacuity:
 module doc. -/
 theorem exit_pt (hWB : WBind D.W)
@@ -240,7 +239,7 @@ theorem exit_pt (hWB : WBind D.W)
   exact cutQ_put_of_frame hF' hWo (hBB _ _ _ _ ⟨_, hdi', hfr, hlaw', hcar, hctx⟩)
 
 /-- **The exit converter's forward fact at the ensemble** (`dutyG`'s `h₁` at `Out := fun _ => True`,
-the NAMED placeholder of ruling 291(5)): an ensemble sound for `E1Spec` (at every balance check) is
+the NAMED placeholder): an ensemble sound for `E1Spec` (at every balance check) is
 sound for `ChunkFwd (mf.cut (0 + 162)) (ArmCut (k+1) ∧ True) k (k+1)`. -/
 theorem exit_fwd (hWB : WBind D.W)
     (hBB : ∀ i pub di (t : CS),
@@ -274,8 +273,8 @@ theorem exit_fwd (hWB : WBind D.W)
 /-- **One K5 group's block duty, assembled** (P6 shape; block-duty layer): `dutyG` at the shared
 `mfG` instance (`A := AG C id`, `rhoC := rhoG id`, `hc := fun _ => hc0`, chain 1's cut `C := cut₁ …`),
 with `h₀ := entry_fwd` (P4, its `hrd` discharged by `rd_cutOf` at `rd := fun yc => yc.2.2.1`, since
-`cut₁` is a `cutOf`) and `h₁ := exit_fwd` (P5) at `Out := fun _ => True` (the NAMED placeholder of
-ruling 291(5)). `hBB` is the `Iff` of plan §1 (both directions used: P4 opens, P5 writes).
+`cut₁` is a `cutOf`) and `h₁ := exit_fwd` (P5) at `Out := fun _ => True` (the NAMED placeholder).
+`hBB` is an `Iff` (both directions used: P4 opens, P5 writes).
 **Still hypotheses here** (each named): `hkeep`, `hmakes` — **Composition's `Keep` / run `Facts`**
 (P6); `hph` — Composition (`phaseFacts`); the two chunk specs `he₀`, `he₁` — class (a) of the future
 e₀/e₁ circuits; `hwk5 hlab5 hr5 hA5` — the mid chunk's static side conditions (`dutyG`); everything

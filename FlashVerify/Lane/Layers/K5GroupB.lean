@@ -12,7 +12,7 @@ counter (HA-1 G1), `mu` the last, `eps` drawn, the target `T` (an element of the
 carried target), the begin `mu + eps · T` (HA-1 G4 `Begin`), one gated log update (writes, `eps`,
 `T`, pads); `tset`: an element becomes the carried target. `bDuty`.
 
-**Capped log update (9 Nov):** the update (`bL L` cells: 140 for `a`, 160 for `f`, …) is absorbed as
+**Capped log update:** the update (`bL L` cells: 140 for `a`, 160 for `f`, …) is absorbed as
 `m + 1 = bL L / 10` pulls of the one-block table `log:0:10` (`HA.PullN`), chained through `m`
 intermediate digests carried as hint cells (`VH.mid`), instead of one pull of `log:0:(bL L)`. Same
 spec (`BSpec`'s log clause unchanged).

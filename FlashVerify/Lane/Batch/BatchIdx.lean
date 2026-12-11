@@ -388,7 +388,7 @@ theorem foldOutput_layout (S : Statement) (F : FoldShape) (row : GroupRow) (fres
     (foldOutput S F row fresh eps gamma claim).layout = F.layout := rfl
 
 
-/-! §7-§9 were first drafted unchecked; they now build (13 Nov 2026, local lake build, no sorry,
+/-! §7-§9 were first drafted unchecked; they now build (no sorry,
 standard axioms only). -/
 
 /-! ## 7. O and R: from the switch frame to the plan data -/

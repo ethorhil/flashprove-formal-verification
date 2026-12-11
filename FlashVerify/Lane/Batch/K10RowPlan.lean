@@ -194,7 +194,7 @@ theorem gate_of_view {s : First.S} {v : KView} (hv : kViewF (chainF s) = some v)
   exact gate_plan hD
 
 /-- **The named premise at chunk D's entry** (CL-1e item 2's kind): in link `i` the public pair's
-view is the plan's stored view `planV i`. Owner: Batch (K9 shape), with the lanes whose blocks
+view is the plan's stored view `planV i`. Belongs to Batch (K9 shape), with the lanes whose blocks
 turn the statement's rows (Enc K1/K2, Lookup K3, Layers K4/K5) for their parts of `ChainF`. -/
 def PlanAt (planV : ℕ → KView) (i : ℕ) (s : First.S) : Prop := kViewF (chainF s) = some (planV i)
 

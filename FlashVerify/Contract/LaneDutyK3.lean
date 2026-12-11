@@ -10,7 +10,7 @@ Generic part (proved): a lane already proved in the `ChunkSpecR` form (one cell 
 cut schedule `cuts`) gives a `LaneDuty` over the one-relation frame `frameOfR`, with every cut
 (entry, mid, exit) the same predicate `cellsB` and zero position facts.
 
-K3-C instance (not here, K3 is not on main): `lane/lookup`'s
+K3-C instance (not here, K3 is not imported here): Lookup's
 `FlashVerify.Lane.Lookup.K3Chunk.ensemble_soundness` is `ChunkSpecR K3Chunk.R cuts K3Chunk.sb T3 T3 i`
 for any cut schedule of `placeQ`, so `laneOfChunks (Q := placeQ lab shapes plan) K3Chunk.R
 K3Chunk.sb Init cuts hN ens T3 T3 hsound` is the K3-C duty, where `ens i` is K3's chunk ensemble.

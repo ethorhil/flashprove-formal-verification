@@ -7,7 +7,7 @@ import FlashVerify.Lane.Prox.K12FormInputs
 ground's admission, the opened-column readers, the switch frame) agree on
 statements with equal `frontStatement`; the statement effects (admission,
 ledger closing, joining, row insertion) and the whole sending `sendP` transport
-`statementObs`/`dstateObs`. Not yet the whole `switchE` (see K12-CI.md). -/
+`statementObs`/`dstateObs`. Not yet the whole `switchE`. -/
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

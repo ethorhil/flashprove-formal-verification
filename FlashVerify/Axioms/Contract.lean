@@ -112,11 +112,11 @@ import FlashVerify.Contract.ChainSeqBlock
 #print axioms FlashVerify.Contract.StateRelR.withWitH
 #print axioms FlashVerify.Contract.StateRelR.withWitH_wit_unique
 #print axioms FlashVerify.Contract.StateRelR.withWitH_read
-/-! DRAFT join table (`FlashVerify.Contract.LaneDuty`, `LaneDutyK3`; branch draft/laneduty). -/
+/-! DRAFT join table (`FlashVerify.Contract.LaneDuty`, `LaneDutyK3`). -/
 #print axioms FlashVerify.Contract.Join.span_run
 #print axioms FlashVerify.Contract.Join.mainB_of_duties
 #print axioms FlashVerify.Contract.Join.laneOfChunks
-/-! DRAFT boundary record (`FlashVerify.Contract.LaneBnd`, `LaneLens`; branch draft/laneduty). -/
+/-! DRAFT boundary record (`FlashVerify.Contract.LaneBnd`, `LaneLens`). -/
 #print axioms FlashVerify.Contract.Join.chunkFwd_lift
 #print axioms FlashVerify.Contract.Join.Handover.posInv_of_liftB
 #print axioms FlashVerify.Contract.JoinB.Facts.carry
@@ -165,26 +165,24 @@ semantics. -/
 #print axioms FlashVerify.Contract.JoinB.StepDown
 #print axioms FlashVerify.Contract.JoinB.lensDown_of_step
 
--- Contract/MainBCore (ruling 101): the PROVED part of the end-to-end claim. The `sorry` leaves
+-- Contract/MainBCore: the PROVED part of the end-to-end claim. The `sorry` leaves
 -- live in Contract/MainB.lean, which nothing imports and which is therefore absent from this
 -- audit by design.
--- (MainBCore.mainStatementB_ofList_or: deleted, ruling 217; its line went with it)
+-- (MainBCore.mainStatementB_ofList_or was deleted; its line went with it)
 #print axioms FlashVerify.Contract.MainBCore.family_nonempty
 #print axioms FlashVerify.Contract.MainBCore.theChunks
 #print axioms FlashVerify.Contract.MainBCore.ArmLemmaOr
 
--- Contract/MeetsSpans (ruling 166): the join table from per-duty span equations, the generic half
+-- Contract/MeetsSpans: the join table from per-duty span equations, the generic half
 -- of the `meets` plan of record.
 #print axioms FlashVerify.Contract.JoinB.Meets.ofSpans
-/-! ## front44 carry: the `ChainSeqBlock` import chain (8 modules).
+/-! ## The `ChainSeqBlock` import chain (8 modules).
 
-Axiom lines for the declarations this carry brings onto `main`. The chain is the import closure of
-`FlashVerify.Contract.ChainSeqBlock` intersected with the files `lane/front44` changed:
+Axiom lines for the declarations of this chain: these 8 modules of the import closure of
+`FlashVerify.Contract.ChainSeqBlock`:
 
-  new      Contract/ChainSeq, Contract/ChainSeqDuty, Contract/ChainSeqBlock
-  modified Arm/Step, Contract/LaneBnd, Contract/LaneDuty, Contract/LaneDutyK3, Contract/LaneLens
-
-Every one of the eight is this lane's own work: the diff merge-base -> main is empty on all of them.
+  Contract/ChainSeq, Contract/ChainSeqDuty, Contract/ChainSeqBlock
+  Arm/Step, Contract/LaneBnd, Contract/LaneDuty, Contract/LaneDutyK3, Contract/LaneLens
 -/
 
 -- ChainSeq
@@ -252,18 +250,16 @@ Every one of the eight is this lane's own work: the diff merge-base -> main is e
 #print axioms FlashVerify.Contract.ChainSeq.blockDutyLc₁_sound
 #print axioms FlashVerify.Contract.ChainSeq.blockDuty_fwd_of_local
 
--- Contract/LaneBnd (new on main with this carry)
+-- Contract/LaneBnd
 #print axioms FlashVerify.Contract.JoinB.chunkFwd_monoC
 
-/-! ## front44 carry: the audit gap `branch-check` found (14 Nov).
+/-! ## Audit gap: 22 theorems without a line, one bare-name collision.
 
-`branch-check` on `edab0c8f` reported "22 changed theorem(s) have NO '#print axioms' line anywhere --
-they were never audited, so the axiom count below says nothing about them", plus one BARE-NAME
-collision: `LaneBnd`'s `chunkFwd_mono` was being counted as audited by the line for the DIFFERENT
-theorem `chunkFwd_monoC`. None of these 23 was audited on `main` or on `lane/front44`.
+22 theorems had NO '#print axioms' line anywhere, so the axiom audit said nothing about
+them, plus one BARE-NAME collision: `LaneBnd`'s `chunkFwd_mono` was being counted as audited by the
+line for the DIFFERENT theorem `chunkFwd_monoC`. None of these 23 was audited before the lines below.
 
-Namespaces resolved by `namespace`/`section`/`end` nesting and cross-checked two ways: the three
-`Placed.*` names appear verbatim in `lane/front44`'s own `Axioms/Contract.lean`, and `chunkFwd_mono`
+Namespaces resolved by `namespace`/`section`/`end` nesting and cross-checked: `chunkFwd_mono`
 and `segment_split` are confirmed by `LaneFrameLift.lean:26`'s
 `open FlashVerify.Contract.JoinB (... chunkFwd_mono segment_split ...)`. -/
 

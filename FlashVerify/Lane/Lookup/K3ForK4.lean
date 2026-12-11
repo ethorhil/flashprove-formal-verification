@@ -13,7 +13,7 @@ attribute [-instance] Cb.instNonemptyPGD
 /-!
 # Lane Lookup, K3-C → K4: what K3's exit guarantees for K4's HEAR
 
-K4's HEAR (`Lane/Layers/K4HearIff.lean`, lane/layers febdbf3) takes two class-(b) premises on the
+K4's HEAR (`Lane/Layers/K4HearIff.lean`) takes two class-(b) premises on the
 lookup's record `fo` and the ledger `F` at K4's seat: `FromK3Look P fo F` (upstream's guard
 `lookB` on the record's shape and the ledger) and `FromK3Merged P fo` (the test
 "internal-g-merged-point"). Here they are proved from **our** lane lemmas on K3's hearing
@@ -21,8 +21,8 @@ lookup's record `fo` and the ledger `F` at K4's seat: `FromK3Look P fo F` (upstr
 laws on the ledger (`MaskedSum.hear_keeps`/`row_keeps`/`whole_keeps`, `ProdV.level_facts`,
 `ProdV.onFilled_stepDown`, `PscRun.Later`). No `P5J.AtMgA`, no `Honest/K4/Law/*`.
 
-* `mergedB`, `FromK3Look`, `FromK3Merged`: Layers' definitions (K4HearIff.lean, febdbf3), bodies
-  copied; the integrator replaces them by Layers' names with `rfl`.
+* `mergedB`, `FromK3Look`, `FromK3Merged`: Layers' definitions (K4HearIff.lean), bodies
+  copied; to be replaced by Layers' names with `rfl`.
 * **`merged_mkHeard`**, **`merged_hearVia`**: every record `toHeard` lays (`mkHeard`) passes
   `mergedB`, at any `P`: each call point is `… ++ zx`, so its last `la` coordinates are `zx`'s.
 * **`look_mkHeard`**: on a record `mkHeard h g point form` with `point.size = h.v`,
@@ -42,8 +42,7 @@ laws on the ledger (`MaskedSum.hear_keeps`/`row_keeps`/`whole_keeps`, `ProdV.lev
   proof-file K3 places, `FromK3Merged` always and `FromK3Look` under `lookSh P h`.
 * **`decideVia_ok`**: the K3 block's decide (`decideVia`) lays exactly a `hearVia` return.
 
-Open (class c): `lookSh P h₀ = true` at the stored plan `P` and K4's place's shape `h₀`
-(see docs/lane-notes/K3-C.md, "For K4").
+Open (class c): `lookSh P h₀ = true` at the stored plan `P` and K4's place's shape `h₀`.
 -/
 
 namespace FlashVerify.Lane.Lookup.K3ForK4
@@ -59,9 +58,9 @@ open VerifiableInference.Desc.K3 (Hr HeardV Face faceOf toHeardG keysV drawsV op
 open VerifiableInference.Desc.K3.Law (hearVia)
 open VerifiableInference.Desc.First.ProdV (level turn run stepDown LevelOut Carried OnFilled)
 
-/-! ## 1. Layers' two premises, restated (bodies copied from lane/layers febdbf3) -/
+/-! ## 1. Layers' two premises, restated (bodies copied from Layers) -/
 
-/-- Layers' `K4.mergedB` (FlashVerify/Lane/Layers/K4HearIff.lean, febdbf3), body copied: the test
+/-- Layers' `K4.mergedB` (FlashVerify/Lane/Layers/K4HearIff.lean), body copied: the test
 "internal-g-merged-point" as a Bool on the lookup's record. -/
 def mergedB (P : Pub) (fo : OnBytes.Model.Forest.Heard) : Bool :=
   match (OnBytes.Model.lastOf fo.zx P.y.h.la).toOption,
@@ -69,12 +68,12 @@ def mergedB (P : Pub) (fo : OnBytes.Model.Forest.Heard) : Bool :=
   | some Z, some ends => ends.all (· == Z)
   | _, _ => true
 
-/-- Layers' `K4.FromK3Look` (K4HearIff.lean, febdbf3), body copied: upstream's `lookB` at the
+/-- Layers' `K4.FromK3Look` (K4HearIff.lean), body copied: upstream's `lookB` at the
 record and the ledger. -/
 def FromK3Look (P : Pub) (fo : OnBytes.Model.Forest.Heard) (F : Fork) : Prop :=
   lookB P (heardAll fo) (ledSh F) = true
 
-/-- Layers' `K4.FromK3Merged` (K4HearIff.lean, febdbf3), body copied. -/
+/-- Layers' `K4.FromK3Merged` (K4HearIff.lean), body copied. -/
 def FromK3Merged (P : Pub) (fo : OnBytes.Model.Forest.Heard) : Prop := mergedB P fo = true
 
 /-! ## 2. The merged point: every record `toHeard` lays passes -/

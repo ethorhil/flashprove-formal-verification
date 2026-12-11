@@ -1,16 +1,16 @@
 import FlashVerify.Lane.Prox.K12SettleEnd
 
 /-!
-# K12-T: BASE reads the carried claim `T` (Δ-free claim design, lead 13 Nov)
+# K12-T: BASE reads the carried claim `T` (Δ-free claim design)
 
 The cut carries `T`, BASE's running dense claim. BASE does not sum settle partials any
 more: its dense input cells `i.c.c` are `T`'s cells, read from the cut through 4.4's
 `claimH` handle. This file replaces `K12BaseValue.SettleSpec` / `dense_of_spec` /
-`claimAt_of_spec` for the new design (that file stays as is; other workers edit it).
+`claimAt_of_spec` for the new design (that file stays as is).
 
 The only value premise is `ClaimEnd`: at BASE nothing is left to come, so 4.4's
 `ClaimTie` (with `FormTie`) says `T` reads, cell by cell, as upstream's dense claim
-`K12.dense (row.c.fixLow [zeroE]) vars`. That is premise kind (b), owner 4.4
+`K12.dense (row.c.fixLow [zeroE]) vars`. That is premise kind (b), from step 4.4
 (`base_claim_of_tie`). Canonicality of the written-out words is not a premise: it is
 proved (`K12Settle.writeOut_canonical`).
 -/
@@ -23,7 +23,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 set_option maxHeartbeats 1000000
 
-/-- **The end-of-chain claim premise** (kind (b), owner 4.4: `ClaimTie` at BASE with
+/-- **The end-of-chain claim premise** (kind (b), from step 4.4: `ClaimTie` at BASE with
 nothing left to come, plus `FormTie`). `T` is the carried claim as BASE reads it.
 `width` is a plan/shape fact (the dense vector has `2^vars = C.l` entries);
 `value` is the content of `ClaimTie`. -/

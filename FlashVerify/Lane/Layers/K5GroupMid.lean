@@ -5,14 +5,14 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# K5 group Duty, piece P2: the mid record over `Q` and the framed-chunk adapter (ruling 260)
+# K5 group Duty, piece P2: the mid record over `Q` and the framed-chunk adapter
 
 **Layer: the block-duty layer over the run `Q`** (`ChainSeq.blockDutyL` / `blockDutyPlaced` at
 `B := QFrameData.qB D`). It turns P1's chunk-layer fact (`ensembleF_soundness`, a `ChunkSpecR` on
 `withFrame (Q5G …) Fr`) into the mid chunk's `ChunkFwd (mf.cut 0) (mf.cut 162) k k` that the block
 duty asks for. Nothing here is about the converters (P4/P5) or the whole step (P3).
 
-**Ruling 260.** K5's lane relation `R5G` appears only in the MID record (`relF`); the block's two
+**Design.** K5's lane relation `R5G` appears only in the MID record (`relF`); the block's two
 ends (`Bnd k`, `ArmCut (k+1)`) are chain-1 cuts, handled by the converters. `n0` is a static
 parameter of `Q5G` only: no hypothesis here binds it to prover state (P4 checks `aw.F.next = n0`).
 
@@ -41,7 +41,7 @@ record to hold: the run digest at the block's entry (`hQf f`) and the run frame'
   `digIn` and the handle cells it opens from `D.W digIn di₀ (hx x)`; **P5** opens it (witness
   `RunFr`, one hash check) to get the handle cells for `cutQ_put_of_frame`.
 * `initG`: the local start is `⟨rhoC t, hc t with ev := []⟩` (empty log by construction). The chain
-  state `(St.C.LB .one).σ` is abstract in `QChains` (no concrete instance on main), so the chain
+  state `(St.C.LB .one).σ` is abstract in `QChains` (no concrete instance yet), so the chain
   value view `rhoC` and the hearing start `hc` are PARAMETERS (instantiation: run stack / P4).
 * `mfG := midF (lensProof .one) D.W (D.fhB .one) A R5G sbG bfG …`; `A` (the chain digest's
   meaning, e.g. chain 1's cut) is a parameter, chosen by P4 to match `(D.BB .one).ArmCut`.

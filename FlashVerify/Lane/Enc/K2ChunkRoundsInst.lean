@@ -314,7 +314,7 @@ theorem stepT_req :
 
 The entry holds the record's cells, checks them with the layout's validity row `RV` (canonical
 cells), hashes them with `G1` and checks the digest is the cut's record handle, at stage 0. The kind
-is stated for chunks after the run's first (`hi : i.val ≠ 0`, lead 4.7): it proves `ChunkSpecR`'s
+is stated for chunks after the run's first (`hi : i.val ≠ 0`): it proves `ChunkSpecR`'s
 forward clause, and the start clause is vacuous (`startOK_after_first`); so the record's blob handles
 need no preimage (formerly `entryOK0` with `hRV`). -/
 
@@ -387,7 +387,7 @@ one-to-one forms). -/
 abbrev relR : StateRelR (St S) :=
   K2ChunkCells.rel H (encS bf) (encO bf Pl.sd Pl.need nr e2.poss) (frS bf T iF) hH (encS_binds bf) (encO_binds bf)
 
-/-- **No start clause after the run's first chunk** (lead, 4.7: only the run's first chunk, the
+/-- **No start clause after the run's first chunk** (only the run's first chunk, the
 front, proves `ChunkSpecR`'s `i = 0` clause; every kind is stated for chunks after it). -/
 theorem startOK_after_first {nP nO N : ℕ} {Q : SeqSpec} (R : StateRelR Q.σ) {L : ℕ} (sb : StateBytes R.Cells L)
     (Start : PubIn nP nO (F P) → R.Cells (F P) → Prop) (i : Fin N) (hi : i.val ≠ 0)

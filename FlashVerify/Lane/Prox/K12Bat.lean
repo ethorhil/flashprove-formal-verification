@@ -6,8 +6,8 @@ import Johnson.Desc.Means.TestsLaw
 
 The circuit computes targets, powers, every dense-mask entry, and the count in
 `combineAt`. BX-1 replaces all coefficient-routing and written-row hypotheses.
-Record validation is the explicit `RecordOk` contract (owner PX-R).
-The mask-input producer is BX-1's named `Ties` spec (owner Batch K10-C).
+Record validation is the explicit `RecordOk` contract (provided by PX-R).
+The mask-input producer is BX-1's named `Ties` spec (provided by Batch K10-C).
 -/
 
 namespace FlashVerify.Lane.Prox.K12Bat
@@ -194,7 +194,7 @@ theorem fits_of_record (p : P12) (d : Fmt.DeclaredRound) (t : T12) (G : OnBytes.
     (L := (inputFor t G).layout) (rows := (inputFor t G).rows) hg hl hok hrows
 
 /-- BX-1's spec discharges the entire `Own.batch` call. `Ties.mask` is the
-named producer spec, owner Batch K10-C, not an unnamed coefficient hypothesis. -/
+named producer spec, from Batch K10-C, not an unnamed coefficient hypothesis. -/
 theorem batch_of_spec (S : OnBytes.Statement) (g : Nat) (input : OnBytes.RunInput)
     {n D : Nat} (i : Inputs n D (F P))
     (hn : input.rows.size = n) (hD : Batch.OwnBatch.maskLen input = D)

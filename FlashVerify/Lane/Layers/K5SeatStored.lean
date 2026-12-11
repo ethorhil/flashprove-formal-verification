@@ -7,11 +7,11 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# K5 at the block the verifier runs: D8 closed at the stored files and wired (ruling 145)
+# K5 at the block the verifier runs: D8 closed at the stored files and wired
 
-Premise table row **D8** (`docs/lane-notes/layers-hypotheses.md`): which block the verifier runs for K5
+Premise table row **D8**: which block the verifier runs for K5
 at group `g`, i.e. that link `2g+1`'s `hear[2]` block of the stored description's first chain is the
-seated K5 lot block `k5AtN W (2g+1) g before`. Ruled an **instantiation obligation** (ruling 90): the
+seated K5 lot block `k5AtN W (2g+1) g before`. An **instantiation obligation**: the
 letters `(g, l = 2g+1, before)` are functions of the public files alone.
 
 * **`K5.seat_stored`** (the closer): at the stored public files, with the description `F` that
@@ -19,7 +19,7 @@ letters `(g, l = 2g+1, before)` are functions of the public files alone.
   `fileDescBy`) and the public value `W`, for every `g < 12` link `2g+1`'s `hear[2]` block `b` is
   `seatedAs sameReply (k5Dress Z nm b')` with `k5AtN W (2g+1) g (beforeOf Z g) = some b'`. From upstream
   `IM.seat_open` + `IM.k5_of` (Johnson/IMR/K5Seat.lean:72), whose premises are stored-files facts
-  (`filesRead.full`, `proofPlanOk`), not honest-thread facts (shape-3 check, ruling 98).
+  (`filesRead.full`, `proofPlanOk`), not honest-thread facts (shape-3 check).
 * **`K5G.seated_decide`**, **`K5G.blockStep_seated`**: a seated K5 block decides (steps) exactly as K5's
   record `K5.parAt W l before a` does, plus upstream's two seat guards (no mark, same reply). Generic in
   the letters (lemmas, not tops).

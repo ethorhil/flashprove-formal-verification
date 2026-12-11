@@ -4,14 +4,13 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# The concrete boundary steps of `Q`, proof side: `c12`, `c23` (ruling 186; no circuits)
+# The concrete boundary steps of `Q`, proof side: `c12`, `c23` (no circuits)
 
 `QSteps.bnd k` (`Contract/Q.lean` §3) was a parameter of `Q`. This file writes the proof file's
 boundary steps as functions `RunSt → Option RunSt` with their `_eq_some` lemmas, for Composition (2)'s
-boundary duties (ruling 166). Design notes: `docs/lane-notes/bnd-arm-steps.md` §2-3 (READ), with the
-deviations stated below.
+boundary duties. Deviations from the design are stated below.
 
-**Soundness rule (ruling 186 (1)).** `Q`, and so every step, is bound before `∀ pub`
+**Soundness rule.** `Q`, and so every step, is bound before `∀ pub`
 (`JoinB.mainStatementB_ofList`). So a step's definition depends only on the **configuration and the
 plan**: the record `ArmBPub` below, every field of which carries its provenance. Everything per proof
 (the chain states, the carries, the contexts, chain 1's seal, the random bytes, the binding path) is
@@ -21,15 +20,15 @@ read from the STATE or the step's WITNESS, never a parameter.
 `K14.ended`, `Third.start₃E` (at the first chain's end as `firstOfS` gave it, and `sharedOfEnd`),
 `First.S.fin`, `First.S.finAsked`, `K14.first`, and the chain's head is `Fmt.startChainW` at the
 format hash, so a chain's first carry and its context's `run` are upstream's. The context's
-`taken` and `decl` are built here, explicitly (Head-5 RISK-3). The byte-level pieces that read a
+`taken` and `decl` are built here, explicitly. The byte-level pieces that read a
 round or a Merkle path (a chain's seal; the binding root; the join value `cS`; a chain's statement
 bytes) are **function fields** of `ArmBPub`: each is a fixed function (so a family parameter is
 sound), and **each is an INSTANTIATION OBLIGATION**: it must be instantiated by the upstream
 definition named in its docstring. None is instantiated here.
 
-**Deviation from `bnd-arm-steps.md` §3, stated.** Chain 3's statement is `Fmt.secondStm seal₁ seal₂`
+**Deviation from the original design, stated.** Chain 3's statement is `Fmt.secondStm seal₁ seal₂`
 (upstream `Fmt/ChainStm.lean:260`): the two seals. Neither was kept: chain 1's seal is read at `c12`
-(the note's `closing`) and then dropped, and chain 2's seal is block 1 of its LAST round's row
+(the design's `closing`) and then dropped, and chain 2's seal is block 1 of its LAST round's row
 (`sealOf`, upstream `OnBytes/TypedOracleCompiler/Run/ChainF.lean:146`), a round inside chain 2's last
 block, which the carry does not keep. So: `c12` stores chain 1's seal in the new field
 `ArmB2.seal₁`, and `c23` re-reads chain 2's last round from its witness against chain 2's carry
@@ -42,9 +41,9 @@ open FlashVerify.Contract (ChainCarry)
 open FlashVerify.Arm (RunCtx Sent)
 open VerifiableInference.Desc (Third.firstOfS)
 
-/-- **The configuration and plan of arm B's boundaries** — the `ArmPub` of `bnd-arm-steps.md` (undefined on every
-ref until now; ruling 189), arm B part. Every field is fixed by the configuration (R4.9) and the plan (R4.3), so it
-may be a parameter of `Q`; each is an instantiation obligation (register rows, ruling 189). The steps here use no
+/-- **The configuration and plan of arm B's boundaries** — the design's `ArmPub` (not
+defined before this file), arm B part. Every field is fixed by the configuration (R4.9) and the plan (R4.3), so it
+may be a parameter of `Q`; each is an instantiation obligation. The steps here use no
 `Fd` (`FileDescription`): they call the upstream pieces it is built from (`fileDescBy`, upstream
 `Johnson/Desc/ProofFile/Frames1.lean:201-231`) directly.
 `W₁` / `W₂` / `WJ` are the witness types of the byte-level readers. -/
@@ -62,8 +61,8 @@ structure ArmBPub (W₁ W₂ WJ : Type) where
   pd₂ : ByteArray
   pd₃ : ByteArray
   /-- **chain 1's seal** from chain 1's end carry and the seal round's witness: the closing digest
-  of the empty seal round (`withEmptySealRound`, upstream `Johnson/Desc/Block.lean:736-756`;
-  `bnd-arm-steps.md` §2 `sO`, `closing`). INSTANTIATION OBLIGATION; not traced. -/
+  of the empty seal round (`withEmptySealRound`, upstream `Johnson/Desc/Block.lean:736-756`).
+  INSTANTIATION OBLIGATION; not traced. -/
   seal₁Of : ChainCarry → W₁ → Option ByteArray
   /-- **the shared chain's statement and start** from chain 1's seal, the instance record and the
   binding witness: `ProofParsed.sharedStmW` (upstream `Fmt/ChainStm.lean:296`, the binding root
@@ -235,7 +234,7 @@ theorem stepC12_eq_some {W₁ W₂ WJ : Type} (P : ArmBPub W₁ W₂ WJ) (w : C1
 
 /-! ## `lb`: end of arm L, start of arm B (chain 1) -/
 
-/-- **The configuration and plan of `lb`** (the `ArmPub` of `bnd-arm-steps.md` §1, `lb` part; ruling 189).
+/-- **The configuration and plan of `lb`** (the `ArmPub`, `lb` part).
 Every field is fixed by the configuration (R4.9) or the plan (R4.3); each is an INSTANTIATION
 OBLIGATION. `WLb` is the type of the byte-level part of `lb`'s witness (aux, front plains, the link
 file's after-chain data, the parsed proof file's header). -/
@@ -264,7 +263,7 @@ structure ArmLbPub (WLb : Type) where
   stmt₁Of : FrontRec → _root_.ProofFile.Inst → WLb → Option ByteArray
 
 /-- **`lb`'s witness**: chain 1's 32 random bytes (`π.salt`, the file's `rand = .inFile`), the file's
-`cfg` bytes, the encoded declared coins (ruling 158: `ctx₁.decl`; no tie to `pub` is needed, every
+`cfg` bytes, the encoded declared coins (`ctx₁.decl`; no tie to `pub` is needed, every
 drawn coin is later checked against it, `ClaimTie.claimTie_close/_stage`), and the byte-level rest. -/
 structure LbW (WLb : Type) where
   run₁ : ByteArray
@@ -273,7 +272,7 @@ structure LbW (WLb : Type) where
   rest : WLb
 
 /-- **Chain 1's context**, made at `lb`: its run value, its statement, no taken trees, the declared
-coins (ruling 158). -/
+coins. -/
 def ctx₁ (run statement decl : ByteArray) : RunCtx := ⟨run, statement, [], decl⟩
 
 /-- **The `lb` step.** Provenance: `P` only (configuration/plan); everything else is state
@@ -331,7 +330,7 @@ theorem stepLb_eq_some {WLb : Type} (P : ArmLbPub WLb) (w : LbW WLb) (s s' : Run
     rw [hL, hB]
     simp only [hl, hc, and_self, if_true, hx, hok, hst, hcr, Option.map_some]
 
-/-! ## The key side: `front`, `tc12`, `tc23`, `tl` (design `bnd-key-steps.md` §1-4, READ) -/
+/-! ## The key side: `front`, `tc12`, `tc23`, `tl` -/
 
 /-- A chain's head where the chain may have no random bytes: as `headOf`, but a chain with no run
 value gets the empty run in its context (the leaf start of its own trees; R7.4). Whether any key
@@ -341,7 +340,7 @@ def headOfO (lab : ℕ) (pd statement : ByteArray) (rnd : Option ByteArray) :
   (Id.run (Fmt.startChainW (m := Id) Fmt.formatHash lab pd statement rnd)).map fun hd =>
     (⟨hd.rho0, 0, [], true⟩, hd.run.getD ByteArray.empty)
 
-/-- **The configuration and plan of the key file's boundaries** (the `ArmPub` of ruling 189, key
+/-- **The configuration and plan of the key file's boundaries** (the `ArmPub`, key
 part). Every field is fixed by the configuration (R4.9) or the plan (R4.3); each is an
 INSTANTIATION OBLIGATION. The witness types `WF`, `WS₁`, `WJ`, `WS₂`, `WTl` are the byte-level parts
 of the steps' witnesses. -/
@@ -368,7 +367,7 @@ structure ArmTPub (WF WS₁ WJ WS₂ WTl : Type) where
   inFileT₁ : Bool
   inFileT₃ : Bool
   /-- **`front`'s checks** on the front record and witness: `idOk`, tokens below `V`, `seed0`, the
-  key's `okStart` (`instanceOk`, `K14.okKey`), the front silent part (`bnd-key-steps.md` §1).
+  key's `okStart` (`instanceOk`, `K14.okKey`), the front silent part.
   INSTANTIATION OBLIGATION. -/
   frontOk : FrontRec → WF → Bool
   /-- **key chain 1's statement**: `KeyParsed.firstStm D F` (upstream `Fmt/ChainStm.lean:249`).
@@ -601,8 +600,8 @@ theorem stepTl_eq_some {WF WS₁ WJ WS₂ WTl : Type} (P : ArmTPub WF WS₁ WJ W
 
 /-! ## The two refusing identities and the assembled `QSteps.bnd` -/
 
-/-- **The `lE` step**: the identity. The link chain's end tests that the design note put here
-(`bnd-arm-steps.md` §1, "possible split") are made at `lb` (`ArmLbPub.linkEndOk`), which reads the
+/-- **The `lE` step**: the identity. The link chain's end tests that an earlier design put here
+(as a "possible split") are made at `lb` (`ArmLbPub.linkEndOk`), which reads the
 same state; `lE` keeps its position so `Layout` is unchanged. -/
 def stepLE (s : RunSt) : Option RunSt := some s
 

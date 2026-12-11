@@ -242,6 +242,6 @@ theorem spellsLeafS_of_circuit {p : ℕ} [Fact p.Prime] [Fact (p > 2^16 + 2^8)] 
 
 end FlashVerify.Merkle.LeafLaw.Exec
 
-/- Checked (7 Nov 2026): each of leafLaw_famFQ_stored, leafLaw_famFQ_embX,
+/- Checked: each of leafLaw_famFQ_stored, leafLaw_famFQ_embX,
 runForest_famFQ_leavesAll, spellsLeafS_of_circuit depends on propext, Classical.choice, Quot.sound
 only (`#print axioms`). -/

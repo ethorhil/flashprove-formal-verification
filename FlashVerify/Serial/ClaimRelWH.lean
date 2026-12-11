@@ -5,16 +5,16 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# r3's claim relation on the one-handle core: `ClaimRelWH` (ruling 242 (3); Composition (3), 15 Nov 2026)
+# r3's claim relation on the one-handle core: `ClaimRelWH` (Composition (3))
 
 `ClaimRelW` (`Serial/ClaimTie.lean`) is `wholeRelE CC absCore …` (the core decoded from raw cells) with
-the hist witness beside it. Ruling 242 makes chain 1's ONE record form `firstRelH` at the one split
-(`Serial/FirstSplit.lean`, rulings 250/251). `ClaimRelWH` is `ClaimRelW` with that first part
+the hist witness beside it. Chain 1's ONE record form is `firstRelH` at the one split
+(`Serial/FirstSplit.lean`). `ClaimRelWH` is `ClaimRelW` with that first part
 replaced: the same `withWitH`, the same witness predicate (`FormTie ∧ ClaimTie`), the same hist handle.
 Only the core's cells change: `CoreHCut ‖ RestCut` in place of `CC ‖ RestCut`. `ClaimRelW` is
 unchanged (ADDITIVE).
 
-**First caller:** `Contract/ArmCut.lean`'s `claimRelD` / `cut₁`, chain 1's cut law (composite 4).
+**First caller:** `Contract/ArmCut.lean`'s `claimRelD` / `cut₁`, chain 1's cut law.
 -/
 
 namespace FlashVerify.Serial.ValueLaw

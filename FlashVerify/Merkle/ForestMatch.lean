@@ -678,6 +678,6 @@ theorem _root_.FlashVerify.Merkle.ForestMatch.pairwise_forestsBX :
 end TypedOracleCompiler.Compile.Batch
 
 
-/- Checked (7 Nov 2026): `#print axioms` of runForests_readsF, reads_of_paths, reads_of_fill,
+/- Checked: `#print axioms` of runForests_readsF, reads_of_paths, reads_of_fill,
 ForestMatch.Exec.runForests_famFQ_match, soundness_runForest_famFQ_reads, pairwise_forestsBX:
 [propext, Classical.choice, Quot.sound] or fewer. -/

@@ -14,7 +14,7 @@ and the actual `sendW` block. W's commitment is supplied by the encoding lane.
 abstraction is a parameter: compact statement/claim recipes are still K13-C work;
 this file does not claim an implementation of those cells or a chunk circuit.
 
-The transcript replay and chain-carry bindings belong to Head/RC-1 and lead/4.7.
+The transcript replay and chain-carry bindings belong to Head/RC-1 and 4.7.
 The sequences below are the block-state projections, before those bindings.
 -/
 
@@ -159,7 +159,7 @@ theorem atM3_keeps (p : K13.Where) : KeepsRest (K13.atM3 p : Block S Cl) :=
   keeps_andThen "K13: the members' batching" _ _
     (keeps_andThen "the front and the batching" _ _ (front_keeps p) (batt_keeps p)) (quiet_keeps p)
 
-/-- W's commitment must preserve the residual frame (owner: Encoding/K1). -/
+/-- W's commitment must preserve the residual frame (belongs to Encoding/K1). -/
 theorem atM4_keeps (p : K13.Where) (commitW : Block S Cl) (hW : KeepsRest commitW) :
     KeepsRest (K13.atM4 p commitW) :=
   keeps_andThen _ _ _ hW (rows_keeps p)

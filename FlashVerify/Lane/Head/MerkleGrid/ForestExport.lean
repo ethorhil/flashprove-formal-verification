@@ -7,9 +7,9 @@ set_option relaxedAutoImplicit false
 /-!
 # RC-2E: what RC-2 exports toward `ForestMatch` (for 4.7's arm ties)
 
-Card RC-2E (ledger item E of docs/step4-7-design.md, Head + 4.7).
+RC-2E (ledger item E of docs/step4-7-design.md, Head + 4.7).
 
-**The agreed interface (with the 4.7 arm ties, 9 Nov): `ForestSide Coll`, proved by
+**The agreed interface (with the 4.7 arm ties): `ForestSide Coll`, proved by
 `forestSide hB`.** The arm step checks each slot's path on values (`PathOK`); `ForestSide` turns
 strictly sorted checked slots plus `Fo`'s depth, leaf numbers and paths into a grid message `m`
 (`sl.length` slots, `a = d`, `T = 1`), a valuation `V` with `ForestGTV`, `m`'s configuration, root,
@@ -33,7 +33,7 @@ part RC-2 proves and which part the arm side proves, and proves RC-2's part.
   `ArmForestTie` (stated on the reader's *present* slots, the ones `colsOf` hands to the block):
   `((∃ V, ForestGTV ∧ ForestMatch) ∧ toBA m.cfg = cfg) ∨ Coll`.
 * Corollaries: `reader_forestMatch` (any `TreeReaderB`), `ens_forestMatch` (RC-2's ensemble `ens`,
-  from `ens_opened`; with `vertexCollision_blake2b`, lane/enc-k12 c5b7dd6, the premise `hB` is
+  from `ens_opened`; with `vertexCollision_blake2b`, the premise `hB` is
   discharged and `Coll = Blake2bCollision`).
 
 **Field split** (`GridRowT.ForestMatch`):
@@ -425,7 +425,7 @@ def ForestSide (Blake2bCollision : Prop) : Prop :=
       Fo.reads = (Merkle.sibVals a d V Fo.idx).map _root_.Run.bytesToDig) ∨ Blake2bCollision
 
 /-- **`ForestSide` proved**, for any collision proposition that a vertex collision implies
-(`vertexCollision_blake2b`, lane/enc-k12 c5b7dd6, gives it for the contract's
+(`vertexCollision_blake2b` gives it for the contract's
 `Blake2bCollision`): each slot's `oneB` meets `ForestGTP` (`oneB_gtp`), `joinFB` joins them
 (sorted), and `ReadsFact` (`reads`) gives the reads. -/
 theorem forestSide {Coll : Prop} (hB : ∀ c : ByteArray, VertexCollision c → Coll) :
@@ -494,7 +494,7 @@ open FlashVerify.Transcript.Call (wordsBA)
 /-- **In RC-2's ensemble** (`ens`: chips, vertex table, grid table, route-B reader): every row of the
 reader table of an accepted witness, with the kind's root source and the arm's half for an
 executable forest `Fo`, gives that forest's match against the row's joined message, or a
-`Blake2bCollision` (from `hB`; `vertexCollision_blake2b`, lane/enc-k12 c5b7dd6, discharges it). -/
+`Blake2bCollision` (from `hB`; `vertexCollision_blake2b` discharges it). -/
 theorem ens_forestMatch {Blake2bCollision : Prop}
     (hB : ∀ c : ByteArray, VertexCollision c → Blake2bCollision)
     (sh : Fmt.Shape) (s8 key nb N : ℕ) [NeZero N] (sw : Vector UInt64 4) (cv : Vector UInt8 32)

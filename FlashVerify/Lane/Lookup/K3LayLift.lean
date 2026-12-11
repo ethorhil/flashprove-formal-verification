@@ -18,8 +18,8 @@ Here:
 * `owes_of_edge_startOk`: the same at K6's numbers (`T := 2 ^ X.hS.lt`, `V := X.hS.V`), i.e.
   Head's `K6Start.StartIn6 X t'.rcd` (`startOk X s = s.reqOk (2 ^ X.hS.lt) X.hS.V`, by `rfl`).
 
-Open (class (b), owner the K3 block owner's entry cut): that the block's local run at K3-lay's
-first position is `startOf s c` for the edge record `s`. See `docs/lane-notes/K3-lay-lift.md`.
+Open (class (b), from the K3 block's entry cut): that the block's local run at K3-lay's
+first position is `startOf s c` for the edge record `s`.
 -/
 
 namespace FlashVerify.Lane.Lookup.K3LayLift

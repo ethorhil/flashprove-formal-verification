@@ -6,16 +6,15 @@ set_option relaxedAutoImplicit false
 /-!
 # The roots read: the reader's roots from the carry's roots log digest
 
-4.4's value law r2b (`docs/lane-notes/value-law-r2.md` §5.2, main 07c31ac) carries a chain's Merkle
+4.4's value law r2b carries a chain's Merkle
 roots in the carry as a log digest (`CarryCutH.nRoots`, `CarryCutH.rootsL`), not as cells. Head's
 round reader takes roots as cells (`TreeReader.rootIn`, RC-1). This file is Head's duty from r2b:
 a `partRel_read`-style lemma that the roots a reader holds are the carried ones, or a collision.
 
-**Interface status.** `CarryCutH` exists only as a design (§5.2); no Lean definition is on main or on
-any draft branch. So the lemma is stated against the abstract interface it needs: `RootsCut` (the
-roots half of `CarryCutH`) and `RootsLog` (the log's hash, pair encoding and IV). `RootsLog.std`
-is exactly §5.2's `logDigest` (`std_digest`). The survey and open questions are in
-`docs/lanes/head/roots-read.md`.
+**Interface status.** When this file was written, `CarryCutH` existed only as a design, with no
+Lean definition (it is now `Contract/ArmCut.lean`'s `CarryCutH`). So the lemma is stated against
+the abstract interface it needs: `RootsCut` (the roots half of `CarryCutH`) and `RootsLog` (the
+log's hash, pair encoding and IV). `RootsLog.std` is exactly the design's `logDigest` (`std_digest`).
 
 Main results: `roots_read` (and `roots_read_b2`, the `Blake2bCollision` form), `roots_read_walk`
 (from per-root step checks), `roots_read_own` (the reader's own-tree root is `rootOf`'s),

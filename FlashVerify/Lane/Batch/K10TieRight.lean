@@ -9,7 +9,7 @@ The weights of `linTie`'s **third** run — the one `DoorClosed` does not cover.
 three run descriptors: two on `ZZ`'s `zzRowTies` carrying `tieLeft`'s weights, and a third on
 `gtTree[mu]` row 0 carrying **`tieRight`'s** weights `wr`, with coefficient `subE zeroE lead` and
 length `s.J * s.k`. `DoorClosed` has `tieLeft_entry` and `tie_entry_running` for the first two and
-nothing for the third. *(Q1b, settled in `docs/lane-notes/q1b-third-tie-run.md`.)*
+nothing for the third.
 
 **Why it is cheap.** `tieRight` (U `OnBytes/Model/FormF.lean:211`) has **no `lanes` split and no
 `radixPower` scaling** — unlike `tieLeft` (`:197`), which has both. It is a plain product of two

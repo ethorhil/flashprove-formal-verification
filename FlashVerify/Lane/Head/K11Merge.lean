@@ -13,12 +13,12 @@ set_option relaxedAutoImplicit false
 
 `K11Chunk.Merge H mp RG` asks for a circuit on the core handle, the rounds gadget's cells and
 its own cells whose spec gives `headMergeDecide` on the views and the new erased core's handle
-(`FirstCoreH.coreHdl`; RE-STATED 15 Nov, head-6: the record form is `firstRelHS`, rulings 242/250/251,
+(`FirstCoreH.coreHdl`; the record form is `firstRelHS`,
 and the retired `encS.handle H` is gone from every premise here). This file
 builds it (`merge`) from the driver `hear1` in cells and four named premises, and proves `Merge`'s
 `sound` (`merge_sound`). So `K11Chunk.soundness_today` holds with `Merge` discharged
-(`soundness_today_merge`, below). CORRECTED 15 Nov (head-5): this line named a `soundness_merge`,
-which does not exist; the only merge-row theorem here is `soundness_today_merge`.
+(`soundness_today_merge`, below).
+The only merge-row theorem here is `soundness_today_merge`.
 
 **Built here (cells, no premise)**, all on one row:
 * the start `1 · slot(sv)`: its public part is the shown value (`publicPart_start`, `tw_tOf`; HA-1

@@ -5,7 +5,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# HA-1: the generic Sum composite as ops (lead ruling 181, shape A)
+# HA-1: the generic Sum composite as ops (shape A)
 
 Gadget layer. One masked sumcheck WITH ENDS (upstream `MaskedSum.Call` with `ends = some e`), run
 round by round as four ops on an abstract state, generic in the call's lead, its variables (all

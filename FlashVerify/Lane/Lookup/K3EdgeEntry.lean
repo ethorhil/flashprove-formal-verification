@@ -7,12 +7,12 @@ set_option relaxedAutoImplicit false
 /-!
 # K3 edge entry: the K2→K3 boundary statement (edge side)
 
-Route (lead, with Enc-K12): Enc lifts place 339's whole step (including upstream `headOpenQ`) onto
+Route (with Enc-K12): Enc lifts place 339's whole step (including upstream `headOpenQ`) onto
 the chain block edge; Lookup lifts from that edge to `layQ'`'s start (`K3LayRefine`). The block-edge
 equivalence keeps `rowsOwed` and `.here`, so facts on `.here` survive.
 
 `K3EdgeFacts p3 T V s` is the edge statement: seven separate facts on the record `s : S` at the edge after
-place 339, each with its owner. From it:
+place 339, each with the part it belongs to. From it:
 
 * `lookHeard?_of_raw`: the raw head field `a.lookHeard = none` (with `s.here = .head a`) gives
   `s.lookHeard?.isNone` (upstream `S.lookHeard?`, `Johnson/Desc/First/State.lean:493-498`);
@@ -20,7 +20,7 @@ place 339, each with its owner. From it:
 * `entry3_of_edge`: `K3EdgeFacts p3 T V s → K3LayOwes.Entry3 p3 s`.
 * `req_of_decide`, `reqOk_of_decide`: K3's decide keeps `req`, hence field (7) `reqOk T V`.
 
-Not here: the lift edge → `layQ'` start (see `docs/lane-notes/K3-edge-entry.md`).
+Not here: the lift edge → `layQ'` start.
 -/
 
 namespace FlashVerify.Lane.Lookup.K3EdgeEntry
@@ -28,32 +28,33 @@ namespace FlashVerify.Lane.Lookup.K3EdgeEntry
 open VerifiableInference.Desc.First (S)
 
 /-- **The seven edge facts** on the record `s : S` at the chain block edge after place 339.
-Each field names its owner and class. -/
+Each field names the part it belongs to and its class. -/
 structure K3EdgeFacts (p3 : VerifiableInference.Desc.First.Look.P) (T V : Nat) (s : S) : Prop where
-  /-- (1) class (b), owner Enc (place 339's chunk at its exit, dated to `headOpenQ`'s coverage):
+  /-- (1) class (b), belongs to Enc (place 339's chunk at its exit, dated to `headOpenQ`'s coverage):
   the head's link is opened, so the record has a fork. -/
   opened : ∃ F, s.fork? = some F
-  /-- (2) class (b), owner Enc (place 339's chunk at its exit, dated to `headOpenQ`'s coverage):
+  /-- (2) class (b), belongs to Enc (place 339's chunk at its exit, dated to `headOpenQ`'s coverage):
   the fork's next free slot is the plan's first. -/
   first : ∀ F, s.fork? = some F → F.next = p3.first
-  /-- (3) class (b), owner Head (K7, origin at place 338: `enterHead` lays `lookHeard := none`),
+  /-- (3) class (b), belongs to Head (K7, origin at place 338: `enterHead` lays `lookHeard := none`),
   preserved by Enc across place 339: the record stands in the head's link and the RAW field
   `HeadOwn.lookHeard` is `none`. Stated on the raw field, not on the derived `S.lookHeard?` (which
   reads `none` merely while the head is unopened). -/
   heardNone : ∃ a : VerifiableInference.Desc.First.HeadOwn, s.here = .head a ∧ a.lookHeard = none
-  /-- (4) class (b), owner Enc (place 339's chunk at its exit, now): no batched rows wait. -/
+  /-- (4) class (b), belongs to Enc (place 339's chunk at its exit, now): no batched rows wait. -/
   noneWaits : VerifiableInference.Desc.First.Tape.RowsOwed.noneWaits s.rowsOwed = true
-  /-- (5) class (b), owner Enc (place 339's chunk at its exit, dated to `headOpenQ`'s coverage):
+  /-- (5) class (b), belongs to Enc (place 339's chunk at its exit, dated to `headOpenQ`'s coverage):
   the fork is the link's opened ledger `LeftQ p3.ns` (same as `K3LayOwes.Entry3.left`). -/
   left : ∀ F, s.fork? = some F → VerifiableInference.OnPublicFiles.LeftQ p3.ns F
-  /-- (6) class (b), owner Enc (place 339's chunk at its exit, dated to `headOpenQ`'s coverage):
+  /-- (6) class (b), belongs to Enc (place 339's chunk at its exit, dated to `headOpenQ`'s coverage):
   established by the step itself. Upstream `headOpenQ` passes `out` through `Walk.front`
   (Johnson/Desc/First/Walk/Quiet.lean:128, unchanged) and its Y0 guard requires
-  `s.out.reply = some _`, so every successful run leaves `reply` set (Enc-K12, lane/enc-k12
-  ed93b96e). No Head premise. Same as `K3LayOwes.Entry3.reply`. -/
+  `s.out.reply = some _`, so every successful run leaves `reply` set (Enc-K12). No Head premise.
+  Same as `K3LayOwes.Entry3.reply`. -/
   reply : s.out.reply.isSome = true
-  /-- (7) class (b), owner the front (4.4, at `lb`: `startReqP` / `start_exact_req`), kept by every
-  block (`ReqStays`), including Enc's K2 at 339 (all of place 339 leaves `req` unchanged: Enc-K12, ed93b96e); Lookup's K3-lay exit hands it on to K6 (Head's
+  /-- (7) class (b), belongs to the front (4.4, at `lb`: `startReqP` / `start_exact_req`), kept by
+  every block (`ReqStays`), including Enc's K2 at 339 (all of place 339 leaves `req` unchanged: Enc-K12);
+  Lookup's K3-lay exit hands it on to K6 (Head's
   `K6Start.StartIn6 W s`, i.e. `startOk W s = s.reqOk (2 ^ W.hS.lt) W.hS.V`, at `T := 2 ^ W.hS.lt`,
   `V := W.hS.V`). Upstream's own test `S.reqOk T V` itself, reading only `s.req` (State.lean:901: `T + 2` words, tokens
   `< V`, `r < e ≤ T`), not the weaker `ReqFit` (Head's counterexample `reqFit_shape_not_startOk`). -/

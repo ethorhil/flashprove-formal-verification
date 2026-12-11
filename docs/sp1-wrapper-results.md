@@ -6,8 +6,7 @@ tampered ones. This was measured with
 SP1's executor only: nothing was proved, and there were no
 on-chain calls.
 
-Code and receipts: `wrapper-test/` in the working repository, not part of this package (`README.md` has the exact
-commands; `results/*.json` holds one receipt per run).
+The test code and its receipts (one per run) are not part of this package.
 
 ## Setup
 - The input proof is the earlier study's real `paired-direct-1`: 3.4 MB, 8
@@ -34,7 +33,7 @@ the out-of-domain check.
 
 ## Cost
 - Proving cost was not measured: the executor gives 475M instructions, and a real SP1
-  proof was not made (dollar estimates removed from this copy).
+  proof was not made.
 - On-chain Groth16 check: about 265k gas, as measured by an earlier project.
 
 ## What it means for the full circuit

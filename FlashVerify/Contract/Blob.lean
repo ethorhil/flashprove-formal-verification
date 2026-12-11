@@ -12,7 +12,7 @@ or a collision, by `eq_or_collision` on the component's own one-to-one byte form
   function, its 32-byte size law, its collision disjunct. **`stateHashI`** is the statement's
   instance (`stateHash`, disjunct `HashCollision`); `CutHashI.InStatement H` says `H`'s collision
   gives `HashCollision` (`id` for `stateHashI`; another hash such as Poseidon2 needs the
-  statement's disjunct widened, which needs the owner's OK).
+  statement's disjunct widened).
 * **`Ledger.BlobFor V`**: a component's canonical cells, one to one; `BlobFor.bytes` (8
   little-endian bytes per cell, as `Ledger.stateBytesCanon`), `BlobFor.handle`,
   **`BlobFor.eq_or_collision`**. `BlobFor.ofProvable` for any fixed cell type, `BlobFor.cellList`
@@ -21,7 +21,7 @@ or a collision, by `eq_or_collision` on the component's own one-to-one byte form
   view and the `k` handles); `partRel`, **`partRel_unique`**, **`StateRelR.ofParts`**.
   `LogSplit.toParts` and **`ofParts_toParts`**: with no blobs, `ofParts` is `ofLogs` (same `Rel`).
   `PartSplit.ofBlobs`: a core and blobs, no logs.
-* One component at a time (4.1 review): `partRel_iff` (core, `PartSplit.LogOk` per log,
+* One component at a time: `partRel_iff` (core, `PartSplit.LogOk` per log,
   `PartSplit.BlobOk`/`blobRel` per blob), **`partRel_frame`** (untouched logs and blobs carry over),
   **`partRel_read`** (bytes hashing to a handle are the blob's, or a collision);
   `PartSplit.ofComponents` (blobs from typed components, `inj` assembled) and
@@ -333,7 +333,7 @@ namespace Ledger
 statement widened). **Layout rule:** where `view` reads a handle from limb cells (8 × 32-bit, or
 4 `Word`s), the circuit must range-check every limb to its width (4.3's `CellWord` discipline), so
 that one digest has one cell spelling and the handle `view` reads is the digest the hash gadget
-computed (4.1 review, 8 Nov 2026). -/
+computed. -/
 structure BlobStateFor (S C : Type) (m k : ℕ) (E : S → S → Prop := Eq) where
   Cells : TypeMap
   [inst : ProvableType Cells]

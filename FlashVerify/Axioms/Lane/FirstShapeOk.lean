@@ -2,10 +2,10 @@ import FlashVerify.Serial.FirstShapeGround
 
 /-! Axiom audit for the first chain's `ShapeOk` (`Serial/FirstShapeOk.lean`), Front 4.4, step 4.6.
 
-A focused audit on the `Cut353.lean` pattern: its import closure is `FirstShapeOk`'s, so the gate
-builds that closure only. Not imported by `FlashVerify/Axioms.lean` (a shared file); the integrator
-may add it there. Until then it sits outside the root closure, so the daily full build does not
-run these lines: only a gate that touches this file does. -/
+A focused audit on the `Cut353.lean` pattern: its import closure is `FirstShapeOk`'s, so the build
+covers that closure only. Not imported by `FlashVerify/Axioms.lean` (a shared file); it
+may be added there. Until then it sits outside the root closure, so the daily full build does not
+run these lines: only a build of this file does. -/
 
 #print axioms FlashVerify.Serial.FirstShapeOk.stFormAt_eq
 #print axioms FlashVerify.Serial.FirstShapeOk.mainOk_of_invF

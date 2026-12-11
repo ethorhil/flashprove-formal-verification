@@ -2,8 +2,8 @@ import FlashVerify.Front.IdWords
 import FlashVerify.Front.TokRange
 
 /-! Axiom audit for `Front/IdWords.lean` (the `idOk` chain as words) and `Front/TokRange.lean` (the token range check),
-Front 4.4, step 4.6, ruling 235 (needed by the run stack's `front_exported` chunk). Every theorem and def of both files, on the
-`Cut353.lean` focused-audit pattern. Not imported by `FlashVerify/Axioms.lean` (a shared file); the integrator may add it. -/
+Front 4.4, step 4.6 (needed by the run stack's `front_exported` chunk). Every theorem and def of both files, on the
+`Cut353.lean` focused-audit pattern. Not imported by `FlashVerify/Axioms.lean` (a shared file); it may be added there. -/
 
 #print axioms FlashVerify.Front.IdWords.keyOf
 #print axioms FlashVerify.Front.IdWords.digWords

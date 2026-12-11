@@ -1075,7 +1075,7 @@ def closeMain (a : Var (CI z) (F P)) : Circuit (F P) (Var Cut (F P)) := do
   K2RowCheck.RowL.circuit z.nRw a.h.cR
   let _ ← SwG16 Ly Sl a.h
   -- K2-CT2r / CT6 step 1: the G16 limb cells are below `2^32` AND their words below `P`
-  -- (route (A), lead's ruling 14 Nov). Logged positions and fused positions are checked
+  -- (route (A)). Logged positions and fused positions are checked
   -- separately, as `K2LimbRange.rowSpec_append` expects.
   K2LimbRange.LimbRows.circuit Ly.wl Ly.wh z.nP a.h.lg.cols
   K2LimbRange.LimbRows.circuit Ly.wl Ly.wh z.nR a.h.rest
@@ -1184,7 +1184,7 @@ def close : GeneralFormalCircuit (F P) (CI z) Cut where
 **Layer.** These state what the close row PERFORMS, on the round views its cells spell
 (`K2ChunkRounds.roundsOf`): the `rounds` part of upstream's `viewWordsBelowPrime`
 (`Johnson/Desc/Block.lean:681`), i.e. `wordsOK` conjuncts (1) drawn elements and (2) `vals` items.
-They do NOT state the exit-level `wordsOK` (`K2ChunkSeqC:507`, on `lane/arm-ties`, not `main`), and
+They do NOT state the exit-level `wordsOK` (`K2ChunkSeqC:507`), and
 they say nothing about the `opened` third (route (A) site (i), `K2ColsBelow`). -/
 
 omit [NeZero z.nT] in
@@ -1273,7 +1273,7 @@ structure Ties {Cl : Type} (ft : ℕ) (p : P2) (lay : List K2ChunkSeq.Slot) (bf 
     Rows.Tie (dec Ly.hXr h.xr : Rows.Cells z.nK z.nC z.nPr z.nPt (F P)) (S3 sd.inp) sd.inp.old
       sd.inp.T sd.inp.grp (keptIds sd.inp) (OnBytes.Positions.ofDraws e.logN sd.inp.drawn.poss) y
   -- G23–G29: **the rowL slot** (K2-Cw `RowL.circuit` is in the row; the evaluation of `rowL` per
-  -- made row is a separate card, so this tie stays named)
+  -- made row is a separate piece, so this tie stays named)
   hRowL : ∀ (y : Array E) (rows : List Row), y.size = z.cnt * sd.inp.old.rows →
     (∀ slot, slot < z.cnt → ∀ q, q < sd.inp.old.rows →
       OnBytes.Slice.readV y (slot * sd.inp.old.rows + q) = FlashVerify.E3.toE (rowAt (out slot) q)) →
@@ -1281,7 +1281,7 @@ structure Ties {Cl : Type} (ft : ℕ) (p : P2) (lay : List K2ChunkSeq.Slot) (bf 
       (OnBytes.Positions.ofDraws e.logN sd.inp.drawn.poss) y = some rows →
     RowLTie h.cR (S3 sd.inp) sd.inp.grp rows
   -- the out record: its cells are the record `Block.step` returns (the record update in cells;
-  -- Batch's BX-3 carried row and `cut.bits ≤ rowBits` enter its proof, see the lane note)
+  -- Batch's BX-3 carried row and `cut.bits ≤ rowBits` enter its proof)
   outRec : ∀ s', blockStep ft (codeSwitchKind (Cl := Cl) p) s ([r₁, r₂], colsOf lay acc) = some s' →
     h.rc'.toList = bf.cells s'
   -- the opened columns' words below the prime (route (A) site (i), the `v.opened` third of

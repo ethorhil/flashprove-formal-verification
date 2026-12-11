@@ -26,7 +26,7 @@ mask vector), so a G2 table needs mask rows only where `b i = true`.
 
 Open (named): which rows have `b i = false` is a fact of the link's open rows (`runRows`): the
 switch's rows (proved mask-free) plus the rows laid after it. That the open rows of a link's group
-are exactly `swRows ++ [door row]` (and the members' sample rows) is a chain fact (owner: Batch,
+are exactly `swRows ++ [door row]` (and the members' sample rows) is a chain fact (belongs to Batch,
 with the K2 lane for the switch's adds, `MaskCarry.rows_of_adds`).
 -/
 
@@ -111,7 +111,7 @@ theorem price_written : sparseCells 3295 8 8192 = 216378 ∧ denseCells 3295 819
 
 /-! ## `closeBaseB` at the next closing: what the closing restores, what the blocks between owe
 
-**Retired (lead, 9 Nov):** `closeBaseB` is not carried between closings; chunk D checks
+**Retired:** `closeBaseB` is not carried between closings; chunk D checks
 `closeShapeB` and `closeOrdB` in its circuit (`K10Chunk.BeforeD`, `K10Seq.guarded_step_split`).
 The lemmas below stay as statements about upstream's test; no chunk hypothesis uses them.
 
@@ -121,8 +121,8 @@ four (`closeBaseB_iff`). Its clauses split by who sets them between two closings
   and `WrittenGroups` is kept; under `WrittenGroups` and `l + 1 < 25` the link's request shape and
   request group exist (`link_group_of_written`), so the clauses `link` and `group` of `CloseBase`
   hold with `D.L`, `D.Gq` the written ones;
-* **owed by the blocks between closings** (`Between`, a named frame hypothesis per block, owner:
-  the lanes of K2 (switch rows), K1 (the mask's send), K9 (due, moment, door row), lead for the
+* **owed by the blocks between closings** (`Between`, a named frame hypothesis per block; each belongs to
+  the lanes of K2 (switch rows), K1 (the mask's send), K9 (due, moment, door row), or the
   induction (4.7)): every `CloseBase` clause but `link` and `group`, at the record in front of the
   next closing, together with keeping `owed`, the frame's `shape`, `groups` and `link`.
 `closeBase_restored` puts them together: the next closing's test says yes. -/

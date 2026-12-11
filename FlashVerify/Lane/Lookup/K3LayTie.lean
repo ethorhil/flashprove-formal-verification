@@ -16,8 +16,8 @@ the same chain state and witness (`Q3L` then runs the course's small step, `lloc
   constants dropped).
 * **`lloc_of_q3l`**: the bridge, generic in the number of steps.
 
-This piece does not depend on the open ruling on what the K3-lay rows must check
-(`docs/lane-notes/K3-rowA-sizing.md` §6): every route to `decide_ok_of_rows` needs it.
+This piece does not depend on the open question of what the K3-lay rows must check:
+every route to `decide_ok_of_rows` needs it.
 -/
 
 namespace FlashVerify.Lane.Lookup.K3LayC

@@ -54,8 +54,8 @@ but not proved, no kind of check is finished end to end, and the later steps wer
 | `tools/` | build helpers, generators for some Lean files, fixture and export scripts, closure listings |
 
 The documents in `docs/` were written during the work and edited for this package: process notes,
-machine details and cost figures were removed, and a personal name was replaced by "the owner".
-They describe plans and states of their dates. Where they disagree with STATUS.md, STATUS.md
+who decided or reviewed what, internal commit and branch names, staffing estimates, machine details
+and cost figures were removed. They describe plans and states of their dates. Where they disagree with STATUS.md, STATUS.md
 holds.
 
 ## Build
@@ -82,23 +82,28 @@ compile that first. That part needs a large machine: upstream reports 4 h 26 min
 ## What was checked for this package
 
 Done on 11 December 2026 on a build server with 8 threads and 30 GiB of memory (Linux), in a
-fresh `git clone`. The records are in [docs/package-check/](docs/package-check/).
+fresh `git clone`. The records are in [docs/package-check/](docs/package-check/). The package was
+checked twice: when it was first assembled, and again after references to the project's internal
+process were removed from the Lean comments and the documents
+([record](docs/package-check/comment-cleanup-check.md)). The figures below are from the second
+check, which built the Lean files as they are here.
 
 - `tools/fetch-upstream.sh` cloned FlashProve at the pin from GitHub.
 - `lake exe cache get` resolved `lake-manifest.json` without changing it and downloaded Mathlib's
   prebuilt files.
 - `lake build $(tools/all-modules)` (1,077 targets) completed successfully. It compiled from
   source all 1,077 listed modules of `FlashVerify` and the 92 modules of `vendor/clean` that they
-  import. Wall time 1 h 43 min; the largest compiler process peaked at 15.4 GB. Another build
-  shared the machine at the time.
+  import. Wall time 1 h 31 min; the largest compiler process peaked at 15.2 GB. (The first check:
+  1 h 43 min, with another build sharing the machine.)
 - The build printed no error and no "declaration uses `sorry`" warning. Its 11,483
   `#print axioms` results for this repository name no axiom other than `propext`,
   `Classical.choice` and `Quot.sound`. It printed 1,513 linter warnings for `FlashVerify`
   (unused `simp` arguments, unused variables and the like), which were left as they are.
 - Every Lean file in this package (1,329) was compared with commit `6865ab4c` of the private
-  working repository, using `tools/lean_code_text.py`, which sets comments aside: 1,302 files are
-  byte-identical, 27 differ in comments only, none differs in code. The working repository is
-  private, so this comparison cannot be repeated from the package alone.
+  working repository, using `tools/lean_code_text.py`, which sets comments aside: 914 files are
+  byte-identical, 415 differ in comments only, none differs in code. The lines of code that hold
+  a string literal are the same in every file. The working repository is private, so this
+  comparison cannot be repeated from the package alone.
 
 What was not built or run:
 
@@ -110,10 +115,10 @@ What was not built or run:
   file `vendor/clean/Clean/Utils/Test/TestCircuitProofStart.lean`, contains `sorry`.
 - The Rust harnesses, the scripts in `tools/` other than `all-modules` and `fetch-upstream.sh`,
   and the audit's scoring scripts.
-- The build ran on a commit that held the Lean files, the build configuration, `vendor/` and the
-  two fixture files the build reads, all with the same content as here. The documents and the
-  other folders were added afterwards, so the commit hash in the job log is not this
-  repository's commit.
+- Each build ran on a preliminary commit that held the Lean files, the build configuration,
+  `vendor/` and the two fixture files the build reads, all with the same content as here. The
+  check records and the paragraphs that report them were added afterwards, so the commit hashes
+  in the job logs are not commits of this repository.
 
 ## Limits
 
@@ -125,8 +130,10 @@ What was not built or run:
   `slice*/results/` and `forest/results/`. They were not re-run for this package.
 - FlashProve's own limits carry over (exact-match policy only, the integer model, one commitment
   and one proof at a time); see [docs/step0-report.md](docs/step0-report.md), section 1.
-- Comments in the Lean files were written by agents for agents. They cite working notes, status
-  logs and numbered "rulings" that are not part of this package.
+- Comments in the Lean files were written by agents during the work. References to the project's
+  internal process (decision records, working notes, session names, internal commits and branches)
+  were removed from them for this package. Where such a reference carried context, a comment may
+  now read tersely. Labels of work pieces (for example `K3-7`, `HA-1`, `RC-2`) remain as names.
 
 ## License
 

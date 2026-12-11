@@ -3,7 +3,7 @@ import FlashVerify.Lane.Prox.K12ShapeOkViews
 
 /-! The omission-tolerant width invariant at every stored Form slot.
 Widths are bound to the actual oracle or the pending layout/code, never inferred
-from a live tensor. The reviewed exact-shape view remains available unchanged;
+from a live tensor. The exact-shape view remains available unchanged;
 `WidthView` is the omission-tolerant form relation for its replacement.
 -/
 

@@ -4,7 +4,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# Lane Lookup, card K3-C: the place chunk kind at `proof:c1:l24:p3` (the HEAD link's calls place)
+# Lane Lookup, K3-C: the place chunk kind at `proof:c1:l24:p3` (the HEAD link's calls place)
 
 The link-24 counterpart of `K3ChunkProof.lean`. The kind, the ensemble and their soundness are
 generic (`Lane/Lookup/K3Chunk.lean`); a place instance fixes the shapes, the plan, the label and the
@@ -35,7 +35,7 @@ fixes only the plan.** Why each is sound to reuse:
   (`fixtures/k3/place-rounds.json`, 1046 rounds, and `tie-rounds.json`, 5 rounds) each carry exactly
   one distinct label and it is the **same** one, `1179798785`; and the generator asserts a single
   label across a place's rounds (`tools/k3_chunk_gen.py:23-24`) while the describing tool checks the
-  **order file's chain-0** label against the description's (`tools/k3_place_values.lean:195`). This
+  **order file's chain-0** label against the description's. This
   place is on the same chain (`c1`), so it takes the same label.
 * **Side facts.** `hok`, `hR` and `hall` are `by decide` over `shapes` **alone** — none depends on
   `plan` or `lab` — so with the same shapes they are the same propositions.
@@ -46,13 +46,13 @@ fixes only the plan.** Why each is sound to reuse:
 
 The plan is one letter per round, `'a' + shape index`, in the place's own round order.
 
-**⚠ WHAT `ensemble_soundness` DOES AND DOES NOT SAY (lead ruling, 15 Nov).** It is soundness **for
+**⚠ WHAT `ensemble_soundness` DOES AND DOES NOT SAY.** It is soundness **for
 the plan `planStr` denotes** — not for the stored place. Nothing in Lean ties `planStr` to
 `placeAt X 24 false` at `VerifierAndGoals.storedPublicFiles`: the `#eval` quoted above is
 **justification, not proof**, and `planStr` is `@[irreducible]` precisely so that no kernel check
 unfolds it, which forecloses a `decide` tie. That tie is **class (c)**, one obligation shared by
-this file, `K3ChunkKey` and `K3ChunkProof` — see the row *"K3-C's `planStr` ↔ the stored place"* in
-`docs/obligations.md`. It is **OPEN and the closer is UNOWNED**; the likely route is a digest-level
+this file, `K3ChunkKey` and `K3ChunkProof` — see the open obligation *"K3-C's `planStr` ↔ the
+stored place"*. It is **OPEN and no part owns the closer yet**; the likely route is a digest-level
 tie rather than an unfolding, so **do not start by trying `decide`**.
 -/
 

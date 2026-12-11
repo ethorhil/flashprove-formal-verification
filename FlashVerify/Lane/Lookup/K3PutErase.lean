@@ -5,11 +5,11 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# Lane Lookup, K3 record chunk: the erasure-congruence obligation for K3's `put` (ruling 242)
+# Lane Lookup, K3 record chunk: the erasure-congruence obligation for K3's `put`
 
-Ruling 242: K3's exit record form is `firstRelH` (`Serial/WholeRelH.lean`), written through
+K3's exit record form is `firstRelH` (`Serial/WholeRelH.lean`), written through
 `Serial/FirstRelHBlock.lean`'s transport lemmas. Those lemmas leave one obligation per writer, the
-**erasure-congruence obligation** (UNOWNED until ruling 242 gave K3's instance to this lane): the writer's
+**erasure-congruence obligation** (K3's instance belongs to this lane): the writer's
 effect on `firstCore ∘ eraseForms` must be fixed by the old erased core (and the written values), and it
 must keep the rest.
 
@@ -29,14 +29,14 @@ fields `fo`/`g`/`lookHeard`) and, when it refuses, `s.failed` (`S.mark`). `erase
   cells holding the handle of `k3PutCore` of the old erased core, and `Inv` of the new record, the cells
   `(c', x.2)` represent `put s g G`.
 
-**Scope.** Relation layer only (`StateRelR S ErasedEq`); no Kind takes `firstRelH` before ruling 218's
-step (2). `Inv` of the new record is left to the caller (it is `firstRelH`'s parameter, `RowsValid`
-parked by ruling 215). Nothing consumes `firstRelH_k3put` yet: its consumer is the K3 record chunk
-(`docs/lane-notes/K3-rowA-sizing.md` §8), whose Lean waits on the `claimRelD` re-base composite.
+**Scope.** Relation layer only (`StateRelR S ErasedEq`); no K3 Kind takes `firstRelH` yet. `Inv` of the
+new record is left to the caller (it is `firstRelH`'s parameter, `RowsValid` is parked). Nothing
+consumes `firstRelH_k3put` yet: its consumer is the K3 record chunk, whose Lean waits on the
+`claimRelD` re-base composite.
 
-**First caller (ruling 216): none yet — PROVED, NOT WIRED.** The first caller will be the K3 record
-chunk's soundness (`docs/lane-notes/K3-rowA-sizing.md` §8), citing `firstRelH_k3put` for its record
-write; not written (waits on the `claimRelD` re-base composite and the `cs` split, rulings 242/247).
+**First caller: none yet — PROVED, NOT WIRED.** The first caller will be the K3 record
+chunk's soundness, citing `firstRelH_k3put` for its record write; not written (waits on the
+`claimRelD` re-base composite and the `cs` split).
 -/
 
 namespace FlashVerify.Lane.Lookup.K3Rec

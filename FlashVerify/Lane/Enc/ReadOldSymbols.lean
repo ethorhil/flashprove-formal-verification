@@ -21,7 +21,7 @@ Every table entry is 0 or one opened symbol, and which symbol is public (the lay
 entry is a **static selection** of word cells (`Src`, `mainSrc`, `maskSrc`, `keptSrc`; `mainTable_val`
 etc.). Whether the answer is a yes at all depends on sizes in the switch input (`g16Ok`, a Bool). These
 are read from the **live** record (`i.old`, `i.book`, `i.st`), which no stored file holds, so
-`g16Ok` (like `staticOk`) can **not** be decided at the stored files (soundness audit, 9 Nov). It
+`g16Ok` (like `staticOk`) can **not** be decided at the stored files. It
 comes from the circuit check on the live record (SW-3d, `ReadOldLive.lean`) or from upstream's
 `ReadFits` via SW-3t (`BookTie.StaticFits.g16_ok`).
 

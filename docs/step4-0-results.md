@@ -1,7 +1,7 @@
 # Step 4.0 results: the step-3 leftovers (7 Nov 2026)
 
-Status: **in progress.** Full `lake build` passes with the files below (297 audited theorems, axioms clean). For the 4.1 contract's premise ledger. Per item: what is proved (theorem,
-commit) and what premise is left, as an exact Lean statement with upstream file:line. Upstream paths
+Status: **in progress.** Full `lake build` passes with the files below (297 audited theorems, axioms clean). For the 4.1 contract's premise ledger. Per item: what is proved (theorem)
+and what premise is left, as an exact Lean statement with upstream file:line. Upstream paths
 are relative to `upstream/FlashProve/lean` (pinned `9e2bdd8f`).
 
 ## 1. Tables
@@ -13,8 +13,7 @@ are relative to `upstream/FlashProve/lean` (pinned `9e2bdd8f`).
   - **Closed:** the head layout returns at the stored files, `HeadLayout.layout_stored`
     (`∃ L, Head.layout (Verify.headShape Stored.PWc Values.yFull) Values.yFull.tauFC = .ok L`), from
     upstream's `AtFull.Head.layout_returns` (Johnson/AtFull/Head/LayoutAtFull.lean:263). Its module
-    (2,000 upstream modules not in the Mathlib-style cache) was built on the build server (37 min, 10.5 GB peak) and the
-    new `lib` + `ir` files copied to the development machine (`lake build --no-build` up to date). No premise left
+    (2,000 upstream modules not in the Mathlib-style cache) was built (37 min, 10.5 GB peak). No premise left
     for `tableAt_FE/FC` and `head_place`.
 - **K3 place values (`joinedTableAt`) at the stored files: proved for all four kinds of place**
   (`FlashVerify/Tables/PlaceStored.lean`). `PlaceS.place_of_shape` (if `Forest.shape calls lid = .ok
@@ -34,7 +33,7 @@ are relative to `upstream/FlashProve/lean` (pinned `9e2bdd8f`).
     e.g. layer `∀ P g O hp, Layer.planG P g O = .ok hp → TailS.FromPieces hp.tl` (LayerPlan.lean:209–239:
     `shape`, `addTrees`, `ownerIs`, `borderMeans`, all with keep lemmas; only the do-block walk is
     missing); head at `planH2` (HeadPlan.lean:190); attention `Seam.shape` (AttentionPlan.lean:104) then
-    `Seam.start`. About 30–60 min each; then tie each plan record to the `hp` the link runs (4.6 K3 lane).
+    `Seam.start`. Then tie each plan record to the `hp` the link runs (4.6 K3 lane).
   - Upstream facts: callers of `Forest.pad`: layer Layer.lean:126 (`y.cl`), attention
     Attention.lean:186, head HeadHeard.lean:206 (`L.cl`, `h.LIDB`), tail Tail.lean:724.
 

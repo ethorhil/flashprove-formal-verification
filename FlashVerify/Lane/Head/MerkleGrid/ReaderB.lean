@@ -6,7 +6,7 @@ set_option relaxedAutoImplicit false
 /-!
 # RC-2, stage 2b (1): a tree reader that pulls one-slot openings (route B)
 
-Card RC-2 stage 2b (Head lane). RC-1's `tree` reader pulls one `N`-slot message
+RC-2 stage 2b.RC-1's `tree` reader pulls one `N`-slot message
 (`openChannelOf N a`). With one grid slot per row (route B's default, Prox: full-`N` rows are too
 wide), the grid pushes 1-slot messages (`slotChannelOf a 1 a`), so a reader of `N` slots pulls `N` of
 them and joins them with `joinFB` (`JoinFact`, up to a vertex collision, which is a BLAKE2b
@@ -225,7 +225,7 @@ theorem treeBCompleteness :
 whose leaves hash under the configuration's digest (STORED trees, FORMAT.md hash table entry 174).
 A SENT (own) tree's start is its chain's run value, per-proof and prover-chosen (FORMAT.md R4.5 case
 (a)), while `MainStatementB` fixes one circuit family for all proofs: **sent trees MUST use the
-start-from-cells variants in `RoundChannel/SlotStart.lean`** (lead's ruling, 14 Nov). -/
+start-from-cells variants in `RoundChannel/SlotStart.lean`**. -/
 def treeBC : GeneralFormalCircuit (F P) (JIn sh.W s8 sh.a nb N) unit where
   name := "mgReader"
   main := treeBMain sh s8 key nb N sw cv h4 h64 ha

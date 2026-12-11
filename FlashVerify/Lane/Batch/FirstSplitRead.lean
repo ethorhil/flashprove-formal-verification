@@ -5,7 +5,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# Reading the first chain's core through the one split (D4, read side; Batch (8), rulings 243, 250)
+# Reading the first chain's core through the one split (D4, read side; Batch (8))
 
 Chain 1's cut law (`ArmCut.claimRelD`, composite 4) holds the core behind ONE handle at
 `FirstSplit.firstSplit` (blobs `st` | `(here, rowsOwed, failed)` | `check`, no cell part). A chunk that
@@ -24,8 +24,7 @@ close[2] read the `here` triple. **Layer.** The relation layer: what is read is 
 (`eraseForms s`), not `s`. That the closing's step is fixed by the erased core is the
 erasure-congruence row (D8, `PutRecErasedCore`), not this file.
 
-**First caller (ruling 216):** Batch's chunk D record read (D4 of
-`docs/lane-notes/batch8-chunkD-q-plan.md`), inside the one-chunk duty at each link's close[1]. Until it
+**First caller:** Batch's chunk D record read (D4), inside the one-chunk duty at each link's close[1]. Until it
 cites this file, PROVED, NOT WIRED.
 -/
 

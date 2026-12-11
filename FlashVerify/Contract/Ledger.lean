@@ -68,10 +68,10 @@ file's, the key file's description at the stored files (4.2 names them: `theProo
 def PlanOk {Xi : Type} (F : FileDescription Xi) : Prop := F.planWord = none
 
 /-- [4.4, **proved**: `Front.writtenGroupsStart`] **The first chain's start frame is the written
-request's** (lead, 9 Nov 2026; Batch K10-C's frame invariant `K10Kind.WrittenGroups` at the chain's
+request's** (Batch K10-C's frame invariant `K10Kind.WrittenGroups` at the chain's
 start). At the stored files, wherever the plain road returns `Zp`, the start state `Zp.s₀`'s frame
 (as `check` and as K9's record view) has shape `ReqLit.shapeFull` and groups `reqGroups` of that
-shape. Every closing keeps it (lane/batch `K10Seq.written_closeOut`); carrying it to chunk D's entry
+shape. Every closing keeps it (Batch's `K10Seq.written_closeOut`); carrying it to chunk D's entry
 is the chain-level induction (4.7). -/
 def WrittenGroupsStart : Prop :=
   ∀ Zp : ProofFile.Pub, ProofFile.pureRoad.pub OnBytes.secondHashFunction storedPublicFiles.pol
@@ -120,7 +120,7 @@ def stateBytesCanon {S : Type} (R : StateRel S) (x : R.Cells (F P)) : ByteArray 
 /-- [4.3] **The carried cells as bytes.** For each exported `StateRel`: the encoding is the
 canonical one, has `L` bytes and is injective (`ZMod.val` is injective below `P < 2^64`; fixed-width
 concatenation is injective). `Compose.mainB_of_chunks` takes only the `StateBytes` part.
-**Inhabited (4.3, `ee279c7`):** `Compose.stateBytesFor R : StateBytesFor R (8 * size R.Cells)` for
+**Inhabited (4.3):** `Compose.stateBytesFor R : StateBytesFor R (8 * size R.Cells)` for
 every `StateRel`; the name stays because `mainB_of_ledger` takes it. `size` is kept as a proved
 fact although `HashCollision` (any lengths) no longer needs it. -/
 structure StateBytesFor {S : Type} (R : StateRel S) (L : ℕ) extends StateBytes R.Cells L where
@@ -151,7 +151,7 @@ make a parsed proof file; it proves `arm_of_runs`: three runs of the sequences f
 states and start carries to ends that pass `ArmEnds`, with every carry's work bit set, give
 `theArmB … = some true` on the file made of the witnesses. The same shape serves the key file
 (`theArmT`, three chains) and the entry file (`theArmL`, one chain, `stagesWL`).
-**The block-fold half is proved (4.3, `ee279c7`):** `Compose.run_of_steps` (the three chains'
+**The block-fold half is proved (4.3):** `Compose.run_of_steps` (the three chains'
 `Compose.steps` on per-block witnesses, with `ArmEnds` at the witnesses' views, give `F.run = true`;
 nothing left over, the sealing round put back), `Compose.chainAt_of_runs` (from a run of
 `Compose.blocksSeq`), `Compose.link_steps`/`chain_steps`, and for the link file
@@ -182,7 +182,7 @@ structure ArmBFold where
     c₁.work = true → c₂.work = true → c₃.work = true →
     theArmB prompt output aux e (fileOf ws₁ ws₂ ws₃ e) = some true
 
-/-! **Views are reads [4.3]: discharged** (`ee279c7`). With the views made of the witnesses
+/-! **Views are reads [4.3]: discharged**. With the views made of the witnesses
 (`Compose.viewOf`) and every block's step taking all the columns it is handed (`Contract.blockStep`),
 `Compose.chainAt_of_steps` gives `chainAt`'s "nothing left over" by construction; the former
 `ViewsAreReads` entry is removed. -/
@@ -328,7 +328,7 @@ def RecordWidth (v : ℕ) : Prop := OnBytes.Slice.frS.P.v = v
 
 /-! ## I. Schedule bridges [4.2 follow-up, 4.7] (doc entries; upstream theorems in unbuilt modules)
 
-The constants pinned in the kernel (`FlashVerify.Census`, Codex's clone) describe the *written*
+The constants pinned in the kernel (`FlashVerify.Census`) describe the *written*
 cuts and schedules. That the live run at the stored files has those schedules is upstream's:
 * key rows: `Johnson.RunOne.Sound.rows_in_scope` / `laid_rows_in_scope`, then equality with the
   census literals (`KeyPlacesInScope`: 538 modules short of the cache);
@@ -339,10 +339,10 @@ cuts and schedules. That the live run at the stored files has those schedules is
 Not proved anywhere yet: the key file's before/claim absence beyond the K14 and lookup projections,
 the key's sent-oracle values, the state lenses (`Block.lift` get/set pairs per kind), exact
 executable hash counts, K8's arithmetic as one theorem over the whole dry list. A build-resource
-question for the first three (cloud, the owner's OK), a 4.7 proof question for the rest.
+question for the first three, a 4.7 proof question for the rest.
 
 The link file runs `OneChainFileDescription.runEnd`, not `runCore`: its one-chain twin of
-`run_of_folds` is proved (`Compose.one_run_of_fold`, 4.3, `ee279c7`); `ArmLFold` (its chain replay
+`run_of_folds` is proved (`Compose.one_run_of_fold`, 4.3); `ArmLFold` (its chain replay
 under `stagesWL`) stays with 4.7. -/
 
 /-! ## J. Composition of the chunks [form B; the glue is proved; side logs after section 14]
@@ -376,7 +376,7 @@ bytes each), so a log input is 32 + 80 = 112 bytes. The *absorb* row and the *re
 compression chips on these inputs (`Blake2b.FormatChain.formatHash_chain` gives the chain shape);
 a reader holds the whole log as witness and recomputes `logDigest`. Stated here as the rule; the
 gadgets' specs name `Compose.logStep`/`Compose.logDigest` directly.
-**Built (4.3, `af3dd98`, `ca70138`):** `Log.Absorb.circuit` (spec `logStep` on four digest words),
+**Built (4.3):** `Log.Absorb.circuit` (spec `logStep` on four digest words),
 `Log.readSeq_runs_iff`, `Log.logDigestC_eq`; `Log.splitOf` and the first `LogStateFor`,
 `Log.roundLogState` (a sumcheck's challenges logged, 23 cells per cut). -/
 

@@ -328,6 +328,6 @@ abbrev kcOf (P : OnBytes.Model.Layer.Pub) (g : ℕ) : ℕ :=
 
 -- `decide_of_run` (the run makes K4's `decide` say yes) is in `K4HearIff.lean`, with (a)/(b)/(c)
 -- premises only; the earlier version here took upstream's `HearPub` and the merged-point test as
--- premises (dead ends, layers-hypotheses.md) and was removed.
+-- premises (dead ends) and was removed.
 
 end FlashVerify.Lane.Layers.K4L

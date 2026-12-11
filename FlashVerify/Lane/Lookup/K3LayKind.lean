@@ -12,7 +12,7 @@ cut-digest gadget, plan check `PlanCheck.table` on the chunk's slice, progress o
 `linP cuts i 1`) and `K5G.kindG` (the 27 logged cut cells, `q = 2` plan constants).
 
 **Scope.** Every code of this kind must be a **draw** code (`hdraw`): those are the only step family
-built (`K3LayDraw.dStep`). The Sum, Level and Open families join when they exist (ruling 160); the
+built (`K3LayDraw.dStep`). The Sum, Level and Open families join when they exist; the
 kind then takes a per-code family instead of `hdraw`. **The start clause is a parameter**
 (`Start`, `hstart`): unlike K3-C's chain-only `tRel`, the logged relation `R3L` is not total, so
 chunk 0's start cannot be `True`; the composition (`k3DutyLloc`) supplies it.

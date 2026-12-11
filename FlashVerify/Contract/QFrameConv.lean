@@ -7,11 +7,11 @@ set_option relaxedAutoImplicit false
 /-!
 # The frame-wrapper route through `Q`'s chain lenses (run stack P4: the hwrap bridge, converter template)
 
-**The question (ruling 120, plan P4).** `JoinB.LiftQData` (`QLens.lean`) lifts a chain duty to `Q` with
+**The question (plan P4).** `JoinB.LiftQData` (`QLens.lean`) lifts a chain duty to `Q` with
 wrapper chunks sound for `WrapsStmt W (D.ens i)` (`hwrap`). Nothing produces those: a lane's framed
 chunks come from `ChunkVmM.MKind.frame_soundness` (`Pilot/ChunkVmFrameKind.lean`), whose spec is
 `ChunkSpecR (frameRel R sb bf) (frameCuts cuts) …` (cells and frame handle under ONE digest, no inner
-ensemble, no `W`). On `main` the framed route to a whole-run duty is `Join.Duty.ofFramedConv`
+ensemble, no `W`). The framed route to a whole-run duty is `Join.Duty.ofFramedConv`
 (`LaneFrameConv.lean`; `Duty.ofFramed` is marked SUPERSEDED by it), but it needs a TOTAL
 `Join.Lens`, and `Q`'s chain lenses are phase-conditioned `QLens`es (`get` is junk outside the
 phase, so `Join.Lens.inj` fails).
@@ -21,7 +21,7 @@ phase, so `Join.Lens.inj` fails).
 * `chunkFwd_liftAtQ`: a framed forward chunk `j … j'` is a whole forward chunk `k … k'`, from the
   derived segment law `QLens.law` (which needs the phase at the entry) and `ph_put` (phase at the exit).
 * `Duty.ofFramedConvQ`: `Join.Duty.ofFramedConv` with those two swapped in. The entry/exit conversion
-  chunks (`hsIn`/`hsOut`) are the lane's class (a) obligations, as on `main`; against `QFrame.qB` the
+  chunks (`hsIn`/`hsOut`) are the lane's class (a) obligations; against `QFrame.qB` the
   exit converter writes `cutQ`'s wrapped cut and the entry converter opens it.
 
 So a chain lane (Layers' K5, Prox K12, Batch K10, Enc K2) whose chunks are `MKind.frame` kinds gets

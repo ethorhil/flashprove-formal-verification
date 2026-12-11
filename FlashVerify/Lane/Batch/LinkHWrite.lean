@@ -30,15 +30,15 @@ coins), `linkH_of_write` (both).
 Premises of `linkH_coins_of_write`, each ending (a)/(b)/(c):
 * `hclose : closeFrame owed f S es rs = .ok (f', S')`: (a) chunk D's in-circuit guards
   (`K10.k10_sound`, `StepDuty`).
-* `hread : readRounds lab c ds ws = some (rs, c')`: (b) **round binding, owner Head (RC-1)**: the
+* `hread : readRounds lab c ds ws = some (rs, c')`: (b) **round binding, belongs to Head (RC-1)**: the
   views chunk D holds are the ones the chain carry reads at this link (`BlockReads.rounds`).
-* `hpin : (hi.cur.pos, hi.cur.seeds) = wc`: (b) owner 4.4: chunk D's input relation pins the hist
+* `hpin : (hi.cur.pos, hi.cur.seeds) = wc`: (b) belongs to 4.4: chunk D's input relation pins the hist
   `hi` with cell part `wc` (`WitSplit.Pins`, `firstRelW_read`).
 * `hw : WriteOk H rs wc δ hd`: (a) the writer gadget (in-circuit compare: the blob's χ/ε/γ cells are
   the views' drawn cells, its positions/seeds cells are `wc`'s, its Δ cells are Δ's; then a flat
   `formatHash` over the cells). The CLean gadget itself is **not built here**.
 Extra premise of `linkH_delta_of_write`: `hδ`, Δ's specs at the views' draws: (a) chunk D's Δ writer
-(`DeltaI.ofPad`, `deltaSpec_ofPad`; circuit open, owner Batch K10-C).
+(`DeltaI.ofPad`, `deltaSpec_ofPad`; circuit open, belongs to Batch K10-C).
 -/
 
 set_option autoImplicit false

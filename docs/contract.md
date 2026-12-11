@@ -1,6 +1,6 @@
-# Step 4.1: the contract (draft for the owner, 7 Nov 2026)
+# Step 4.1: the contract (draft)
 
-Status: **draft, waiting for the owner's approval.** Lean files under `FlashVerify/Contract/` compile
+Status: **draft, waiting for approval.** Lean files under `FlashVerify/Contract/` compile
 (`lake build FlashVerify.Contract.Ledger` builds all of them; no `sorry`). They hold definitions
 and a few small theorems; no circuits. Paths below: ours relative to the repo, upstream relative to
 `upstream/FlashProve/lean` (pinned `9e2bdd8f`).
@@ -24,7 +24,7 @@ thrash a 16 GB machine; run one at a time.
 | 6 | Premise ledger: named premises and what discharges them | you check or discharge a ledger premise | current |
 | 7 | What block-kind proofs may and may not use | you prove a block step | current |
 | 8 | Trade-offs chosen and their rationale | you question a contract design choice | current |
-| 9 | Open questions for the owner (Q1–Q7) | you need the Q1–Q7 wording or answers | partly answered; see PLAN decisions 10–13 |
+| 9 | Open questions (Q1–Q7) | you need the Q1–Q7 wording or answers | partly answered; see PLAN decisions 10–13 |
 | 10 | Census facts the contract depends on | you need request shape, record width, chain counts | current |
 | 11 | Changes from the 4.2 census: sizes, chunking answer | you need census sizes or the sharding argument | current |
 | 12 | Changes from 4.0's results: transcript route, start channel | you handle chain starts or transcript replay | current |
@@ -39,16 +39,16 @@ thrash a 16 GB machine; run one at a time.
 ## 0. The two layers
 
 * **The fixed theorem** (`Statement.lean`): never changes. `PubIn`, `SoundSpec`, `MainStatement`,
-  `CompletenessStatement`, and the meaning functions of `Repr.lean`. Since the owner's Q7 decision
-  (7 Nov 2026, B; PLAN.md decisions 10–11) also the chunked form: `ChunkPub`, `stateHash`,
-  `Blake2bCollision` (any label, since 9 Nov 2026, PLAN.md decision 13) with `HashCollision`
+  `CompletenessStatement`, and the meaning functions of `Repr.lean`. Since the Q7 decision
+  (B; PLAN.md decisions 10–11) also the chunked form: `ChunkPub`, `stateHash`,
+  `Blake2bCollision` (any label, PLAN.md decision 13) with `HashCollision`
   (the cut hash, any lengths, since section 14) as its special case, `ChainStatement`,
   `MainStatementB`, `CompletenessStatementB` (section 13).
   The exported layout is the chunk family and the final theorem is `MainStatementB`;
   `MainStatement` stays as the one-ensemble (`N = 1`) statement.
 * **The interface** (`State.lean`, `Channels.lean`, `Boundary.lean`, `Chunking.lean`): what the
   pieces 4.2–4.8 build against. Stable, but it *may* change while the theorem
-  stays; every change is a review event, not a flag day for the statement.
+  stays; every change is reviewed, not a flag day for the statement.
 
 ## 1. The main statement (`Statement.lean`)
 
@@ -78,8 +78,8 @@ stored public files, exactly the commitment, prompt and output written in the pu
 Why this shape:
 * `execVerifier` is `executableVerifier`'s body written out
   (`AtFullSide/Face/ExecutableVerifierIsLeanVerifier.lean:40`). The tie is one `rfl`: ledger L0,
-  **proved** as `Front.execVerifier_eq` (`Front/Live.lean`, 8 Nov 2026, after closure run 5 built
-  the module).
+  **proved** as `Front.execVerifier_eq` (`Front/Live.lean`, after the full closure build of the
+  module).
 * `B` is existential: the theorem never fixes the proof bytes. `commitment`, `prompt`, `output` come
   from `pub` alone, so a private witness cannot move the claim. The public files are the stored
   ones; the Ethereum verifier knows them through the verification key.
@@ -244,7 +244,7 @@ carried state at a cut is hashed by two rows (the ending chunk's `digOut`, the n
 completion runs to the chunk's end state instead of the arm's end (`SeqSpec` segments; the chunk's
 end state is what `digOut` hashes).
 
-**Proved (`Compose.lean`, 7 Nov 2026; side logs added the same day, section 14):**
+**Proved (`Compose.lean`; side logs added, section 14):**
 `SeqSpec.Segment k₁ k₂ x x'` with `segment_refl`,
 `segment_trans` (via `runFrom_add`), `runs_iff`/`completes_iff` (the old notions are segments to
 `len`); `StateBytes R L` (the one premise: `L` bytes, injective); `eq_or_collision` (equal cut
@@ -268,22 +268,22 @@ Named Props where the statement is fixed, structures of deliverables where a pie
 define its terms. Done = removed. Highlights (tags = the piece that discharges them):
 
 * **L0, L1 [4.8]:** `execVerifier = executableVerifier` by `rfl`; the `leanVerifier` lift.
-  **Proved (8 Nov 2026):** `Front.execVerifier_eq`, `Front.execVerifier_eq_leanVerifier`
+  **Proved:** `Front.execVerifier_eq`, `Front.execVerifier_eq_leanVerifier`
   (`Front/Live.lean`).
 * **A. Public files [4.4]:** `ScopeStored`, `LiveStored`, `CStoredSize`, `SevenStoredSize`,
   `PlanOk F`. `tiePrem_of_facts` (proved) reduces the five tie premises to
-  the first four plus the decoding. **4.4 (`547f438`):** `ScopeStored`, `CStoredSize`,
-  `SevenStoredSize` proved (`Front.scopeStored` etc.); **8 Nov 2026:** `LiveStored` proved
+  the first four plus the decoding. **4.4:** `ScopeStored`, `CStoredSize`,
+  `SevenStoredSize` proved (`Front.scopeStored` etc.); `LiveStored` proved
   (`Front.liveStored`), `PlanOk` proved at the stored files' proof and key descriptions
   (`Front.proofPlanOk`, `Front.keyPlanOk`), the tie premises and the `execVerifier` lift with no
   premise left (`Front.tiePrem_stored'`, `Front.accept_of_steps_stored'`); `WrittenGroupsStart` (the first chain's start
   frame is the written request's, Batch K10-C's `WrittenGroups` at the start) proved
   (`Front.writtenGroupsStart`, `Front.writtenGroups_start`); `RequestShape` removed (false as stated, not needed; Q2 constants in `Front.PublicFiles`).
 * **B. Witness [4.4]:** `Encoder` (`encode`, `WF`, `decode_encode`), `WitnessWellFormed`; the
-  record's bit order (doc entry). **4.4 (`547f438`):** `Witness.encoder` inhabits `Encoder`;
+  record's bit order (doc entry). **4.4:** `Witness.encoder` inhabits `Encoder`;
   `witnessWellFormed_of_raw`; bit order settled (`Witness.recIndex_eq_rowNo`, `recMeans_inj`).
 * **C. Arms [4.3, 4.7, 4.8]:** `theArmT/L/B`, `ArmBFold` (step functions, `fileOf`, `viewsOf`,
-  `arm_of_runs`), `ModelFromArms`, `RequestFromArm`. **4.3 (`ee279c7`):** `ViewsAreReads` removed
+  `arm_of_runs`), `ModelFromArms`, `RequestFromArm`. **4.3:** `ViewsAreReads` removed
   (`Compose.chainAt_of_steps`: nothing left over when the views are the witnesses' `viewOf`); the
   block-fold half of `arm_of_runs` is `Compose.run_of_steps` (and `one_run_of_fold` for the link
   file); left for 4.7: chain replay, forests, `F.run → theArmB`.
@@ -305,7 +305,7 @@ as that file fills, without touching the theorem.
 
 ## 7. What block-kind proofs may use
 
-*Added by 4.3 (7 Nov 2026):* the composition laws of `FlashVerify/Compose/Laws.lean` (`steps`,
+*Added by 4.3:* the composition laws of `FlashVerify/Compose/Laws.lean` (`steps`,
 `chainAt_of_steps`, `link_steps`, `chain_steps`, `claimSeq_runs_iff`, `afterSeq_runs_iff`,
 `lift_frame`, `steps_keeps`, `run_of_steps`) and the round gadget's spec (`Round.PscRound`,
 `round_spec_tie`, `pscSeq`). A lane proves `blockStep … = some …` for its block from its gadget;
@@ -331,22 +331,22 @@ Never a gadget's constraints, never a channel's balance.
 * Completeness parameterised by the deployed balance check and the chain cutter; the first-try
   clause is exact ("minimum words"), not "the gadget accepted".
 
-## 9. Open questions for the owner
+## 9. Open questions
 
-**All answered, 7 Nov 2026** (PLAN.md decisions 10–11, docs/step4-plan.md section 3
-item 8): Q1–Q6 as recommended below (build-server-first closure build; one fixed request shape; tokens as
+**All answered** (PLAN.md decisions 10–11, docs/step4-plan.md section 3
+item 8): Q1–Q6 as recommended below (full closure build first on a large machine; one fixed request shape; tokens as
 plain cells; the record in cells for now — now also answered by Q7 = B, whose cut digests are the
 record's digest when the model/request boundary becomes a cut; completeness at the deployed
 balance check with the exact first-try clause; interface changes with a note here).
 Q7: option B in its strong form (section 13), with the side log and the any-length collision
-disjunct of section 14 (the owner, 7 Nov 2026, later).
+disjunct of section 14.
 
 1. **Q1 – closure build.** Build `AtFullSide.Face.ExecutableVerifierIsLeanVerifier` and
-   `AtFullSide.Top.LiveAtFull` (940 / 537 jobs) **on the build server first** (4.0 built a 2,000-module
-   closure there in 37 min at 10.5 GB), a rented machine only if that fails — so L0, L1 and `LiveStored` become
+   `AtFullSide.Top.LiveAtFull` (940 / 537 jobs) **on a large machine first** (4.0 built a 2,000-module
+   closure in 37 min at 10.5 GB), a rented machine only if that fails — so L0, L1 and `LiveStored` become
    one-line theorems? Or leave them as ledger entries until 4.8?
 2. **Q2 – request shape.** `PubIn nP nO` fixes the prompt and output lengths. One shape per
-   theorem (the stored full-size example's) is my choice; a variable length would need length cells
+   theorem (the stored full-size example's) is the proposal; a variable length would need length cells
    and padding, and `buildReq` decides what it accepts. Is one fixed shape right for step 5?
 3. **Q3 – public cells of tokens.** Tokens are one cell each, read as `ℕ`, with no range check in
    `SoundSpec` (the verifier's own instance test decides). Fine, or do you want `token < V` in
@@ -384,7 +384,7 @@ If 4.2 finds one Plonky3 proof implausible, nothing above changes: chunking insi
 the default (PLAN.md, decision 5); a physical split cuts at the boundary channels and needs its own
 composition theorem.
 
-## 11. What the 4.2 census changes (7 Nov 2026, later; Codex estimates and counts, 36 kernel ties)
+## 11. What the 4.2 census changes (estimates and counts, 36 kernel ties)
 
 Numbers received: 23–30B main cells, 0.86–1.0M BLAKE2b compressions (Fiat-Shamir
 455k, of which K3 190k and K8 216k; Merkle 0.4–0.55M), key arm 18,949 rounds (28% of all rounds),
@@ -414,17 +414,17 @@ What this costs and where it sits in the trust model:
   of the boundary data, needs collision resistance of the digest to compose — no Lean theorem — or
   a composition proof per cut. Rejected for step 4.~~ **Withdrawn.** That was the weak form. In the
   strong form the collision is a second conclusion and the composition is a Lean theorem with no
-  assumption (section 13); the owner chose it. The model/request boundary (decision 5) is one more cut
+  assumption (section 13); that is the chosen form. The model/request boundary (decision 5) is one more cut
   of the same kind.
 * Consequence for 4.3/4.5: measure cells per compression for the narrow hash chips first (19,893
   per compression today, incl. the G rows); the hash chips are the central interface and the
-  biggest lever (Codex: fixing padding rows, truncating hash rows to first-try draws, both need
+  biggest lever (fixing padding rows, truncating hash rows to first-try draws, both need
   proofs).
 
-**Q7 for the owner:** accept "shards of one ensemble under a global balance check, backend-side" as
+**Q7:** accept "shards of one ensemble under a global balance check, backend-side" as
 the chunking model for step 4 (so the theorem stays one `Ensemble.Statement`), with the sharded
 prover in the trusted column next to Plonky3?
-**Answered: B** (the owner, 7 Nov 2026), in the strong form of section 13; the sharded prover is not
+**Answered: B**, in the strong form of section 13; the sharded prover is not
 needed and nothing is added to the trusted column.
 
 ### 11.2 Smaller changes
@@ -445,12 +445,12 @@ needed and nothing is added to the trusted column.
   (key, 538 unbuilt modules), `cutIs_of_laid`/`cuts_of_laid` (proof, 1,295), `theLive_zFull`,
   `theProofLaid_zFull_returns`, `layoutRead_full` (4,990); key before/claim absence beyond the K14
   and lookup projections, key sent-oracle values, state lenses, exact executable hash counts, K8
-  arithmetic as one theorem. The 36 `FlashVerify.Census` theorems (Codex's clone, `9fa21be`) are
+  arithmetic as one theorem. The 36 `FlashVerify.Census` theorems are
   the only kernel facts so far; each costs under 1 s, so pinning constants in the kernel is cheap.
 * The census confirms the shapes of section 10 that it touched (seven chains, 50 K3 places,
   roundless frames, `c` and seven digests). `nP`/`nO` and `frS.P.v` are still to be pinned.
 
-## 12. What 4.0's final results change (7 Nov 2026, later; commit 690f7ae, docs/step4-0-results.md)
+## 12. What 4.0's final results change (docs/step4-0-results.md)
 
 Two findings contradicted the draft; both are now in the files.
 
@@ -477,16 +477,16 @@ Two findings contradicted the draft; both are now in the files.
    `cnt_le`/`wellFormed`/`depth`); external-oracle forests are uncovered.
 3. **Smaller.** Own forests' `treeRoot` is constant: cite the `∀ x < T` root premise. Tables: head
    FE/FC and all four K3 place kinds are closed at the stored files; Ledger F's only premise is the
-   plan-side `TailS.FromPieces`. Q1 reworded: build server first, a rented machine only if that fails.
+   plan-side `TailS.FromPieces`. Q1 reworded: a large machine first, a rented one only if that fails.
 
 ## 13. Q7 again: shards under one balance (A) against digest-joined chunks (B)
 
-**Decided: B, strong form** (the owner, 7 Nov 2026; PLAN.md decisions 10–11). The statement of 13.1
+**Decided: B, strong form** (PLAN.md decisions 10–11). The statement of 13.1
 is now in `Statement.lean` (`ChunkPub`, `cutLabel = 255`, `stateHash`, `StateCollision`,
 `ChainStatement`, `MainStatementB`, `CompletenessStatementB`, `soundSpec_of_mainB`); the
 closed-chunk rule is in section 5. The comparison below is kept as the record of why.
 
-**The disjunct, as of 9 Nov 2026** (the owner, PLAN.md decision 13; built by 4.1 the same day). The
+**The disjunct** (PLAN.md decision 13). The
 collision clause covers any BLAKE2b collision, not only the cut hash's:
 
 ```lean
@@ -520,12 +520,12 @@ theorem soundSpec_of_mainB : MainStatementB nP nO ens → ¬ Blake2bCollision �
 * **Trust.** None added: a collision of FlashProve's own BLAKE2b at any label already breaks
   FlashProve's Merkle binding or transcript (section 13.2's last row holds as written).
 
-Asked by the owner (7 Nov 2026, later), with B in its strong form: *all chunks accept ⇒ the executable
+The question, with B in its strong form: *all chunks accept ⇒ the executable
 verifier accepts, or here is a BLAKE2b collision.* Section 11.1 rejected B because it needed
 collision resistance "as an assumption". That was the weak form. In the strong form the collision
 is a second conclusion, and Lean proves the theorem with no assumption at all. This section
 compares the two properly. Nothing in `Statement.lean` is changed by it; the B statement below is a
-draft for the owner.
+draft.
 
 ### 13.1 The statement change
 
@@ -632,9 +632,9 @@ are allowed), which is its one real advantage.
 
 **B:**
 1. `Statement.lean`: `ChunkPub`, `stateHash`, `StateCollision`, `ChainStatement`, `MainStatementB`
-   (the owner's approval; a pinned statement).
+   (a pinned statement).
 2. `Repr`: `stateBytes : R.Cells (F P) → ByteArray` with `stateBytes_inj` (each cell's `ZMod.val`,
-   8 bytes, little-endian); one lemma, small. **Done (4.3, `ee279c7`):** `Compose.stateBytesFor`
+   8 bytes, little-endian); one lemma, small. **Done (4.3):** `Compose.stateBytesFor`
    (`stateBytesCanon_size`, `stateBytesCanon_inj`) for every `StateRel`.
 3. The digest gadget: our compression chips iterated over `stateBytes`, spec
    `digOut = stateHash (stateBytes x')`; `formatHash_chain` already gives the chain shape; the
@@ -662,7 +662,7 @@ are allowed), which is its one real advantage.
   not plausible) or witness generation runs twice (commit pass, prove pass). Weeks of backend work,
   and it is new trusted code. The SP1 guest checks N proofs and the sum.
 * **B:** stock single-proof Plonky3 per chunk, as today; chunks are independent, so any machine
-  (the build server, a 16 GB machine) proves any chunk with no shared phase; the witness generator computes the
+  (a 16 GB machine suffices) proves any chunk with no shared phase; the witness generator computes the
   cut digests with plain BLAKE2b. Days. The SP1 guest checks N proofs and N−1 digest equalities.
 * Step 5 is the same either way: N STARK verifications in the guest dominate; the sum or the
   digest chain is noise.
@@ -679,16 +679,16 @@ What would flip it to A:
   larger than estimated), pushing the overhead past ~25%;
 * 4.3 finds that cross-chunk lookups are essential — e.g. hash chips must live in hash-only shards
   for memory reasons, or Merkle openings cannot be kept beside the rounds that drew them;
-* The owner wants the theorem with no disjunct at all, at the price of a trusted sharded prover.
+* A theorem with no disjunct at all is wanted, at the price of a trusted sharded prover.
 
 If B is chosen, section 11.1's rejection is withdrawn, Q4 and Q7 are answered, and the first
 concrete step is item 4 of 13.4 (the generic composition theorem), which can be written and proved
 before any chunk layout exists.
 
-## 14. B with a side log (7 Nov 2026, after 4.3's carried-state count)
+## 14. B with a side log (after 4.3's carried-state count)
 
-**Decided** (the owner, 7 Nov 2026, later): B stays, with (a) and (b) below and the any-length
-disjunct of 14.1 option 1. Done the same day: `Statement.lean` has `HashCollision` (no `L`) and
+**Decided:** B stays, with (a) and (b) below and the any-length
+disjunct of 14.1 option 1. Done: `Statement.lean` has `HashCollision` (no `L`) and
 `MainStatementB nP nO ens`; `Compose.lean` has `logDigest`, `logDigest_inj_or_collision`,
 `StateRelR`, `StateRel.toR`, `StateRelR.ofLogs`, `ChunkSpecR`, `mainB_of_chunksR` with
 `mainB_of_chunks` as the functional instance; the Ledger has `LogStateFor`, `ChunkSoundR`,
@@ -697,13 +697,13 @@ proves it; the statement no longer uses it). The log is over byte blocks (`List 
 cells-to-bytes injectivity of a block being part of `LogSplit.inj`'s side, so 4.3 chooses the
 block's cell count freely (10 is the cost estimate's).
 
-4.3 counted the carried state at a cut from upstream's types (its note `step4-3-carried-state.md`;
-not evaluated at the stored files, not kernel-checked): the model/request boundary is ~6.3k cells
+4.3 counted the carried state at a cut from upstream's types (not evaluated at the stored files, not
+kernel-checked): the model/request boundary is ~6.3k cells
 (fine); inside a key-file K3 lookup the sub-proof's `Fork` holds `vp`, `mf`, `LS` (E3 each) and
 `gotF` for every slot, 5,289 / 5,020 slots, ≥ 50k cells naive and 18–22k compact; and on the
 proof file's first chain every closed link leaves a **dense mask row**, one E3 per slot, kept until
 the second chain tests it, so late first-chain cuts carry ≥ 135k, likely 200–300k cells. Hashing
-that at every cut breaks the 20k line of section 13.6. The owner stays with B; this section says how.
+that at every cut breaks the 20k line of section 13.6. B stays; this section says how.
 
 The fix is two rules, both layout, plus one small extension of the composition theorem:
 
@@ -752,7 +752,7 @@ structure LogCells (Core : TypeMap) (m : ℕ) (F : Type) where
 digest, so the state relation becomes a relation, with the one law the composition needs:
 
 ```lean
-structure StateRelR (S : Type) (E : S → S → Prop := Eq) where   -- E since 9 Nov 2026, section 18
+structure StateRelR (S : Type) (E : S → S → Prop := Eq) where   -- E: see section 18
   Cells : TypeMap
   [inst : ProvableType Cells]
   Rel : Cells (F P) → S → Prop
@@ -798,7 +798,7 @@ are chunk-internal gadgets (absorb: the chain gadget on the block; read: the cha
 witness copy, equality with the carried digest) and need no theorem of their own beyond their
 specs.
 
-**Does the statement change?** Yes, in one place, for the owner. `StateCollision L` fixes one input
+**Does the statement change?** Yes, in one place. `StateCollision L` fixes one input
 length; the log inputs have another (112 bytes), and the cut states of different cut kinds may
 differ in length too. Two ways:
 
@@ -814,7 +814,7 @@ differ in length too. Two ways:
    field, `eq_or_collision` loses two hypotheses. (A later lowering to `compress` still works:
    BLAKE2b's last block carries the length counter, so unequal lengths differ in the last call's
    input.)
-   *Since 9 Nov 2026 (decision 13, section 13): `HashCollision` stays as written and is what the
+   *Since decision 13 (section 13): `HashCollision` stays as written and is what the
    glue finds; `MainStatementB`'s disjunct is the general `Blake2bCollision` (any label, same
    label and start on both sides), one implication above it.*
 2. **Make every hash input a log input**: hash the cut state itself as `logDigest` of its blocks,
@@ -823,7 +823,7 @@ differ in length too. Two ways:
    cut digest becomes a chain. Second choice.
 
 `SoundSpec`, `MainStatement`, `ChunkPub`, `ChainStatement`, `CompletenessStatementB` are unchanged
-either way. Drafted here only; `Statement.lean` waits for the owner.
+either way. Drafted here only; `Statement.lean` waits for approval.
 
 ### 14.2 (b) Compact encodings of in-link state
 
@@ -871,8 +871,8 @@ upstream build was run):
   (ReqRows.lean:323), a dense run from mask entry 0 with step 1 over all `eq.onMasks.size`
   entries, after `Blk.takeMasks o eq.onMasks.size` has taken exactly those; `eq.onMasks` is
   `settle`'s `maskCoef`, one entry per slot of the link. ✔ one E3 per slot per closed link.
-* ~~Kept until the second chain~~ **✘ corrected (8 Nov 2026, 4.6 prep job 3,
-  `docs/lane-packs/mask-rows.md`, `FlashVerify/Lane/Prep/MaskRows.lean`):** the door adds the row to
+* ~~Kept until the second chain~~ **✘ corrected (4.6 prep job 3,
+  `FlashVerify/Lane/Prep/MaskRows.lean`):** the door adds the row to
   the *current link's* group, and that link's K10 (first chain, `First.Close.kind`, chain 1) consumes
   it: `Closing.bat` → `Ground.beginRunP` returns the rows and empties the group, then `Own.batch`
   (Closing.lean:131; Ground.lean:285; `closeFrame_clears`). Proof/File.lean:73 is about `pending`
@@ -916,7 +916,7 @@ block).
 Against section 13.3's 3–8%: the logs cost what carrying would have cost over about two cuts, and
 the carried state is now 0.4–3k cells at every cut instead of 20–300k. ~~Still under the 25% line of
 13.6 at every chunk size; 4k-compression chunks sit near the top of the range.~~ **Superseded
-(8 Nov 2026, CS-0, section 16.4):** with the carried state mapped, B is 16–23% at a 16k-compression
+(CS-0, section 16.4):** with the carried state mapped, B is 16–23% at a 16k-compression
 chunk cap, 13–19% at 20k, and over 25% at 8k and 4k; the chunk cap decides, not the cut count.
 
 ### 14.5 Trust
@@ -925,14 +925,14 @@ Nothing is added. The glue uses two facts, both `stateHash` collisions: equal cu
 (`eq_or_collision`) and equal log digests (`logDigest_inj_or_collision`). The log chain's IV
 (`zeroBytes 32`) and the cut label are constants; no random-oracle property, no binding beyond
 collision resistance, no assumption on the prover. The glue finds one `HashCollision` for all
-cuts and all logs; the statement's disjunct is the general `Blake2bCollision` since 9 Nov 2026
+cuts and all logs; the statement's disjunct is the general `Blake2bCollision`
 (section 13, decision 13), reached by `HashCollision.toBlake2b`, so a Merkle vertex collision
 (label 166, Head's RC-2) is covered too. The trusted column of trust-model.md is as in section
 13.2 (stock Plonky3 per chunk; the SP1 guest checks `N` proofs and `N − 1` digest equalities).
 
 ### 14.6 Lean work and order
 
-1. **The owner:** the statement change of 14.1 (`HashCollision` for `StateCollision L`, or the
+1. **Statement:** the change of 14.1 (`HashCollision` for `StateCollision L`, or the
    112-byte variant).
 2. **Compose.lean extension (4.1, half a day):** `logBlock`, `logDigest`,
    `logDigest_inj_or_collision` (~50 lines, induction on the lists from the end); `StateRelR`,
@@ -951,9 +951,9 @@ cuts and all logs; the statement's disjunct is the general `Blake2bCollision` si
 
 ### 14.7 What would still force option A
 
-* *(8 Nov 2026, 4.6 prep job 3: the mask-row instance of this bullet is replaced. The rows' only
+* *(4.6 prep job 3: the mask-row instance of this bullet is replaced. The rows' only
   consumer is the link's own K10, one logical consumer per group; the open risks are the K10 → K2
-  transport (24.6k–49.2k cells per link) and K12's dense accumulator, both owned by task CS-0.
+  transport (24.6k–49.2k cells per link) and K12's dense accumulator, both handled by task CS-0.
   CS-0's answer is section 16: the transport is 24.6k cells per link as a
   flat blob, the accumulator never crosses a cut, and the bullet below that bites is the last one —
   overhead above 25% at chunk caps of 8k and below.)*
@@ -963,7 +963,7 @@ cuts and all logs; the statement's disjunct is the general `Blake2bCollision` si
   one link over dozens of chunks), the cost grows with `k` and A has no such term.
 * A core that stays large after (b): `pending`, `sampleRows`, the K12/K14/K15 states and the open
   group rows are not counted; if any is above ~10k cells at cuts that cannot be moved, B's cut
-  hash grows again. *(8 Nov 2026, 4.6 prep job 2, `docs/lane-packs/carried-state.md`: now counted
+  hash grows again. *(4.6 prep job 2: now counted
   in part. Sample rows 9,075 cells; pending rows 24 (key) / 13 (proof); one table key 6,234 cells,
   K15 holds two (frozen, side log); key K14 points 120, link K15 gamma 33. K12's dense `GroupRow.d`
   is 196,608 cells at the first key range, and the first chain's last K12 test holds 98,304: above
@@ -972,9 +972,9 @@ cuts and all logs; the statement's disjunct is the general `Blake2bCollision` si
   Certifying 25% needs a cut schedule: CS-0.)*
 * Hand-made `Rel` for the `Fork`/`Psc` proving too laborious in 4.3 (the one place where the
   encoding is not mechanical).
-* Measured overhead above 25%, or the owner wanting the theorem without a disjunct.
+* Measured overhead above 25%, or a wish for the theorem without a disjunct.
 
-### 14.8 What 4.3 built (7 Nov 2026, late; `af3dd98`, `ca70138`)
+### 14.8 What 4.3 built
 
 * **Absorb** (`Log.Absorb.circuit`): ten cells to their canonical words (`CellWord`: eight
   range-checked bytes and `DrawL`), one `blake2b_f` pull; spec: the four output words spell
@@ -992,7 +992,7 @@ cuts and all logs; the statement's disjunct is the general `Blake2bCollision` si
   and the door (`LS`, `c0`, `L` are zero at every cut); cut only where the compact core is defined;
   hot values (the last sumcheck's end values) stay in the core.
 * **14.7 flags, as found:** (1) ~~the mask rows' consumer (the second chain's group tests) reads
-  ≥ 143k cells … **not checked** against K12's text~~ **answered by 4.6 prep job 3 (8 Nov 2026):**
+  ≥ 143k cells … **not checked** against K12's text~~ **answered by 4.6 prep job 3:**
   the consumer is the link's own K10 in the first chain, not the second chain. The shared batch
   routine `Own.batch` (K10 and K12) is an ordered fold over the rows but **not** a small-state
   stream: a dense `GroupRow.d` of 2^(h+logEll) E3 with strided indexed writes, then halving passes
@@ -1001,7 +1001,7 @@ cuts and all logs; the statement's disjunct is the general `Blake2bCollision` si
   vector only, fresh weights recomputed and not priced) or 16.4–28.3% (both vectors), before other
   overhead. Does not force A; needs lifetime-aware logs (retire raw rows after K10, fresh weights as
   a recipe, K9 door / K10 / K2 in one chunk) and, for general K12, a proved streaming refinement of
-  `Own.batch` + `foldOutput`. Owner: task CS-0 — done, section 16: no streaming batch is needed
+  `Own.batch` + `foldOutput`. Task CS-0 — done, section 16: no streaming batch is needed
   (cuts fall between stages, never inside a batch), the matrix of K8 is recomputed in the door
   chunk, and the price is in 16.4;
   (2) ~~still uncounted~~ counted in part by job 2 (see 14.7, second bullet): (3) the real
@@ -1009,7 +1009,7 @@ cuts and all logs; the statement's disjunct is the general `Blake2bCollision` si
   compact only for maker weights), `Fork.trees[].rows[].L`, `gotF` bits, the hot tail each need a
   field rule — laborious, mechanical with `splitOf`; (4) no end-to-end overhead measured.
 
-### 14.9 The chunk spec in forward form (8 Nov 2026; Q6 interface change)
+### 14.9 The chunk spec in forward form (Q6 interface change)
 
 `Compose.ChunkSpecR` was `∃ x x' s s'` with `Rel x s`: for a cut with a side log that asks the chunk
 for a digest preimage, i.e. to take and re-absorb the whole log since the link start (about 4.8k
@@ -1022,7 +1022,7 @@ start cells and a state behind `digIn` — or a collision. `prefix_of_chunksR`, 
 form with `abs`) and `ChunkSpec.toR` remain, so K7's chunk proofs are unchanged. `Statement.lean`
 is untouched; `Ledger.ChunkSoundR` names the new `ChunkSpecR`.
 
-## 15. What 4.4 changes (7 Nov 2026; `547f438` and the non-arm commit)
+## 15. What 4.4 changes
 
 Interface changes (Q6), all in the ledger's favour, none to `Statement.lean`:
 
@@ -1052,10 +1052,10 @@ Interface changes (Q6), all in the ledger's favour, none to `Statement.lean`:
   calls) is 4.3's `StartSpells`/`WholeReplay.plans`, instantiated in 4.8. The first-try clause is
   unchanged (section 1).
 
-## 16. CS-0: the cut schedule and the overhead (4.1, 8 Nov 2026)
+## 16. CS-0: the cut schedule and the overhead
 
-Section 14 priced B before the carried state was mapped. 4.6 prep jobs 2 and 3 (INVENTORY.md and the mask-row report) mapped it; this section places the cuts, prices them with
-INVENTORY's formula, and says where B stands against the 25% line of section 13.6. Numbers are
+Section 14 priced B before the carried state was mapped. 4.6 prep jobs 2 and 3 (the carried-state inventory and the mask-row report) mapped it; this section places the cuts, prices them with
+the inventory's formula, and says where B stands against the 25% line of section 13.6. Numbers are
 estimates on the census counts (`evidence/census/`, per-round FS and Merkle costs summed per step),
 not measurements; the certified parts are the counts themselves and the absorb arithmetic.
 
@@ -1158,15 +1158,14 @@ A is free at any cap. The earlier "door, K10 and the next K2 in one chunk" becom
 fused where the cap allows; K2 need not be fused, the transport goes through it as a handle.
 
 **Other arms.** Key file: the two K3 lookups (28.8k and 27.7k FS) are cut inside at every cap
-below 28k; **[corrected 8 Nov, Lookup 210daa9, proved over the written key plan: full `vp` is
+below 28k; **[corrected, proved over the written key plan: full `vp` is
 53,451 cells (all 17,817 slots shown) and `Psc.r` 27,324 cells (9,108 drawn elements); the second place
 51,348 / 26,280. Hashing both blobs once costs about 5.0k compressions per late cut, so write plus read
 is about 2 × 5.0k, not 2 × 2.8k. That adds roughly 9–26k compressions to the run (≈1–3%,
 depending on 1–3 cuts per key K3 place).]** their `vp` (15.9k cells) and `Psc.r` (28.7k cells; `vars` are plan data) prefixes cross
 each cut as blobs (one cut: 2 × 2.8k; three cuts: 2 × 8.4k; or the streaming log at 2 × 8.9k). The
 key's K12 ranges test (9k) and the K12 tests of chains 2 and 3 (10–13k, [14–18k]) fit one chunk at
-cap 16k; below that they are cut between stages, carrying the stage's `SingleRows`. **Correction
-(Prox, ab83fd4; 8 Nov):** the K12 cut is at F_j, after the fold, and only `rows.d[0]` is a
+cap 16k; below that they are cut between stages, carrying the stage's `SingleRows`. **Correction:** the K12 cut is at F_j, after the fold, and only `rows.d[0]` is a
 blob there (3·ell = 192–24,576 cells), not 3k–98k. The link file's two depth-32 reads (19.2k Merkle) split by position; its K12 (10.2k) is
 one chunk at 16k. K13 and K14/K15 are small. `pending` goes as a recipe log (2.8k), sample rows as
 a log or in the core (≤ 2k).
@@ -1174,14 +1173,13 @@ a log or in the core (≤ 2k).
 **Streaming `Own.batch` for general K12: not needed.** Every batch (K10's and every K12 stage's)
 stays inside one chunk at every cap considered; cuts between stages carry the finished
 `SingleRows`, never the accumulator. The dense `GroupRow.d` (up to 196,608 cells at the key ranges)
-is chunk-internal arithmetic. The question only returns if a single stage exceeds the cap. **Correction (Prox, 84f5bf0; 8
-Nov):** two stages do exceed it: key:c1:p5 at 16.7–19.9k and proof:c1:p2 at 13.8–18.1k compressions.
+is chunk-internal arithmetic. The question only returns if a single stage exceeds the cap. **Correction:** two stages do exceed it: key:c1:p5 at 16.7–19.9k and proof:c1:p2 at 13.8–18.1k compressions.
 Each needs one stage cut, at F_0 and F_1, of 12,288 cells each, 3,072 compressions in total. That
 still matches 16.4's ~3k. Every single `Own.batch` call still fits one 16k chunk (largest:
 key:c1:p5's BAT, 981 rows × D = 65,536, 7.3–9.7k compression-equivalents). So no streaming batch is
 needed at a cap ≥ ~10k.
 
-**Note (9 Nov, Batch CL-1e, 1bba2c4): chunk-B state that crosses the B/C cut.** It wasn't listed
+**Note (CL-1e): chunk-B state that crosses the B/C cut.** It wasn't listed
 above. The pending claim list is empty at every cut, but K3a's objects claims sit in `Heard.rows`
 (built in chunk B's hearing), and K4-front's claims are computed at K9 from chunk-B `Own` and the
 shown values `vp`. Under the skeleton-plus-values rule, only the prover **values** cross, as one flat
@@ -1234,7 +1232,7 @@ Against section 14.4's 6–15%: the 52k–124k of logs there were the wrong data
 the wrong lifetime; the real recurring items are `d[0]`, the door row and `vp`, each a per-link
 blob, and they are what a chunk cap below the door chunk's size multiplies.
 
-### 16.5 Decision for the owner (the option-A question, as asked in 14.7)
+### 16.5 Decision (the option-A question, as asked in 14.7)
 
 B certifies below 25% **only with a chunk cap of about 16k compressions or more** (the census
 extrapolates 62 GB of hash-table RSS per 16,384-compression chunk; 20k ≈ 76 GB, 24k ≈ 91 GB), at an
@@ -1265,10 +1263,10 @@ Recommendation: 1 if the prover boxes allow it, else 2 before 3.
    `bytes_inj`, `handle`, `eq_or_collision` (`ofProvable`, `cellList`), `PartSplit`/`PartView`
    (`m` logs and `k` blobs), `partRel_unique`, `StateRelR.ofParts`, `ofParts_toParts` (no blobs =
    `ofLogs`), `Ledger.BlobStateFor` (hash a field, default `stateHashI`).
-   After the 4.1 review: `partRel_iff`, `partRel_frame`, `partRel_read`, `PartSplit.ofComponents`,
+   After a design review: `partRel_iff`, `partRel_frame`, `partRel_read`, `PartSplit.ofComponents`,
    `ofComponents_read`. Layout rules: handle limbs range-checked (one digest, one cell spelling);
    the blob writer is a flat multi-block `formatHash` (`formatHash_chain`), not the absorb row.
-   **Addendum (Enc-K12 K2-Cs, 9 Nov, `FlashVerify/Contract/BlobParts.lean`):** a record blob whose
+   **Addendum (K2-Cs, `FlashVerify/Contract/BlobParts.lean`):** a record blob whose
    cells hold blob handles (SW-0b/0c) is one to one only up to a collision: `Binds H f`,
    `RecForm H S` (`cells`, `bind`; `RecForm.ofBlob`), `Ledger.byteCells`, and `Parts H S` (one
    `d[0]`-style blob, `nG` row blobs, strict core cells; `Parts.bind`, `Parts.form`,
@@ -1293,7 +1291,7 @@ Recommendation: 1 if the prover boxes allow it, else 2 before 3.
    `Ledger.stepCompressions_census`: 417 rows, rounds equal to the census lists chain by chain, sums
    67,381 rounds, 454,742 FS, 546,655 Merkle upper, 401,926 expected. The compressions are evidence.
 
-6. **Witnessed side logs** (K13-5, approved shared addition, 8 Nov; for the 4.1 review):
+6. **Witnessed side logs** (K13-5):
    `FlashVerify/Contract/LogSplitR.lean`. `LogSplit` needs each log to be a function of the state;
    the pile's recipe log (one recipe per link, written by K10-C at the closing) holds data the state
    no longer has. `LogSplitR` gives the logs as a witness relation `Logs s cl t` with `inj`;
@@ -1303,15 +1301,15 @@ Recommendation: 1 if the prover boxes allow it, else 2 before 3.
    `Lane/Batch/K13Pile.lean` (`recipeSplit`, `pileState`). No upstream field is added.
 
 No change to `HashCollision` or `ChunkSpecR` for 1–6; option 2 of 16.5 would change
-`HashCollision` only. (`MainStatementB`'s disjunct became `Blake2bCollision` on 9 Nov 2026 for
+`HashCollision` only. (`MainStatementB`'s disjunct became `Blake2bCollision` for
 another reason, decision 13, section 13; 1–6 are untouched by it.)
 
-## 17. K12's form `c`: shape from the plan, values through per-link delta blobs (9 Nov 2026)
+## 17. K12's form `c`: shape from the plan, values through per-link delta blobs
 
-This replaces option A's "carry the full recipe history" (16.3 and the 8 Nov notes). The decision came
-from a Fable reading of upstream at 9e2bdd8f (Own/Batch, Own/Shapes, Own/Fold, K12/JoinGuarded,
-First/Batch/Lay+Text, Tail, G/LayoutLit), with Prox's K12-6c consumer table and Enc-SW's
-`SwitchWidths` §9 as inputs.
+This replaces option A's "carry the full recipe history" (16.3 and the notes that followed it). The decision
+comes from reading upstream at 9e2bdd8f (Own/Batch, Own/Shapes, Own/Fold, K12/JoinGuarded,
+First/Batch/Lay+Text, Tail, G/LayoutLit), with the Prox part's K12-6c consumer table and the
+Enc-SW part's `SwitchWidths` §9 as inputs.
 
 - **What K12 reads from `c`:**
   - its **shape** (G28 `formFits`, `foldRowFits`, BASE `formFits (c.fixLow [0])`), which is a
@@ -1321,8 +1319,7 @@ First/Batch/Lay+Text, Tail, G/LayoutLit), with Prox's K12-6c consumer table and 
 - **Shape:** prove `shape (c at closing i) = shapeRecipe plan i`, and `formFits f v = formFitsS
   (shape f) v` **under the dense-pair order invariant**. The bare identity is false
   (`K12Shape.shape_does_not_determine_formFits`); the invariant holds on the actual chain by the maker
-  induction (`made_formFits`, `made_base_formFits`, `batch_foldRowFits_eq`, `closing_order`; Prox
-  K12-6S, 9 Nov). That costs zero cells, and it's a projection of option A, so no shape check can be
+  induction (`made_formFits`, `made_base_formFits`, `batch_foldRowFits_eq`, `closing_order`; K12-6S). That costs zero cells, and it's a projection of option A, so no shape check can be
   missed.
 - **Values:** link i's K10 chunk writes a **delta blob Δ_i**, its door tensors after fold γ_i:
   - `gam` slices;
@@ -1339,7 +1336,7 @@ First/Batch/Lay+Text, Tail, G/LayoutLit), with Prox's K12-6c consumer table and 
   BASE sums the partials and runs `baseDecide`. It's sound because `fixLow` distributes over
   `plus`/`scale` (`fixLow_val`), and the BASE claim is a function of bound data. **This is an
   exception to 16.2 rule 0:** BASE's claim step is deferred behind the settle chunks.
-- **Cost:** ≈ 36k compressions per side, ≈ 72k ≈ 7%. Settle cut hashes are < 0.5%. **Checked (Batch, 9 Nov): no.**
+- **Cost:** ≈ 36k compressions per side, ≈ 72k ≈ 7%. Settle cut hashes are < 0.5%. **Checked: no.**
   Every link's switch target has `main.bits = 0` [Req.lean:97-99], so later closings only multiply a
   door tensor's scalar by choice-pair factors [Fold.lean:161,340; Tensor.lean:205/215]. The first fold
   that cuts the slices is K12's first stage. So **Δ_i stays at ≈ 7%**, and the settle chunks apply
@@ -1349,15 +1346,15 @@ First/Batch/Lay+Text, Tail, G/LayoutLit), with Prox's K12-6c consumer table and 
 - **Theorem and trust:** unchanged (`SoundSpec ∨ HashCollision`, BLAKE2b only). Total overhead ≈ 20%
   if even links fuse chunks C+D at a 24k cap. At 16k everywhere, `gam` goes unfolded (≈ 15% more).
   So it's another reason for the 24k step-5 cap.
-- **Owners:**
-  - **Batch:** the Δ writer in K10-C, the folded-slice format, `fixLow_plus_val`, and the
+- **Work by part:**
+  - **Batch part:** the Δ writer in K10-C, the folded-slice format, `fixLow_plus_val`, and the
     next-closing check;
-  - **Prox:** the shape lemma, the settle-chunk kind, `claimAt` by value;
-  - **Enc-SW:** shrink the fragment.
+  - **Prox part:** the shape lemma, the settle-chunk kind, `claimAt` by value;
+  - **Enc-SW part:** shrink the fragment.
 
-## 18. States equal up to the form view: `StateRelR` takes an equivalence (9 Nov 2026)
+## 18. States equal up to the form view: `StateRelR` takes an equivalence
 
-This comes from Prox's K12 finding and a Fable reading of `Compose`/`FirstChainRel`. Under section 17,
+This comes from the Prox part's K12 finding and a reading of `Compose`/`FirstChainRel`. Under section 17,
 raw `c` lives in the Statement's rows (`GroupRow.c`, `kept[*].c`, `sampleRows`). Those are part of
 `firstCore`, but they're never materialized in cells. So `unique` (strict equality) fails
 **first-chain-wide**, from link 0's K10 closing on: it isn't K12-only.
@@ -1368,7 +1365,7 @@ raw `c` lives in the Statement's rows (`GroupRow.c`, `kept[*].c`, `sampleRows`).
 - **The change:**
   - `StateRelR (S) (E : S → S → Prop := Eq)`, with `unique : Rel x s → Rel x s' → E s s' ∨
     HashCollision`. Likewise `LogSplit.inj`, `PartSplit.inj` and `Parting.inj` take `E`.
-  - The first chain uses `SEquiv`: equal everywhere, except that stored forms agree up to Prox's
+  - The first chain uses `SEquiv`: equal everywhere, except that stored forms agree up to
     `SameDeltaView` (`Lane/Prox/K12CoeffIndep.lean`).
   - The core type becomes `FirstCoreV`: the Statement, with each form as shape × entry values.
   - **`StoreOrder` on every stored form is a conjunct of `Rel`** (needed by `Form.fits`; re-established
@@ -1382,26 +1379,26 @@ raw `c` lives in the Statement's rows (`GroupRow.c`, `kept[*].c`, `sampleRows`).
 - **Theorem and trust: unchanged** (`SoundSpec ∨ Blake2bCollision`, BLAKE2b only). `E` is a
   definitional device inside lane relations. Section 14.1's "two states behind one cell state are
   equal" now reads "equal up to the form view".
-- **Owners:**
+- **Work by part:**
   - **4.1:** the `E` parameter in `Contract/Compose.lean`, and the docstrings.
   - **4.4:** `E` in `Blob`/`LogSplitR`/`WholeCut`, plus `FirstCoreV`, `firstParting` up to `SEquiv`,
     and `StoreOrder` in `Rel`.
-  - **Batch:** the K10 view projection.
-  - **Enc-SW:** the switch projection.
-  - **Prox:** the K12 parts.
+  - **Batch part:** the K10 view projection.
+  - **Enc-SW part:** the switch projection.
+  - **Prox part:** the K12 parts.
   - **4.7:** `start_exact`.
 
-**Correction to 17 and 18 (9 Nov, Prox K12-6S, `K12ShapeEntryObstruction.lean`).** The exact
+**Correction to 17 and 18 (K12-6S, `K12ShapeEntryObstruction.lean`).** The exact
 tensor count of `c` depends on seed values (tensors present or omitted), so `shape (c at closing i) =
 shapeRecipe plan i` is false as an exact equation. It is replaced by a **plan-derived validity invariant
 `ShapeOk plan i (shape c)`**: every present tensor has the planned dimensions and order, and tensors may
-be missing. Prox proves that `formFits`, `foldRowFits`, G28 and BASE's `formFits` are **decided by
+be missing. The Prox part proves that `formFits`, `foldRowFits`, G28 and BASE's `formFits` are **decided by
 `ShapeOk` plus the order invariant**. If any check also depends on the count (a bound, say), that goes into
 `ShapeOk`. Still zero cells. **Contract 18's view:** `SEquiv`/`SameDeltaView` compare forms **after
 normalizing omitted tensors as zero** (they contribute nothing to values), so states that differ only by
 omitted tensors are view-equal. `formFits_of_shape` (K12-BV) uses the order-aware version.
 
-**r2 (4.4, 9 Nov, after the Fable review; design only, nothing proved).**
+**r2 (4.4, after a design review; design only, nothing proved).**
 - `FirstChainRelV` can't be instantiated: no relation fixes form values.
 - **E becomes `ErasedEq s s' := eraseForms s = eraseForms s'`.** Every stored form is erased (16 field paths, `check` and `here` included), and `unique` is the plain log proof on the erased view.
 - **`Rel` is `FirstRelW`: the strict cut on the erased view, plus `InvF` (order, plan-derived ShapeOk, row validity), plus `∃ hist`** behind blob handles and fragment cells, with the **tie** `∀ position, formVals = valueOf (slotOf position) hist`.
@@ -1412,11 +1409,11 @@ omitted tensors are view-equal. `formFits_of_shape` (K12-BV) uses the order-awar
 - **Retired:** `FirstCoreV`, `SEquiv`, `fv`, `FirstChainRelV`.
 - **To confirm:** `CoinBind` looks subsumed by the tie.
 - **Open:** the 16 positions need a compiler check; K10/K12-internal cuts; chain 3's forms (F4).
-- **r2b (after run 2; design only).** Block-boundary cuts get one fixed layout per chain (`Cut1/2/3` for arm B: front, record handle, hist handle, carry with a root log), shared by `CutRels` (`armRelR`) and run 2's digest form (`ArmCut b pub d r`). `PosInv` (round and root counts, `failed = none`, `ReqFit`, `WrittenGroups`) is a zero-cell conjunct. A mid-block cut's frame is the block-start digest. The frozen chain-1 hist rides through chains 2 and 3, which settles F4 for chain 1's forms. Open: chains 2/3's own forms, and the key and link arms.
+- **r2b (a later revision of r2; design only).** Block-boundary cuts get one fixed layout per chain (`Cut1/2/3` for arm B: front, record handle, hist handle, carry with a root log), shared by `CutRels` (`armRelR`) and the digest form `ArmCut b pub d r`. `PosInv` (round and root counts, `failed = none`, `ReqFit`, `WrittenGroups`) is a zero-cell conjunct. A mid-block cut's frame is the block-start digest. The frozen chain-1 hist rides through chains 2 and 3, which settles F4 for chain 1's forms. Open: chains 2/3's own forms, and the key and link arms.
 
 ## 19. FROZEN: the join interface (`LaneDuty`, SP1 style) and the value-law layer (4.4, 13 Nov 2026)
 
-**Status: frozen.** Built in `draft/combined` b8341f4 (full build, no `sorry`,
+**Status: frozen.** Fully built (no `sorry`,
 standard axioms). Lanes build on the names below. Changing a field or a statement listed here needs approval and a
 line in this section.
 
@@ -1438,14 +1435,14 @@ composition proved once.
 | `DutyAt`, `Meets`, `ListAcc`, `Meets.sound` | the join table: a list of duties whose indices meet (equations of symbolic indices, checked by Lean) is one sound span |
 | `Lens` (`LaneLens.lean`), `LensDown`, `LensFixes`, `WrapsStmt`, `LiftData`, `Duty.lift`, `Duty.lift_ens` | a lane's **local** duty lifted through its lens to the whole-run `Q` (wrapper chunks copy the frame handle) |
 | `RecFixed`, `recFixed_of_lenses`, `Fact.ofRec` | a fact on a record no lane between `made` and `used` touches, framed by the lenses in between |
-| `Join.Handover.factAt` / `.fact` / `.posInv_of_bnd` / `.made_of_liftB` / `.makes_of_out` | the K3 → K6 hand-off as one `Fact` |
+| `Join.Handover.factAt` / `.fact` / `.posInv_of_bnd` / `.made_of_liftB` / `.makes_of_out` | the K3 → K6 transfer as one `Fact` |
 
 **Built instance:** `FlashVerify/Lane/Lookup/K3DutyB.lean` (`k3DutyB`, `k3DutyLift`, `k3_k6_meets`): K3-C as a `Duty`.
 
 **Superseded (don't build new work on them; adapters stay):** `Join.LaneDuty`, `Join.mainB_of_duties`, `BlockCut`/`ExitCut`,
 `JoinFrame.PosInv` as the interface. `JoinB.Duty.ofLane` converts an old `LaneDuty`; `JoinB.bOf` an old `JoinFrame`.
 
-### 19.2 What each lane owes (and nothing else) — revised 13 Nov after the Fable review
+### 19.2 What each lane owes (and nothing else) — revised 13 Nov after a design review
 1. **A duty over its chain's block sequence `L_c`** (4.4 publishes `L_c` first: one position per block of the chain,
    step = `armStep` = round reads + path checks + `blockStep`, state = that chain's arm state). The lane's chunks and
    their `fwd`: entry/exit cuts at block boundaries are 4.4's `ArmCut` layout; **sub-block progress lives in the lane's
@@ -1458,7 +1455,7 @@ composition proved once.
 3. **`makes`** for each fact whose `made` falls in its span, from its last chunk's `Out` (set-once: one maker per fact).
    Position-dependent conjuncts (round counter, ledger `next`/room) are a fact family `posFact k` with
    `made = used = k` (made by the duty whose span ends at `k`), not `Keep` and not extra `ArmCut` fields.
-   **Wording aligned 13 Nov (4.4, approved): `failed = none` is NOT a posFact — it stays in `Keep` as §19.3 has
+   **`failed = none` is NOT a posFact — it stays in `Keep` as §19.3 has
    it.** It holds from the start and refusing steps refuse rather than set it, so a posFact would duplicate the
    obligation at every position. `PosPart₁` keeps only the round counter as its position-dependent part.
 4. **`keeps`** for `Keep` over its span (only conjuncts every `Q` step keeps).
@@ -1466,22 +1463,22 @@ composition proved once.
 6. A zero-step duty makes no fact and changes nothing; zero-step kinds (K12 settle, re-splits) get an identity
    position in `Q` (4.4).
 
-**Collision exits (fixes 1–3 of the review, applied in place 13 Nov, approved):** `ChunkFwd`, `ChunkProd`/`Front`,
+**Collision exits (fixes 1–3 of the design review, applied in place):** `ChunkFwd`, `ChunkProd`/`Front`,
 `harm`, `WrapsStmt`, `LiftData.hin`/`hout` end in `∨ Blake2bCollision` (not `HashCollision`); old proofs adapt with
 `HashCollision.toBlake2b`.
 
 Rules (SP1 lessons): no per-lane `PosIn/PosOut` families and no extra join predicates; every fact names its maker by
 `made` (a fact with no `makes` proof cannot be used); first/last conditions (`idOk`, `tokensFit`, `fin`'s
-facts) live in `Front` and `harm`, never in a middle lane — **exception, aligned 13 Nov (4.4, approved):
+facts) live in `Front` and `harm`, never in a middle lane — **exception:
 `leafRoot0` and `leafAnswers0Eq` are REFUSALS at the `tl` boundary step, since `tl` is where the leaf pair is
 written from its witness**; no bus or multiset across cuts; never evaluate the plan
 (`made`/`used`/`start r` are symbolic terms; `decide` only on `Schedule.Ok`).
 
-### 19.3 Still 4.4's (not frozen yet; the shapes above don't change when they land)
+### 19.3 Still 4.4's (not frozen yet; the shapes above don't change when these are fixed)
 - The concrete `B.ArmCut` (the per-chain `Cut1/2/3` layout of value law r2b), the block-level `Q` and `RunSt` v2
   (`FlashVerify/Front/RunSt.lean`), `Keep` (the `PosInv₁` conjuncts: `RunEmpty`, `OwnFree`, `SampleFree`, `ReqFit`,
   `StoreOrderAll`, `WrittenGroups`, `failed = none`, the round counter), and the list of `Facts` with their makers.
-- The generic frame wrapper behind `LiftData.wrap`/`hin`/`hout` (Layers, after the reset).
+- The generic frame wrapper behind `LiftData.wrap`/`hin`/`hout` (Layers part).
 
 ### 19.4 The value-law layer (frozen)
 - **`FlashVerify/Serial/ValueLaw.lean`** (`FlashVerify.Serial.ValueLaw`): `LinkH` (χ, ε, γ, `pos : OnBytes.Positions`,
@@ -1501,5 +1498,5 @@ written from its witness**; no bus or multiset across cuts; never evaluate the p
   `RowsRun`, `Keeps`, `noForms_firstOfS` (chains 2/3 hold no forms), the step-keeping lemmas.
 - **Allowed additive change:** if Batch's `recipeV` needs the sample rows' `SampleSeed {z, beta}` (`Iop/Send.lean:76`),
   it adds one field `sample : List SampleSeed := []` to `LinkH`/`CurH` (and the `histWit` cell); nothing else changes.
-- **Not frozen:** `carriedOf_linear` (needs the statement decision "what settle computes", Batch); the lane-owned `FormTie`
-  moves (close/door: Batch; switch/sample: Enc-SW; stages/BASE: Prox) keep their owners and use the names above.
+- **Not frozen:** `carriedOf_linear` (needs the statement decision "what settle computes", Batch); the `FormTie`
+  moves of the lanes (close/door: Batch part; switch/sample: Enc-SW part; stages/BASE: Prox part) stay in those parts and use the names above.

@@ -12,7 +12,7 @@ set_option relaxedAutoImplicit false
 /-!
 # K3-lay piece 3: the `Course` stages as chunk-level lemmas
 
-Notes: `docs/lane-notes/K3-lay-course.md`. For each of the ten stages of `K3Place.Course`
+For each of the ten stages of `K3Place.Course`
 (`K3LayRefine.StageEats`), a value-level spec of what the stage's rows must establish on the
 stage's window `w` of views, and the lemma "spec ⇒ `StageEats` of that stage on `w`", proved from
 this lane's spec lemmas (`K3Parts`, `K3Keys`, `K3Prod`, `K3Open`, `K3Bits`). Then

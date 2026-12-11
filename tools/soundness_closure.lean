@@ -1,6 +1,5 @@
 /-
-soundness_closure: transitive dependency listing of chunk soundness theorems (lead's merge rule,
-docs/step4-status.md "Merge requests with chunk-kind code").
+soundness_closure: transitive dependency listing of chunk soundness theorems.
 
 For each root theorem it walks `ConstantInfo.getUsedConstantsAsSet` transitively over the imported
 environment (memoized across roots; nothing skipped; inductives also walk their constructors,

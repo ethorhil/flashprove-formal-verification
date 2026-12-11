@@ -5,14 +5,13 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# Lane Lookup, card K3-C piece 4: the round view a K3-C step row determines
+# Lane Lookup, K3-C piece 4: the round view a K3-C step row determines
 
 **What this file is for.** K3-C is the **chain half** of link 24's K3-calls block (`placeQ`'s
 `roundStep` is upstream's `Fmt.Chain.queryW` at `formatHash`); K3-lay (`layQ`) is the **record
 half**, and its witnesses are `Fmt.RoundView`s. `SeqSpec.Segment` quantifies its witnesses
 existentially (`Contract/Compose.lean:54`), so two lenses at one offset get **independent**
-witnesses and a K3-C segment on its own says nothing about which views `layQ` ate
-(`docs/lane-notes/K3-piece4-sizing.md` §1).
+witnesses and a K3-C segment on its own says nothing about which views `layQ` ate.
 
 The remedy is **not** to match the two witness types but to **derive** the view from the chain
 witness, so that the block-local spec's step produces exactly one view per round and `LensDown`
@@ -20,9 +19,9 @@ witness, so that the block-local spec's step produces exactly one view per round
 that derivation, at the value level: **`viewOfRow`**, the view a step row's own cells determine, and
 the two facts `K3LayCourse` asks of a draw round, `DrawOk` and `DrawsOk`.
 
-**Consumer, named before the fact was proved** (the 14 Nov ruling: a statement whose user binds the
+**Consumer, named before the fact was proved** (a statement whose user binds the
 premise as a variable closes nothing): the block-local spec's step for link 24's K3-calls block,
-`docs/obligations.md` row *"`Lloc` for link 24's K3-calls block (`p3`)"*. Through it,
+the open obligation *"`Lloc` for link 24's K3-calls block (`p3`)"*. Through it,
 `K3LayCourse.course_of_rows`'s `hs.s1`, `.s2`, `.s5`, `.s9` — the four draw stages, whose `Spec`s
 are exactly `DrawOk` / `DrawsOk`. **Those premises are not discharged by this file alone**: a
 consumer must still know that its window `w` is `[viewOfRow h]`, and supplying that is the step's
@@ -35,7 +34,7 @@ rounds that *do* send scalars are the sumcheck stages, and they need HA-1's comp
 not this file.
 
 `itemsOf` is a local copy of the K5 template (`Lane/Layers/K5GroupHear.lean:53`), deliberately not
-imported: a Lookup file importing Layers would pull K5's whole closure into this lane's gate for
+imported: a Lookup file importing Layers would pull K5's whole closure into this lane's imports for
 four lines. If a third lane wants it, it should move to a shared file rather than be copied again.
 -/
 
@@ -66,7 +65,7 @@ the round drew.
 Built with `Fmt.RoundView`'s constructor rather than `Contract.roundViewOf`. `roundViewOf` filters
 roots out of the items, and that filter is a no-op here because `itemsOf` emits only `.e` — but
 proving so made the elaborator spend 20000 heartbeats failing to synthesize `Nonempty ByteArray`
-(gate `chk-recursing-wu-9e9777-20261115-112008-19202`, two errors). The filter buys nothing on these
+(two errors). The filter buys nothing on these
 items, so it is not worth a `synthInstance.maxHeartbeats` raise. -/
 def viewOfRow {n : ℕ} {e : Fmt.Entry} (h : RH n e (F P)) : Fmt.RoundView :=
   ⟨itemsOf (h.msg.toList.map wordOf), drawnOf h.drawn⟩
@@ -80,8 +79,8 @@ def viewOfRow {n : ℕ} {e : Fmt.Entry} (h : RH n e (F P)) : Fmt.RoundView :=
 /-- A no-message row's items send no scalar.
 
 Stated on the **unfolded** `itemsOf …` form, not on `(viewOfRow h).vals`. `viewOfRow_vals` is
-`@[simp]`, so simp rewrites `(viewOfRow h).vals` away before a lemma stated on it can fire: gate
-`chk-recursing-wu-9e9777-20261115-114956-25739` reported exactly that, as an unused simp argument
+`@[simp]`, so simp rewrites `(viewOfRow h).vals` away before a lemma stated on it can fire: the
+build reported exactly that, as an unused simp argument
 at the use site and an unsolved `scalars …` goal. A helper must be stated in the simp normal form
 its caller will actually meet. -/
 @[simp] theorem scalars_itemsOf_msg {e : Fmt.Entry} (h : RH 0 e (F P)) :

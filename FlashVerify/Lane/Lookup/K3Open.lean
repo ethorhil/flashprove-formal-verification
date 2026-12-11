@@ -2,7 +2,7 @@ import FlashVerify.Pilot.K3Tie
 import Johnson.Desc.First.Look.Via.Rounds
 
 /-!
-# Lane Lookup, card K3-4: the leaves' sumcheck, left open (`K3.openV`)
+# Lane Lookup, K3-4: the leaves' sumcheck, left open (`K3.openV`)
 
 `openV C vs` (Johnson/Desc/First/Look/Via/Rounds.lean:156) is `MaskedSum.hear` at `ends := none`:
 a masked sumcheck over `vs` whose row is NOT made now. Not a forest opening.

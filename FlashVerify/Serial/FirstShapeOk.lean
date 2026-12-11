@@ -4,8 +4,7 @@ import FlashVerify.Lane.Prox.K12SourceTransfer
 /-!
 # The first chain's `ShapeOk`, and the 353/354 cut's form obligation from `InvF`
 
-Front 4.4, `FirstRelW` instantiation (register row "`FirstRelW` instantiation", brief
-`docs/lanes/firstrelw-inst-brief.md`). `InvF ShapeOk RowsValid` (`Serial/ValueLaw.lean`) leaves
+Front 4.4, `FirstRelW` instantiation. `InvF ShapeOk RowsValid` (`Serial/ValueLaw.lean`) leaves
 `ShapeOk` a parameter. This file fixes it and proves that it pays Prox's `CutFormObligation`
 (`Lane/Prox/K12SourceTransfer.lean`) at any state satisfying `InvF`.
 
@@ -60,10 +59,10 @@ def MainOk (st : Statement) : FPos → MainForm → Prop
 
 /-- **The first chain's `ShapeOk`**: the stored main form at `p` owes `MainOk`.
 
-**Deliberate scope (Lead 3, 15 Nov 2026): frame-path forms are NOT covered.** At the 14 frame paths
+**Deliberate scope: frame-path forms are NOT covered.** At the 14 frame paths
 (`rowsC`, `rowsKept`, `finRowC`, `finRowKept`) this is `True`. r2's `ShapeOkAll`
-(`docs/lane-notes/value-law-r2.md`) would put `FormOk` on all 16 paths; no consumer needs the frame
-forms as of 15 Nov (the only named one, `CutFormObligation` at the 353/354 edge, reads open and
+would put `FormOk` on all 16 paths; no consumer needs the frame
+forms so far (the only named one, `CutFormObligation` at the 353/354 edge, reads open and
 sample rows of `st`). A later consumer that needs frame forms must add them here and pay their
 preservation (`ReqFrame.close`, batching), not assume coverage. -/
 def ShapeOk (s : S) (p : FPos) (_c : Form) : Prop :=

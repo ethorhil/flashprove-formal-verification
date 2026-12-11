@@ -136,9 +136,8 @@ instance betaOkElaborated : ElaboratedCircuit (F P) BetaC unit betaOkMain := by
   elaborate_circuit
 
 /-- **An element's three limb words are `Ok` AND below the prime, as rows** (`BetaC.Ok ∧
-BetaC.Below`): 192 range bits and three below-prime checks. Strengthened 15 Nov from `x.Ok`
-(lead's ruling: `value < P` belongs on `BetaC`, an element of E as three limb words, not on
-`Narrow.Word`). -/
+BetaC.Below`): 192 range bits and three below-prime checks. Strengthened from `x.Ok`:
+`value < P` belongs on `BetaC`, an element of E as three limb words, not on `Narrow.Word`. -/
 def BetaOk.circuit : FormalAssertion (F P) BetaC where
   main := betaOkMain
   Spec x := x.Ok ∧ x.Below

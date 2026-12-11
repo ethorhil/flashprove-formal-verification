@@ -10,7 +10,7 @@ set_option relaxedAutoImplicit false
 `K4Hear.hearFl_some_runs` goes through upstream's `Rt.hear_returns`, whose premise `HearPub` (a
 bundle of "this pure function returns at the lookup's drawn values") is shown nowhere along a
 dishonest run, and whose `vM` is the verifier's own value test "internal-g-merged-point". So it
-must not be used in a soundness proof (layers-hypotheses.md, DEAD END items).
+must not be used in a soundness proof (both premises are dead ends).
 
 Here HEAR is stated with **Bool premises only**, each of a known class (STANDING SOUNDNESS RULE):
 

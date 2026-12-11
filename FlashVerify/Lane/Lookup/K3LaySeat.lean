@@ -18,7 +18,7 @@ K6 (Head lane, `K6Hear.FromK3Lay6`) needs at its entry record `s` the seat
 2. The seat: `given_ok` (any `Head.Seat`: the lookup's points are the record's, a token was heard,
    and the plan test `seatSh`), `given_mkHeard` (at a record K3 lays), `given_seatAt` (at the stored
    head seat `Head.seatAt`), `given_decide` (from K3's decide).
-3. The form (answer to the brief's item 3): a spec fact over K3's segment; no circuit check.
+3. The form: a spec fact over K3's segment; no circuit check.
    `Entry3` must contain `s.out.reply.isSome` (laid by the reply block at the head's link's first
    place: premise (b), its exit) and the decide's success on the segment; the plan test
    `seatSh p h₀` at the stored head plan and K3's head place shape is premise (c).

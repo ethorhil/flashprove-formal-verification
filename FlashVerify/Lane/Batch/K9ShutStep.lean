@@ -5,7 +5,7 @@ import FlashVerify.Lane.Batch.K9Seq
 # A shut row that carries the whole upstream state
 
 The row checks link presence, writes the three flags, and forwards the rest's 20 cells.
-`simulates` quantifies every upstream state represented by the input. The K10-C owner
+`simulates` quantifies every upstream state represented by the input. The K10-C part
 splices this row after closing; no closing guard or clear effect is assumed proved here.
 -/
 

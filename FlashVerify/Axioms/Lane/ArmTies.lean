@@ -40,7 +40,7 @@ import FlashVerify.Arm.H4Duty
 import FlashVerify.Arm.DutyFull
 import FlashVerify.Contract.ReprWords
 
-/-! Axiom audit, lane 4.7 arm ties (docs/lanes/arm-ties.md). -/
+/-! Axiom audit, lane 4.7 arm ties. -/
 
 #print axioms FlashVerify.Arm.verifyBSX_of_parts
 #print axioms LPFD.Full.armBAt_of
@@ -160,12 +160,12 @@ import FlashVerify.Contract.ReprWords
 #print axioms FlashVerify.Arm.ForestOwn.opensB_of_wants
 
 
-/-! ## Added 13 Nov (session 4): the files that were outside the build closure.
+/-! ## Files that were outside the build closure.
 
 `Arm/Stored.lean` was imported by NOTHING (`grep -rl 'Arm.Stored' FlashVerify/` matched only
 itself), so no build checked it — including a full build — while `theArmB_of_duties` takes `hDP`,
 `hFd`, `hc32` and `hR` from it. That is the `ClaimPlanShape` failure mode; importing it here is what
-stops it hiding again. The rest were checked by their own worker and then edited, or never checked.
+stops it hiding again. The rest were checked individually and then edited, or never checked.
 -/
 
 -- Stored.lean  (10 theorems)
@@ -265,13 +265,13 @@ stops it hiding again. The rest were checked by their own worker and then edited
 #print axioms LPFD.Full.hπw_of_file
 #print axioms LPFD.Full.theArmB_of_duties
 
--- ForestFrom.lean  (4 theorems; single-module AWS check clean 13 Nov)
+-- ForestFrom.lean  (4 theorems)
 #print axioms FlashVerify.Arm.ForestOwn.forestsBX_fromAt
 #print axioms FlashVerify.Arm.ForestOwn.checksExtL_from
 #print axioms FlashVerify.Arm.ForestOwn.forestExtL_from
 #print axioms FlashVerify.Arm.ForestOwn.forestExtL_from_tree0
 
--- LinkArm.lean  (seat L, A1-L/A2-L; single-module AWS check clean 13 Nov)
+-- LinkArm.lean  (arm L, A1-L/A2-L)
 #print axioms FlashVerify.Arm.reqPart_none
 #print axioms Johnson.RunOne.StrictW.assembleW_req
 #print axioms Johnson.RunOne.StrictW.stagesWL_eq_verifyBSX
@@ -282,12 +282,12 @@ stops it hiding again. The rest were checked by their own worker and then edited
 #print axioms PV.RunPure.Full.armLFullAllAt_of
 #print axioms FlashVerify.Contract.Ledger.theArmL_of_armLAt
 
--- ForestFrom.lean (audit coverage, branch-check-4's unaudited list)
+-- ForestFrom.lean (audit coverage: helpers that had no line before)
 #print axioms FlashVerify.Arm.ForestOwn.checksCompL_fromAt
 #print axioms FlashVerify.Arm.ForestOwn.checksTreesL_fromAt
 #print axioms FlashVerify.Arm.ForestOwn.forestsT_fromAt
 
--- ForestOpens.lean (audit coverage, branch-check-4's unaudited list)
+-- ForestOpens.lean (audit coverage: helpers that had no line before)
 #print axioms FlashVerify.Arm.ForestOwn.exists_of_forall₂
 #print axioms FlashVerify.Arm.ForestOwn.mem_leafWants
 #print axioms FlashVerify.Arm.ForestOwn.mem_risingOf
@@ -297,16 +297,16 @@ stops it hiding again. The rest were checked by their own worker and then edited
 #print axioms FlashVerify.Arm.ForestOwn.shapeAt_two
 #print axioms FlashVerify.Arm.ForestOwn.uLT_length
 
--- Step.lean (audit coverage, branch-check-4's unaudited list)
+-- Step.lean (audit coverage: helpers that had no line before)
 #print axioms FlashVerify.Arm.opensOK_nil
 #print axioms FlashVerify.Arm.opensOK_of_forall₂
 #print axioms FlashVerify.Arm.slotPlan_plain
 #print axioms FlashVerify.Arm.viewWordsBelowPrime_append
 
--- StepRun.lean (audit coverage, branch-check-4's unaudited list)
+-- StepRun.lean (audit coverage: helpers that had no line before)
 #print axioms FlashVerify.Arm.forall₂_append
 
--- TreeLift.lean  (W-HCHK-3, the tree-number lift; single-module AWS check clean 13 Nov)
+-- TreeLift.lean  (W-HCHK-3, the tree-number lift)
 #print axioms FlashVerify.Arm.TreeLift.ownPosAt_skip
 #print axioms FlashVerify.Arm.TreeLift.ownPosAt_app
 #print axioms FlashVerify.Arm.TreeLift.posAtOK_posAtT
@@ -317,7 +317,7 @@ stops it hiding again. The rest were checked by their own worker and then edited
 #print axioms FlashVerify.Arm.TreeLift.ownPosAt_lessWhole
 #print axioms FlashVerify.Arm.TreeLift.forestsBX_whole
 
--- OpenAt.lean  (W-HCHK-4a, hchk pieces 1+2; single-module AWS check clean 13 Nov)
+-- OpenAt.lean  (W-HCHK-4a, hchk pieces 1+2)
 #print axioms FlashVerify.Arm.OpenAt.op₁_of_opens
 #print axioms FlashVerify.Arm.OpenAt.op₂_of_opens
 #print axioms FlashVerify.Arm.OpenAt.op₃_of_opens
@@ -331,22 +331,22 @@ stops it hiding again. The rest were checked by their own worker and then edited
 #print axioms FlashVerify.Arm.OpenAt.slotOK_of_opens_at
 #print axioms FlashVerify.Arm.OpenAt.checks_open_at
 
--- ForestRoot.lean  (W-HCHK-4b, hchk piece 3; single-module AWS check clean 13 Nov)
+-- ForestRoot.lean  (W-HCHK-4b, hchk piece 3)
 #print axioms FlashVerify.Arm.ForestRoot.forestsBX_root
 #print axioms FlashVerify.Arm.ForestRoot.ownAt_lessWhole
 
--- DutyBlake.lean  (hS discharged; Coll = Blake2bCollision; AWS check clean 14 Nov)
+-- DutyBlake.lean  (hS discharged; Coll = Blake2bCollision)
 #print axioms LPFD.Full.h4_of_duties_blake2b
 #print axioms LPFD.Full.h4_of_aligned_blake2b
 
--- SpellAt.lean  (W-HCHK-4c, hchk piece 4 both halves; AWS check clean 14 Nov)
+-- SpellAt.lean  (W-HCHK-4c, hchk piece 4 both halves)
 #print axioms FlashVerify.Arm.SpellAt.checks_spell
 #print axioms FlashVerify.Arm.SpellAt.checksE_spell
 #print axioms FlashVerify.Arm.SpellAt.spell_of_openAt
 #print axioms FlashVerify.Arm.SpellAt.leafDom_of_clauses
 #print axioms FlashVerify.Arm.SpellAt.storedOK_of_clauses
 
--- PiLE.lean  (seat L piece 1, the piLE twin; compiles, axioms to be verified by the next gate run)
+-- PiLE.lean  (arm L piece 1, the piLE twin; compiles, axioms still to be verified)
 #print axioms Johnson.RunOne.StrictW.assembleW_eq
 #print axioms Johnson.RunOne.StrictW.assembleW_some
 #print axioms Johnson.RunOne.StrictW.assembleW_inv
@@ -355,7 +355,7 @@ stops it hiding again. The rest were checked by their own worker and then edited
 #print axioms VerifiableInference.OnPublicFiles.SlotsBehindCutD.piLE_of_read
 #print axioms VerifiableInference.OnPublicFiles.SlotsBehindCutD.piLE_of_readE
 
--- StoredZip.lean  (W-HCHK-5; hst deleted by construction; build server check clean 14 Nov)
+-- StoredZip.lean  (W-HCHK-5; hst deleted by construction)
 #print axioms FlashVerify.Arm.StoredZip.hst_of_storedOf
 #print axioms FlashVerify.Arm.StoredZip.mem_storedOf
 #print axioms FlashVerify.Arm.StoredZip.checksE_spell_storedOf
@@ -371,16 +371,16 @@ stops it hiding again. The rest were checked by their own worker and then edited
 #print axioms FlashVerify.Contract.colsWords_belowPrime
 #print axioms FlashVerify.Contract.colsWords_belowPrime'
 
--- The helper lemmas `branch-check` reported as UNAUDITED (gate runs 12-14). Adding their lines
--- because the integrator's all-constants audit on the composite tree is a COVERAGE OVERLAP, not a
+-- The helper lemmas that the axiom audit did not list before. Adding their lines
+-- because the all-constants audit on the composite tree is a COVERAGE OVERLAP, not a
 -- discharge: overlap exists only while some other module delegates into them, so it can vanish with
 -- no line changed here and nothing reported. Both files are already imported above, so these cost
 -- no closure growth and no focused audit file.
 --
--- NOTE ON THE COUNT: the gate reports 22; the true number is 21. Its 22nd, `SpellAt.takes`, is a
--- PHANTOM -- `SpellAt.lean:47` is docstring prose ("lemma takes the stored list `st` as an
--- arbitrary argument"), not a declaration. That is the known docstring-scanner bug in the gate's
--- changed-theorem scan, observed here rather than inferred.
+-- NOTE ON THE COUNT: the unaudited-theorem scan reports 22; the true number is 21. Its 22nd,
+-- `SpellAt.takes`, is a PHANTOM -- `SpellAt.lean:47` is docstring prose ("lemma takes the stored
+-- list `st` as an arbitrary argument"), not a declaration. That is the known docstring-scanner bug in the
+-- changed-theorem scan, observed rather than inferred.
 
 -- ForestRoot.lean (8)
 #print axioms FlashVerify.Arm.ForestRoot.checksTreesL_at

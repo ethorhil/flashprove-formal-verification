@@ -5,7 +5,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# DRAFT (branch `draft/laneduty`): K3-C as a `LaneDuty`
+# DRAFT: K3-C as a `LaneDuty`
 
 * **Open question 5 (settled).** `K3Chunk.ens` is a `SoundVmEnsemble … balance`: the balance check
   is a type index, used only by the soundness proofs. Its `.ensemble` (the tables, the channels,

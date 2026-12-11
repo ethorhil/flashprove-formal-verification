@@ -3,7 +3,7 @@ import FlashVerify.Pilot.ChunkVmM
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
-/-! The lead's c8acba4 rule, without changing the shared chunk contract.
+/-! The forward-only entry rule, without changing the shared chunk contract.
 K12 supplies the forward clause. The global front supplies the start clause;
 when a K12 kind is placed at a nonzero global cut, the latter is vacuous.
 No decoder or hash-handle preimage is required by any theorem in this file. -/

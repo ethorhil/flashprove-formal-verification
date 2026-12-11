@@ -347,8 +347,8 @@ def chainStep (s : Fin NC) (p : ℕ) (rho : ByteArray) (w : List UInt64 × ℕ) 
     some (c.rho, (Fmt.drawRound .two (entC s) (kindC s) (Fmt.rowOf blocks)).elems.map OnBytes.E.ofTriple)
 
 /-- **One position of the group**: the plan's code at round `p`, the chain round, the round's part
-of `hear`. The guard asks the round's word count AND that every sent word is below the prime
-(ruling 297, 15 Nov): K5's chunk circuit already checks the latter for every sent word
+of `hear`. The guard asks the round's word count AND that every sent word is below the prime:
+K5's chunk circuit already checks the latter for every sent word
 (`K5C.ElemW.Spec`, via `DrawL`), so stating it here costs no row; it is what lets a run of `Q5G`
 give upstream's `wordsOK` on the run's views (`K5GroupWords`). -/
 def stepAt (p : ℕ) (σ : GS) (w : List UInt64 × ℕ) : Option GS :=

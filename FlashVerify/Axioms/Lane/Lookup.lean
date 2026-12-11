@@ -482,7 +482,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Lookup.K3ChunkExport.exported_key
 #print axioms FlashVerify.Lane.Lookup.K3ChunkExport.exported_proof
 
--- DRAFT (draft/laneduty): K3-C as a LaneDuty; its ensemble is balance-free (open question 5).
+-- DRAFT: K3-C as a LaneDuty; its ensemble is balance-free (open question 5).
 #print axioms FlashVerify.Lane.Lookup.K3Chunk.addRs_ensemble
 #print axioms FlashVerify.Lane.Lookup.K3Chunk.ens_ensemble_balance_free
 #print axioms FlashVerify.Contract.Join.soundness_of_balance_free
@@ -520,7 +520,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Lookup.K8Claims.Weights.second_rows_iff
 #print axioms FlashVerify.Lane.Lookup.K8Claims.Weights.second_soundness
 #print axioms FlashVerify.Lane.Lookup.K8Claims.Weights.second_completeness
--- K8SecondShape: the second circuit indexed by the public numbers only (rulings 141, 210).
+-- K8SecondShape: the second circuit indexed by the public numbers only.
 #print axioms FlashVerify.Lane.Lookup.K8Claims.Weights.getD_map'
 #print axioms FlashVerify.Lane.Lookup.K8Claims.Weights.pubAre_of
 #print axioms FlashVerify.Lane.Lookup.K8Claims.Weights.all_congr_mem
@@ -638,7 +638,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Lookup.K3Chunk.k3DutyLift
 #print axioms FlashVerify.Lane.Lookup.K3Chunk.k3_k6_meets
 
--- K3-lay room half (K3LayRoom; AWS build 13 Nov, axioms propext + Quot.sound)
+-- K3-lay room half (K3LayRoom; axioms propext + Quot.sound)
 #print axioms FlashVerify.Lane.Lookup.K3LayRoom.course_room
 #print axioms FlashVerify.Lane.Lookup.K3LayRoom.room6_of_room
 #print axioms FlashVerify.Lane.Lookup.K3LayRoom.room_of_leftQ
@@ -660,7 +660,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Lookup.K8CutD.row_bits_gen
 #print axioms FlashVerify.Lane.Lookup.K8CutD.doorBits_of_forms
 #print axioms FlashVerify.Lane.Lookup.K8CutD.rowHandleV_of_forms
--- K3ForK4 helper lemmas (audit, branch-check 13 Nov)
+-- K3ForK4 helper lemmas
 #print axioms FlashVerify.Lane.Lookup.K3ForK4.lastOf_error
 #print axioms FlashVerify.Lane.Lookup.K3ForK4.lastOf_ok
 #print axioms FlashVerify.Lane.Lookup.K3ForK4.extract_append_last
@@ -685,7 +685,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Lookup.K3ForK4.bind_ok
 #print axioms FlashVerify.Lane.Lookup.K3ForK4.named_ok
 
--- K3-lay seat, owes, census (13 Nov; each built on AWS/build server with standard axioms)
+-- K3-lay seat, owes, census (each with standard axioms)
 #print axioms FlashVerify.Lane.Lookup.K3LaySeat.decideVia_calls
 #print axioms FlashVerify.Lane.Lookup.K3LaySeat.put_calls
 #print axioms FlashVerify.Lane.Lookup.K3LaySeat.decideVia_lay
@@ -703,7 +703,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Lookup.K3SeatCensus.seatCensus_ok
 #print axioms FlashVerify.Lane.Lookup.K3SeatCensus.seatCensus_shape
 
--- K3 seat tie: hcensus at the public files in scope (13 Nov)
+-- K3 seat tie: hcensus at the public files in scope
 #print axioms FlashVerify.Lane.Lookup.K3SeatTie.hcensus_in_scope
 #print axioms FlashVerify.Lane.Lookup.K3SeatTie.seatSh_par_in_scope
 #print axioms FlashVerify.Lane.Lookup.K3SeatTie.work_in_scope
@@ -711,7 +711,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Lookup.K3SeatTie.seatSh_shape
 #print axioms FlashVerify.Lane.Lookup.K3SeatTie.coreW_fields
 
--- K3-lay helpers and K3LaySpec (branch-check audit 13 Nov)
+-- K3-lay helpers and K3LaySpec
 #print axioms FlashVerify.Lane.Lookup.K3LayRoom.KeepsFA.andThen
 #print axioms FlashVerify.Lane.Lookup.K3LayRoom.KeepsFA.bind
 #print axioms FlashVerify.Lane.Lookup.K3LayRoom.KeepsFA.ret
@@ -784,7 +784,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Lookup.K3LayCourse.crun_of_rows
 #print axioms FlashVerify.Lane.Lookup.K3LayCourse.course_of_rows
 
--- K3-lay piece 2, finish (K3LayFinish 69809d6f, built, standard axioms)
+-- K3-lay piece 2, finish (K3LayFinish, standard axioms)
 #print axioms FlashVerify.Lane.Lookup.K3LayFinish.FinishCk
 #print axioms FlashVerify.Lane.Lookup.K3LayFinish.fin_soundness
 #print axioms FlashVerify.Lane.Lookup.K3LayFinish.fin_completeness
@@ -802,7 +802,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Lookup.K3LayFinish.PutW.ofBlob
 #print axioms FlashVerify.Lane.Lookup.K3LayFinish.finish_put
 
--- K3 head plan facts (K3HeadPlan 6144eacd, built AWS, standard axioms)
+-- K3 head plan facts (K3HeadPlan, standard axioms)
 #print axioms FlashVerify.Lane.Lookup.K3HeadPlan.calls_first_in_scope
 #print axioms FlashVerify.Lane.Lookup.K3HeadPlan.calls_ns_in_scope
 #print axioms FlashVerify.Lane.Lookup.K3HeadPlan.head_ns_in_scope
@@ -811,7 +811,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Lookup.K3HeadPlan.open_ns
 #print axioms FlashVerify.Lane.Lookup.K3HeadPlan.pureLetters_hp
 
--- K2->K3 edge facts (K3EdgeEntry 7664408f; single-file check, standard axioms)
+-- K2->K3 edge facts (K3EdgeEntry; standard axioms)
 #print axioms FlashVerify.Lane.Lookup.K3EdgeEntry.k3EdgeFacts_iff_bundle
 #print axioms FlashVerify.Lane.Lookup.K3EdgeEntry.lookHeard?_of_raw
 #print axioms FlashVerify.Lane.Lookup.K3EdgeEntry.k3LayEntry_of_edge
@@ -842,8 +842,8 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Lookup.K9LsKeep.runBehind_layers_LS
 #print axioms FlashVerify.Lane.Lookup.K9LsKeep.runBehind_attention_LS
 
--- p9 helpers: branch-check listed these as unaudited at a68709d6 (PASS, but the lane rule is an
--- axiom line for every theorem it names). Helper lemmas of K9RunBehind and K9LsKeep.
+-- p9 helpers: helper lemmas of K9RunBehind and K9LsKeep, which the axiom audit did not list before
+-- (the lane rule is an axiom line for every theorem it names).
 #print axioms FlashVerify.Lane.Lookup.K9RunBehind.afterF_step
 #print axioms FlashVerify.Lane.Lookup.K9RunBehind.lsTail_at
 #print axioms FlashVerify.Lane.Lookup.K9RunBehind.mem_of_lookup
@@ -879,7 +879,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Lookup.K3ChunkHead.hall
 #print axioms FlashVerify.Lane.Lookup.K3ChunkHead.ensemble_soundness
 
--- Full-name audit-credit fix (infra, 15 Nov): these twelve were credited only by a BARE-NAME
+-- Full-name audit-credit fix: these twelve were credited only by a BARE-NAME
 -- match against a same-named declaration in another namespace, so nothing had printed their own
 -- axioms. Each is a real top-level theorem, checked against source. The other ten of this lane's
 -- twenty-two (K3ChunkKey and K3ChunkProof) are covered by Axioms/Lane/K3Chunk.lean instead.
@@ -896,7 +896,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Lookup.K3Claims.named_ok_iff
 #print axioms FlashVerify.Lane.Lookup.K3Prod.powersFrom_length
 
--- ArmLemmaQ (ruling 257, arm_lemma plan items 1-4)
+-- ArmLemmaQ
 #print axioms FlashVerify.Lane.Lookup.ArmLemmaQ.armLemmaOr_of_run
 #print axioms FlashVerify.Lane.Lookup.ArmLemmaQ.soundSpec_of_gates
 #print axioms FlashVerify.Lane.Lookup.ArmLemmaQ.segment_one

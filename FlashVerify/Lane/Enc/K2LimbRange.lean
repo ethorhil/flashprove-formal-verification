@@ -14,7 +14,7 @@ word only where both limbs are below `2^32` (its premise `hbd`). The position st
 the limbs itself: it holds every slot's cells (`h.lg.cols.append h.rest`: the logged then the fused
 positions), the step only the logged ones, and it reads only the `NW` G16 words per slot.
 
-## The below-prime check (route A, lead's ruling of 14 Nov)
+## The below-prime check (route A)
 
 **Each limb below `2^32` is NOT enough.** `word = UInt64.ofNat (lo + 2^32·hi)` can reach `2^64 - 1`
 while `P = 2^64 - 2^32 + 1`, so **4,294,967,295 limb pairs pass the 32-bit checks and assemble to a
@@ -124,8 +124,8 @@ theorem below_complete_value {lo hi : F P} (h : hi = 4294967295 → lo = 0) :
 **Kept as a sub-circuit rather than inlined into `slotMain`'s loop, on purpose.** A raw `witness`
 inside `Circuit.forEach` leaves `h_env` as a conjunction of
 `Environment.UsesLocalWitnessesCompleteness` over the loop bodies: `rw` rejects it ("not an
-equality"), and `rcases` rejects it ("`.2` … is not an inductive datatype"). Measured twice,
-15 Nov. At the top level of its own circuit the witness's value is an ordinary equation — the
+equality"), and `rcases` rejects it ("`.2` … is not an inductive datatype"). Measured twice.
+At the top level of its own circuit the witness's value is an ordinary equation — the
 shape `FlashVerify.Transcript.Draw.drawMain` uses — and the enclosing loop then needs no `h_env`
 at all, exactly like the two range-check loops beside it. -/
 
@@ -138,7 +138,7 @@ eight byte cells. -/
 -- `(x[1] - 4294967295)` into the product instead makes the elaborator postpone the bracket's
 -- type, so the literal `1` defaults to `ℕ` and the whole definition fails with
 -- `failed to synthesize HSub ℕ (Expression (F P)) _` -- after which the body is `sorry` and
--- sixteen kernel/LCNF/rfl errors cascade from it (measured, 15 Nov).
+-- sixteen kernel/LCNF/rfl errors cascade from it (measured).
 def belowMain (x : Var (fields 2) (F P)) : Circuit (F P) Unit := do
   let d : Expression (F P) := x[1] - 4294967295
   let z : Expression (F P) ← witness (Witgen.FExpr.inv (.expr d) : field (Witgen.FExpr (F P)))
@@ -193,8 +193,8 @@ section Slot
 variable {Lc NW : ℕ} (wl wh : Fin NW → Fin Lc)
 
 /-- **One slot's limbs** are below `2^32`, **and the word they assemble is below `P`**: the cells
-at `wl j` (low) and `wh j` (high), `j < NW`. The third conjunct is route (A)'s below-prime check
-(lead's ruling, 14 Nov); the first two are CT2's `hx` premise and are unchanged. -/
+at `wl j` (low) and `wh j` (high), `j < NW`. The third conjunct is route (A)'s below-prime check;
+the first two are CT2's `hx` premise and are unchanged. -/
 def LimbSpec (c : Vector (F P) Lc) : Prop :=
   ∀ j : Fin NW, (c[(wl j).val]).val < 2 ^ 32 ∧ (c[(wh j).val]).val < 2 ^ 32 ∧
     (c[(wl j).val]).val + 2 ^ 32 * (c[(wh j).val]).val < P
@@ -328,7 +328,7 @@ def LimbRows.circuit : GeneralFormalCircuit (F P) (ProvableVector (fields Lc) cn
 
 -- The close row's soundness needs these as `Or.inl rfl` for each of its two `LimbRows` calls
 -- (`K2ChunkCloseCirc.close_soundness`); stated here so the `rfl` is checked on this module's
--- 25-second build rather than inside the 16-minute gate.
+-- 25-second build rather than inside the 16-minute build.
 @[circuit_norm] theorem rows_guar :
     (LimbRows.circuit wl wh cnt).channelsWithGuarantees = [] := rfl
 

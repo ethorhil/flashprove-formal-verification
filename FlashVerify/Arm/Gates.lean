@@ -1,7 +1,7 @@
 import FlashVerify.Front.NonArm
 
 /-!
-# Arm ties: `yes_of_gates` (review run 2, §4: in place of `ModelFromArms`/`RequestFromArm`)
+# Arm ties: `yes_of_gates` (in place of `ModelFromArms`/`RequestFromArm`)
 
 One run gives all twelve results of `fastStepsT` (Johnson/PV/KitWholeF.lean:43) directly: where the
 builder returns an instance `x`, the key has a code that hashes to the commitment, the three typed

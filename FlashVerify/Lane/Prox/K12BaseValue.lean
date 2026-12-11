@@ -174,7 +174,7 @@ theorem claimAt_of_spec {C Z : Fmt.M1.Code} {t n w : Nat} (starts : Vector Nat n
   have hd := dense_of_spec starts i h row _ link inside settle
   simp [K12.claimAt, hc, hk, he, ← hd, ← binding.mask, ← binding.target]
 
-/-- Abstract plan-shape API until K12-6S lands. No shape cells enter BASE. -/
+/-- Abstract plan-shape API, standing in for K12-6S. No shape cells enter BASE. -/
 structure ShapeModel (Plan Shape : Type) where
   shape : OnBytes.Form → Shape
   shapeRecipe : Plan → Nat → Shape

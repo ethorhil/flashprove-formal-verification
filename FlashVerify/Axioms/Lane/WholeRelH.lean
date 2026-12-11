@@ -1,9 +1,9 @@
 import FlashVerify.Serial.WholeRelH
 
-/-! Axiom audit for `Serial/WholeRelH.lean` (the core behind one handle, ruling 126), Front 4.4, step 4.6.
+/-! Axiom audit for `Serial/WholeRelH.lean` (the core behind one handle), Front 4.4, step 4.6.
 
 A focused audit on the `Cut353.lean` pattern: its import closure is `WholeRelH`'s. Not imported by
-`FlashVerify/Axioms.lean` (a shared file); the integrator may add it there. -/
+`FlashVerify/Axioms.lean` (a shared file); it may be added there. -/
 
 #print axioms FlashVerify.Serial.wholeRelH
 #print axioms FlashVerify.Serial.wholeRelH_core

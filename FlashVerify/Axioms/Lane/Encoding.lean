@@ -582,7 +582,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Enc.K2Plan.scalarNumbers_record
 #print axioms FlashVerify.Lane.Enc.K2Plan.keptNumbers_point_all
 #print axioms FlashVerify.Lane.Enc.K2Plan.viewNumbers_record
--- SW-0c (SwitchWidths; carried bound is superseded by the 8 Nov lead decision, SW-0e)
+-- SW-0c (SwitchWidths; carried bound is superseded by SW-0e)
 #print axioms FlashVerify.Lane.Enc.SwitchWidths.frame_eq
 #print axioms FlashVerify.Lane.Enc.SwitchWidths.genLen_eq
 #print axioms FlashVerify.Lane.Enc.SwitchWidths.gen_ok
@@ -681,7 +681,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Enc.K2ChunkCloseRow.stepOK_close
 #print axioms FlashVerify.Lane.Enc.K2ChunkCloseRow.kindClose
 
--- K2-Cw: rowL per added row checked in the circuit (Lane/Enc/K2RowCheck; lead audit of add_of_fits)
+-- K2-Cw: rowL per added row checked in the circuit (Lane/Enc/K2RowCheck; audit of add_of_fits)
 #print axioms FlashVerify.Lane.Enc.K2RowCheck.RowL.circuit
 #print axioms FlashVerify.Lane.Enc.K2RowCheck.rowL_soundness
 #print axioms FlashVerify.Lane.Enc.K2RowCheck.rowL_completeness
@@ -693,9 +693,9 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Enc.K2RowCheck.behind_of_rows'
 
 -- K2-C close circuit (Lane/Enc/K2ChunkCloseCirc)
--- `ext_eval` under its FULL name: the gate flagged it as audited only by a BARE-NAME match
+-- `ext_eval` under its FULL name: it was audited only by a BARE-NAME match
 -- against `FlashVerify.Lane.Prox.Record.ext_eval`, a different namespace, so a Prox lemma was
--- standing in for an Enc one (branch-check's `:582` substring match).
+-- standing in for an Enc one (a substring match on the last name).
 #print axioms FlashVerify.Lane.Enc.K2ChunkCloseCirc.ext_eval
 #print axioms FlashVerify.Lane.Enc.K2ChunkCloseCirc.side_link
 #print axioms FlashVerify.Lane.Enc.K2ChunkCloseCirc.side_head
@@ -911,7 +911,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Enc.K2LimbRange.rows_completeness
 #print axioms FlashVerify.Lane.Enc.K2LimbRange.rows_guar
 #print axioms FlashVerify.Lane.Enc.K2LimbRange.rows_req
--- route (A), the below-prime check (lead's ruling, 14 Nov)
+-- route (A), the below-prime check
 #print axioms FlashVerify.Lane.Enc.K2LimbRange.val_cast_lt
 #print axioms FlashVerify.Lane.Enc.K2LimbRange.top_iff
 #print axioms FlashVerify.Lane.Enc.K2LimbRange.word_math
@@ -1171,7 +1171,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Enc.K1Inst.sendAtS_of_circuit
 #print axioms FlashVerify.Lane.Enc.K1Inst.sendingSeat_of_circuit
 
--- Added after the branch-check coverage warning (199 changed theorems had no #print axioms line)
+-- Added for audit coverage (199 changed theorems had no #print axioms line)
 
 -- (FlashVerify/Contract/BlobParts.lean)
 #print axioms FlashVerify.Contract.Ledger.byteCells_length
@@ -1443,8 +1443,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Enc.K2HeadPlace.behind_of_asks
 #print axioms FlashVerify.Lane.Enc.K2HeadPlace.front_of_pred
 #print axioms FlashVerify.Lane.Enc.K2HeadPlace.sized_of_sizes
--- Enc-SW (lane/enc-sw, merge of main e5bc0786): axiom lines from this lane's side of the
--- union resolve. Deliberately NOT restored: K2ChunkRounds.encS_inj, K2ChunkRounds.encO_inj and
+-- Enc-SW: axiom lines. Deliberately NOT restored: K2ChunkRounds.encS_inj, K2ChunkRounds.encO_inj and
 -- K2ChunkRoundsInst.entryOK0 - Enc-K12 dropped those three theorems, so their lines would not
 -- resolve.
 #print axioms FlashVerify.Lane.Enc.SwitchState.K12RecomputeR.atR_example
@@ -1459,7 +1458,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Enc.AddFitsOf.stored_of_padsMade
 #print axioms FlashVerify.Lane.Enc.AddFitsOf.seatNew_of_recv
 #print axioms FlashVerify.Lane.Enc.AddFitsOf.seatNew_of_send
--- SeatNew's helpers (branch-check's unaudited list at f6d809be)
+-- SeatNew's helpers (not on the axiom audit before)
 #print axioms FlashVerify.Lane.Enc.AddFitsOf.ShapesAs.refl
 #print axioms FlashVerify.Lane.Enc.AddFitsOf.ShapesAs.trans
 #print axioms FlashVerify.Lane.Enc.AddFitsOf.ids_get
@@ -1477,7 +1476,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Enc.AddFitsOf.shapes_sampleLoop
 #print axioms FlashVerify.Lane.Enc.AddFitsOf.shapes_stSent
 #print axioms FlashVerify.Lane.Enc.AddFitsOf.size_notices
--- stored producer and its helpers (SW-ADDFITS, 14 Nov)
+-- stored producer and its helpers (SW-ADDFITS)
 #print axioms FlashVerify.Lane.Enc.AddFitsOf.stored_of_send
 #print axioms FlashVerify.Lane.Enc.AddFitsOf.stored_of_seatNew
 #print axioms FlashVerify.Lane.Enc.AddFitsOf.pads_of_send
@@ -1854,8 +1853,8 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Enc.K2ChunkSeqC.blockC_of_run
 #print axioms FlashVerify.Lane.Enc.K2ChunkSeqC.blockC_of_runs
 
--- Full-name audit lines (Lead 4 ruling 114): theorems the gate credited only by another declaration's
--- line, or not at all, and not in Axioms/Sweep/FullNameBacklog.lean @7a1ee2ac.
+-- Full-name audit lines: theorems the audit credited only by another declaration's
+-- line, or not at all, and not in Axioms/Sweep/FullNameBacklog.lean.
 #print axioms FlashVerify.Lane.Enc.K2ChunkCloseCirc.flatten_ofFn_nil
 #print axioms FlashVerify.Lane.Enc.K2ChunkCloseCirc.joinF_req
 #print axioms FlashVerify.Lane.Enc.K2ChunkCloseCirc.swG16_req

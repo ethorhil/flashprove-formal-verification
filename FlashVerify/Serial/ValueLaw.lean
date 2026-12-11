@@ -6,20 +6,20 @@ import FlashVerify.Lane.Batch.K10Delta
 
 **Definitions only.** What each stored form's values are: a history of per-link blobs (`Hist`)
 pins them through `valueOf`, at the slot `slotOf` gives each form position (`FPos`,
-`Serial/Erase.lean`). Design: `docs/lane-notes/value-law-r2.md` §2, §3 and r2b.
+`Serial/Erase.lean`).
 
 - `LinkH` holds the positions and seeds as upstream's closing step reads them
   (`OnBytes.Positions`, `List E`), not `DeltaI` (decided; as Prox's `DeltaX`).
-- The value operations and the recipe parts are parameters (`ValOps`, `Parts`): Batch owns
+- The value operations and the recipe parts are parameters (`ValOps`, `Parts`): Batch provides
   `recipeV`'s batch/closing part, `lowV`, the kept forms; Enc-SW the switch and sample cases
   (`openRowV`, `sampleRowV`); Prox the stages (`StageH` is a type parameter here).
-- `NoFormsLaw` is chains 2/3's law (Prox audit, lane/prox 562f2b2): no stored forms, `Hist := Unit`,
-  `Tie := True`.
+- `NoFormsLaw` is chains 2/3's law: no stored forms,
+  `Hist := Unit`, `Tie := True`.
 
 Proved here: `carriedOf_zero`, `carriedOf_close`, `closedAt_close_self`, `closedAt_close_ne`,
 `valueOf_close_keep` (closing link `n` leaves every slot of an earlier closing unchanged).
 
-Checked 12 Nov (single-file `lean` on fresh oleans, no source change needed): no errors, no `sorry`,
+Checked (single-file `lean` on fresh oleans, no source change needed): no errors, no `sorry`,
 axioms `propext` only. Not yet imported by any other file or `FlashVerify.Axioms`.
 -/
 
@@ -232,7 +232,7 @@ def InvF (ShapeOk : S → FPos → Form → Prop) (RowsValid : S → Prop) (s : 
 /-- A Statement holds no form (paths 1–2 empty). -/
 def StNoForms (st : Statement) : Prop := ∀ p c, stFormAt st p = some c → c = {}
 
-/-- **The law of a form-free chain** (Prox audit, lane/prox 562f2b2): for `FirstEnd₃`, `K14.St` and
+/-- **The law of a form-free chain**: for `FirstEnd₃`, `K14.St` and
 `S₃`, each state's statement holds no form, so the hist is `Unit` and the tie is `True`; `NoForms`
 goes into `Inv`. `stOf` is `(·.st)` for each of the three. -/
 structure NoFormsLaw (σ : Type) where

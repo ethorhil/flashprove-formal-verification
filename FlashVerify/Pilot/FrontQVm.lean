@@ -3,10 +3,10 @@ import FlashVerify.Pilot.CutDigest
 import FlashVerify.Contract.LaneBnd
 
 /-!
-# The front chunk as a one-row VM performing ONE step (Front run stack (3), rulings 140, 235)
+# The front chunk as a one-row VM performing ONE step (Front run stack (3))
 
-The re-target of `Pilot/FrontVm.lean` (lane/front44; zero steps, spec `front_chunkSpec` on
-`Front/RunState.lean` v1, which stays OUT, R4) to a chunk whose spec is **any** predicate
+The re-target of `Pilot/FrontVm.lean` (zero steps, spec `front_chunkSpec` on
+`Front/RunState.lean` v1, which stays OUT) to a chunk whose spec is **any** predicate
 `Spec : ChunkPub → Prop` of its public input, reached through a bridge `hpv`. At the run frame the
 spec is `JoinB.FrontSpec (qB D) Fs 1` and the bridge is `Front/FrontQ.lean`'s `frontSpec_of_step`
 (`toFrontE` below builds the `FrontE`).

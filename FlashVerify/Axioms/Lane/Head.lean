@@ -191,13 +191,13 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Head.K6Chunk.k6_drawsCounted
 #print axioms FlashVerify.Lane.Head.K6Chunk.hi0_of_pos
 
--- Head's record form on firstRelHS (FirstCoreH, head-6)
+-- Head's record form on firstRelHS (FirstCoreH)
 #print axioms FlashVerify.Lane.Head.FirstCoreH.coreHdl_congr
 #print axioms FlashVerify.Lane.Head.FirstCoreH.rel1_core
 #print axioms FlashVerify.Lane.Head.FirstCoreH.rel1_inv
 #print axioms FlashVerify.Lane.Head.FirstCoreH.rel1_unique
 #print axioms FlashVerify.Lane.Head.FirstCoreH.rel1_frame
--- ChunkVmEx Generic, widened with {E} (head-6 composite; replaces the deleted Lane/Head/ChunkVmExE copy)
+-- ChunkVmEx Generic, widened with {E} (replaces the deleted Lane/Head/ChunkVmExE copy)
 #print axioms FlashVerify.Pilot.ChunkVmEx.ver_guar
 #print axioms FlashVerify.Pilot.ChunkVmEx.ver_req
 #print axioms FlashVerify.Pilot.ChunkVmEx.tables_guar
@@ -467,7 +467,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Head.K11Ensemble.kindK
 #print axioms FlashVerify.Lane.Head.K11Ensemble.ensemble
 #print axioms FlashVerify.Lane.Head.K11Ensemble.ensemble_soundness
--- K11-E plan values (K11Plan): hwk and hlab closed at the public files' values (ruling 250 follow-up)
+-- K11-E plan values (K11Plan): hwk and hlab closed at the public files' values
 #print axioms FlashVerify.Lane.Head.K11Plan.work_parOf
 #print axioms FlashVerify.Lane.Head.K11Plan.hwk_parOf
 #print axioms FlashVerify.Lane.Head.K11Plan.hlab_first
@@ -653,7 +653,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Head.K6Stored.tested_decide_ok
 #print axioms FlashVerify.Lane.Head.K6Stored.chunkSoundR_wired6S
 #print axioms FlashVerify.Lane.Head.K6Stored.chunkSoundR_wired6C
--- head-6: lemmas the K6 gate (ab88af91) reported unaudited
+-- lemmas of K6 that the axiom audit did not list before
 #print axioms FlashVerify.Lane.Head.K6Chunk.groupsOf_noReads
 #print axioms FlashVerify.Lane.Head.K6Chunk.k6_grouped
 #print axioms FlashVerify.Lane.Head.K6Chunk.k6_groupsOf
@@ -809,7 +809,7 @@ Head soundness root (the keeping lemmas are `rfl`-level, so nothing else cites t
 #print axioms FlashVerify.Lane.Head.Keep352.laid_keeps_folds
 #print axioms FlashVerify.Lane.Head.Keep352.keeps_through_348
 
--- OpenedFrame: the head's opened frame joined onto «H:1» changes no step (14 Nov)
+-- OpenedFrame: the head's opened frame joined onto «H:1» changes no step
 #print axioms FlashVerify.Lane.Head.OpenedFrame.h1_opened_head
 #print axioms FlashVerify.Lane.Head.OpenedFrame.opened_blockStep
 #print axioms FlashVerify.Lane.Head.OpenedFrame.joined_decide_of_le
@@ -820,14 +820,14 @@ Head soundness root (the keeping lemmas are `rfl`-level, so nothing else cites t
 #print axioms FlashVerify.Lane.Head.OpenedFrame.h1Front_decide
 #print axioms FlashVerify.Lane.Head.OpenedFrame.k7Core_eq
 -- `sameReply_refl` gets its own line: it closes the long-standing "BEq reflexivity on the reply is
--- ASSUMED, not checked" item in docs/lanes/head/opened-frame.md, so it is a result other lanes may
+-- ASSUMED, not checked" item, so it is a result other lanes may
 -- cite directly rather than reach through our roots. The remaining OpenedFrame helpers
 -- (seatSame_refl, guarded_id_decide, joined_decide, joined_step, joined_blockStep,
 -- roundless_andThen_step, h1_opened_blockStep) need no line: all seven are REACHABLE from the lines
--- above (constant-dependency walk, 14 Nov, head-4; docs/lanes/head/unaudited-triage.md).
+-- above (constant-dependency walk).
 #print axioms FlashVerify.Lane.Head.OpenedFrame.sameReply_refl
 
--- Unaudited-triage (docs/lanes/head/unaudited-triage.md, 14 Nov): the only 11 of 108 changed theorems
+-- Unaudited-triage: the only 11 of 108 changed theorems
 -- that the transitive closure of the lines above does not cover (or that are listed roots).
 -- Behind348: `slot_soundness` is a tools/soundness_roots/head.txt root; reachable via slotT, but a root gets its own line.
 #print axioms FlashVerify.Lane.Head.Behind348.slot_soundness
@@ -848,17 +848,17 @@ Head soundness root (the keeping lemmas are `rfl`-level, so nothing else cites t
 
 /-! A `tools/soundness_roots/head.txt` ROOT that had no line of its own: `K7Chunk` is a root module
 and `stepSoundness` matches the closure tool's `isRootName`, so a line is required by the (a) rule
-regardless of reachability. Found by the 108-triage worker outside the 108 (it is unchanged against
-main, so the gate's changed-theorem warning could not surface it). A sweep of all 22 root modules
+regardless of reachability. Found outside the 108 changed theorems (the theorem itself is
+unchanged, so the changed-theorem warning could not surface it). A sweep of all 22 root modules
 found this to be the ONLY such root. -/
 #print axioms FlashVerify.Lane.Head.K7Chunk.stepSoundness
 
-/-! The shared per-word identity, stated in `Contract/Repr.lean` for three lanes (lead's ruling). It
+/-! The shared per-word identity, stated in `Contract/Repr.lean` for three lanes. It
 is consumed by Prox and arm-ties, so it needs its own line by the (b) rule. -/
 #print axioms FlashVerify.Contract.okE_ofTriple_iff
 #print axioms FlashVerify.Contract.pW_val
 
-/-! `Canonical`'s draws half from the draw rules (14 Nov, head-4): no current consumer (nothing
+/-! `Canonical`'s draws half from the draw rules: no current consumer (nothing
 instantiates `Canonical` yet), so each gets a line. Rests on upstream `Keeps.Pend.drawRound_ok`. -/
 #print axioms FlashVerify.Lane.Head.RoundChannel.okE_ofTriple_of_fld
 #print axioms FlashVerify.Lane.Head.RoundChannel.readRound_drawn_ok
@@ -867,17 +867,17 @@ instantiates `Canonical` yet), so each gets a line. Rests on upstream `Keeps.Pen
 #print axioms FlashVerify.Lane.Head.RoundChannel.canonical_noDigest_of_readRounds
 
 /-! `ent` constant along `q7` (4.4's draft, checked here): input to 4.4's `Join.Lens.ofDerived`,
-which is not on this branch, so no consumer here yet. -/
+which is not in this tree, so no consumer here yet. -/
 #print axioms FlashVerify.Lane.Head.K7Tie.q7_runFrom_ent
 #print axioms FlashVerify.Lane.Head.K7Tie.q7_segment_ent
 
-/-! K6's hearing at READ rounds (14 Nov, head-4): `hearAt6_decide`/`forms6_decide` composed with K6's
+/-! K6's hearing at READ rounds: `hearAt6_decide`/`forms6_decide` composed with K6's
 read, draws half discharged. No consumer yet, so each gets a line. -/
 #print axioms FlashVerify.Lane.Head.K6HearRead.hearAt6_read
 #print axioms FlashVerify.Lane.Head.K6HearRead.forms6_read
 #print axioms FlashVerify.Lane.Head.K6HearRead.hearAt6_room
 
-/-! The `canonicalWord` gadget (`Contract/CanonicalWord.lean`, lead's assignment 14 Nov): body and
+/-! The `canonicalWord` gadget (`Contract/CanonicalWord.lean`): body and
 soundness for Head's reader and Prox's open circuits. No instance yet, so each gets a line. -/
 #print axioms FlashVerify.Contract.isFieldWord_iff
 #print axioms FlashVerify.Contract.isFieldWord_of_drawL
@@ -885,7 +885,7 @@ soundness for Head's reader and Prox's open circuits. No instance yet, so each g
 #print axioms FlashVerify.Contract.CanonicalWord
 #print axioms FlashVerify.Contract.CanonicalWordL
 
-/-! Opt-in tree reader with `CanonicalWordL` on each opened column word (`RoundChannel/TreeCanon.lean`, 14 Nov); no consumer yet, so each gets a line. -/
+/-! Opt-in tree reader with `CanonicalWordL` on each opened column word (`RoundChannel/TreeCanon.lean`); no consumer yet, so each gets a line. -/
 #print axioms FlashVerify.Lane.Head.RoundChannel.SlotWords
 #print axioms FlashVerify.Lane.Head.RoundChannel.slotCanonMain
 #print axioms FlashVerify.Lane.Head.RoundChannel.slotCanonSoundness

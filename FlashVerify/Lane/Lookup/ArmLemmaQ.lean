@@ -9,11 +9,11 @@ set_option relaxedAutoImplicit false
 /-!
 # The arm lemma at `Q`: the run-only goal, run splitting, the front frame, the front gates
 
-Lookup (4), Lead 6 ruling 257, items 1-4 of `docs/lane-notes/arm-lemma-plan.md` (on `lane/lookup`).
+Items 1-4 of the arm-lemma plan.
 
-**FIRST CALLER (ruling 216).** `MainBCore.ArmLemmaOr` (`Contract/MainBCore.lean:73`), which is `harm` of
+**FIRST CALLER.** `MainBCore.ArmLemmaOr` (`Contract/MainBCore.lean:73`), which is `harm` of
 `JoinB.mainStatementB_ofList` (`Contract/LaneBnd.lean:469-472`), through `armLemmaOr_of_run` below. That is
-a stronger lemma BEHIND the frozen leaf (ruling 257): neither `ArmLemmaOr` nor `harm` is changed. Nothing in
+a stronger lemma BEHIND the frozen leaf: neither `ArmLemmaOr` nor `harm` is changed. Nothing in
 this file instantiates `ArmLemmaOr` at a concrete `Q` yet: that needs the concrete `qChains`, `InitRun`, the
 assembler and the three arms (plan items 5-7).
 
@@ -30,21 +30,21 @@ assembler and the three arms (plan items 5-7).
 
 Everything is generic in `C : QChains`, the layout `y` and the records `PT`/`PL`/`PB`.
 
-## Remaining hypotheses, with class and owner
+## Remaining hypotheses, with class and the part that owes them
 
 * `E : Ledger.Encoder`, `E.WF d` (in `soundSpec_of_gates`): **(a), NOT REFUSED.** The arm and boundary
   steps do not refuse every non-`WF` witness (rising leaves, chain number `≤ 2`, seed words below `P`,
-  unopened roots, `slotSalt`/`bindRoot`, `LeafOk`/`FrontOK` are not refused by any visible step). Owner:
-  UNOWNED, needs a ruling; a refusal would go in a shared file (REGATE).
+  unopened roots, `slotSalt`/`bindRoot`, `LeafOk`/`FrontOK` are not refused by any visible step). Owed
+  by no part yet, needs a design decision; a refusal would go in a shared file.
 * `pubOk : PubOk pub`, `commitment`/`prompt`/`output` (front record = `pub`'s): **(b), `Init` conjuncts**,
-  named exactly as the fields of Front run stack's `InitRun` (owner Front run stack).
+  named exactly as the fields of Front run stack's `InitRun` (belongs to the Front run stack).
 * `FrontIdIO PT`, `BuildIO PL auxOf`, `Seed0IO PT`, `SeedJIO PT`: **instantiation obligations** on the
   configuration records (R4.9 / R4.3 plus upstream definitions); `Seed0IO`/`SeedJIO` are stated in
-  semantic form (through `stepsAt`), not as the unfolded `seedE`. Owner: whoever instantiates `PT`/`PL`
-  (Front run stack / Lookup, not assigned).
+  semantic form (through `stepsAt`), not as the unfolded `seedE`. Belongs to whoever instantiates
+  `PT`/`PL` (Front run stack / Lookup; open).
 * `auxOf : WLb → List Token`: **instantiation obligation** (which part of `lb`'s witness is `aux`).
 * The assembler ties in `gates_of_run` (`d.aux = auxOf rL`, `d.cm`/`d.rcd`/`d.e.cm`/`d.e.rcd` = the
-  front record's): **assembler obligation, plan item 6** (owner Lookup / arm-ties, not built).
+  front record's): **assembler obligation, plan item 6** (belongs to Lookup / arm-ties, not built).
 * The other seven gates (`laidT/L/B`, `num`, `armT/L/B`): not here (plan items 6-7).
 -/
 

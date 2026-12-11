@@ -3,9 +3,9 @@ import Johnson.Desc.K15.K15
 import Johnson.Desc.Third.K14BatchLinearConstraintsSecondPart
 
 /-!
-# Chains 2/3 keep `NoForms`: the concrete block steps (4.4, value law r2b; Prox audit)
+# Chains 2/3 keep `NoForms`: the concrete block steps (4.4, value law r2b)
 
-`docs/lane-notes/prox-chain-forms-audit.md` names the steps of chains 2 and 3 that lay rows: the
+The steps of chains 2 and 3 that lay rows are the
 K14 row builders (`K14/Text.lean`), Dot/Eval (`OnBytes/Iop/Lin.lean`), the K15 row builders
 (`K15/K15.lean`) and K14 part 2's copy of Omega (`Third/K14BatchLinearConstraintsSecondPart.lean`).
 Those steps are written over the plain ground's `Option`/`Except` functions on `DState`

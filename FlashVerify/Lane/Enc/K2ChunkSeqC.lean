@@ -5,11 +5,10 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# K2-C, part 1C: the split K2 block with the chain carry (SW-DUTY step 1, ruling (c))
+# K2-C, part 1C: the split K2 block with the chain carry (SW-DUTY step 1)
 
-`K2ChunkSeq.seq` with the chain carry beside the block state (`docs/lane-notes/SW-DUTY.md`
-sections 2, 5, 7 and 8). The local state is `St S × ChainCarry × OpenPlan`: the block state, the
-carry, and the slot plan position 0 fixed (empty before position 0 and after the close).
+`K2ChunkSeq.seq` with the chain carry beside the block state. The local state is
+`St S × ChainCarry × OpenPlan`: the block state, the carry, and the slot plan position 0 fixed (empty before position 0 and after the close).
 
 * position `0` (**rounds**): Head's `readRounds` on the carry, as in `Arm.armStepB`; it fixes the
   slot plan `slotPlan X cr.roots b.rounds (vs.map (·.drawn)) w.rounds` (one slot per owed column,
@@ -291,9 +290,9 @@ columns, as `Arm.armStepB` asks), then upstream's block step on the gathered col
 kept, the plan dropped.
 
 **Layer.** `wordsOK` is checked BY THIS SPEC. ~~No circuit concludes it yet: `CloseG.sound`
-concludes `blockStep` only.~~ **Struck (ruling 173, enc/row2-wordsok):** `CloseG.sound` now concludes
+concludes `blockStep` only.~~ **Struck:** `CloseG.sound` now concludes
 `wordsOK` for **`K2ChunkSeq.seq`**, whose close checks it too; that is the spec the chunk family runs.
-**This sequence `seqC` has no consumer** (register row "`seqC` has no consumer", DEAD CODE), so a run
+**This sequence `seqC` has no consumer** (DEAD CODE), so a run
 of THIS spec is tied to no circuit, and it must never be read as discharging `wordsOK`. -/
 def stepClose (ft : ℕ) (b : Block S Cl) (lay : List Slot) :
     St S × ChainCarry × OpenPlan → Option (St S × ChainCarry × OpenPlan)
@@ -466,15 +465,15 @@ theorem run_midC_inv (ws : ℕ → BlockWit × List (F P)) (s : S) (rs : List Fm
       · rw [show k + (i + 1) = k + 1 + i by omega]
         exact hall i (by omega)
 
-/-- **Rows ⇒ the arm's step** (SW-DUTY step 1, ruling (c)): a whole run of the split block with
+/-- **Rows ⇒ the arm's step** (SW-DUTY step 1): a whole run of the split block with
 the carry, from `(pre s, cr, _)` to `(post s', cr', _)`, is `Arm.armStepB` at block `k`
 (`bs[k]? = some b`) on `blockWitOf lay m ws`: position 0's rounds and the opening positions'
 leaves in plan order. No hypothesis ties the cells to the leaves.
 
 **`wordsOK` (`armStepB`'s 7th conjunct) comes from the SPEC, not from a circuit**: `stepClose`
-checks it, so a run carries it. ~~No circuit concludes it yet.~~ **Struck (ruling 173):** the close
-gadget concludes it for `K2ChunkSeq.seq`, not for `seqC`; `seqC` has no consumer (register row,
-DEAD CODE), so this theorem is tied to no circuit. -/
+checks it, so a run carries it. ~~No circuit concludes it yet.~~ **Struck:** the close
+gadget concludes it for `K2ChunkSeq.seq`, not for `seqC`; `seqC` has no consumer
+(DEAD CODE), so this theorem is tied to no circuit. -/
 theorem blockC_of_run {bs : List (Block S Cl)} {k : ℕ} (hb : bs[k]? = some b) {s s' : S}
     {cr cr' : ChainCarry} {pl pl' : OpenPlan} (ws : ℕ → BlockWit × List (F P))
     (hw : (seqC ft b lay m X lab).runFrom ws 0 (m + 2) (St.pre s, cr, pl) =

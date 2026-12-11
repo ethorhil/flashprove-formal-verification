@@ -4,7 +4,7 @@ import FlashVerify.Contract.Blob
 import FlashVerify.Lane.Lookup.K3Place
 
 /-!
-# Lane Lookup, card K3-10: a cut inside a key-file K3 place, with blobs
+# Lane Lookup, K3-10: a cut inside a key-file K3 place, with blobs
 
 Contract 16.2 "Other arms": the key file's two K3 lookups (9581 and 9220 rounds) are cut inside the
 place, and what crosses the cut whole is frozen data: the values shown so far (the ledger's `vp`

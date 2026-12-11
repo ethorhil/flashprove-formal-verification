@@ -16,7 +16,7 @@ entry takes a validity row `RV` on the record's `Lr` cells whose spec gives a re
 cells (`hRV`). Sections 1-3: a strict layout (`RecForm.ofBlob` of `Layout.blob`), with `hRV` proved.
 Section 4: the record with blobs (SW-0b/0c: `d[0]` and the generator rows behind handles,
 `Parts.form`, now in `Contract/BlobParts.lean`, re-exported); chunks after the run's first need no
-`hRV` (lead 4.7).
+`hRV`.
 
 * **`Layout S n`**: a canonical layout of `n` cells — an encoder `enc`, a decoder `dec`, a validity
   predicate `Ok` on the cells, and the round trip `enc (dec v) = v` on valid cells.
@@ -24,7 +24,7 @@ Section 4: the record with blobs (SW-0b/0c: `d[0]` and the generator rows behind
   `Ser` encodings, so it is computable) has its `n` layout cells; any other record has `n + 1`
   zeros and its `Serial.cellsOf` form (the existing injective `First.S` serializer) — longer than
   `n`, so never confused with a layout. One to one on every record (`cells_inj`), with no hash
-  inside (`BlobFor` asks for an injection; see the lane note on why the blob handles of SW-0b/0c
+  inside (`BlobFor` asks for an injection, so the blob handles of SW-0b/0c
   cannot sit inside it). **`cells_dec`**: valid cells are the cells of the record they decode to;
   **`exists_cells`** is the entry's `hRV`.
 * **`RV n`**: the validity row: every cell is below `2^32` (`rangeCheck 32`, no lookups, no pushes:
@@ -272,8 +272,8 @@ end View
 /-! ## 4. The record with blobs (SW-0b/0c): core cells and blob handles
 
 The carried record as K2's cut relation takes it (`K2ChunkCells.RecForm`, one to one up to a
-collision): the `d[0]` handle (one blob: Batch's `d0Blob` over `CanonArr`, BX-3 M1, lane/batch
-691e3d6, not on this branch, so both are parameters with Batch's names), one handle per generator
+collision): the `d[0]` handle (one blob: Batch's `d0Blob` over `CanonArr`, BX-3 M1;
+both are kept as parameters with Batch's names), one handle per generator
 row (a blob each), then the core cells (strictly one to one with the blobs' values: `inj`). Each
 handle is the 32 byte cells of the blob's hash (`byteCells`). **`Parts.bind`**: equal cells give the
 same record or a collision (`BlobFor.eq_or_collision` per blob). **`Parts.form`** is the `RecForm`

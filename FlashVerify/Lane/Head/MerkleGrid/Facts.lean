@@ -7,11 +7,11 @@ set_option relaxedAutoImplicit false
 /-!
 # RC-2, stage 2a: the slot rows' value facts
 
-Card RC-2 stage 2a (Head lane). Proofs of the facts `MerkleGrid/Spec.lean` states, for both G1
+RC-2 stage 2a. Proofs of the facts `MerkleGrid/Spec.lean` states, for both G1
 routes (route B chosen, PLAN decision 13): `push : PushFact`, `pushOne : PushOneFact`,
 `opensOfOne : OpensOfOneFact`, `bind : BindFact`, `unique : UniqueFact`, `reads : ReadsFact`,
 `join : JoinFact` (route B), and `joinB` (the same against the premise
-`VertexCollision → Blake2bCollision`, until 4.1's `Blake2bCollision` lands). `SplitFact` and the
+`VertexCollision → Blake2bCollision`, with `Blake2bCollision` a parameter). `SplitFact` and the
 cursor are not needed (route A dropped).
 
 **How.**
@@ -658,8 +658,8 @@ theorem join : JoinFact := by
 
 /-- **`JoinFact` against the main disjunct** (route B, PLAN decision 13): with the premise that a
 vertex collision is a BLAKE2b collision, the join holds or there is a BLAKE2b collision.
-`Blake2bCollision` is a parameter here until 4.1's `Statement.lean` change lands; then pass 4.1's
-`Blake2bCollision` and its vertex case. -/
+`Blake2bCollision` is a parameter here; pass 4.1's `Blake2bCollision` (`Statement.lean`) and its
+vertex case. -/
 theorem joinB {Blake2bCollision : Prop}
     (hB : ∀ cfg : ByteArray, VertexCollision cfg → Blake2bCollision)
     (a T d : ℕ) (cfg : Vector (F P) 32) (R : ProvableVector (fields 32) T (F P))
@@ -729,7 +729,7 @@ theorem joinF {n a T d : ℕ} (cfg : Vector (F P) 32) (R : ProvableVector (field
   exact ⟨c1, c2⟩
 
 /-- **`joinF` against the main disjunct** (route B): with the premise `VertexCollision →
-Blake2bCollision` (a parameter until 4.1's `Statement.lean` lands on this branch). -/
+Blake2bCollision` (a parameter; 4.1's `Statement.lean` gives one). -/
 theorem joinFB {Blake2bCollision : Prop}
     (hB : ∀ cfg : ByteArray, VertexCollision cfg → Blake2bCollision)
     {n a T d : ℕ} (cfg : Vector (F P) 32) (R : ProvableVector (fields 32) T (F P))

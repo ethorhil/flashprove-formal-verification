@@ -281,7 +281,7 @@ theorem h4_of_duties (h₀ : HId) (sp : XF → ByteArray × ByteArray) (okS : XF
     (Fs : List (Forest 256 CVe)) {Coll : Prop}
     -- (c) public facts
     (hO : O = _root_.Fmt.oracle) (hc : c.size = 32)
-    -- Head's `ForestSide` (lane/head, `forestSide hB`)
+    -- Head's `ForestSide` (`forestSide hB`)
     (hS : ForestSideL CVe Coll)
     -- h3
     (h3 : forestsOfX QW SLW (wlOne frS.P.T.a) EmbS EmbE (e.cm :: e.cm :: codeA (v := frS.P.v) (s := 1) e.rcd.2) πB

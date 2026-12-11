@@ -4,7 +4,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# The stored proof description's state types (Front run stack (3), ruling 257, plan P1)
+# The stored proof description's state types (Front run stack (3), plan P1)
 
 `Arm.Stored.FStored` is `(pseat_name storedPublicFiles liveStored).choose`, pinned by
 `ProofFile.onlineDescription o pol lay KL = .ok FStored`. Its `S₁ S₂ S₃ Cl` are fields of a chosen

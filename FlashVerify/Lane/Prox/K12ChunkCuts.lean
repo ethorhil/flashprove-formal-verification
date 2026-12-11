@@ -6,8 +6,8 @@ set_option maxRecDepth 100000
 set_option maxHeartbeats 1000000
 set_option Elab.async false
 
-/-! K12-C2: MS-1 cuts for the settle-free schedule (lane decision 13 Nov: Δ blobs and settle
-chunks retired). The schedule is `K12ChunkSchedule.chunks i []` = the stage chunks ++ [BASE].
+/-! K12-C2: MS-1 cuts for the settle-free schedule (Δ blobs and settle
+chunks are retired). The schedule is `K12ChunkSchedule.chunks i []` = the stage chunks ++ [BASE].
 Cut positions count whole parts (`K12ChunkSeq.parts`): every stage row commits the parts it
 finishes (as `K12ChunkPlan.partWidth`), the stage chunks' last row `baseRead` commits none, and
 the final BASE singleton commits the last part (BASE reads the carried claim; its claim premise

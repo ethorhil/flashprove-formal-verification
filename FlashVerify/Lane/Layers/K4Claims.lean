@@ -4,7 +4,7 @@ import Johnson.Desc.First.K4.BlockLaws
 /-!
 # Step 4.6 K4-3: K4's claim sites and after sites, at the value level
 
-K4 has 12 instances in the proof file's first chain (`docs/lane-packs/K4.md`); each instance is the
+K4 has 12 instances in the proof file's first chain; each instance is the
 block `blockAtC p` (`Johnson/Desc/First/K4/AtC.lean`) and states two claim runs, "front" and
 "back" (24 claim sites), and one after run, "free-slot" (12 after sites). Everything here is generic
 in the instance's parameters `p : Par` (no unrolling over the 12 instances, no counts fixed).
@@ -24,7 +24,7 @@ What each site emits, as a function of the carried record `t : S`:
 * `front_claims_canon_shape`: every claim K4 emits is `claimOf a` = `{ form := a }` (no runs, no
   `eqFirst`), so Batch's `canonCl` on it is canonicity of the form alone (not proved here: Batch's).
 
-## Intended glue (not proved here; Batch's `Claims.lean` is not on this branch)
+## Intended glue (not proved here)
 
 ```
 -- bs[i]? = some (blockAtC p), order[m.run]? = some (i, "front"),

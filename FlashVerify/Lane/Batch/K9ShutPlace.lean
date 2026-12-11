@@ -4,7 +4,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# Close[2]'s block in the chain: K9's `shut` behind the driver's guard (Batch (8), ruling 309)
+# Close[2]'s block in the chain: K9's `shut` behind the driver's guard (Batch (8))
 
 The close[2] analogue of `K10Place.close1_step`. In a link built by the driver from `H`, behind the guard
 `Link.guarded H.same hearsReply`, close[2] is a block with no rounds whose step, from a state with a link
@@ -19,7 +19,7 @@ open and no failure mark, is K9's `shut` write `putLink (closed L L.check.frame)
 `guardMark (K9.shut p piece)` at link `l`'s close[2] place) and `hsame` (the guard compares replies), as for
 close[1].
 
-**First caller (ruling 216):** `K9ShutDuty.shutDuty`'s `hb`/`hr`/`hstep`, through the chain's block list.
+**First caller:** `K9ShutDuty.shutDuty`'s `hb`/`hr`/`hstep`, through the chain's block list.
 Until the duty is instantiated, PROVED, NOT WIRED.
 -/
 

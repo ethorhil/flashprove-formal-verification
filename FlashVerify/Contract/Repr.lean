@@ -67,23 +67,23 @@ def IsFieldWord (w : Word (F P)) : Prop := w.Ok ∧ w.value < P
 `Canonical` (Head's K6, `Johnson/Desc/Kinds/HeadLaw.lean:281`), Prox's `r.vals` third of `wordsOK`
 and arm-ties' columns half all need the SAME fact: that upstream's `okE` of a word triple is exactly
 the three "below the prime" tests that `viewWordsBelowPrime` spells out. It is stated ONCE here, in
-`Contract/`, rather than in any lane's files: three lanes consuming a lemma from one lane's branch is
-a cross-lane coupling (lead's ruling, 14 Nov). `Contract.Repr` is already in the transitive closure of
-every consuming module Prox measured, so this adds nothing to anyone's gate.
+`Contract/`, rather than in any lane's files: three lanes consuming a lemma from another lane's files is
+a cross-lane coupling. `Contract.Repr` is already in the transitive closure of
+every consuming module, so this adds nothing to any consumer's imports.
 
 **Stated against `OnBytes.pW` and NOT against `Desc.fieldPrimeWord`, deliberately.** The two are the
 same literal `0xFFFFFFFF00000001` (`OnBytes/Field/Word.lean:43`, `Johnson/Desc/Block.lean:677`), but
 **`Johnson.Desc.Block` is NOT in this module's import closure** — no file under `FlashVerify/`
 references `fieldPrimeWord` in code at all. Adding that import to grow the statement would grow
-`Repr`'s closure and therefore every consumer's gate, which is the cost Prox measured this location
-to avoid. **For the `fieldPrimeWord` form, take Prox's `fieldPrimeWord_toNat`**
+`Repr`'s closure and therefore every consumer's, which is the cost this location avoids.
+**For the `fieldPrimeWord` form, take Prox's `fieldPrimeWord_toNat`**
 (`Lane/Prox/RecordWordBridges.lean`, `decide +kernel`, depends on NO axioms), which lives where
 `Block` is already imported. -/
 
 /-- **`okE` of a triple is the three below-the-prime tests.** The shared per-word identity.
 
 **Upstream twin: `OnBytes.okE_ofTriple` in `OnBytes/Maker/OkViewLaws.lean:44`, the same iff over
-`pW`.** Proved here independently, deliberately (lead's ruling, 14 Nov): importing that module would
+`pW`.** Proved here independently, deliberately: importing that module would
 take this module's closure from 56 to 115 modules for every consumer, and since both are stated over
 upstream's own `okE`/`pW` an upstream change breaks this proof at compile time rather than leaving it
 silently wrong. -/

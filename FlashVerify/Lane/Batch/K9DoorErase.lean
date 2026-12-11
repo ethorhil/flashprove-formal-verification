@@ -10,12 +10,12 @@ set_option relaxedAutoImplicit false
 /-!
 # Close[0] (`K9.oneEquation`) respects erasure: the statement reads `door` makes (E2; Batch (8))
 
-Design: `docs/lane-notes/batch8-close0-congruence.md` §4. `door`'s new row is checked by `Ground.addRowP`'s
+`door`'s new row is checked by `Ground.addRowP`'s
 `rowL` and built by `termsRow` against the STATEMENT through `rowBits`/`placeBits`/`tableBits` (upstream
 `OnBytes/Iop/Ground.lean:405-423`) and `Own.tableThere`/`Own.placeFits` (`Johnson/Desc/Own/Rows.lean:38-46`). All of
 them read only an oracle's `shape` and the statement's `codes`, never a stored form. `stErase` (`FirstChainV.lean:135`)
-touches only the oracles' `sampleRows` and the groups' `rows`, so all of them are unchanged by erasing (READ; this
-closes the two INFERRED cells of the design note's §2):
+touches only the oracles' `sampleRows` and the groups' `rows`, so all of them are unchanged by erasing (READ, not
+inferred):
 
 * `oracle_stErase`: the oracle at `o` after erasing is the erased oracle.
 * `rowBits_stErase`, `placeBits_stErase`, `tableBits_stErase`, `tableThere_stErase`.
@@ -33,7 +33,7 @@ closes the two INFERRED cells of the design note's §2):
   erasing the output, with `door` on the originals (both refuse or both pass).
 * NOT here: E8 (`oneEquation` through `atS`).
 
-**First caller (ruling 216):** close[0]'s `door_erase` (E7 of the design note), then `oneEquation_erasedCongr` (E8).
+**First caller:** close[0]'s `door_erase` (E7), then `oneEquation_erasedCongr` (E8).
 Until they cite this file, PROVED, NOT WIRED.
 -/
 

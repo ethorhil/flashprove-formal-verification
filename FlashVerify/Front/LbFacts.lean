@@ -6,7 +6,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# Chain 1's local fact 0, made at `lb` (Front run stack (4), ruling 305)
+# Chain 1's local fact 0, made at `lb`
 
 `ArmCut.facts₁` is `Facts.pos (posR₁ (roundsBefore bs))`: at each boundary `k`, chain 1's round counter is the
 rounds before block `k`, and `failed = none`. `ArmCut.hmakes₁` makes the fact at `k + 1` from the block step;
@@ -20,7 +20,7 @@ maker: after `stepLb`, the chain-1 state read through the `.p1` phase (the `St.C
 * `failed = none`: upstream `Meaning.K2.start_noMark` (`Johnson/IMR/EndFive.lean:43`): the start state bears no
   mark where the request passes its test, which `okStart` asks (`stepLb` refuses otherwise).
 
-**Two named INSTANTIATION OBLIGATIONS on `ArmLbPub`** (owner Front run stack; both are facts about public
+**Two named INSTANTIATION OBLIGATIONS on `ArmLbPub`** (of the front part; both are facts about public
 fields, discharged when the fields are instantiated by copying upstream):
 * `LbZ P o pol lay KL`: `P.Z` is the public part the description reads, `pureRoad.pub o pol lay KL = .ok P.Z`
   (at the stored files: `Front/BlocksStored.lean`'s `onlineDescription_chain` gives `pubPlain … = .ok Z`).
@@ -33,8 +33,8 @@ mark; `stepLb` could write either if `headOf` or `startS` were other than they a
 hypotheses here; with them dropped, `failed = none` is not provable (`startS` returns `S.blank` or a state built
 from `Z.s₀`, and a free `Z` may carry a mark).
 
-**First caller (ruling 216): none yet.** Owed by Composition (`PrefixReach`, ruling 301 step 3, and the
-`facts₁` consumer at the B arm's entry); noted by Front run stack.
+**First caller: none yet.** Owed by Composition (`PrefixReach` and the
+`facts₁` consumer at the B arm's entry).
 -/
 
 namespace FlashVerify.Front.RunSt.Bnd

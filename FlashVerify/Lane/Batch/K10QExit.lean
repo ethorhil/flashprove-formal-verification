@@ -13,17 +13,16 @@ closing's new state `K9.putRec s r` from the entry relation:
 
 * **`write_putRec`** (D4 write at the closing): the new core cells hold the handle of
   `closeCore (erased core) r`, so they stand for `putRec s r`, by `firstRelH_putRec_fn` with
-  **`K10QErase.putRec_erasedCore`** (the write half of close[1]'s erasure congruence, ruling 302/303).
+  **`K10QErase.putRec_erasedCore`** (the write half of close[1]'s erasure congruence).
 * **`exit_claimRelD`** (chunk D's exit law): `write_putRec` for the core, `K10QHist.claimRelD_close`
   for the hist half; the rest log cells copied (`firstRest_putRec`).
 
-**Still bound, NOT closed:** `hI` (`InvF` at `putRec s r`: the keep-law's `Inv s'`, ruling 302, OPEN);
+**Still bound, NOT closed:** `hI` (`InvF` at `putRec s r`: the keep-law's `Inv s'`, OPEN);
 the kind-step half of close[1]'s erasure congruence (`Close.kind P` on `recOf s` respects erasure, so
-that `r` read from the erased record is the right record: ruling 303, OPEN); the D4b laws
-`hrun`/`hp`/`hA`/`ho`/`hft` (own OPEN rows in `docs/obligations.md`).
+that `r` read from the erased record is the right record: OPEN); the D4b laws
+`hrun`/`hp`/`hA`/`ho`/`hft` (each OPEN).
 
-**First caller (ruling 216):** chunk D's one-chunk duty (D6 of
-`docs/lane-notes/batch8-chunkD-q-plan.md`), whose exit cut's `Rel` is this. Until it cites this file,
+**First caller:** chunk D's one-chunk duty (D6), whose exit cut's `Rel` is this. Until it cites this file,
 PROVED, NOT WIRED; inside it, `write_putRec` is cited by `exit_claimRelD`.
 -/
 

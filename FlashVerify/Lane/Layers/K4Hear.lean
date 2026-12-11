@@ -493,9 +493,9 @@ conditions (`Rt.hear_returns`, Johnson/Desc/First/K4/Returns/Whole.lean: `covers
 room for the slots it takes, a tape of K4's table, the plan's numbers, what the lookup hands over,
 the readings of pure functions `HearPub`, and the two tests on sampled values: the merged point
 and "coin-zero") give `hearFl … = some (o, G, [])`; then `hearFl_runs`. The conditions are
-sufficient, not necessary (see the note), so this is no iff.
+sufficient, not necessary, so this is no iff.
 **Not for soundness proofs**: `hP : HearPub` and `vM` are dead ends (no earlier chunk, circuit or
-public fact gives them; layers-hypotheses.md). Use `K4HearIff.hear_iff` / `hear_returns_checked`,
+public fact gives them). Use `K4HearIff.hear_iff` / `hear_returns_checked`,
 whose premises are Bools of class (a)/(b)/(c). -/
 theorem hearFl_some_runs (P : Pub) (hp : HPlan2) (g : ℕ) (fo : Forest.Heard) {F : Fork}
     {k : ℕ} {t : Tape} {Z ztF : Array E} {ends : Array (Array E)} {iU3 : ℕ} {tab : List TableAt}

@@ -4,7 +4,6 @@ import OnBytes.Slice.BlkCalls
 /-!
 # Enc-SW: the two (b) premises of `formTie_switch` (`hsamV`, `hOpenKeep`)
 
-Notes: `docs/lane-notes/SW-VL-inv.md`.
 - **§1 What an old sample row's new form reads.** `Own.swFormOn o row` reads the row's terms, units,
   runs and forms, never `target` (`swFormOn_target`); the prover's answers enter sample rows only as
   `target` (`rowsFor`). Row `t` of `swOldSamples` has the single form `swFormOn o r` for sample row

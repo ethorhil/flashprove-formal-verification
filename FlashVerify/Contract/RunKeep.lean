@@ -6,18 +6,18 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# The run's `Keep` over `Q` from the chains' local ones (ruling 260, 264; Composition (4), 15 Nov 2026): step 5 of `RunFacts`
+# The run's `Keep` over `Q` from the chains' local ones: step 5 of `RunFacts`
 
-Plan: `docs/lane-notes/composition-facts-keep-plan.md` (§3 item 5, §5 steps 4-5), on `composition/notes`. Ruling 260:
-the concrete `Keep` over `Q` is Composition's (it supersedes `FrontQ.lean:20-23` for `Keep`; `Init` and `D.front`
-stay with Front run stack). Ruling 264 Q3: `failed = none` does NOT go into `Keep`.
+The step numbers below (steps 1-7) are the stages of `RunFacts`.
+The concrete `Keep` over `Q` is Composition's (it supersedes `FrontQ.lean:20-23` for `Keep`; `Init` and `D.front`
+stay with the front part). `failed = none` does NOT go into `Keep`.
 
 * **`keepOf KT KL KB`**: in a chain's phase, that chain's local `Keep` of its state; outside every phase, nothing.
 * **`QFrameData.ofLocal D`**: `D` with `Keep := keepOf` of its own local frames' `Keep`s (no change to `QFrameData`).
 * `Slot.armStep_eq_some`: a successful arm step is a local step of the chain from the slot's value.
 * **`keepOf_key_step` / `keepOf_link_step` / `keepOf_proof_step`**: a run step at a block position of chain `c`
   keeps `keepOf`, given chain `c`'s local keeper there. The other chains on the same arm are out of phase after the
-  step by Front run stack's `SlotsDisjoint` (`Front/QChains.lean`, proved at the concrete chains by `slotsDisjoint`);
+  step by `SlotsDisjoint` (`Front/QChains.lean`, proved at the concrete chains by `slotsDisjoint`);
   the other arms are untouched.
 * **`keeps_key_block` / `keeps_link_block` / `keeps_proof_block`**: the same in exactly the shape of
   `QBlock.Duty.oneChunk`'s `keeps` field over `(ofLocal D).qB` and `runFacts`, with the chain's local keeper stated
@@ -29,13 +29,13 @@ stay with Front run stack). Ruling 264 Q3: `failed = none` does NOT go into `Kee
   the set-once family `G` is the caller's (`hG`).
 * **`inv_runFacts_one`**: `runFacts` at the front's exit `1` is key chain 1 in phase, its family at index `0`, and `G`
   at `1` (what `FrontQ.frontSpec_of_step`'s `hinv` owes).
-* **`keeps_id`, `makes_lE`, `makes_fin`**: the two identity positions (§5 step 6, generic part): the state is
+* **`keeps_id`, `makes_lE`, `makes_fin`**: the two identity positions (step 6, generic part): the state is
   unchanged, and what is made at `lb` / `total` held at `lE` / `fin` (`liftR_lb_of_lE`, `liftR_total_of_fin`).
 
 **Layer.** The run-sequence layer: nothing about cells. **First callers:** Head's K6 `Duty.oneChunk` (keeps, makes)
 and the block duties of the other chain lanes; `Duty.idStep` at `lE` and `fin`. Until one cites this file, PROVED,
 NOT WIRED. **Not here:** the keepers and makers of the six real boundary steps (each reads what its concrete step
-writes; with the boundary circuits, ruling 224), `inv_total`, EntryShapeBounds (ruling 289, statement from Prox).
+writes; with the boundary circuits), `inv_total`, EntryShapeBounds (statement from Prox).
 -/
 
 namespace FlashVerify.Front.RunSt
@@ -90,7 +90,7 @@ theorem lensProof_get (c : Ch) (s : RunSt) :
     (lensProof (y := y) (BW := BW) (inhB := inhB) (St := St) c).get s = (St.C.slB c).val s.armB := by
   cases c <;> rfl
 
-/-- **The run's `Keep` from the chains' local ones** (plan §3 item 5): in a chain's phase, that chain's local
+/-- **The run's `Keep` from the chains' local ones**: in a chain's phase, that chain's local
 `Keep` of its state. Outside every phase it says nothing, so it holds at the start state vacuously. -/
 def keepOf (KT : (c : Ch) → (St.C.LT c).σ → Prop) (KL : St.C.LL.σ → Prop)
     (KB : (c : Ch) → (St.C.LB c).σ → Prop) (s : RunSt) : Prop :=
@@ -98,7 +98,7 @@ def keepOf (KT : (c : Ch) → (St.C.LT c).σ → Prop) (KL : St.C.LL.σ → Prop
     (St.C.slL.InPhase s.armL → KL (St.C.slL.val s.armL)) ∧
     (∀ c, (St.C.slB c).InPhase s.armB → KB c ((St.C.slB c).val s.armB))
 
-/-- **`D` with the run `Keep` built from its own local frames** (ruling 260: Composition sets `Keep`; the other
+/-- **`D` with the run `Keep` built from its own local frames** (Composition sets `Keep`; the other
 fields, `Init` and `front` among them, are `D`'s). -/
 def QFrameData.ofLocal (D : QFrameData nP nO y BW inhB St) : QFrameData nP nO y BW inhB St :=
   { D with Keep := keepOf (St := St) (fun c => (D.BT c).Keep) D.BL.Keep (fun c => (D.BB c).Keep) }
@@ -228,7 +228,7 @@ theorem keeps_proof_block (hD : SlotsDisjoint St.C) (hI : SpanIds y BW inhB St) 
   rw [lensProof_get] at hR
   exact keepOf_proof_step hD hk hseg hkeep (fun hKt t' hs => hK _ t' hR hKt hs)
 
-/-! ## The block makers (§5 step 5): what a block duty makes at `k + 1`
+/-! ## The block makers (step 5): what a block duty makes at `k + 1`
 
 No phase span is made at a block's exit (each span is made just after a boundary, `phaseSpanAt_made`); of
 `chainFacts`, only the stepping chain's own clause is live at `k + 1` (the others' guards fail, `liftR_off_*`), and
@@ -384,7 +384,7 @@ theorem liftR_off_proof (Pc : ChainPos St.C) {k i : ℕ} {c : Ch} (hk : y.posAt 
 
 /-- **`makes` of a key block duty** (`QBlock.Duty.oneChunk`'s field, as `MakesFor` over `(ofLocal D).qB` and
 `runFacts`): from key chain `c`'s local maker at local index `i` (which may read a local exit `OutL`, as
-`ArmCut.hmakes₁` reads `failed = none`; ruling 264 Q3 keeps that out of `Keep`), and the caller's maker for `G`. -/
+`ArmCut.hmakes₁` reads `failed = none`, which is kept out of `Keep`), and the caller's maker for `G`. -/
 theorem makes_key_block (hI : SpanIds y BW inhB St) (Pc : ChainPos St.C)
     (G : FlashVerify.Contract.JoinB.Facts (Q y BW inhB St)) (D : QFrameData nP nO y BW inhB St) {k i : ℕ} {c : Ch}
     (hk : y.posAt k = .key c i) {Out : RunSt → Prop} {OutL : (St.C.LT c).σ → Prop}
@@ -484,7 +484,7 @@ theorem makes_proof_block (hI : SpanIds y BW inhB St) (Pc : ChainPos St.C)
     exact hM _ t' hR (hkeep'.2.2 c hph) hsegL ho
   · exact liftR_off_proof Pc hk j hne _
 
-/-! ## The two identity positions `lE`, `fin` (§5 step 6, the generic part)
+/-! ## The two identity positions `lE`, `fin` (step 6, the generic part)
 
 The step leaves the state alone (`SpanIds`), so `keeps` is free, and what is made at `lE + 1 = lb` (resp.
 `fin + 1 = total`) is what held at `lE` (resp. `fin`): no phase span is made there, and the clamp keeps the link

@@ -10,11 +10,11 @@ set_option relaxedAutoImplicit false
 
 `printed … PI hints b` is `K11Ensemble.ensemble` with the prover's private input declared
 (`withProverInput PI hints`); `exported_soundness` is `K11Ensemble.ensemble_soundness` of what is
-printed, at every balance check (through `ensemble_indep`, ruling 172).
+printed, at every balance check (through `ensemble_indep`).
 
 **Generic, so it cannot run yet.** The ensemble takes the record premises `RO`, `AD`, `LY` (and
 their channel facts `PremChans`) as arguments, and the record relation's `Inv` with its named
-hypothesis `InvKept mp Inv` (record form `firstRelHS` since 15 Nov, head-6); no premise instances
+hypothesis `InvKept mp Inv` (record form `firstRelHS`); no premise instances
 exist yet.
 So `printed`, `exportK11` and `exported_soundness` are all functions of them. The hint layout is a
 parameter too (`PI`, `hints`): the step's and entry's hints (`stepHint`, `entryHint`) are
@@ -70,7 +70,7 @@ def printed (b : Balance (F P)) : SoundVmEnsemble (F P) (ChunkPub nP nO) b :=
   (EN b).withProverInput PI hints
 
 /-- Writes the Rust AIR of `printed` (lowered at `Balance.logUp`). Generic in the record premises:
-it can run only once `RO`, `AD`, `LY` have instances (the record-form ruling). -/
+it can run only once `RO`, `AD`, `LY` have instances. -/
 def exportK11 (path : System.FilePath) : IO Unit :=
   match Backends.lower (printed ft hlab hwk R RO AD LY hC Inv hI h2 hL Start Finish hfin name hnm hstepN hG
       stepHint entryHint stepPad entryPad exitPad PI hints Balance.logUp).ensemble 4000000000 with

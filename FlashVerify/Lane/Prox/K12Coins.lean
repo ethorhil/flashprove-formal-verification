@@ -1,7 +1,7 @@
 import FlashVerify.Lane.Prox.PartState
 
 /-!
-# K12-COIN: K12's declared coins (Δ-free claim design, card K12-COIN)
+# K12-COIN: K12's declared coins (Δ-free claim design)
 
 K12's side of `decl` (4.4's `CutW.declC`, blob 0 = `declH`):
 
@@ -20,7 +20,7 @@ K12's side of `decl` (4.4's `CutW.declC`, blob 0 = `declH`):
 * `drawnAt`: the same reader on a stage's own drawn-coin cells (local layout);
   `drawn_eq_stageAt`: equal cells at the plan-fixed offsets give equal records.
 
-Batch's `StageSplit` (draft/batch-claim 7d6cfac7, `ClaimIfaceInst.lean:44`), not on this branch:
+Batch's `StageSplit` (`ClaimIfaceInst.lean:44`), not in this tree:
 `StageSplit.byIndex StageC StageH coins : StageSplit (Nat → StageC) StageH`, with the declC stage
 blob `sc := stageAt L declCells` (`ext` is `funext`, already Batch's).
 -/

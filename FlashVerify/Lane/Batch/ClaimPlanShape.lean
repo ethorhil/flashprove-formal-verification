@@ -4,7 +4,7 @@ import Johnson.Desc.First.Batch.Shape.BatchDraw
 /-!
 # CL-1e items 2 and 3: the shape at the claim point, and the frame of the crossing runs
 
-Design: `docs/lane-notes/CL-1e.md` ("What option (b) still needs", items 2 and 3). Item 1 (the
+Items 1–3 are what option (b) of CL-1e still needs. Item 1 (the
 skeleton law per run, `ClaimSplit.SkelLaw`) gives the claims' skeletons from `plan s₁` at the claim
 point `s₁`; this file says what `plan s₁` is (item 2) and why chunk C may use chunk B's claims and
 replay the runs' state effect without values (item 3).
@@ -48,7 +48,7 @@ return of the draw at `s₁` and a return of the claim fold from `s₁`.
   the claim fold is the replay's.
 * **`k9_claimPoint`**: items 1–3 together at one batching.
 
-## Premises and owners
+## Premises and the parts that provide them
 
 * `chainSh sCut = plCut`: (b), chunk B's exit guarantee (the same `plan_of_segment` over B's own
   blocks, back to the chain's start).
@@ -57,11 +57,11 @@ return of the draw at `s₁` and a return of the claim fold from `s₁`.
   The θ draw's is proved here (`draw_shLaw`).
 * `(segG gs plCut).bind (drawG p.rows) = .ok pl₀`: (c), a fact on stored constants, closed by
   evaluation at the stored plan (cost of that evaluation not measured).
-* `SkelLaw chainSh Inv run (G o)`: item 1, owners Lookup (K3a, `Lane/Lookup/K3Skel.lean`), Layers
+* `SkelLaw chainSh Inv run (G o)`: item 1, provided by Lookup (K3a, `Lane/Lookup/K3Skel.lean`), Layers
   (K4-front).
 * `RunFrame Keep vw run (cl o) (eff o)` per crossing run, `KeepStep Keep f` per crossing block and
-  for the θ draw: owners Lookup (K3a), Layers (K4-front), who choose `Keep`.
-* `Keep sB sB` (reflexivity at chunk B's own state): part of the owner's `Keep`.
+  for the θ draw: provided by Lookup (K3a) and Layers (K4-front), which choose `Keep`.
+* `Keep sB sB` (reflexivity at chunk B's own state): part of that `Keep`.
 -/
 
 set_option autoImplicit false

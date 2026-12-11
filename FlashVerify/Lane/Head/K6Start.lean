@@ -15,7 +15,7 @@ takes `st s = true` at entry; at `st = startOk W` that is `StartIn6 W s` (rfl).
   (`RecOpen6`, `Lay6`); `given` (HeadFrame.lean:125) and `FromK3Lay6` read no `req`. Checking it in K6
   needs a record-blob opening of `s.req` (`T + 2 = 2 ^ lt + 2` words) and `T` range checks: a new
   record premise in place of this one, and the same test the front chunk already makes at `lb`.
-* **Owner (b)**: produced by the front chunk (4.4, `lb`: the start's test `reqOk` on the public
+* **Source (b)**: produced by the front chunk (4.4, `lb`: the start's test `reqOk` on the public
   request, upstream `startReqP`, `start_exact_req`), at `T = 2 ^ W.hS.lt`, `V = W.hS.V`; kept by
   every first-chain block before K6 (each keeps `S.req`: upstream `ReqStays`,
   Johnson/Desc/First/Pile/ReqSeated.lean), carried as a chain-wide cut conjunct and handed to K6 by its
@@ -29,8 +29,8 @@ namespace FlashVerify.Lane.Head.K6Start
 
 open VerifiableInference.Desc.First (S)
 
-/-- **Premise of the incoming cut at K6 ((b), handover; owner: 4.4 front `lb`, kept by `ReqStays`)**:
-the record's own test on the request, at the kind's numbers. -/
+/-- **Premise of the incoming cut at K6 ((b), handover; provided by 4.4 front `lb`, kept by
+`ReqStays`)**: the record's own test on the request, at the kind's numbers. -/
 def StartIn6 (W : OnBytes.Model.Verify.Public) (s : S) : Prop :=
   VerifiableInference.Desc.Kinds.Head.startOk W s = true
 

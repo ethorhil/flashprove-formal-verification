@@ -7,33 +7,32 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# The key arm's chain-1 record behind one handle: `keyRelH` (ruling 250, B-key; Composition (3), 15 Nov 2026)
+# The key arm's chain-1 record behind one handle: `keyRelH` (B-key; Composition (3))
 
-Design: `docs/lane-notes/composition-encs-scope.md` §10 and §12 on `composition/boundary`. On main the key arm's
-chain-1 state `Key.FirstState = ChainState LookupRecord` has only the whole-state log `keyFirstWholeLogState`
-(`Serial/WholeCut.lean`), where every chunk that touches the record re-writes the whole state's log. This is the
-key arm's twin of `firstRelH`: the generic `wholeRelH` at a key parting.
+The key arm's chain-1 state `Key.FirstState = ChainState LookupRecord` has only the whole-state log
+`keyFirstWholeLogState` (`Serial/WholeCut.lean`), where every chunk that touches the record re-writes
+the whole state's log. This is the key arm's twin of `firstRelH`: the generic `wholeRelH` at a key parting.
 
 * **`keyParting`** (`Parting KS KS KeyRest`, E = `Eq`): the REST is `d.opened` (the view's unread columns, which no
   key chain-1 consumer touches, so the log passes through every chunk); the CORE is the state with it reset
   (`keyCore`). `d.book` and `d.roots` are in the CORE, not the rest as on the proof arm, because K1 and K12 both read
-  and write them (§13).
+  and write them.
 * **`keyRelH`**: `wholeRelH keyParting …`, generic in the split `cs` (as `firstRelH`); `keyRelH_core`,
   `keyRelH_unique`.
-* **`keySplit`** (`WitSplit KS 4 KeyWc`, §13, from the four owners' field lists): the cell part is `owed, idx, grp,
+* **`keySplit`** (`WitSplit KS 4 KeyWc`, from the field lists of the four consumers): the cell part is `owed, idx, grp,
   rider, atEnd` and the lengths of `base.keys` and of `base.rows` (K12 reads only those). The blobs are A
   `(d.st, d.book, d.roots)` (K1, K12, K13); B `(base.fork, base.heard)` (K3); C `(base.home, base.rows, d.opened)`
   (no named consumer; `d.opened` sits here so `inj` covers the whole state, and it is `[]` in every core); and D
   `(base.keys, sent, pile, msgW, ids, lin)` (K13, K1's wrappers). Every consumer opens at most two blobs. `keyRelHS`
   is `keyRelH` at it, with a `Digest32` handle (`KeyHCut`).
 
-**E = `Eq`, and when it must change (Lead 6).** E is strict because main has no key-arm erasure and no key-arm hist
-tie (§12). **It must become an erased equality, with the key forms bound through a key hist, as soon as any key
+**E = `Eq`, and when it must change.** E is strict because there is no key-arm erasure and no key-arm hist
+tie. **It must become an erased equality, with the key forms bound through a key hist, as soon as any key
 chain-1 block reads a form's VALUES through a hist rather than from the record bytes.** At that point this parting
-and split are re-based, as the proof arm's were (ruling 242). The 4 key form paths are `base.rows[][].forms`,
+and split are re-based, as the proof arm's were. The 4 key form paths are `base.rows[][].forms`,
 `base.keys[][].weights` and `d.st`'s sample-row and group-row forms (`Serial/Erase.lean:56-61`).
 
-**First caller (rulings 216/218/220):** K3 piece 4's key-arm record chunk (`Lane/Lookup/K3ChunkKey.lean`,
+**First caller:** K3 piece 4's key-arm record chunk (`Lane/Lookup/K3ChunkKey.lean`,
 `key:c1:l0:p2`, opening blob B) and the key chain-1 cut law (the key arm's `D.BB` frame in `qB`). Until one of them cites this file,
 everything here is PROVED, NOT WIRED.
 -/
@@ -92,7 +91,7 @@ theorem keyRelH_unique (x : ProvablePair HC RestCut (F P)) {s s' : KS}
 
 end Rel
 
-/-! ## The concrete split (§13) -/
+/-! ## The concrete split -/
 
 /-- A `Ser` type's cells as a blob (as `K2RecordSplit.serBlob`). -/
 def serBlobK (α : Type) [Ser α] : Ledger.BlobFor α := ⟨Serial.cellsOf, Serial.cellsOf_inj⟩
@@ -112,7 +111,7 @@ def keyBlob (s : KS) : Fin 4 → ByteArray
   | 2 => (serBlobK _).bytes (s.base.home, s.base.rows, s.d.opened)
   | 3 => (serBlobK _).bytes (s.base.keys, s.sent, s.pile, s.msgW, s.ids, s.lin)
 
-/-- **The key arm's chain-1 split** (§13). -/
+/-- **The key arm's chain-1 split**. -/
 def keySplit : WitSplit KS 4 KeyWc where
   blob := keyBlob
   cell := keyCell

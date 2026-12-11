@@ -2837,7 +2837,7 @@ BX-1's mask-input tie is the separate K10-C maskSum producer obligation. -/
 #print axioms FlashVerify.Lane.Prox.K12CoeffIndep.Normalized.asks_view
 #print axioms FlashVerify.Lane.Prox.K12CoeffIndep.Normalized.Live.group_guard_view
 #print axioms FlashVerify.Lane.Prox.K12CoeffIndep.Normalized.Live.mask_guard_view
-/-! K12-CI (Claude, build server): FOLD transport, stage-indexed whole-kind composition (StoreGrow, FoldEffect, FoldTransport, KindTransport). -/
+/-! K12-CI: FOLD transport, stage-indexed whole-kind composition (StoreGrow, FoldEffect, FoldTransport, KindTransport). -/
 #print axioms FlashVerify.Lane.Prox.K12CoeffIndep.Normalized.RowsSub.trans
 #print axioms FlashVerify.Lane.Prox.K12CoeffIndep.Normalized.rowIn_tableBits
 #print axioms FlashVerify.Lane.Prox.K12CoeffIndep.Normalized.rowShape_extends
@@ -2927,8 +2927,8 @@ BX-1's mask-input tie is the separate K10-C maskSum producer obligation. -/
 #print axioms FlashVerify.Lane.Prox.K12FrontPads.padWords_zero
 #print axioms FlashVerify.Lane.Prox.K12FrontPads.front_pads_true
 #print axioms FlashVerify.Lane.Prox.K12FrontPads.front_pads_of_switch
-/-! Harvest from old build server work folders (13 Nov): K12-CI switch first pieces, PX-R4 BatSource, K12-6S NoForm. -/
-/-! K12-CI (Claude, build server): SWITCH first pieces (K12SwitchRows). -/
+/-! K12-CI switch first pieces, PX-R4 BatSource, K12-6S NoForm. -/
+/-! K12-CI: SWITCH first pieces (K12SwitchRows). -/
 #print axioms FlashVerify.Lane.Prox.K12CoeffIndep.Normalized.rowShape_withRow
 #print axioms FlashVerify.Lane.Prox.K12CoeffIndep.Normalized.addRowsS_view
 #print axioms FlashVerify.Lane.Prox.K12CoeffIndep.Normalized.rowShape_of_g28
@@ -2974,7 +2974,7 @@ BX-1's mask-input tie is the separate K10-C maskSum producer obligation. -/
 #print axioms FlashVerify.Lane.Prox.K12CoeffIndep.Normalized.gens_old
 #print axioms FlashVerify.Lane.Prox.K12CoeffIndep.Normalized.swOldSamples_nil
 #print axioms FlashVerify.Lane.Prox.K12CoeffIndep.Normalized.swFrame_kept
--- PX-R4 (Claude): BAT run array wired from carried cells (RecordBatSource)
+-- PX-R4: BAT run array wired from carried cells (RecordBatSource)
 #print axioms FlashVerify.Lane.Prox.RecordBatSource.lockCheck_spec
 #print axioms FlashVerify.Lane.Prox.RecordBatSource.zero_ne_two
 #print axioms FlashVerify.Lane.Prox.RecordBatSource.erase_rowAbs

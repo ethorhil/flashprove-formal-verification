@@ -15,12 +15,12 @@ import FlashVerify.Lane.Prox.K12ChunkViewSeq
 import FlashVerify.Lane.Prox.K12ChunkViewSound
 import FlashVerify.Lane.Prox.K12Shapes
 
-/-! Axiom audit: K12's chunk assembly and ends, and the front pad shape (`prox/k12c-land`, landed as one
-additive set under main's names; Lead 5 ruling 174). Full names, so the gate's tail match cannot credit
+/-! Axiom audit: K12's chunk assembly and ends, and the front pad shape.
+Full names, so a tail-name match cannot credit
 them from another namespace. 145 public theorems of the 16 modules. Not printable here:
 `K12ChunkSeq.steps_cons_inv` (K12ChunkRefine, `private`).
-Deliberately NOT here: `K12ProofPlanHeadStored` (KNOWN BREAK, ruling 171), and `K12Duty`, `K12ChunkSeqG`,
-`K12ArmLift`, `K12DutyGen` (re-typed in composite 3, ruling 134). -/
+Deliberately NOT here: `K12ProofPlanHeadStored` (KNOWN BREAK), and `K12Duty`, `K12ChunkSeqG`,
+`K12ArmLift`, `K12DutyGen` (re-typed in composite 3). -/
 
 #print axioms FlashVerify.Lane.Prox.K12FrontPadShape.swRows_spares
 #print axioms FlashVerify.Lane.Prox.K12FrontPadShape.padClause_of_spares

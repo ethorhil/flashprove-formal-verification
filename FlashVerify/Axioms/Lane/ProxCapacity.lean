@@ -5,9 +5,9 @@ import FlashVerify.Lane.Prox.RecordWordBridges
 
 **A focused audit, deliberately: building this module does not import the full lane audit.**
 `FlashVerify.Axioms.Lane.Prox` has a 338-module import closure; this file's is 33. Since
-`tools/branch-check` builds exactly the modules the branch touched (changed files only --
-it does NOT add the lane audit file unconditionally), putting these three lines here costs a
-~34-module gate instead of a ~340-module one for the same evidence.
+a build of only the modules a change touched does NOT add the lane audit file unconditionally,
+putting these three lines here costs a ~34-module build instead of a ~340-module one for the
+same evidence.
 
 `Axioms.Lane.Prox` should pick up the `RecordCapacityObstruction` import the next time a
 change already forces the full-lane audit to rebuild, so this is never paid for on its own. -/

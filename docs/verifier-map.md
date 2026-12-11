@@ -1,7 +1,7 @@
 # Map of FlashProve's `executableVerifier`, and the architecture decision (6 Nov 2026)
 
-Source: `upstream/FlashProve` at `9e2bdd8f`, `lean/`, read statically by three
-parallel read-only investigations. Nothing was built or run. Paths are relative
+Source: `upstream/FlashProve` at `9e2bdd8f`, `lean/`, read statically by
+read-only investigation. Nothing was built or run. Paths are relative
 to `lean/`. Details marked "inferred" are judgments, not things read in code.
 
 ## 1. What the verifier is
@@ -129,7 +129,7 @@ The step 4 estimate of 6–12 weeks was **too low**:
 - Each piece needs a refinement proof against definitions drawn from a cone of
   about 14,000 constants, with dependent types and closures.
 
-The step 4 estimate is now **roughly 6–18 months of agent-heavy work**. The
+The step 4 estimate is now **roughly 6–18 months of work**. The
 vertical slice is meant to put a number on this. It should measure lines of
 circuit plus proof per line of FlashProve definition, on a real piece.
 

@@ -10,16 +10,14 @@ set_option relaxedAutoImplicit false
 /-!
 # K3-lay's owed fact: `FromK3Lay6` at the end of K3's head-calls lay
 
-Notes: `docs/lane-notes/K3-lay-owes.md`.
-
-K6 (lane/head `K6Hear.FromK3Lay6`) needs, of the record at its entry, the seat (`Head.given … = .ok g`)
+K6 (Head, `K6Hear.FromK3Lay6`) needs, of the record at its entry, the seat (`Head.given … = .ok g`)
 and the room (`Room6 lt lPd` of the record's ledger). Both are laid by K3's decide at the head link's
 calls place (segment 24, `seatCalls`). This file joins the seat half (`K3LaySeat.given_decide`) and the
 room half (`K3LayRoom.lay_room6_head`):
 
 1. `fromK3Lay6_of_decide`: the core theorem, on the record `S`.
 2. `owes_local`: the same in local terms over any K3 local spec `L3` whose record is `rec3 : L3.σ → S`
-   and whose segment is the decide (4.4's L_c ruling: no post-block state is mentioned).
+   and whose segment is the decide (no post-block state is mentioned).
 3. `k3LayOwes`: a `Join.K3LayOwes` for any handover whose `FromK3Lay6` is this one.
 
 Every premise, with its class: (a) circuit check, (b) earlier chunk's guarantee, (c) public-file fact.
@@ -36,9 +34,9 @@ open FlashVerify.Lane.Lookup.K3LaySeat (seatSh given_decide decideVia_calls put_
 open FlashVerify.Lane.Lookup.K3LayRoom (Room6 lay_room6_head)
 open FlashVerify.Lane.Lookup.K3ExitNs (exit_ns)
 
-/-! ## 0. K6's form, restated with identical bodies (lane/head `K6Hear.FromK3Lay6`, swap by `rfl`) -/
+/-! ## 0. K6's form, restated with identical bodies (Head's `K6Hear.FromK3Lay6`, swap by `rfl`) -/
 
-/-- **What K6 reads of the record** (body as lane/head `K6Hear.FromK3Lay6 p L lt lPd nsP s`). -/
+/-- **What K6 reads of the record** (body as Head's `K6Hear.FromK3Lay6 p L lt lPd nsP s`). -/
 structure FromK3Lay6 {T : Type} (p : VerifiableInference.Desc.Kinds.Head.Par)
     (L : VerifiableInference.Desc.Kinds.Head.Seat T) (lt lPd nsP : ℕ) (s : T) : Prop where
   seat : ∃ g, VerifiableInference.Desc.Kinds.Head.given p L s = .ok g
@@ -49,13 +47,13 @@ structure FromK3Lay6 {T : Type} (p : VerifiableInference.Desc.Kinds.Head.Par)
 
 /-- **K3's decide at segment 24's calls place lays what K6 reads.**
 Premises and classes:
-* `hd` (a): the decide accepts (K3-lay's spec step; the circuit's guarantee, owner Lookup);
+* `hd` (a): the decide accepts (K3-lay's spec step; the circuit's guarantee, Lookup part);
 * `he` (b): `Entry3` (see there);
 * `hp`, `hs` (c): `p3` is the stored plan's lookup on the calls of segment 24 with shape `h3`;
 * `hX` (c): `k6PubC X = true`, closed at the stored files by upstream
   `Head.Law.InScope.k6Pub_in_scope`;
 * `hcensus` (c): `seatSh p h3 = true ∧ 0 < h3.v` at the stored head plan `p` and the place's shape:
-  the `K3SeatCensus` fact (by `decide`, owner Lookup, Sonnet worker);
+  the `K3SeatCensus` fact (by `decide`, Lookup part);
 * `ht` (c, definitional): `takesOf (parOf X.hS (workOf X)) = 41 + 8 lt + 4 lPd`, `rfl` at K6's
   instance. -/
 theorem fromK3Lay6_of_decide {Cl : Type} (claim : Aff → Cl)
@@ -90,7 +88,7 @@ theorem fromK3Lay6_of_decide {Cl : Type} (claim : Aff → Cl)
   rw [hl]
   exact hR
 
-/-! ## 2. Local terms (4.4's L_c ruling) -/
+/-! ## 2. Local terms -/
 
 section Local
 
@@ -104,9 +102,9 @@ def Owes {σ : Type} (rec3 : σ → S) (t : σ) : Prop :=
   FromK3Lay6 p (VerifiableInference.Desc.Kinds.Head.seatAt h6 iU3) lt lPd nsP (rec3 t)
 
 /-- **K3-lay's owed fact in local terms.** Over any local spec `L3` with record `rec3` and a span
-`a … b` whose segments are the decide at `p3` (`hlay`, class (a): K3-lay's local step spec, owner
+`a … b` whose segments are the decide at `p3` (`hlay`, class (a): K3-lay's local step spec, from
 Lookup's K3-lay chunk, not yet built), every segment from an `Entry3` state ends in `Owes`. Proved at
-the block's end cut; no post-block chain state appears (the carry to `k₆` is the block owner's
+the block's end cut; no post-block chain state appears (the carry to `k₆` is the block's
 `Carry`, class (b)). The (c) premises are as in `fromK3Lay6_of_decide`. -/
 theorem owes_local {h3 : Shape}
     (hp : VerifiableInference.Desc.First.Look.placeAt X 24 false = some p3)
@@ -132,7 +130,7 @@ theorem owes_local {h3 : Shape}
 /-! ## 3. The `K3LayOwes` record for a handover -/
 
 /-- **`Join.K3LayOwes` from the core theorem**, for any handover `h` whose record is `S`, whose
-`FromK3Lay6` is this one at the stored head seat (`hFr`, `rfl` once lane/head's is swapped in), and
+`FromK3Lay6` is this one at the stored head seat (`hFr`, `rfl` once Head's is swapped in), and
 whose K3 lens reads the record (`hrec`, class (c) of the lens: K3-lay writes the record). The K3
 span `lpos lo … lpos k₆` must be the decide (`hlay`, class (a)). -/
 def k3LayOwes {h3 : Shape}

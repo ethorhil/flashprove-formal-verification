@@ -5,7 +5,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# DRAFT (branch `draft/laneduty`): K3-C as a `Duty` over the boundary record
+# DRAFT: K3-C as a `Duty` over the boundary record
 
 `k3Duty` (`K3Duty.lean`, a `LaneDuty`) ported to `JoinB.Duty` by `Duty.ofLane`:
 * the boundary frame is `bOf (frameOfR R sb Init)` (K3's concrete arm cut `cellsB`, `Keep = True`);

@@ -6,7 +6,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 set_option maxHeartbeats 4000000
 
-/-! # Route (A), chunk side: the base read pays `armStepB`'s guard from its cells (prox-6, 14 Nov)
+/-! # Route (A), chunk side: the base read pays `armStepB`'s guard from its cells
 
 `K12ChunkBaseRead.commit_read` builds the unguarded `readPart … (inputOf o cols)` from the saved
 reader cells. Here the same cells build the **guarded** `readPartG`. The guard has three parts:
@@ -22,17 +22,17 @@ reader cells. Here the same cells build the **guarded** `readPartG`. The guard h
 
 It says every message word cell and every column word cell has `value < P`. These words are
 **prover-supplied**. Assuming the property of them would assume away exactly what an adversary
-controls (lead's ruling, 14 Nov: option (ii) refused on soundness). It must be **established in the
+controls (so taking it as a premise is refused on soundness). It must be **established in the
 circuit** by a `canonicalWord` range check per word (`Contract/Repr.lean:182`: named, not yet built;
 the gadget is owned by the Head lane in `Contract/`; instances go in Head's reader and Prox's open
 circuits). Until those instances exist, every theorem below taking `WordsObligation` is **conditional
 on unbuilt circuit work**. Read it as a to-do, never as background.
 
-**Context (Gate C, ruling 134).** `commit_readG` takes a VALUE-LEVEL `X : Arm.BCtx`; it is sound
+**Context.** `commit_readG` takes a VALUE-LEVEL `X : Arm.BCtx`; it is sound
 when the caller instantiates `X := Arm.BCtx.of K R` with `R` the state's context (as
 `K12PathHalf.basePart_guarded` does), never with a `BCtx` fixed inside a family. The switch it waited
 on is done in the same change (`Lloc₁₂ := seqGR`, `armLift` without `OpensTie`). Still open: the
-guarded chunk soundness that pays `K12Duty.FwdR` over `seqGR` from these lemmas (Q1). -/
+guarded chunk soundness that pays `K12Duty.FwdR` over `seqGR` from these lemmas. -/
 
 namespace FlashVerify.Lane.Prox.K12ChunkBaseReadG
 

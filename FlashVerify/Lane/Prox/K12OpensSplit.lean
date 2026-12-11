@@ -2,7 +2,7 @@ import FlashVerify.Arm.StepRun
 
 /-! # Route (A) sizing: `opensOK` splits over a block's parts
 
-Lead's condition before route (A) moves `seq`/`readPart` (14 Nov): `slotPlan` collects roots as it
+Condition before route (A) moves `seq`/`readPart`: `slotPlan` collects roots as it
 goes (`roots' := roots ++ rootsOf w.1`), so the plan at part `n` depends on every earlier part. Does
 a per-part `opensOK` guard still give the whole-run `opensOK` that `OpensTie` asks for?
 
@@ -12,8 +12,8 @@ stretch's items. That is exactly the carry the reader leaves (`readRounds_roots`
 checks against that part's own start carry, `s.chain.roots`. This is the same pattern `armRun_parts`
 (`Arm/StepRun.lean:77`) uses across *blocks*, here used across the *parts of one block*.
 
-Nothing here edits `Arm/Step.lean` (arm-ties' file). `opensOK_of_forall₂` is on `lane/front44` but
-not on `main`, so the converse of `opensOK_spec` is reproved locally as `opensOK_of_forall₂'`. -/
+Nothing here edits `Arm/Step.lean`. The converse of `opensOK_spec` (`opensOK_of_forall₂`,
+`Arm/Step.lean`) is also reproved locally as `opensOK_of_forall₂'`. -/
 
 set_option autoImplicit false
 

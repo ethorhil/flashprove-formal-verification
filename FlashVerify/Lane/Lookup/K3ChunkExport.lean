@@ -7,10 +7,10 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# Lane Lookup, card K3-C: export of the K3 place chunks (MS-1)
+# Lane Lookup, K3-C: export of the K3 place chunks (MS-1)
 
-* `cuts2 c`: a place cut once, at position `c` (two chunks `[0, c)`, `[c, len)`; the lead's rule: each
-  key-K3 cut as early in its link as the cap allows). `cuts1`: the whole place as one chunk.
+* `cuts2 c`: a place cut once, at position `c` (two chunks `[0, c)`, `[c, len)`; each key-K3
+  cut as early in its link as the cap allows). `cuts1`: the whole place as one chunk.
 * `exportKey c path`: chunk 0 of the key place `key:c1:l0:p2` cut at `c` (rounds `0 … c − 1`);
   `exportProof path`: the whole proof place `proof:c1:l0:p2`. Both at `nP = nO = 1`:
   `withProverInput` (hint tables `k3in`, 9 cells, and `k3r`, `hW mN mD` cells per step),

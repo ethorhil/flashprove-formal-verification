@@ -12,7 +12,7 @@ A field dropped in the middle is as lost as one never written, so:
 * `decided_pins`: K11's accepted decision at 346 delivers both fields at its exit -- `leftHead` is
   `some` there, and `planClaimsF` is the plan's `nLin`. The K11 cut needs no new cells for this:
   its cells are the record in `firstRelHS`'s form (the erased core's handle `K11Chunk.Cut.core`, the
-  rest's log, `K11Chunk.Holds`; re-stated 15 Nov, head-6), so the exit cut pins the record up to
+  rest's log, `K11Chunk.Holds`), so the exit cut pins the record up to
   `ErasedEq` and a hash collision. `eraseHere` at `.head` changes only `L` and `fr`, so `wo` and
   `F.planClaimsF` are pinned exactly; and `K11Chunk.accepted_decide` already carries the new-record
   equation out of the chunk.
@@ -20,7 +20,7 @@ A field dropped in the middle is as lost as one never written, so:
   `s' = { s with here := .head (laid a) }`, and `laid` writes `tl.lsTail` and nothing else. So
   BOTH of 352's readings are unchanged across 348 half A -- not just the two fields K11 wrote.
 
-Half B of 348 (`testsP`) is not covered here: it is on hold. CORRECTED 15 Nov (head-5): this said
+Half B of 348 (`testsP`) is not covered here: it is on hold. CORRECTED: an earlier version said
 its writes are confined to `F.trees[_].rows[_]` by a field list, "not a proved statement". That is
 stale for the single writer: `FlashVerify/Lane/Batch/FKeep348.lean` proves `OnlyTrees` and
 `OnlyTrees.onRow` (every `F`-write in half B goes through `HTailF2.onRow`, which changes only

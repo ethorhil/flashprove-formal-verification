@@ -5,7 +5,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# HA-1: the Level composite as ops (lead rulings 181/183, shape A)
+# HA-1: the Level composite as ops (shape A)
 
 Gadget layer. One `ProdV.level` (upstream `Johnson/Desc/First/ProdV/Level.lean:82`): the masked
 sumcheck with ends of `K3Prod.levelCall m z order` on its first `m + 3` rounds (the Sum composite of

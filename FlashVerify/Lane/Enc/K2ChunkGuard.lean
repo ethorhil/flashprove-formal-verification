@@ -3,7 +3,7 @@ import FlashVerify.Lane.Enc.K2RecordSplit
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
-/-! K2-CT2: the rounds row's guards cross the cut (route G of `docs/lane-notes/K2-close-ties.md`).
+/-! K2-CT2: the rounds row's guards cross the cut (route G).
 
 `GuardBound Gd` is a predicate on the opened state `opened s rs acc` that reads only `(s, rs)`,
 which the cut cells already bind (`encO (s, rs)`): no new cut cells. The carried relation is
@@ -520,7 +520,7 @@ theorem chunkSpecPG :
       simp only [List.mem_cons, List.not_mem_nil, or_false] at hc
       rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> trivial)
 
-/-- **Balance independence** (ruling 172), the position ensemble at the guard relation. -/
+/-- **Balance independence**, the position ensemble at the guard relation. -/
 theorem ensemblePG_indep (b b' : Balance (F P)) :
     (ensemblePG p encS' encO' fr' V Gd hfr hS' hO' Start Finish cuts i n pl lhHint sPad b).ensemble = (ensemblePG p encS' encO' fr' V Gd hfr hS' hO' Start Finish cuts i n pl lhHint sPad b').ensemble := rfl
 

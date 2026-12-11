@@ -4,7 +4,7 @@ import FlashVerify.Contract.BlobW
 /-!
 # The value law's `Rel` (value law r2/r2b §3, generic cells; 4.4, draft)
 
-r2's generic form for a lane's own cells (`docs/lane-notes/value-law-r2.md` §3), with the hist behind
+r2's generic form for a lane's own cells, with the hist behind
 **one handle** (r2b §4, `StateRelR.withWitH`, `Contract/BlobW.lean`):
 
 * **`firstPartingE`**: the first chain's parting on the erased view (`firstCore ∘ eraseForms`,
@@ -28,7 +28,7 @@ r2's generic form for a lane's own cells (`docs/lane-notes/value-law-r2.md` §3)
   `formTie_mono_new` (new forms tied by the lane's move, a hypothesis), `orderAll_mono`,
   `shapeOkAll_mono` (`ShapeOkAll`), `invF_iff`, `invF_same`. `carriedOf_linear` is not stated yet.
 
-Checked 12 Nov: single-file `lean` on scratch oleans; axioms standard. Listed in
+Checked: single-file `lean` on scratch oleans; axioms standard. Listed in
 `FlashVerify/Axioms/State.lean`; no full `lake build` yet.
 -/
 

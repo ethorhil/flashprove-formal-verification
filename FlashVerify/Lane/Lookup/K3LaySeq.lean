@@ -7,7 +7,7 @@ set_option relaxedAutoImplicit false
 /-!
 # Lane Lookup, row A step 1: the K3-lay chunk's sequence (K3-C extended with the course)
 
-Register row A, "K3-lay chunk obligation" (rulings 76, 150, 156, 160). `K3Chunk` certifies only the
+Row A, "K3-lay chunk obligation". `K3Chunk` certifies only the
 **chain** through a K3 place (`placeQ`); `K3Lloc.decide_ok_of_rows` needs, on top of that, the
 course's values about the views the rounds produced (`K3Lloc.LayChunkObl`). This file is the
 **sequence** a chunk kind for that must certify, built on the K5 group's template
@@ -25,17 +25,17 @@ code — plan-fixed, public (R4.3) — so a circuit family may fix them.
 op constant (`cst`). Draw rounds use neither (a draw writes no ledger slot); the Sum, Level and Open
 ops will.
 
-**Ops built so far** (`send` added by K3 piece 4 (4), ruling 211: K3-lay rows are chain + LOG).
+**Ops built so far** (`send` added by K3 piece 4 (4): K3-lay rows are chain + LOG).
 `send k d`: the round sends `k` elements and draws `d`; both are logged as heard values (sent
 first), no arithmetic. `draw d`: the round sends nothing and draws `d` elements, which are **logged as
 heard values** (`Ev.chal`, K5's `pt`), padded to a whole number of 10-cell blocks. This is stages
 S1 (theta, `d = 1`), S2 (alpha, `1`), S5 (rho, `mu`) and S9 (r5, `mu + d`). The heard values are
-**log events, not carried cells** (ruling 160), and **a draw round logs no ledger write**, so the
+**log events, not carried cells**, and **a draw round logs no ledger write**, so the
 fork equations `F4 = F3 F0` (S1), `F5 = F4`, `F8 = F7`, `F12 = F11` of `LayChunkObl.at1 … at9` hold
 by construction, and `c.theta`, `c.alpha`, `c.rho`, `c.r5` are **defined** as the logged values —
-`at1 … at9` become lemmas of the tie theorem (row A step 3), not circuit checks (sizing note §1).
-**Not built here, by ruling 160:** the Sum stages S3, S4, S10 and the Level stages S6, S7 wait for
-Layers' HA-1 Sum/Level composites (interface open, `docs/lane-notes/K3-rowA-sizing.md` §5); S8
+`at1 … at9` become lemmas of the tie theorem (row A step 3), not circuit checks.
+**Not built here:** the Sum stages S3, S4, S10 and the Level stages S6, S7 wait for
+Layers' HA-1 Sum/Level composites (interface open); S8
 (`open`) and the tail come with step 2. Their ops join `Op` then; nothing consumes `Op` exhaustively
 outside this lane yet.
 
@@ -45,7 +45,7 @@ event log. **The cut cells** `L3Cut` (27): the chain value (8) and counter (1), 
 claim, β, form (3 each, `E3.Ext`); the log's digest (8) and closed-block count (1). Everything
 per-proof is a **cell**; the only family parameters are the label, the codes and the plan
 (`MainStatementB`; the circuit-family-parameter rule). Cut-digest cost: ⌈(27 + 2)/16⌉ = 2
-compressions per digest (sizing note §3).
+compressions per digest.
 -/
 
 namespace FlashVerify.Lane.Lookup.K3LayC
@@ -67,7 +67,7 @@ open FlashVerify.Lane.Layers.K5G (padEv padLen cells_mod)
 inductive Op where
   /-- S1, S2, S5, S9: no message, `d` drawn elements logged as heard values. -/
   | draw (d : ℕ)
-  /-- S8 and the other message rounds (ruling 211: chain + LOG): the round sends `k` elements
+  /-- S8 and the other message rounds (chain + LOG): the round sends `k` elements
   (`3 k` message words) and draws `d`; the sent elements, then the drawn ones, are logged as heard
   values. No arithmetic: the record chunk replays the log. -/
   | send (k d : ℕ)
@@ -83,7 +83,7 @@ def Op.LC (o : Op) : ℕ := o.cellsR + padLen o.cellsR
 
 theorem Op.LC_mod (o : Op) : o.LC % 10 = 0 := cells_mod o.cellsR
 
-/-- **The round's message words are field words** (ruling 297): a send round's words are each below `P`; a draw
+/-- **The round's message words are field words**: a send round's words are each below `P`; a draw
 round asks nothing. Layer: the CHUNK-CIRCUIT layer states it — the send row's `ElemsW` checks each sent word
 `< P` (`K5C.ElemW.Spec`), and this guard makes `Q3L` say it, so a `Q3L` run carries it (`stepAt3_wordsOK`). It
 is not a fact about the stored files. -/
@@ -167,7 +167,7 @@ theorem stepAt3_of {p : ℕ} {σ : GS3} {w : List UInt64 × ℕ} {s : Fin m} {a 
   rw [if_pos hw, hc]
   simp only [hh, Option.map_some]
 
-/-- **A `Q3L` step at a code gives the guard** (ruling 297): at a send code, every message word `< P`. -/
+/-- **A `Q3L` step at a code gives the guard**: at a send code, every message word `< P`. -/
 theorem stepAt3_wordsOK {p : ℕ} {σ σ' : GS3} {w : List UInt64 × ℕ}
     (h : stepAt3 lab codes plan p σ w = some σ') {s : Fin m} {a : Vector ℕ 2}
     (hget : plan[p]? = some (s, a)) : (codes s).op.wordsOK w.1 = true := by
@@ -179,7 +179,7 @@ theorem stepAt3_wordsOK {p : ℕ} {σ σ' : GS3} {w : List UInt64 × ℕ}
   cases h
 
 /-- **At a send code, a `Q3L` step's message words are below `P`.** No caller yet (PROVED, NOT WIRED): its consumer
-is the K3 place's `wordsOK` fact for the arm (the analogue of Layers' K5 `WordsAt`, ruling 297). -/
+is the K3 place's `wordsOK` fact for the arm (the analogue of Layers' K5 `WordsAt`). -/
 theorem stepAt3_send_lt {p : ℕ} {σ σ' : GS3} {w : List UInt64 × ℕ}
     (h : stepAt3 lab codes plan p σ w = some σ') {s : Fin m} {a : Vector ℕ 2}
     (hget : plan[p]? = some (s, a)) {k d : ℕ} (hop : (codes s).op = .send k d) :

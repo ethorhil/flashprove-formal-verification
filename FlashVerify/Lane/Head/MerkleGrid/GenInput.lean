@@ -6,7 +6,7 @@ set_option relaxedAutoImplicit false
 /-!
 # RC-2W (1): the grid row's witness program
 
-Card RC-2W (Head lane). How the prover fills a grid row (`SlotRow 1 a T d`, one slot per row) when a
+RC-2W. How the prover fills a grid row (`SlotRow 1 a T d`, one slot per row) when a
 puller's 1-slot opening on `slotChannelOf a T d` is unanswered (`gridCompT`'s demand input):
 
 * the message cells (configuration, roots, the slot's bits, leaf, path) are copied from the message;

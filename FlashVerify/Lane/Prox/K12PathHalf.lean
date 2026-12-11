@@ -7,8 +7,8 @@ set_option maxHeartbeats 4000000
 
 /-! # Route (A), base part: the guarded step's path half, assembled MODULO NAMED OBLIGATIONS
 
-(prox-6, 14 Nov; the lead approved doing this at proof level, with no circuit edits. Re-typed onto
-the run stack with route (i) for the run value, Gate C, 15 Nov.)
+(Done at proof level, with no circuit edits. Re-typed onto
+the run stack with route (i) for the run value.)
 
 `basePart_guarded` joins `commit_read` (the reader's after-carry roots), `hroot_of_cut` (built on
 `K12ChunkRead.own_root`), `opens_of_open` (Head's start-from-cells tree reader `treeSC`'s spec gives
@@ -21,14 +21,14 @@ the cells, given the obligations below, each named with its kind and its payer:
 |---|---|---|
 | `hxc : ∀ c', o.after.Holds c' → x.Holds c'`, `hroots : x.roots = roots`, `hxa : slot < x.nRoots` | **COMPOSITION OBLIGATION** | the base-chunk composition that feeds the tree reader's `roots` from the after-carry cut cells. **That composition does not exist**: nothing composes `treeSC` (or the old `openCircuit`) into a K12 chunk yet. |
 | `ht : TreeSpecS … ⟨openInput slot (openSaved o roots tree), st⟩` | **COMPOSITION OBLIGATION** | the same chunk calls Head's `treeSC` on those cells (its spec is this). |
-| `hrun : Rc.run = wordsBA (st.toList.map wordOf)` | **class (b)**: the cut carries the run value (`StartTie`) | route (i), ruled (188 Q2 / 231): the start `st` is CELLS, never a static circuit parameter, and `Rc.run` is per proof (R4.5 case (a)). The chunk must take `st` from cells tied to the chain's context (`ArmCut.RunCtxH`); owner Prox, with the Front run stack for the handle. |
+| `hrun : Rc.run = wordsBA (st.toList.map wordOf)` | **class (b)**: the cut carries the run value (`StartTie`) | route (i): the start `st` is CELLS, never a static circuit parameter, and `Rc.run` is per proof (R4.5 case (a)). The chunk must take `st` from cells tied to the chain's context (`ArmCut.RunCtxH`); belongs to Prox, with the Front run stack for the handle. |
 | `hcfg : K.cfg = baOf cv`, `hsalt : K.saltB = 8 * s8` | **INSTANTIATION OBLIGATIONS**, unverified in Lean | the instance construction sets the static parameter to the public value and cites it. Public by the format spec: the configuration's digest is "computed from the public files" (FORMAT.md:64, R4.9); the salt width is the plan's third word (FORMAT.md:885, R4.3). |
 | `hob : WordsObligation o sl` | **the CIRCUIT'S obligation** | `canonicalWord` instances: Head's reader (message words), Prox's open circuit (column words). |
 | `hdrawn` | Head's half | the draw rules. |
 
-**`StartTie` (ruling 252 Q3): `hrun : Rc.run = wordsBA (st.toList.map wordOf)` is class (b), OPEN,
-premise side, owners Prox + Front run stack (3).** A hypothesis of `basePart_guarded`; not discharged
-in this branch.
+**`StartTie`: `hrun : Rc.run = wordsBA (st.toList.map wordOf)` is class (b), OPEN,
+premise side, belongs to Prox + Front run stack (3).** A hypothesis of `basePart_guarded`; not
+discharged in this tree.
 
 The old static-`sw` form of this theorem (`openCircuit … sw …`, `hrun : X.run = wordsBA sw`) is
 **deleted**: it matched a per-proof value with a family parameter (a vacuity trap). -/

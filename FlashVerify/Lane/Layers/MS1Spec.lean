@@ -4,7 +4,7 @@ import Clean.Air.Lookup
 /-!
 # MS-1 spec (r2): multi-shape chunk kinds (a shape-indexed family of step tables plus a plan)
 
-**Spec only** (docs/ms-1-spec.md). This file fixes the interface for the lead's Fable review. It
+**Spec only** (docs/ms-1-spec.md). This file fixes the interface for a design review. It
 holds the structures a lane fills in, the generic pieces that are cheap to define, and the
 statements of the generic theorems as `def … : Prop` (no `sorry`). `ChunkVm.lean` is not changed,
 so `ChunkVm.Kind`, K7 and `ChunkVmEx` build exactly as before.
@@ -12,9 +12,9 @@ so `ChunkVm.Kind`, K7 and `ChunkVmEx` build exactly as before.
 What a multi-shape kind is (`MKind`):
 * **the ends** (`Ends`): the chain guarantee `G`, the entry and exit tables and the verifier, as an
   interface. `G` must be `ChunkVm.Reach` at the state messages (`hstate`); the end message is the
-  variant's own. Two variants: `Ends.ofKind` (plain `ChunkVm`), and `ChunkVmPub` (lane/head
-  34f0e1d, moving to `Pilot/ChunkVmPub.lean`): the verifier pulls `(n + 2, digOut, pv c)` and the
-  finish is `FinZ m.x` (`PubGuar` mirrors its guarantee here, `pubGuar_state` proved). The cut
+  variant's own. Two variants: `Ends.ofKind` (plain `ChunkVm`), and `ChunkVmPub`
+  (`Pilot/ChunkVmPub.lean`): the verifier pulls `(n + 2, digOut, pv c)` and the finish is `FinZ m.x`
+  (`PubGuar` mirrors its guarantee here, `pubGuar_state` proved). The cut
   digest stays a `CutHashI` parameter (`ChunkVm.Std` / `ChunkVmPub.Std`);
 * `m` shapes, index `Fin m`. Shape `s` has its own hint cells `H s`, its own step circuit
   `step s : GeneralFormalCircuit (F P) (StepA C (H s) q) C` and its own table. Every shape shares
@@ -247,8 +247,8 @@ end EndsSec
 /-- **The ends of a chunk kind** (an interface): the chain guarantee `G`, which is `Reach` at every
 state message (`hstate`; the begin and end messages are the variant's), the entry and exit tables
 on its chain, and the verifier, whose spec is `ChunkSpecR … Finish`. Mixed shapes do not touch
-them. `Ends.ofKind` (plain `ChunkVm`); `Ends.ofPubKind` (`ChunkVmPub`, built once
-`Pilot/ChunkVmPub.lean` is on main: `G := ChunkVmPub.Guar … FinZ …`, `hstate` by its `guar_state`,
+them. `Ends.ofKind` (plain `ChunkVm`); `Ends.ofPubKind` (`ChunkVmPub`, built from
+`Pilot/ChunkVmPub.lean`:`G := ChunkVmPub.Guar … FinZ …`, `hstate` by its `guar_state`,
 the rest from `K.vm`, the same lines as `ofKind`). -/
 structure Ends (nP nO : ℕ) {Q : SeqSpec} (R : StateRelR Q.σ) {N L : ℕ} (cuts : Cuts Q N)
     (sb : StateBytes R.Cells L) (Start Finish : PubIn nP nO (F P) → R.Cells (F P) → Prop) (i : Fin N)
@@ -297,9 +297,9 @@ variable {nP nO : ℕ} {Q : SeqSpec} (R : StateRelR Q.σ) {N L : ℕ} (cuts : Cu
   (sb : StateBytes R.Cells L) (Start : PubIn nP nO (F P) → R.Cells (F P) → Prop) {C : TypeMap}
   (FinZ : C (F P) → R.Cells (F P) → Prop) (i : Fin N) (RC : C (F P) → Q.σ → Prop) (w n : ℕ)
 
-/-- **The public-view chain guarantee** (mirror of `Lane.Head.ChunkVmPub.Guar` at 34f0e1d, until
-`Pilot/ChunkVmPub.lean` lands; then this is replaced by the import): as `ChunkVm.Guar`, except
-that the end message's finish is `FinZ m.x` (the verifier pulls `(n + 2, digOut, pv c)`). -/
+/-- **The public-view chain guarantee** (a local mirror of `Pilot.ChunkVmPub.Guar`): as
+`ChunkVm.Guar`, except that the end message's finish is `FinZ m.x` (the verifier pulls
+`(n + 2, digOut, pv c)`). -/
 def PubGuar (c : ChunkPub nP nO (F P)) (m : Msg C (F P)) : Prop :=
   if m.k.val = 0 then m.d = c.digIn
   else if m.k.val ≤ n + 1 then Reach R cuts sb Start i RC w c (m.k.val - 1) m.x

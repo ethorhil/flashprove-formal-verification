@@ -14,10 +14,9 @@ the seat `out.reply`. One round, `REPLY`, 24 bytes (one element), nothing drawn.
 
 * **Payload** (`Payload`): the element is a token of the vocabulary: `c1 = c2 = 0`, `c0 < V`, by two
   `nb`-bit range checks (on `c0` and on `V − 1 − c0`, so a wrapped subtraction cannot pass).
-  *Source:* Codex's separate prep, `reference/K7Payload.lean` (prep folder
-  `~/Documents/Codex/2026-11-07/flashprove-clean-handoff-work-see-if`, 7 Nov 2026), itself built on
-  our `Tables.Tok.lt_of_range`/`tok_completeness` (`305ec8f`); reviewed and imported with its input
-  moved to `E3.Ext` (decision 8). Its later files (`K7Concrete`, `K7Entry`, …) are not imported:
+  *Source:* a separate preparation file, `K7Payload.lean`, itself built on our
+  `Tables.Tok.lt_of_range`/`tok_completeness`; imported with its input
+  moved to `E3.Ext`. Its later files (`K7Concrete`, `K7Entry`, …) are not imported:
   `k7_step` below states the same block step through `Compose.blockStep`.
 * **`k7_step`**: at **any** `First.S` with the head entered and unopened and no reply heard, the real
   block on the round view of an element whose cells pass the payload steps to the record with the
@@ -38,7 +37,7 @@ open FlashVerify.Contract (extWordsOf roundViewOf)
 open FlashVerify.E3 (Ext)
 open FlashVerify.Draw (P P_eq)
 
-/-! ## 1. The payload (from Codex's `K7Payload.lean`, input as `E3.Ext`) -/
+/-! ## 1. The payload (from the preparation file `K7Payload.lean`, input as `E3.Ext`) -/
 
 theorem small_pow {nb : ℕ} (hp : 2 ^ (nb + 1) < P) : 2 ^ nb < P := by
   have : 2 ^ nb < 2 ^ (nb + 1) := Nat.pow_lt_pow_right (by norm_num) (by omega)

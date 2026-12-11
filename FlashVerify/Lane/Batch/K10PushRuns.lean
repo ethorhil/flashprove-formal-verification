@@ -5,7 +5,7 @@ import FlashVerify.Lane.Batch.FKeep348
 
 ## Why this is not the lemma I set out to write
 
-The plan of record (mine, and the lead's sequencing from it) was a `foldlM` canonicality lemma:
+The plan of record was a `foldlM` canonicality lemma:
 lift a single-write confinement lemma over upstream's loops by induction, because
 `FKeep348.OnlyTrees.foldl` is over `List.foldl` and upstream's real loops are `foldlM`, `forIn`
 and `Array.foldl`.

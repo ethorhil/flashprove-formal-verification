@@ -937,7 +937,7 @@ def secondCircuitP (P : SecondPub) :=
 stored files is STILL OPEN.
 
 `hS` is a CLASS (b) tie. It is NOT checkable inside this circuit, because sizes fix the layout;
-it is discharged by the cut that carries the K8 record (UNOWNED). The verifier's own shape
+it is discharged by the cut that carries the K8 record (open). The verifier's own shape
 guards establish it only on the verifier's run, which may not be cited.
 
 `binds` are the CLASS (b) cut obligations of `SecondBindingR`. -/

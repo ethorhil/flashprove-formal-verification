@@ -1,7 +1,7 @@
 import FlashVerify.Pilot.ChunkVmStd
 
 /-!
-# G2's chunk chain with a public view on the end message (shared; from Head K7-1b, lead 8ef3aea)
+# G2's chunk chain with a public view on the end message (shared; from Head K7-1b)
 
 `Pilot.ChunkVm`'s end message is `(n + 2, digOut, 0)`, and its guarantee (`ChunkSpecR … Finish`)
 cannot depend on the public cells beyond what a row can prove: a table circuit cannot read the public

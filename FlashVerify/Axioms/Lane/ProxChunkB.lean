@@ -18,11 +18,11 @@ import FlashVerify.Lane.Prox.K12Coins
 import FlashVerify.Lane.Prox.K12CoinCheck
 import FlashVerify.Lane.Prox.K12CoinTie
 
-/-! Axiom audit: K12 chunk reading, base, fold, pending, roots, stage claim and coins (`prox/k12c-land` G1,
-landed as one additive set; Lead 5 ruling 188 Q3, Gate A1). Full names. 100 public theorems of 19
+/-! Axiom audit: K12 chunk reading, base, fold, pending, roots, stage claim and coins.
+Full names. 100 public theorems of 19
 modules (two of them, `K12ChunkCells` and `K12ChunkFoldHistory`, declare none and are imported for
 coverage of their definitions' builds). Deliberately NOT here: `K12Chunk`, `K12ChunkCarry`,
-`K12ChunkStageRel` (they need k12c-land's `K12Boundary` rewrite, a statement change; Gate A2, separate). -/
+`K12ChunkStageRel` (they need the `K12Boundary` rewrite, a statement change, audited separately). -/
 
 #print axioms FlashVerify.Lane.Prox.K12ChunkRead.round_read
 #print axioms FlashVerify.Lane.Prox.K12ChunkRead.round_exec

@@ -6,7 +6,6 @@ import FlashVerify.Census.Total
 
 /-! Axiom audit, step 4.2 census (`FlashVerify.Census.*`). -/
 
-/-! Step 4.2 census (`FlashVerify.Census.*`, from Codex `9fa21be`; `Total` by the lead). -/
 #print axioms FlashVerify.Census.proofFirst_tie
 #print axioms FlashVerify.Census.proofFirst_size
 #print axioms FlashVerify.Census.proofShared_tie

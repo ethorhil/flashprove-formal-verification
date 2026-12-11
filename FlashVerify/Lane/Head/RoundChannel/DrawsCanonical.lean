@@ -20,12 +20,12 @@ every element the rules draw is below the prime: `OnBytes.Tie.Pv.Keeps.Pend.draw
 **The vals half stays a premise**: those items are the witness's (`w.1`), so the rules say nothing
 about them. It is Prox's third of `wordsOK` (cell relation or range check), not this file's.
 
-**Scope of what is claimed.** The result holds for `rs` produced by `readRounds`. As of 14 Nov no
-code on `lane/head`, `main` or any lane branch instantiates `Canonical` at all: its only uses are the
-binders of `K6HeardCoef.hearAt6_decide` / `forms6_decide`, where `rs` is free, and neither theorem
-has a caller (git grep of `FlashVerify/` on every `github/lane/*` branch and `main`). So whoever
-composes `hearAt6_decide` with K6's read (`K6Chunk.k6_blockStep`'s `hrd`) discharges the draws half
-with `canonical_of_readRounds` / `canonical_noDigest_of_readRounds`.
+**Scope of what is claimed.** The result holds for `rs` produced by `readRounds`. When this
+file was written, no code instantiated `Canonical` at all: its only uses were the binders of
+`K6HeardCoef.hearAt6_decide` / `forms6_decide`, where `rs` is free, and neither theorem had a
+caller. So whoever composes `hearAt6_decide` with K6's read (`K6Chunk.k6_blockStep`'s `hrd`)
+discharges the draws half with `canonical_of_readRounds` / `canonical_noDigest_of_readRounds`
+(`K6HearRead.lean` does).
 -/
 
 namespace FlashVerify.Lane.Head.RoundChannel

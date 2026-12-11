@@ -4,9 +4,9 @@ import FlashVerify.Lane.Cut.FinEdgeReached
 
 /-! Axiom audit for the 353/354 export cut (`Lane/Cut/FinEdge.lean`), step 4.6.
 
-A focused audit, like `ProxCapacity.lean`: its import closure is `FinEdge`'s, so the gate builds
+A focused audit, like `ProxCapacity.lean`: its import closure is `FinEdge`'s, so the build covers
 that closure only, not a whole lane audit. Not imported by `FlashVerify/Axioms.lean` (a shared
-file); the integrator may add it there. -/
+file); it may be added there. -/
 
 #print axioms FlashVerify.Lane.Cut.FinEdge.here_of_erased
 #print axioms FlashVerify.Lane.Cut.FinEdge.st_of_erased

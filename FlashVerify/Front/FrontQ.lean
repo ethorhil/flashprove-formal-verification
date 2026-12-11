@@ -5,7 +5,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# The front chunk's spec at the run frame `qB` (Front run stack (3), rulings 140, 235)
+# The front chunk's spec at the run frame `qB`
 
 `front_exported` needs a `JoinB.FrontE (QFrameData.qB D) Fs 1`: a chunk whose acceptance gives
 `FrontSpec (qB D) Fs 1 c`, i.e. a start state `s₀` (`D.Init c.pub s₀`), one step of `Q` at position
@@ -21,10 +21,10 @@ layer only:
 * `frontSpec_of_step`: the five facts (start state, the step, key chain 1's start cut at the output
   digest, `Inv 1`, `Keep`) give `FrontSpec (qB D) Fs 1 c`.
 
-What this does NOT do (named, owner this seat): the circuit that establishes those five facts from
+What this does NOT do (named, left open here): the circuit that establishes those five facts from
 cells (`Pilot/FrontQVm.lean` takes it as its check circuit and digest bridge), the concrete
-`D.Init` (now `Front/InitRun.lean`, ruling 257) and `D.front`, ~~and `D.Keep`~~ (STRUCK, rulings 260/264:
-the run-level `Keep` and the `Facts` family are owned by Composition (3), `keepOf` over the concrete
+`D.Init` (now `Front/InitRun.lean`) and `D.front`, ~~and `D.Keep`~~ (STRUCK:
+the run-level `Keep` and the `Facts` family belong to Composition (3), `keepOf` over the concrete
 slots of `Front/QChains.lean`), and the instantiation obligations of `ArmTPub`'s function fields
 (`frontOk`, `stmtT₁`, …; `BndSteps.lean` §ArmTPub).
 -/
@@ -92,7 +92,7 @@ theorem frontSpec_of_step (Fs : Facts (Q y _ inhB (qSteps y C PT PL PB)))
     segment_front wf s₀ s₁ hs⟩
 
 /-- **The same, from one disjunction** (the shape a check circuit's bridge produces: the five facts,
-or a collision; seat (2)'s form at 543fbab5). -/
+or a collision). -/
 theorem frontSpec_of_or (Fs : Facts (Q y _ inhB (qSteps y C PT PL PB)))
     (c : ChunkPub nP nO (F P))
     (h : (∃ (s₀ s₁ : RunSt) (wf : FrontW WF), D.Init c.pub s₀ ∧ stepFront PT wf s₀ = some s₁ ∧

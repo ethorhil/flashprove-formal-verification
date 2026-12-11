@@ -12,7 +12,7 @@ The JSON's instance IDs label the nine theorem families below. Full stage record
 (both codes, k, h and t), round counts and `sizesOk` are kernel checked.
 
 `proofSizedFull` and `Lk6.AtPlan.keyFull` are written sizing results. Relating a
-live parsed file to those results is a separate obligation; see K12-10.md.
+live parsed file to those results is a separate obligation (K12-10).
 The link's `frP` is the parameter actually used by its written description.
 -/
 set_option autoImplicit false

@@ -10,8 +10,6 @@ set_option relaxedAutoImplicit false
 /-!
 # Place 348, half A: the tie to `First.S` (`k9Tests 24`, then `K8.lsTail`)
 
-Design: `docs/lanes/head/frame348-survey.md`; cuts: `docs/lanes/head/frame348-cuts.md`.
-
 * `baGet n`: the lens of half A's part on the record (`.head a`, opened): `ls j = readV a.F.LS j`
   (`j < n`), `merge = a.wo.map (·.sFv)` (`mergeOf`), `hd` (the head is open), `nc = a.F.nClaim`,
   `fd = a.tl.foldDrawn`, `gr = a.tl.groupsRun`, `th = K9.tablesHeld s`, `lt` (the tail is laid).

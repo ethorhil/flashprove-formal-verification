@@ -352,8 +352,8 @@ theorem k10_link : bx2Local 3295 (8 * 8192) = 216378 ∧ bx2In 3295 8 (8 * 8192)
     bx2Local 3295 (8 * 8192) = K10Step.sparseCells 3295 8 8192 := by
   decide
 
-/-- **K12 key:c1:p5's BAT** (n = 981, D = 65,536): BX-1 with inputs is 578,634,021 cells (the
-lead's 579M), dense carry 196,617 cells per row. Under BX-2 the call is `8,832 + 3 R + 6 K`
+/-- **K12 key:c1:p5's BAT** (n = 981, D = 65,536): BX-1 with inputs is 578,634,021 cells (about
+579M), dense carry 196,617 cells per row. Under BX-2 the call is `8,832 + 3 R + 6 K`
 cells, whatever the support; the carry is `9 + 3 R` (at most 2,952 with every row flagged). -/
 theorem k12_p5 : denseIn 981 65536 = 578634021 ∧ carryDense 65536 = 196617 ∧ carry 981 = 2952 ∧
     (∀ R K, bx2Local 981 K + bx2In 981 R K = 8832 + 3 * R + 6 * K) := by

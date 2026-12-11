@@ -9,7 +9,7 @@ no cheaper to prove than the SP1 track yet.** The case for
 this track is still trust, not cost.
 
 ## What ran
-- **Circuit:** `costtest/Blake2bCost/Ensemble.lean` (the `costtest/` experiment is not part
+- **Circuit:** a CLean BLAKE2b ensemble (the cost-test experiment is not part
   of this package), the layout in [blake2b-layout.md](blake2b-layout.md).
   - One preallocated `compress` row per compression (858 columns); its 69-limb
     record comes from a prover hint.
@@ -24,14 +24,14 @@ this track is still trust, not cost.
   extension).
 - **Inputs:** the earlier study's 8 known-answer records (the native BLAKE2b
   matched all 8), plus deterministic pseudo-random records.
-- **Machine:** a rented machine (Xeon Platinum 8358, 30 vCPU, 222 GiB). N=1024 was
+- **Machine:** a server (Xeon Platinum 8358, 30 vCPU, 222 GiB). N=1024 was
   also run on an M2 laptop (8 cores).
 
 ## Numbers
 
 | N | Proved on | Witness | Prove | Verify | Proof | Peak RAM | Verified |
 |---:|---|---:|---:|---:|---:|---:|---|
-| 1,024 | M2 Mac | 3.1 s | 17.6 s | 0.05 s | 1.65 MB | 3.3 GB | yes |
+| 1,024 | M2 laptop | 3.1 s | 17.6 s | 0.05 s | 1.65 MB | 3.3 GB | yes |
 | 1,024 | Xeon, 30 vCPU | 4.6 s | 23.5 s | 0.07 s | 1.65 MB | 4.0 GB | yes |
 | 4,096 | Xeon, 30 vCPU | 20.2 s | 96.8 s | 0.06 s | 1.72 MB | 15.6 GB | yes |
 | 8,192 | Xeon, 30 vCPU | 41.4 s | 196.8 s | 0.06 s | 1.76 MB | 30.9 GB | yes |
@@ -76,7 +76,7 @@ this track is still trust, not cost.
 2. **Range checks:** check message words once per compression in a byte form,
    instead of in every G row. That saves 16 of 120 lookups per G row.
 3. **Hardware:** the laptop's M2 beat the 30-vCPU Xeon per compression. A
-   high-clock or many-core CPU machine (or spot instances) may be 2–3× cheaper.
+   high-clock or many-core CPU machine may be 2–3× cheaper.
 4. **FRI settings:** blowup and query count trade proving time against proof
    size. Proofs are now small, so there is room.
 

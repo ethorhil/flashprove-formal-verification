@@ -1,8 +1,8 @@
 import FlashVerify.Lane.Prox.K12OpensSplit
 import FlashVerify.Lane.Prox.K12ValsBelow
 
-/-! Focused axiom audit, lane Prox: route (A)'s `opensOK` split (prox-6, 14 Nov).
-Kept apart from `Axioms.Lane.Prox` (338-module closure) so the gate builds only this chain. -/
+/-! Focused axiom audit, lane Prox: route (A)'s `opensOK` split.
+Kept apart from `Axioms.Lane.Prox` (338-module closure) so that only this chain is built. -/
 
 #print axioms FlashVerify.Lane.Prox.K12OpensSplit.opensOK_of_forall₂'
 #print axioms FlashVerify.Lane.Prox.K12OpensSplit.opensOK_append

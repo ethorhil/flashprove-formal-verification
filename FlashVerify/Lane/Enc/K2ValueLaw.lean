@@ -8,9 +8,9 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# K2 on the value law r2 (card K2-VL)
+# K2 on the value law r2
 
-Contract 18 r2 (`docs/lane-notes/value-law-r2.md` §0): E is `ErasedEq`, and the first chain's
+Contract 18 r2: E is `ErasedEq`, and the first chain's
 cross-chunk relation carries `InvF` (whose first part is `OrderAll`) and `∃ hist` with the tie.
 
 **A. E := `ErasedEq`.** `relErased` is K2's chunk relation `K2ChunkCells.rel` restated at
@@ -33,7 +33,7 @@ finish's open row) is unchanged; at a link the new walk frame is built from the 
 `firstFront`/`firstBehind`, which never touch `rows` (`firstFront_rows`, `firstBehind_rows`). The
 Statement's forms (paths 1–2) are the switch's: new rows `swRows = carried :: samples ++ gens`
 (the carried row's form is `switchLift old.c …`, not a copy), appended by `switchBehind`. Their
-order is Enc-SW's duty `SwitchStOrder` (a lemma about upstream definitions, owner Enc-SW; Prox's
+order is Enc-SW's duty `SwitchStOrder` (a lemma about upstream definitions; Prox's
 `K12Shape.swRows_order`/`storeOrder_withRows` are the tools). Given it, `OrderAll` carries over
 the close (`decide_orderAll`, `close_orderAll`, `closeStep_orderAll`) and over a whole block
 (`block_orderAll`), through `ValueLaw.orderAll_mono`.
@@ -239,7 +239,7 @@ theorem decide_keeps_frames {snd : _root_.Tw.K2.SendFn} {p : P2} {s s' : S}
     | finRowC => simp [formAt, k.hHere]
     | finRowKept _ => simp [formAt, k.hHere]
 
-/-- **Enc-SW's switch duty** (owner Enc-SW; a lemma about upstream definitions, no circuit class):
+/-- **Enc-SW's switch duty** (a lemma about upstream definitions, no circuit class):
 the switch's new Statement has its forms in order when the old state's forms are. The new rows are
 `Own.swRows … = carried :: samples ++ gens` (carried form `switchLift old.c …`), appended by
 `switchBehind`; Prox's `K12Shape.swRows_order` and `storeOrder_withRows` are the tools. -/

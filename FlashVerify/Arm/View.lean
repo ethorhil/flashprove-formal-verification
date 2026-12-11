@@ -585,7 +585,7 @@ theorem viewOf_chain {S Cl : Type} (y : (oneExternalString (2 ^ D.a) SgX).Str)
 
 /-! ### `ReadsTabs` from upstream's typing of the file -/
 
-/-- **The three stretches read the file's tables** (TODO (1) of the hand-off): at `π = toBPrfW … tabs …`
+/-- **The three stretches read the file's tables** (TODO (1)): at `π = toBPrfW … tabs …`
 (b: `pi_of_file`), each stretch `trAtᵢ … π.plains π.opens` answers with `opensT C D.dsᵢ baseᵢ tabs`
 (upstream `toBPrfW_parts`, `opA₁–₃`, `read_lo`/`read_sh`). `hs₁–hs₃`: every round sends its roots,
 (b) from `accept_whole_of`'s `SentK`. -/

@@ -6,7 +6,7 @@ import Johnson.Desc.First.Batch.Add
 /-!
 # `LS` stays canonical through both slot installers — read (i)'s remaining content
 
-The lead's read (i) (`docs/lane-notes/LSOK-B-READ-I.md`, four passes) narrowed the `LS` installers
+Read (i) (four passes) narrowed the `LS` installers
 from 54 raw grep hits to **two sites in two functions**, both outside the three claim runs, and
 concluded that one canonicality lemma about `LS'` covers both. This is that lemma.
 
@@ -30,12 +30,12 @@ induction carries an invariant but its step costs nothing.
 `K10Seq.foldlM_keep` (`Option`) and `K9Sums.foldlM_steps` (`Except`) already do the fold, and both
 are in this lane. Nothing here re-derives a `foldlM` induction. This was not free advice: on this
 lane's Ψ adder I asserted the adder was missing without searching, and it was already proved in
-`DoorClosed` (`docs/lane-notes/psi-adder-already-built.md`).
+`DoorClosed`.
 
 ## What this does and does not settle
 
 It closes the **canonicality** half of `LsOk` (b) for both installers. It says nothing about
-**reachability**: the lead's read (i) establishes "outside the three claim runs" at one level only —
+**reachability**: read (i) establishes "outside the three claim runs" at one level only —
 the runs' own files plus their four immediate callee files — and the transitive closure is not
 computed. A deeper chain could still reach `SubM.push`. So this lemma is the obligation's content,
 not its discharge.

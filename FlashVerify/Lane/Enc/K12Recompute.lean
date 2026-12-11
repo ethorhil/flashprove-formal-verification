@@ -10,8 +10,7 @@ namespace FlashVerify.Lane.Enc.SwitchState
 
 /-- **[K12, Prox] What the last K12 supplies: a validity plan for the shape of the carried claim's
 form `c`, a relation on `c`, and the value of `d[1]`, at K12's own input `I`, outside the switch
-fragment** (SW-0j; contract 17 and the lead decisions of 9 Nov and of the "c handling" note in
-docs/step4-status.md). `I` is K12's choice. `c`'s SHAPE is only required to be valid
+fragment** (SW-0j; contract 17). `I` is K12's choice. `c`'s SHAPE is only required to be valid
 (`K12Shape.ShapeOk plan (slot i) (shape c)`, i.e. `FormOk`: contract 18's envelope, never
 `shape c = shapeRecipe plan i`; views normalize missing tensors as zero). **Intended instantiation
 (Prox, in its own files):** `rel i c := ∀ j < i, DeltaSpec Δ_j (door_j c) γ_j ε_j` (Batch's

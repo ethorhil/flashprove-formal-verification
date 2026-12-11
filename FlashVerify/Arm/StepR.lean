@@ -1,7 +1,7 @@
 import FlashVerify.Arm.Step
 
 /-!
-# The arm's step with the per-proof context in the STATE (`armStepR`; BCtx split, ruling 134)
+# The arm's step with the per-proof context in the STATE (`armStepR`; BCtx split)
 
 `Arm.BCtx` (`Arm/Step.lean`) bundles what the arm's step reads beside the block: the vertex
 configuration `cfg` and the leaf salt length `saltB` (fixed by the configuration and the plan), but
@@ -13,14 +13,13 @@ file (or, for the shared chain, the binding tree's root), the statement holds pe
 Every `SeqSpec` (and every duty, mid frame and chunk-local sequence) is bound before `∀ pub` in
 `JoinB.mainStatementB_ofList` (`Contract/LaneBnd.lean`). So **a per-proof field may not be a Lean
 argument of a sequence's step**: it must live in the state, set once by the chunk that reads it.
-That is this file's split (design of record: `docs/lane-notes/export-cut-bctx-split.md` on
-`export-cut-353`, ruling 118; trace, ruling 123):
+That is this file's split:
 
 * **`BCfg`** (static): `cfg`, `saltB`. Each field is an INSTANTIATION OBLIGATION (configuration
   R4.9, plan R4.3); it may be a family parameter only if instantiated from public data.
 * **`RunCtx`** (per proof, carried in the state): `run`, `statement`, `taken` as a finite list of
   senders `(chain, Sent)` (a cut cell can hash a list, not a function), and `decl`, the chain's
-  declared data that the step never reads (chain 1: the declared coins `declC`, ruling 158: a
+  declared data that the step never reads (chain 1: the declared coins `declC`: a
   per-proof value that must not be a cut parameter either). It is made at the chain's
   START, together with the carry's first value (`startChainW`, upstream `lean/Fmt/Rules4.lean:248-263`),
   so it is a plain `RunCtx`, never `Option`. Chain 3 has TWO senders: chain 1's trees and the shared
@@ -30,10 +29,9 @@ That is this file's split (design of record: `docs/lane-notes/export-cut-bctx-sp
 * **`armStepR K lab ft bs k ((s, c), R) w`** := `armStepB (BCtx.of K R) … (s, c) w`, keeping `R`.
   `armStepR_eq_some` takes it apart; `armStepR_ctx`: the step never changes the context.
 
-**`Arm/Step.lean` is deliberately untouched** (ruling 134, R1): its `BCtx` still carries the unsound
-static shape, and every consumer that puts a `BCtx` into a sequence's step migrates to this file
-(register row "Arm/Step.lean's BCtx still carries the unsound static shape"). Using `armStepB` with
-`X := BCtx.of K R` for an `R` read from the state is sound; using it with a fixed `X` inside a
+**`Arm/Step.lean` is deliberately untouched**: its `BCtx` still carries the unsound static
+shape, and every consumer that puts a `BCtx` into a sequence's step migrates to this file. Using
+`armStepB` with `X := BCtx.of K R` for an `R` read from the state is sound; using it with a fixed `X` inside a
 `SeqSpec` is not.
 -/
 
@@ -89,7 +87,7 @@ structure RunCtx where
   /-- the senders of taken trees: `(chain number, sender)` -/
   taken : List (ℕ × Sent)
   /-- the chain's declared data, never read by the step: for proof chain 1 the encoded declared
-  coins `declC` (ruling 158), which every chain-1 cut pins (`ArmCut.claimRelD`) and every drawn coin
+  coins `declC`, which every chain-1 cut pins (`ArmCut.claimRelD`) and every drawn coin
   is later checked against; empty for the other chains -/
   decl : ByteArray
 

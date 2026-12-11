@@ -7,7 +7,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# Arm ties: the tree-number lift (W-HCHK-3, 13 Nov)
+# Arm ties: the tree-number lift (W-HCHK-3)
 
 `forestsBX_fromAt` (ForestFrom.lean) says every own check of h3's forests was made at a position
 `Q = posAt k j` for the position map `posAt` of ONE component of ONE round of the wire

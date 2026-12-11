@@ -6,10 +6,10 @@ import FlashVerify.Lane.Prox.K12ChunkViewSound
 # K12-LIFT (duty side): `K12ArmLift` at chain 1 and balance-uniform chunk ensembles
 
 * `k12ArmLift_of`: K12-DUTY's named premise `K12ArmLift` for `proof_1_2` at chain 1, from the
-  seat shape `SeatShape` ((c), owner 4.4) alone (route (A): the guarded `seqGR` run supplies the
+  seat shape `SeatShape` ((c), from step 4.4) alone (route (A): the guarded `seqGR` run supplies the
   leaves, `opensOK` and `wordsOK`; no `OpensTie`), with the local start `init` keeping the carry and
   the context, and the end `SeatDone` (Prox design, (c)); `k12ArmLift_seatInitR` at `seatInitR`.
-  Re-typed onto the run stack (Gate C): static `K : Arm.BCfg`, context in the state.
+  Re-typed onto the run stack: static `K : Arm.BCfg`, context in the state.
 * `chainPost_back`, `seat_of_back`: the stored back slot `FD.first.back[1]? = some (inside …).retype`
   gives both `hb` and `SeatShape`.
 * `assembly_indep`: K12-C's assembled chunk ensemble is the same data for every balance when the
@@ -18,7 +18,7 @@ import FlashVerify.Lane.Prox.K12ChunkViewSound
   every balance (`K12ChunkViewSound.chunkSoundR` at that balance's base).
 * `hK_of_family`: the duty's `hK` premise for `ens i := ensB i b0`.
 
-**The context law `Ctx` (ruling 252 Q2, sharpened by ruling 261).** Because the K12-C kind's type
+**The context law `Ctx`.** Because the K12-C kind's type
 mentions `Ctx`, `Ctx` is in effect a CIRCUIT-FAMILY parameter, and it is sound only as the STATIC
 relation `Ctx := fun x R => x.ctx.Holds E R` (the `ArmCut.RunCtxH` handle read from the cells,
 `E : ArmCut.CtxEnc` the public context encoding). That is the instantiation obligation. `hCtx`
@@ -29,7 +29,7 @@ K12ChunkValueLaw.ctxLaw_inj` (from `RunCtxH.holds_inj`, given `E.H.InStatement`)
 `K12Duty.relERctx` and `K12ChunkSoundG.k12Duty₁_sound_ctx`. Still open, at the CIRCUIT layer: that
 K12-C's cells really carry the chain's handle (the `KC` rows' (a) duty: the handle cells are copied
 from the cut, so `ctxLaw` holds at every cut), and which `CtxEnc` is used (ArmCut's instantiation
-obligation on main).
+obligation).
 -/
 
 set_option autoImplicit false
@@ -164,7 +164,7 @@ variable {nP nO : ℕ}
 /-- **The duty's `hK` for `ens i := ensB i b0`**: a per-chunk balance family that is the same data
 everywhere and has K12-C's guarded forward clause at each balance. (`assembly_indep` gives the
 first for K12-C's assembled chunks; the second is the guarded `chunkSoundR` twin over `seqGR`,
-`K12ChunkSoundG.chunkFwdRG`. `K12ChunkSoundG.hK_of_twin` pays `hK` directly from both, ruling 252.) -/
+`K12ChunkSoundG.chunkFwdRG`. `K12ChunkSoundG.hK_of_twin` pays `hK` directly from both.) -/
 theorem hK_of_family (Ctx : K12ChunkValueLaw.Cells R (F P) → Arm.RunCtx → Prop) {N : ℕ}
     (cs : Cuts (K12Duty.Lloc₁₂ K lab) N)
     (Finish : PubIn nP nO (F P) → K12ChunkValueLaw.Cells R (F P) → Prop)

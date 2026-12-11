@@ -11,7 +11,7 @@ set_option relaxedAutoImplicit false
 /-!
 # The head link's "opened" frame, joined onto «H:1», changes nothing
 
-Determination: `docs/lanes/head/opened-frame.md`. Upstream's first chain (`chainBy`,
+Upstream's first chain (`chainBy`,
 `Johnson/Desc/ProofFile/Frames1.lean:161-175`) joins the frame block whose role is `.behind l m`
 after the base block `b` with `b.name == m` at link `l`, as
 `b.andThen b.name (x.guarded sameReply fun _ => false)`. At the head's link the frame's "opened"

@@ -66,7 +66,7 @@ evaluation: `AtFullSide.Top.theLive_zFull` (`AtFullSide/Top/LiveAtFull.lean:60`)
    `tau = some w`. Upstream has most pieces: `tables_at_scan` (`Johnson/Unfolds/TablesAtLayout.lean:107`),
    `tables_of_base` (`Johnson/Goal/Meaning/PadScope.lean:85`), `silu_word`
    (`Johnson/Meaning/GateRows.lean:52`), `isLut_FL/FS/FC/FE` (premise `c.tau = some …`).
-   **Status (7 Nov 2026), proved, not committed:** `FlashVerify/Tables/TableAtTie.lean` (layer FL, FS,
+   **Status (7 Nov 2026), proved:** `FlashVerify/Tables/TableAtTie.lean` (layer FL, FS,
    FC: `Tables.tableAt_FL/FS/FC`, from `layout h pc = .ok y` and, for FL/FS, the premises that
    upstream's `tables_at_scan` gives), `TableAtHead.lean` (head FE, FC: `Tables.Head.tableAt_FE/FC`),
    `TableAtAttention.lean` (KR, WH, KFD per shift: `Tables.Att.tableAt_KR/WH/KFD`, from

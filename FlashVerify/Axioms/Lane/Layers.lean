@@ -595,9 +595,9 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Layers.K5G.decide_iff_hrun
 #print axioms FlashVerify.Lane.Layers.K5G.group_decide
 #print axioms FlashVerify.Lane.Layers.K5G.blockStep_of_hrun
--- K5GroupStored (15 Nov): D7 cited at the stored files; the three tops above moved there, restated
+-- K5GroupStored: D7 cited at the stored files; the three tops above moved there, restated
 #print axioms FlashVerify.Lane.Layers.K5.own_stored
--- K5SeatStored (15 Nov, ruling 145): D8 closed at the stored files (seat_stored) and wired (seated_stored).
+-- K5SeatStored: D8 closed at the stored files (seat_stored) and wired (seated_stored).
 -- Shape-3 rule: the closer, each lemma it calls, and the upstream lemmas they call, printed separately.
 #print axioms FlashVerify.Lane.Layers.K5.seat_stored
 #print axioms FlashVerify.Lane.Layers.K5G.blockStep_some_iff
@@ -773,7 +773,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Layers.K5.A_stored
 #print axioms FlashVerify.Lane.Layers.K5.k5AtN_stored
 
--- HA-1 Sum composite (lead ruling 181, shape A): `HA/SumOps.lean`
+-- HA-1 Sum composite (shape A): `HA/SumOps.lean`
 #print axioms FlashVerify.Lane.Layers.HA.SumOps.begS_claim
 #print axioms FlashVerify.Lane.Layers.HA.SumOps.begS_beta
 #print axioms FlashVerify.Lane.Layers.HA.SumOps.begS_tp
@@ -843,7 +843,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Pilot.K3Log.writesOf_append
 #print axioms FlashVerify.Pilot.K3Log.writesOf_map
 
--- HA-1 Level composite (lead rulings 181/183): `HA/LevelOps.lean`
+-- HA-1 Level composite: `HA/LevelOps.lean`
 #print axioms FlashVerify.Lane.Layers.HA.LevelOps.levelCall_eq'
 #print axioms FlashVerify.Lane.Layers.HA.LevelOps.sumPlan_split
 #print axioms FlashVerify.Lane.Layers.HA.LevelOps.lrun_cons
@@ -868,7 +868,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Layers.K5G.shown_in2
 #print axioms FlashVerify.Lane.Layers.K5G.pub_of_look
 
--- K5 group Duty P1 (K5GroupFrame, ruling 260): the framed K5 group kind, ensemble, soundness
+-- K5 group Duty P1 (K5GroupFrame): the framed K5 group kind, ensemble, soundness
 #print axioms FlashVerify.Lane.Layers.K5G.cuts_ext
 #print axioms FlashVerify.Lane.Layers.K5G.cutsG_eq_shift
 #print axioms FlashVerify.Lane.Layers.K5G.start_vacS
@@ -905,7 +905,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Layers.K5G.kindG
 #print axioms FlashVerify.Lane.Layers.K5G.freshG
 #print axioms FlashVerify.Lane.Layers.K5G.gadG_fin
--- K5 group Duty P2 (K5GroupMid, ruling 260): the mid record over Q and the framed-chunk adapter
+-- K5 group Duty P2 (K5GroupMid): the mid record over Q and the framed-chunk adapter
 #print axioms FlashVerify.Lane.Layers.K5G.wrF
 #print axioms FlashVerify.Lane.Layers.K5G.relF
 #print axioms FlashVerify.Lane.Layers.K5G.midF
@@ -980,7 +980,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Layers.K5G.entry_pt
 #print axioms FlashVerify.Lane.Layers.K5G.entry_fwd
 
--- K5 group, ruling 291(4): LawKeepK5, chain 1's value law across K5's lay (K5LawKeep)
+-- K5 group: LawKeepK5, chain 1's value law across K5's lay (K5LawKeep)
 #print axioms FlashVerify.Lane.Layers.K5.formAt_laid
 #print axioms FlashVerify.Lane.Layers.K5.slotOf_laid
 #print axioms FlashVerify.Lane.Layers.K5.orderAll_laid
@@ -992,7 +992,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Layers.K5.lawKeepK5
 #print axioms FlashVerify.Lane.Layers.K5.claimRelD_laid
 
--- K5 WordsAt spec-side fix (ruling 297, 15 Nov): `stepAt` asks every sent word `< P`.
+-- K5 WordsAt spec-side fix: `stepAt` asks every sent word `< P`.
 #print axioms FlashVerify.Lane.Layers.K5G.elemsW_lt
 #print axioms FlashVerify.Lane.Layers.K5G.msg0_lt
 #print axioms FlashVerify.Lane.Layers.K5G.stepAt_none
@@ -1006,7 +1006,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Layers.K5G.wordsOK_of_crun
 #print axioms FlashVerify.Lane.Layers.K5G.wordsAt
 
--- K5 group helper lemmas in files changed by the WordsAt fix (ruling 297); audited here so the gate's changed set is covered
+-- K5 group helper lemmas in files changed by the WordsAt fix; audited here so the changed set is covered
 #print axioms FlashVerify.Lane.Layers.K5G.chal_small
 #print axioms FlashVerify.Lane.Layers.K5G.chals_small
 #print axioms FlashVerify.Lane.Layers.K5G.seg_of
@@ -1034,7 +1034,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Layers.K5G.padLen_le
 #print axioms FlashVerify.Lane.Layers.K5G.vL_lt
 
--- K5Erase rfl/simp field lemmas (held-stack gate 1 unaudited list)
+-- K5Erase rfl/simp field lemmas (not listed by the axiom audit before)
 #print axioms FlashVerify.Lane.Layers.K5.eraseAtt_F
 #print axioms FlashVerify.Lane.Layers.K5.eraseAtt_g
 #print axioms FlashVerify.Lane.Layers.K5.eraseAtt_heard5

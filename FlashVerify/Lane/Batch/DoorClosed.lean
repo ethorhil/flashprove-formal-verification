@@ -5,10 +5,9 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# Closed forms of the BZ and ZZ door rows (Δ dropped, lead decision 13 Nov)
+# Closed forms of the BZ and ZZ door rows (Δ dropped)
 
-Each chunk that lays door rows adds each row's share Ψ to BASE's running claim by arithmetic
-(`docs/reviews/fable52-delta-format.md` §4, §6; `docs/lane-notes/K10-delta.md` §9). For a block of
+Each chunk that lays door rows adds each row's share Ψ to BASE's running claim by arithmetic. For a block of
 2^n columns, Ψ is the inner product of the row's column weights with a product vector
 `prodW n ψ` (one pair `(ψ t false, ψ t true)` per column bit t). This file gives the closed forms
 the circuit evaluates, as lemmas on upstream's own functions:
@@ -22,7 +21,6 @@ the circuit evaluates, as lemmas on upstream's own functions:
   `bzEq_window` (BZ rows 0,1), `bzOnes_window` (BZ row 2), `reads_window`/`reads_window_full`
   (ZZ row 2, `phi ⊗ powers`), `tie_entry_running` (ZZ row 3, entry by entry).
 
-Notes for the circuit writer: `docs/lane-notes/door-closed.md`.
 -/
 
 namespace FlashVerify.Lane.Batch.DoorClosed

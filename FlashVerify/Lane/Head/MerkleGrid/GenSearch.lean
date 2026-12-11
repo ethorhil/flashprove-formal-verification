@@ -6,7 +6,7 @@ set_option relaxedAutoImplicit false
 /-!
 # RC-2W (5): the generator's binary search finds the opening's hint row
 
-Card RC-2W (Head lane). `gridInput` (`GenInput.lean`) reads a grid row's parents from the hint row
+RC-2W. `gridInput` (`GenInput.lean`) reads a grid row's parents from the hint row
 its binary search `search` picks. Here:
 
 * `bs`: the search on numbers; **`bs_eq`**: on keys that increase strictly below `n ≤ 2^i`, it

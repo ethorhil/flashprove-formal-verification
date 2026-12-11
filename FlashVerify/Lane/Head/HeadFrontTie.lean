@@ -11,8 +11,6 @@ set_option relaxedAutoImplicit false
 /-!
 # The head front's tie to `First.S`: the chunk's step is `headFrontQ`
 
-Design: `docs/lanes/head/enterHead-survey.md` ("Design").
-
 * `hfGet`: the lens of the part `HFP` on the record: `bt` (between, unmarked), `ent` (K7's `entS`),
   `inL`, `link`, `fr` (`FrameOk`: the frame's plan facts), `co` (the codes are the stored ones).
 * `stored_groupL`, `stored_links`: the stored-file facts, by the kernel.
@@ -25,7 +23,7 @@ Design: `docs/lanes/head/enterHead-survey.md` ("Design").
 * 337 (link 24's laid frame, `layFront l`, three `need`s, state unchanged) is covered by the same
   chunk: `lay_ok` (the step's test makes the `need`s pass), `head_lay_ok`, `laid_ok` (the block).
 * `Hand336`: what Layers' 336 (l23:p13, link 23's cleared frame) hands across the entry cut: the
-  cells read the record on `bt inL link fr co` (not `ent`). Docs: `docs/lanes/head/frames-head.md`.
+  cells read the record on `bt inL link fr co` (not `ent`).
 * `front_first`: the accept's `between`, `firstDue`, `firstFront … = .ok x` (`K2ChainFirst.LinkRows`'
   `here`, `due`, `front` shape) and `s'.st = x.st`.
 
@@ -162,8 +160,8 @@ theorem laid_ok {Cl : Type} (nm : String) (ch : ℕ) (lk : Option ℕ) (pc : ℕ
 
 /-! ## What Layers' 336 hands across the entry cut -/
 
-/-- **336's hand-over** (owner Layers; 336 = l23:p13, link 23's cleared frame, the chunk before the
-entry cut): the entry cut's cells `x` read the record `s` on the five fields the head front tests:
+/-- **336's hand-over** (provided by Layers; 336 = l23:p13, link 23's cleared frame, the chunk
+before the entry cut): the entry cut's cells `x` read the record `s` on the five fields the head front tests:
 `bt` (between and unmarked), `inL`, `link`, `fr` (`FrameOk`), `co` (the codes are the stored ones).
 Only cell reads, no fact: each fact is tested here (337's `need`s and the step's test). `ent` is not
 read: the step sets it. -/
@@ -192,8 +190,8 @@ theorem Hand336.front {x : HFCells (F P)} {s : S} (h : Hand336 x s) :
 variable (nP nO : ℕ) (hlP : l < P)
 
 /-- **337 + the head front, sound at their cuts** (root). For an accepted public tuple `c` of the
-chunk's ensemble and a record `s` whose entry cells `x` carry 336's hand-over (`Hand336 x s`, owner
-Layers), link `l`'s laid frame `layFront l` passes at `s` (337, state unchanged) and the real step
+chunk's ensemble and a record `s` whose entry cells `x` carry 336's hand-over (`Hand336 x s`, provided
+by Layers), link `l`'s laid frame `layFront l` passes at `s` (337, state unchanged) and the real step
 `headFrontQ tl` accepts at `s` with `s'` (338's front), `s'` read by cells `x'` behind the exit cut,
 entered and unopened, its head unheard; or there is a hash collision. -/
 theorem front_sound_laid (tl : HTailF2) (hl0 : l ≠ 0) (hl : l < proofSizedFull.request.link.length)

@@ -6,8 +6,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# CL-1e: a claim as a plan skeleton plus a value list (docs/lane-notes/CL-1e.md; lead decision
-"chunk B → C claims, option (b)", step4-status.md)
+# CL-1e: a claim as a plan skeleton plus a value list (chunk B → C claims, option (b))
 
 The claims of K3a and K4-front are made from chunk B's state and used in chunk C. Only their field
 elements cross the cut: the rest of each claim (the **skeleton**: labels, slots, entries, counts)
@@ -34,7 +33,7 @@ Cells: **`encVals_length`** (`3 · Σ nVals`), **`encClaim_length`** (CL-1's cel
 `skelCells`, `skelCells k = 4 + 3·#ents + #slots + 6·#runs`).
 
 **3. The cut cells over the value stream**:
-* blob (contract 16.2 rule 2, the lead's choice): `ValCut` (8 cells: the handle as 4 words),
+* blob (contract 16.2 rule 2, a design decision): `ValCut` (8 cells: the handle as 4 words),
   `ValCut.Holds H x xs` (handle = `CutHashI` hash of the stream's cell bytes, as
   `Ledger.BlobFor.cellList`); **`valCut_unique`**;
   the reader's guarantee **`valRead`** (chunk C's witness stream hashing to chunk B's handle
@@ -49,9 +48,9 @@ invariant state, the run's claims have skeletons `G n (plan s)` and the projecti
 fold), **`skeleton_of_plan_in`** (`claimsInBy`): the claims' skeleton list is `skelIn G order`
 applied to `plan s` alone. `skelLaw_of_strong`: upstream's strong `RunLaw` form
 (`Johnson/Desc/First/Batch/Shape/ClaimShape.lean`, `plan := chainSh`) is such a law.
-Evidence for the K3a/K4-front instances (executable, not a theorem): lane/lookup 8456951,
+Evidence for the K3a/K4-front instances (executable, not a theorem):
 `tools/k8_bc_skeleton.lean` rebuilds all 39,649 skeleton cells of the stored link's 532 claims from
-the plan alone, on three fabricated inputs; the value part is 44,475 cells (K8-7.md "B/C value blob").
+the plan alone, on three fabricated inputs; the value part is 44,475 cells.
 -/
 
 namespace FlashVerify.Lane.Batch.ClaimSplit

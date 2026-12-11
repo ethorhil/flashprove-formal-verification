@@ -1,7 +1,7 @@
 import FlashVerify.Pilot.K3Tie
 
 /-!
-# Lane Lookup, card K3-2: the parts' step, the tie's fold, draws, `owe`, counts
+# Lane Lookup, K3-2: the parts' step, the tie's fold, draws, `owe`, counts
 
 Pieces of `K3.messagesV` (Johnson/Desc/First/Look/Via/Rounds.lean:230), each stated as what it
 does to the ledger (`Fork`) and the rounds, every `sumV` by `K3Tie.whole_eq`:

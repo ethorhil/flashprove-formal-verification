@@ -4,7 +4,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# Writing the first chain's core through the one split (D4, write side; Batch (8), rulings 243, 250)
+# Writing the first chain's core through the one split (D4, write side; Batch (8))
 
 The closing (`K9.putRec s r = { s.putLive { s.live with frame := r.frame } with st := r.st,
 rowsOwed := r.owed }`, upstream `Johnson/Desc/First/Batch/Place.lean:43`) replaces `st` and `rowsOwed`
@@ -22,8 +22,7 @@ Both leave to the caller: the rest unchanged (`firstRest s' = firstRest s`; for 
 new erased core being a function of the old erased core are the erasure-congruence row (D8),
 not this file.**
 
-**First caller (ruling 216):** Batch's chunk D record write (D4 of
-`docs/lane-notes/batch8-chunkD-q-plan.md`), at chunk D's exit cut, inside the one-chunk duty at each
+**First caller:** Batch's chunk D record write (D4), at chunk D's exit cut, inside the one-chunk duty at each
 link's close[1]. Until it cites this file, PROVED, NOT WIRED.
 -/
 

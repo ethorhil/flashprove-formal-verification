@@ -6,11 +6,9 @@ import Johnson.Desc.K12.Join
 /-!
 # K12-11 / K12-C: the K12 stage-boundary relation component
 
-**Builds since 15 Nov (Prox 7)**: it never had been on main, and failed to parse at `to : Nat` (`to` is
-a token here). The field is now `dest` (k12c-land's name; main briefly had `toIdx`, `850e4b4f`).
-K12-C builds the original K12-11 sketch, uses Batch's canonical blob and proves
-the split's injectivity (ported onto main under Lead 5 ruling 191). Design: `docs/lane-notes/K12-11.md`;
-integration status: `docs/lane-notes/K12-C.md`.
+An earlier version of this file failed to parse at `to : Nat` (`to` is a token here); the field
+is now `dest`. K12-C builds the original K12-11 sketch, uses Batch's canonical blob and proves
+the split's injectivity.
 
 **Where the cut is.** `F_j`: after stage `j`'s fold, before its switch (upstream: between
 `X.fold` and `X.switch` inside `stagesFrom`, `Johnson/Desc/K12/Frame.lean:125`). There the record's

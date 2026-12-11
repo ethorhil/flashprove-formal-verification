@@ -1,8 +1,8 @@
 import FlashVerify.Serial.ClaimFrame
 
-/-! Axiom audit for `Serial/ClaimFrame.lean` (L1/L2/L3: how a chain-1 step carries `ClaimTie`; Lead 7 ruling 312),
+/-! Axiom audit for `Serial/ClaimFrame.lean` (L1/L2/L3: how a chain-1 step carries `ClaimTie`),
 Composition (4), step 4.6. A focused audit on the `Cut353.lean` pattern; not imported by `FlashVerify/Axioms.lean`
-(a shared file): the integrator adds it there when `ClaimFrame` lands with its first citer. -/
+(a shared file): to be added there together with the first citer of `ClaimFrame`. -/
 
 #print axioms FlashVerify.Serial.ValueLaw.ClaimFrame
 #print axioms FlashVerify.Serial.ValueLaw.claimTie_frame

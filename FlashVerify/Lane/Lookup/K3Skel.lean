@@ -16,7 +16,7 @@ K3a guests (empty), K4-front. There is no planes run in this stretch
 runs are upstream's `objectsG` / `guestsG`, converted from Except to Option.
 These are strong laws at every successful return, not merely RunLaw.carries
 conditioned on a separate successful shape run. No hypothesis assumes the
-desired skeleton equality. See docs/lane-notes/K3-skel.md for scope.
+desired skeleton equality.
 -/
 
 namespace FlashVerify.Lane.Lookup.K3Skel

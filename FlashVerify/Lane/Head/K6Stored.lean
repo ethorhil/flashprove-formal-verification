@@ -20,8 +20,8 @@ import FlashVerify.Lane.Head.InvFKeep
 * `hb_at_link`: `hb` in the chain's flat list at `off + (k + 1)`, given the flat list at that position
   is the guarded link's block `k + 1` (`hoff`). `hoff` is 4.4's `ChainSeq.blocks_at_link hD`
   (`off = (chainPre c).length + linkOff linkOf j`, `linkOf j = Lk.guarded H.same hearsReply`), which
-  rests on `BlocksDecomp` (`hD`): (b/c) owned by 4.4, UNPROVED, and ChainSeq is not on lane/head, so
-  it is carried here as the premise `hoff`. Reduced, not closed.
+  rests on `BlocksDecomp` (`hD`): (b/c) owned by 4.4, UNPROVED, and this file does not import
+  ChainSeq, so it is carried here as the premise `hoff`. Reduced, not closed.
 * `tested_rounds`, `tested_claims`, `tested_place`, `tested_decide_ok`: what upstream's `tested`
   (Johnson/Stored/HeadSeatAt.lean:177) keeps of a block.
 
@@ -201,7 +201,7 @@ end StoredBlock
 
 section RestKept
 
-/-! ### K6's decision keeps the rest at the stored seat (head-6, 15 Nov)
+/-! ### K6's decision keeps the rest at the stored seat
 
 The first chain's record form (`K6Chunk.recH6First`, `firstRelHS`) asks a step to keep the rest
 `(book, roots, out, req)`. At the stored seat `Kinds.Head.seatAt h iU3` (upstream
@@ -251,7 +251,7 @@ theorem keptBy6_stored {Inv : S → Prop} {H : CutHashI} {hH : H.InStatement} {p
     K6Chunk.KeptBy6 (K6Chunk.recH6First Inv H hH) (Kinds.Head.seatAt h iU3) p :=
   fun s rs s' hd => ⟨rest_of_k6Decided h iU3 hd, hInv s rs s' hd⟩
 
-/-! ### K6's decision keeps every stored form in place, so it keeps `InvF` (ruling 300) -/
+/-! ### K6's decision keeps every stored form in place, so it keeps `InvF` -/
 
 open FlashVerify.Serial (formAt frameAt FPos)
 open FlashVerify.Serial.ValueLaw (InvF)
@@ -291,7 +291,7 @@ theorem sameForms_k6Decided {p : Kinds.Head.Par} {s s' : S} {rs : List Fmt.Round
   obtain ⟨_, _, _, _, _, s1, s2, -, -, -, -, h1, h2, rfl⟩ := hd
   exact (sameForms_setLedger h iU3 h1).trans (sameForms_setHeard h iU3 h2)
 
-/-- **K6's decision keeps `InvF ShapeOk RowsValid`** at the stored seat (ruling 300), from the two
+/-- **K6's decision keeps `InvF ShapeOk RowsValid`** at the stored seat, from the two
 parameter properties alone: the `hInv` of `keptBy6_stored`. -/
 theorem invKept6_invF {p : Kinds.Head.Par} {ShapeOk : S → FPos → OnBytes.Form → Prop}
     {RowsValid : S → Prop} (hS : ShapeStable ShapeOk) (hR : RowsStable RowsValid) :
@@ -322,7 +322,7 @@ chain holds it: `guardMark (tested ok st ms (kindWithJoin …))` under the spot'
 seat's guard (`sameReply`, `but`); at the stored files `ok = laidOk W`, `st = startOk W`, `ms` from
 `headBefore`, `claim = asClaim`, `h = W.hS`, `link = l`, `piece = 4`, `p = parOf …`. The entry test
 is `FromK3Lay6` and the block's own start test `st` (upstream `tested` refuses in front of K6's
-decision where `st` fails, so the incoming cut must hand it; (b), handover).
+decision where `st` fails, so the incoming cut must hand it; (b)).
 Premises left: `RecOpen6`, `Lay6` (as `chunkSoundR_wired6`); `hb` (the position fact only:
 `hb_at_link` reduces it to `hoff`, 4.4's `blocks_at_link hD`, (b/c) owned by 4.4, `BlocksDecomp`
 unproved, and the place fact `blockAt H a = some B`, Head's, open); `hf` ((c),
@@ -393,10 +393,10 @@ the plan's links at the stored files), not closed here.
 Scope stated: this removes one bound premise from Head's top K6 exit; it does NOT make K6 reachable
 from mainB (K6 still has no consumer outside Head).
 Premises left: as `chunkSoundR_wired6S` minus `hf` (`RecOpen6`, `Lay6`, `hb`, the entry test), and
-(head-6, firstRelHS re-statement) the relation's `Inv` is fixed to `InvF ShapeOk RowsValid` (ruling 300)
+the relation's `Inv` is fixed to `InvF ShapeOk RowsValid`
 and `KeptBy6` is proved: the rest by `rest_of_k6Decided`, `Inv` by `invKept6_invF` from the parameter
 properties `ShapeStable ShapeOk`, `RowsStable RowsValid` (bound here; owed by whoever fixes them). The record form is
-`recH6First Inv H hH` = `firstRelHS` (rulings 242/250/251). -/
+`recH6First Inv H hH` = `firstRelHS`. -/
 theorem chunkSoundR_wired6C (hlab : lab < P)
     (hlt : p.sizes.lt = lt) (hlPd : VerifiableInference.Desc.Kinds.clog2 p.sizes.d = lPd)
     (ShapeOk : First.S → FPos → OnBytes.Form → Prop) (RowsValid : First.S → Prop)

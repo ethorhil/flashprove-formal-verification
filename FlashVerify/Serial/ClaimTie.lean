@@ -3,9 +3,6 @@ import FlashVerify.Serial.ValueLawRel
 /-!
 # Value law r3: declared coins, the carried claim and `ClaimTie` (4.4, draft)
 
-Δ format decided 13 Nov (lead; design `docs/reviews/fable52-delta-format.md` with the five
-required changes). Note: `docs/lane-notes/value-law-r3-delta.md`.
-
 * The chain-1 cut carries a witness `CutW` behind one handle (`withWitH`): the declared coins
   `declC` (blob 0, `declH`; type Batch's `DeclC`), BASE's running claim `T` (blob 1, `claimH`), the pinned data of the
   pending door rows (blob 2: θ, zk, zb, phi lengths) and the open link's positions and seeds (cell).
@@ -14,8 +11,8 @@ required changes). Note: `docs/lane-notes/value-law-r3-delta.md`.
 * The hist (Δ included) is a spec value: `ClaimRelW` asks for some hist with `FormTie` and
   `ClaimTie`; no blob pins it (the r2 `histWit` door blob is retired).
 * Ψ, `claimRun`, `pendingDoor` and their laws are fields of the abstract `ClaimIface` (Batch's
-  `Lane/Batch/ClaimPsi.lean` instantiates it). "Ψ depends only on the declared coins" (required
-  change 4) is the premise structure `CoinsOnly`.
+  `Lane/Batch/ClaimPsi.lean` instantiates it). "Ψ depends only on the declared
+  coins" is the premise structure `CoinsOnly`.
 
 Step lemmas a chunk uses: `claimTie_lay` (add a row's Ψ to `T`), `claimTie_addAhead` /
 `claimTie_layAhead` (Ψ added before its row is laid; the row laid later), `claimTie_layPend` (lay a door

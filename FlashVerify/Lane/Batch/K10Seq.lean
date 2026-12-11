@@ -20,7 +20,7 @@ test with code on the record in front of the closing: `closeBase_of`, `close_yes
 `layoutOf_extends`), `Johnson/Desc/K10/Honest/RowFits.lean` (`batch_returns`, through BX-1's
 `fits_of_rowIn`), `MaskLaws.lean` (`Row.maskSum`).
 
-**Soundness note (lead, 9 Nov):** sections 1, 2 and 6 use `close_yes_of` (completeness side) and
+**Soundness note:** sections 1, 2 and 6 use `close_yes_of` (completeness side) and
 serve the honest side only; chunk D's soundness goes through section 8 (`guards_of_split`,
 `guarded_step_split`, from upstream's iff `close_yes_split`).
 
@@ -51,16 +51,16 @@ no element that the closing's own rounds send or draw):
   the group's mask table, so the `maskSum` table (BX-1's `M J i`) needs cells only for the rows that
   have mask summands (`MaskFree` rows contribute nothing to `batch_mask`'s sum).
 
-**Open, named, with owners** (not proved here):
+**Open, named** (not proved here):
 * `closeBaseB P s = true` at chunk D's entry state: a fact of the record the first chain hands to
   the closing (upstream: "whether the record that an honest run leaves in front of the block meets
   the facts is not said"). It reads shapes, sizes, marks, and the pairs `(1, 1)` of earlier written-out
-  variables, no element of the closing's own rounds. **Owner: the plan-shape invariant** (CL-1e
-  item 2, "the shape at the claim point is the plan's", lead to assign; Batch holds the K9/K10
+  variables, no element of the closing's own rounds. **Belongs to the plan-shape invariant** (CL-1e
+  item 2, "the shape at the claim point is the plan's"; Batch holds the K9/K10
   part). It enters chunk D's relation as a carried fact of the state (no cells).
 * `WrittenGroups s.frame`: at the chain's start (the frame's shape and groups are the written
-  request's); kept by every closing (`written_closeOut`). **Owner: the first chain's frame start
-  (lead; K10-C proves the closing's step).**
+  request's); kept by every closing (`written_closeOut`). **Belongs to the first chain's frame start
+  (K10-C proves the closing's step).**
 -/
 
 set_option autoImplicit false
@@ -601,7 +601,7 @@ end MaskFreeRows
 
 /-! ## 8. The soundness side: the closing's decision from its iff (`Split.close_yes_split`)
 
-Lead's standing rule (9 Nov): a chunk hypothesis is never discharged by a completeness lemma.
+Standing rule: a chunk hypothesis is never discharged by a completeness lemma.
 `guards_of_base`, `begin_of_base`, `premises_of_base`, `guarded_step_base`, `stepD_premises` above
 go through `close_yes_of` (the completeness direction) and are **for the honest side only**. The
 soundness side is upstream's iff `close_yes_split`: the decision says yes just if the rounds are

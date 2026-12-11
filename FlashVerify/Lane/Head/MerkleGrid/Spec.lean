@@ -6,12 +6,12 @@ set_option relaxedAutoImplicit false
 /-!
 # RC-2, stage 1: the Merkle grid's slot rows (the spec)
 
-Card RC-2 (lead, step4-status.md 43c4b14; Head lane). The **producer** side of the forest channel:
+RC-2.The **producer** side of the forest channel:
 the table whose rows push `Contract.forestChannelP N a T d` (message `OMsgP`, guarantee `ForestGTP`)
 with the Merkle paths, each backed by the path's hashes checked in cells. RC-1's `TreeReader`
 (`RoundChannel/Tree.lean`, `openChannelOf N a = forestChannelP N a 1 a`) and K2's leaf binding
-(`K2ChunkLeaf.LeafCol`, `forestChannelP 1 a T d`) **pull** these messages; until RC-2 lands their
-ensembles run with `LeafG.none` as a named gap.
+(`K2ChunkLeaf.LeafCol`, `forestChannelP 1 a T d`) **pull** these messages; until they are wired to
+RC-2 their ensembles run with `LeafG.none` as a named gap.
 
 **Layout: sorted neighbours, not the `N²` grid.** 4.2 found `GridRow.LRowN` (two `N × N` arrays per
 level row) at about 269M cells. Here a row holds `N` consecutive slots of one forest opening, sorted
@@ -24,7 +24,7 @@ height (an inverse cell each) saying whether the two slots share the place there
 the slots (`PairOK.le`) and ties them: equal places have equal nodes and siblings (`copy`), sibling
 places swap them (`cross`). Since sorted slots that share a place are contiguous, checking only
 neighbours gives one valuation for the whole row (no sibling search). The first slot has no
-predecessor in the row (its link is switched off). **No cursor** (RC-2 2b, lane decision): rows of one
+predecessor in the row (its link is switched off). **No cursor** (RC-2 2b, design decision): rows of one
 forest are joined by `JoinFact` (route B, PLAN decision 13), so `SlotRow` has no `cin`/`cinOn` and
 there is no `Cursor`/`cursorBlob`/`cursorHandle`.
 
@@ -37,13 +37,13 @@ Fmt.formatHash` (on the puller's side, `Leaf.circuit`).
 
 **Roots.** The grid is root-agnostic: the roots are message cells, so the puller supplies them (a
 functional fact's inputs are the puller's own cells; balance makes the row's `R` the puller's). A
-puller takes them from the record core (lead item 2: K2, K14, K15; `RootSrc.core`, `CoreRootsRel`)
+puller takes them from the record core (K2, K14, K15; `RootSrc.core`, `CoreRootsRel`)
 or from the chain carry (RC-1 `rootOf`: K12's openings; `RootSrc.carry`).
 
 **Defs and propositions only** (no proofs): each fact is a `def …Fact : Prop`; stage 2 proves
 `theorem push : PushFact`, … in `MerkleGrid/Facts.lean` and builds the row circuit.
 
-## Names (stable; docs/lanes/head/RC-2-spec.md says how a kind uses them)
+## Names (stable)
 
 1. **Hash**: `vtx`, `VertexCollision`, `VhSized`.
 2. **Layout**: `Slot` (one slot: bits, leaf, siblings = path, parents), `SlotRow N a T d` (the row:
@@ -363,10 +363,10 @@ def JoinFact : Prop :=
 
 /-! ## 7. Roots -/
 
-/-- **Where a consumer's roots come from**: record-core root cell `i` (lead item 2: K2, K14, K15),
+/-- **Where a consumer's roots come from**: record-core root cell `i` (K2, K14, K15),
 a tree source read from the chain carry (RC-1's `rootOf`: K12's openings), or a statement item's
 root (`item k`, `k` a plan constant: K14/K15's stored reads, whose roots are witness values
-`Fmt.itemRoot statement k`, checked by `Fmt.readStored`, Rules8X.lean:130-133, 172; Prox, 9 Nov). -/
+`Fmt.itemRoot statement k`, checked by `Fmt.readStored`, Rules8X.lean:130-133, 172). -/
 inductive RootSrc where
   | core (i : ℕ)
   | carry (src : Fmt.TreeSource)
@@ -389,14 +389,14 @@ def RootsIn (coreRoots : ℕ → Option ByteArray) (c : ChainCarry) (taken : ℕ
     (R : ProvableVector (fields 32) T (F P)) : Prop :=
   ∀ t : Fin T, rootOfSrc coreRoots c taken itemRoots (srcs t) = some (digestOf R[t])
 
-/-- **The record core's `Rel` condition on roots** (lead item 2, option (a)): the core's root cells
+/-- **The record core's `Rel` condition on roots** (option (a)): the core's root cells
 are the roots of the opened state's trees (`stateRoots`, the kind's projection of its upstream
 state, e.g. `rootOf c taken` at the trees' sources). -/
 def CoreRootsRel (R : ProvableVector (fields 32) T (F P)) (stateRoots : Fin T → Option ByteArray) :
     Prop :=
   ∀ t : Fin T, stateRoots t = some (digestOf R[t])
 
-/-- **The statement items' `Rel` condition on roots** (K14/K15, Prox 9 Nov): the kind's item-root
+/-- **The statement items' `Rel` condition on roots** (K14/K15): the kind's item-root
 cells are the statement's item roots (`Fmt.itemRoot statement k`). Named here; proving it is the
 consumer's job (the statement bytes are tied to the public commitment only through its hash). -/
 def ItemRootsRel (statement : ByteArray) (itemRoots : ℕ → Option ByteArray) : Prop :=

@@ -814,7 +814,7 @@ theorem equations_of_head (front : Nat) (tl out : HTailF2) (funs : Array HFun)
 /-- **A SPEC-LAYER interface, not an obligation.** A relation sound and complete for
 `K9.addList`.
 
-**CORRECTED 15 Nov (Lookup, ruling 87).** This docstring used to read *"the one external Batch
+**CORRECTED.** This docstring used to read *"the one external Batch
 obligation … Batch must instantiate it from its row gadgets, including powers, addresses, guards
 and state effects"*. **That overstated what the three fields require.** They are satisfied by the
 identity instance
@@ -826,7 +826,8 @@ it rules nothing out: it says only that some relation is extensionally `addList`
 uses `sound` alone (`addList_at_base`), so a trivial instance makes every K8 door theorem typecheck
 and prove nothing new.
 
-**The real obligation is at the CIRCUIT layer and is Batch's, recorded as its own register row:**
+**The real obligation is at the CIRCUIT layer and belongs to the Batch part, recorded as its own
+open obligation:**
 *"K9-C has no chunk exit: no theorem concludes `addList F cs = .ok G` from K9-C acceptance at the
 door cut."* That is what must supply `hp`/`hk`/`hs` to the door theorems below. **Discharging
 `BatchRows` does not discharge it**, and the two must not be conflated — the structure is kept

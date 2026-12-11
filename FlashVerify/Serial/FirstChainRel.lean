@@ -35,7 +35,7 @@ how they read (`absCore`); the log cells it passes through.
   `Ledger.LogStateFor`s; `.rel` is the `StateRelR`. Their cells: the core cells plus 20.
 * `firstBlock_putRec`, `firstChain_putRec`: the transport at `putRec` (K10-C's `hT` shape).
 * `FirstBlockViewRel` (section 4): `FirstBlockRel` with an optional authenticated view of the state
-  in the core (generalizes lane/batch's `K10CoreView`); `blockView_iff`, `entry_of_view`.
+  in the core (generalizes Batch's `K10CoreView`); `blockView_iff`, `entry_of_view`.
 -/
 
 set_option autoImplicit false

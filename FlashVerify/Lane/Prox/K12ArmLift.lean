@@ -7,7 +7,7 @@ import FlashVerify.Arm.Step
 /-!
 # K12-LIFT: K12's whole guarded local run lifts to one chain step (`armStepR`'s right-hand side)
 
-**Re-typed onto the run stack (Gate C; rulings 134/184, route (A)).** K12-C's local sequence is
+**Re-typed onto the run stack (route (A)).** K12-C's local sequence is
 `K12ChunkSeqG.seqGR i K lab ft`: state `K12ChunkSeq.State × Arm.RunCtx`, static `K : Arm.BCfg`, each
 part guarded by `armStepB`'s checks at `Arm.BCtx.of K R` for the state's own `R`. A whole run from the
 local start `init s` gives, for the chain block `b` that seats K12's kind:
@@ -27,7 +27,7 @@ Design choices (Prox, (c)): the local start `init` keeps the chain carry and the
 `t.1.test` to `s'.1.1`, the carry is the local one (`s'.1.2 = t.1.chain`), and `s'.2 = s.2`.
 
 Named premises:
-* `SeatShape i ft b enter leave` (c), owner 4.4 (stored chain layout): the chain block has the
+* `SeatShape i ft b enter leave` (c), from step 4.4 (stored chain layout): the chain block has the
   kind's rounds and steps as the kind seated by `enter`/`leave`. Closed for
   `bare ((Block.inside enter (kind i) leave).retype)` by `seatShape_inside`.
 
@@ -189,7 +189,7 @@ theorem runParts_of_segment (i : K12Kind.Instance) (lab ft : Nat) (x y : State)
 
 /-! ## 3. The seat, the local start and the end -/
 
-/-- **(c), owner 4.4: the chain block seats K12's kind.** Its rounds are the kind's, and a kind
+/-- **(c), from step 4.4: the chain block seats K12's kind.** Its rounds are the kind's, and a kind
 step entered and left through the seat is a step of the block. -/
 structure SeatShape {S Cl : Type} (i : K12Kind.Instance) (ft : Nat) (b : Block S Cl)
     (enter : S → Except String T12) (leave : S → T12 → Except String S) : Prop where
@@ -224,7 +224,7 @@ def seatInit {S : Type} (enter : S → Except String T12) (d : T12) (s : S × Ch
 theorem seatInit_chain {S : Type} (enter : S → Except String T12) (d : T12) (s : S × ChainCarry) :
     (seatInit enter d s).chain = s.2 := rfl
 
-/-- **The local start with the context (Gate C)**: `seatInit` on the chain state, the chain's
+/-- **The local start with the context**: `seatInit` on the chain state, the chain's
 `RunCtx` carried as is. -/
 def seatInitR {S : Type} (enter : S → Except String T12) (d : T12)
     (x : (S × ChainCarry) × Arm.RunCtx) : State × Arm.RunCtx :=

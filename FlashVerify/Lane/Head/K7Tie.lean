@@ -8,7 +8,7 @@ set_option relaxedAutoImplicit false
 /-!
 # K7's tie to `First.S`: `hhead`, `hclosed`, `hempty` discharged from the cut's value law
 
-Analysis: `docs/lanes/head/K7-premises.md`. The real block is upstream's «H:1»
+The real block is upstream's «H:1»
 (`Johnson/Desc/ProofFile/Lots/H1.lean`): the head front `K2.headFrontQ tl`, then
 `Reply.blockAt l V` (our `K7.k7_step`).
 
@@ -218,8 +218,7 @@ theorem tie_step_of_cut {E : S → S → Prop} {R : StateRelR S E} {absK : R.Cel
   tie_step (hR x s hx) hseg ft link
 
 /-! `ent` is constant along `q7`: the `hpres` input of 4.4's `Join.Lens.ofDerived`
-(`lane/front44`, `Contract/LensDerived.lean`) with `dl = K7P.ent`. Draft by 4.4 (14 Nov), checked
-on this branch. -/
+(`Contract/LensDerived.lean`) with `dl = K7P.ent`. -/
 
 /-- **`q7` never changes `ent`.** Its step refuses off position 0, and at position 0 it refuses
 unless `p.ent = true`, writing `true` again. -/

@@ -4,7 +4,7 @@ import FlashVerify.Lane.Batch.K10RowRead
 /-!
 # Chunk D's entry cut with the run-row handle
 
-**`relR` superseded (9 Nov) for chunk D** by `K10RowVals.relRV` (same cells, the handle read as
+**`relR` superseded for chunk D** by `K10RowVals.relRV` (same cells, the handle read as
 `rowHandleV K s`); `K10OutCut.relIn` now uses `relRV`. `relR`, `handle_tie`, `entry_of_rows`,
 `exit_of_view` and `toView` are kept for the record; `RowHandle`, `absHandle`, `CoreH`,
 `absCoreH`, `relV` and `handleCells` are still used by `K10RowVals`.

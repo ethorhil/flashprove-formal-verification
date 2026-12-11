@@ -7,14 +7,14 @@ set_option relaxedAutoImplicit false
 /-!
 # Lane Lookup, row A: the K3-lay kind with a family PER CODE (draw or send)
 
-`K3LayKind.kind3` takes draw codes only (`hdraw`). Under ruling 211 every K3-lay row is chain +
+`K3LayKind.kind3` takes draw codes only (`hdraw`). Every K3-lay row is chain +
 log, and two row families exist: `K3LayDraw.dStep` (sends nothing) and `K3LaySend.sStep` (sends
 `k ≥ 1` elements). This file packages a row family as a `Fam` (hint type, step, assumptions, duty,
 channel names, hints, padding) with the two constructors `drawFam` and `sendFam`, and builds
 **`kind3F`**, the MS-1 `MKind` over `Q3L` that takes one `Fam` per code. `kind3` is left as it is.
 
-**First caller (ruling 216): none yet — PROVED, NOT WIRED.** The first caller will be the K3-lay
-ensemble at a K3 place (the `ens` of row A, sizing note §4 step 4: per-place codes and plan, then
+**First caller: none yet — PROVED, NOT WIRED.** The first caller will be the K3-lay
+ensemble at a K3 place (the `ens` of row A: per-place codes and plan, then
 `k3DutyLloc`); not written.
 -/
 

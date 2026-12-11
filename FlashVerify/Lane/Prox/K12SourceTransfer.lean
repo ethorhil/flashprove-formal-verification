@@ -24,8 +24,8 @@ open FlashVerify.Serial (stErase oracleErase groupErase rowErase)
 erased state forgets and that `SourceValid` reads: every form of every open row and of every sample
 row fits its table (`fits` at the table's bits), and every form of every sample row is plain.
 It is carried by the 353/354 cut's `InvF`/`ShapeOk` on the edge state. The payer is whoever
-instantiates `FirstRelW` (by showing each chain block keeps it); on 14 Nov 2026 that is an unowned
-open premise on the lead ledger. -/
+instantiates `FirstRelW` (by showing each chain block keeps it); at present that is an open premise
+that no part provides yet. -/
 def CutFormObligation (S : OnBytes.Statement) : Prop :=
   (∀ (g : Nat) (G : OnBytes.Group), S.groups[g]? = some G → ∀ r ∈ G.rows.toList,
       ∀ f ∈ r.forms.toList, f.c.fits (S.tableBits f.oracle .main) = true) ∧

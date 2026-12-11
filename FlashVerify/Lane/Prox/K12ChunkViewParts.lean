@@ -7,7 +7,7 @@ set_option maxRecDepth 10000
 set_option maxHeartbeats 1000000
 
 /-! K12-CI's six per-part view congruences, composed with the real RC-1
-reader. These are explicitly pending external-card specs. They do not
+reader. These are explicitly pending external specs. They do not
 assert that any cell check or complete circuit is sound. -/
 namespace FlashVerify.Lane.Prox.K12ChunkViewParts
 
@@ -61,7 +61,7 @@ theorem readView (lab : Nat) (b : Block T12 Unit) (ci : BlockView E StoreOrder f
         obtain ⟨u, hu, he'⟩ := ci.step_view s.test t.test (rc.1, w.cols) v hs ht he.1 hb
         exact ⟨⟨u, rc.2⟩, by simp [hc, hu, bind, pure, Option.bind], he', rfl⟩
 
-/-- Named K12-CI obligations until K12CoeffIndep lands. The two roundless
+/-- Named K12-CI obligations, pending K12CoeffIndep. The two roundless
 guards are included beside the part that produces their operands, so none
 of the executable frame's checks are silently dropped. -/
 structure CI : Prop where

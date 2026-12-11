@@ -8,16 +8,16 @@ set_option maxRecDepth 10000
 set_option maxHeartbeats 1000000
 set_option Elab.async false
 
-/-! K12-C2: the ends of K12's chunk kind, in progress form (lane decision 13 Nov ~16:10: built
-from the arguments of `Ends.prog`, i.e. Layers' `ProgEnds` (lane/layers
-`Pilot/ChunkVmFrameKind.lean:34`), so `MKind.frame`'s `hE` is `rfl`; no K12 frame handle).
+/-! K12-C2: the ends of K12's chunk kind, in progress form (built
+from the arguments of `Ends.prog`, i.e. Layers' `ProgEnds`
+(`Pilot/ChunkVmFrameKind.lean:34`), so `MKind.frame`'s `hE` is `rfl`; no K12 frame handle).
 
 The entry reads the chunk's input cut digest: it recomputes the cut digest of the carried cells
 (record handle `recH`, RC-1 carry cells, hist handle `histH`: `K12ChunkValueLaw.Cells`) with the
 cut-digest gadget `G` and outputs it as the chunk's `digIn`; the exit writes the cut digest of the
 last carried cells as `digOut`. The cut bytes are the canonical ones (`bytes`).
 
-`ProgEnds` is not on this branch yet (lane/layers 059ee696). Its fields are the named pieces below:
+`ProgEnds` is not imported here. Its fields are the named pieces below:
 `{ hP, h0, hn, HE := R.Cells, HX := unit, entry := entry R G, exit := exit R G, entryA, entryS,
 entryN, exitA, exitS, exitN, entryHint := entryHint R name, exitHint := fun _ => (),
 entryPad := entryPad R, exitPad := exitPad R }`, and `ends` below is `Ends.prog` of exactly these,
@@ -61,9 +61,9 @@ variable (hH : H.hash = stateHash) {nP nO N : Nat} (cuts : Cuts Q N)
   (Start Finish : PubIn nP nO (F P) → R.Cells (F P) → Prop) (i : Fin N)
 -- `hH` is used only in the proof BODIES of `entryS`/`exitS`, never in a statement, so Lean 4
 -- does not auto-include it there (`Unknown identifier hH`). It is included ONLY in those two:
--- a section-wide `include hH` (lane-prox-4, 14 Nov) also made `hH` an explicit argument of
+-- a section-wide `include hH` also made `hH` an explicit argument of
 -- `entryN`/`exitN`, shifting every caller (`entryN R G name hG` then fed `name` to `hH`: five
--- type mismatches, build server chk-prox-k12c-land-20261115-144535-47697, Prox 7).
+-- type mismatches).
 include hH in
 /-- Entry duty (`ProgEnds.entryS`). `hstart`: chunk 0's start clause (vacuous off chunk 0). -/
 theorem entryS (hstart : i.val = 0 → ∀ pub x, ∃ s, Start pub x ∧ R.Rel x s) :
@@ -144,7 +144,7 @@ abbrev rel12 :=
 
 /-- The class sequence the view cuts live on (`cuts12`'s `Q`). Named so `bytes` can be given its
 `Q`: from `rel12` alone Lean must solve `?Q.σ =?= <the unfolded state type>`, which it cannot, so the
-two statements below left `bytes`'s argument as a metavariable (Prox 7, build server 15 Nov). -/
+two statements below left `bytes`'s argument as a metavariable. -/
 noncomputable abbrev seq12 :=
   K12ChunkViewSeq.seq (K12ChunkSeq.seq .proof_1_2 lab 0) (stateEquiv (EV12 formVals))
     (state_equivalence _ (ev12_equivalence formVals)) (stateOrder K12ChunkValueLaw.Inv)

@@ -7,7 +7,7 @@ import Johnson.Desc.First.Att.K5Returns
 
 A K5 group step (one attention segment's own rounds) is 162 rounds of 16 shapes at the stored own
 rounds (`armAW.2.1`; the same for all twelve groups, `K5PlanStored.planOk_stored`). Lookup's K3-C
-(lane/lookup, in progress, `Lane/Lookup/K3Chunk.lean`) builds the generic chunk kind over a place's
+(`Lane/Lookup/K3Chunk.lean`) builds the generic chunk kind over a place's
 chain: positions = rounds, one step table per round shape, a fixed plan table `(p, shape + 1)`,
 step = upstream's `Fmt.Chain.queryW` at `formatHash`. This file is K5's instance data for it:
 

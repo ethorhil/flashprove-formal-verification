@@ -25,22 +25,23 @@ or the cut hash collides. This file builds the circuit (`hearC`) and proves the 
 
 **Premises** (named structures, each a `GeneralFormalCircuit` with its soundness as a field), shaped
 like HA-1's G2 SlotRead / G14 Room / G13 Lay; each labelled with what it ends as ((a) a check in the
-circuit, (b) a guarantee of an earlier chunk, (c) a public-file fact) and its owner:
+circuit, (b) a guarantee of an earlier chunk, (c) a public-file fact) and the part that provides it:
 * `TapeLink6 RG` (RC-1 2b): the rounds gadget's views read strictly as K6's declared rounds
   (`First.Tape.tapeT`, what K6's decision tests), with the transcript cells' values (`tape6`).
-  **(a)**, owner Head lane: the K11-W pattern (`K11WireSound.tapeW` at `K11Wire.wired`) ported to
+  **(a)**, provided by Head: the K11-W pattern (`K11WireSound.tapeW` at `K11Wire.wired`) ported to
   K6's 82 rounds; not built yet.
 * `FromK3Lay6` (what the incoming cut provides, 4.7 design: K3-C/lay exit conjuncts): the seat's
-  letters (`given`) and `Room6` (the ledger well laid, room `41 + 8 lt + 4 lPd`). **(b)**, owner
+  letters (`given`) and `Room6` (the ledger well laid, room `41 + 8 lt + 4 lPd`). **(b)**, provided by
   Lookup (K3-lay's exit conjunct, `Contract/LaneLens.lean` `K3LayOwes`), handed to K6's entry by the
   boundary record (`Contract/LaneBnd.lean` `Handover.posInv_of_bnd`); K6 takes it as the entry
   precondition of its chunk spec (`K6Pre.FwdPre`, `K6Pre.chunkSoundP`, `K6HearRow.chunkSoundR_hear`).
 * `RecOpen6` (record blob, G2): at the seat's letters, the lookup point `zt` has `lt` coordinates and
-  is the cells `zt`. **(a)**, owner HA-1 G2 (record blob reader). Its former field `lay` is dropped.
+  is the cells `zt`. **(a)**, provided by HA-1 G2 (record blob reader). Its former field `lay` is
+  dropped.
 * `Lay6` (record blob, G13; the ledger's writes are absorbed into the record's log handle in `C`,
   never a table write): where the hearing returns `(H, G)` on the views and `H`'s four claims and the
   level's target are the cells, the ledger `G` and `H` are laid and the out-handle is the new
-  record's (`setLedger`, `setHeard`, `setWeightClaim … forTheMerge`). **(a)**, owner HA-1 G13
+  record's (`setLedger`, `setHeard`, `setWeightClaim … forTheMerge`). **(a)**, provided by HA-1 G13
   (HeardTable + Lay: the record blob writer hashing the updated record); not built yet.
 -/
 
@@ -293,12 +294,12 @@ def ZtOpen6 (g : VerifiableInference.Desc.Kinds.Head.Given) (zt : Vector (Ext (F
 on (upstream's count). -/
 def Room6 (F0 : Fork) : Prop := WellLaid F0 ∧ Fresh F0 (41 + 8 * lt + 4 * lPd)
 
-/-- **What the incoming cut provides of the record at K6** (4.7 design §3/§5, lead 9 Nov: K3-C/lay
+/-- **What the incoming cut provides of the record at K6** (4.7 design §3/§5: K3-C/lay
 exit conjuncts, proved by the producer at its exit; the form Lookup targets):
 * `seat`: the seat's letters are given (`given p L s = .ok g`: the lookup's points are laid, a next
   token was heard, the calls' key points end in the lookup's point);
 * `room`: `Room6` of the record's ledger;
-* `ns`: the ledger's slot count is `nsP` (head-4 with Lookup, 14 Nov: Lookup's K3-lay exit produces it
+* `ns`: the ledger's slot count is `nsP` (Lookup's K3-lay exit produces it
   at `nsP := X.H.ns` from `calls_ns_in_scope`/`open_ns` and `Frame4`; Head composes `X.H.ns ≤ P` from
   Batch's `plan_in_scope` for `K6HearRead.hearAt6_room`'s `hns`). An equality, not `≤ P`, so the
   producer owes no Batch fact. -/

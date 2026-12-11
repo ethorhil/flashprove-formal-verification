@@ -19,7 +19,7 @@ Upstream (read-only, pinned `9e2bdd8f`): `Johnson/Desc/First/Close/Kind.lean` (`
 `addToGroupRow_target`/`maddE_val` (OnBytes/Iop/RowLaws.lean), `Model.Reading.gl` (the field reading; it
 is `Round.tw`, by `rfl`).
 
-**What K10 does** (job 3, docs/lane-packs/mask-rows.md): it consumes the open rows of its link's
+**What K10 does:** it consumes the open rows of its link's
 group (the carried row laid by the switch, the generator and sample rows, and K9's dense door row)
 and empties the group (`closeFrame_clears`); the rows become one row by the powers of the BAT draw
 x (`Own.batch`); the fold turns that row into the next `SingleRows`. **No guard reads a sent or
@@ -27,7 +27,7 @@ drawn element** (upstream's own note on `closeFrame`): every refusal is about sh
 statement's book-keeping. So the rows' arithmetic below never refuses, and the guards are carried as
 one proposition, `Guards`.
 
-**Layout assumed (CS-0, contract 16.2 rule 4, chunk D; landed in contract.md 16).** K10 is chunk D
+**Layout assumed (CS-0, contract 16.2 rule 4, chunk D; see contract.md 16).** K10 is chunk D
 of its link, never cut inside (rule 0: not inside `Own.batch`, not inside the fold): blobs in
 (`d[0]` of the previous closing, the door row), BAT, FOLD, the new `d[0]` out as a blob. `d[1]` is a
 recipe from γ (`foldMaskWeights`), `c` and `kept` are FV-1/FV-2's recipe; neither is in the rows
@@ -43,7 +43,7 @@ theorems on `d[0]` assume `h = 0` as a hypothesis.
 * **FOLD epsilon** (`MAdd`, 3 cells): the start claim `sum + eps · target`.
 * **FOLD round, k rows** (`PscRound 2 1` at the plain weight of degree 2, 12 cells, reused from
   `Round/Psc.lean`, plus `Mul` for `s`, 3 cells): `foldClaimRound_tie` is the bridge from
-  `foldClaimRound` to `roundM` that the pack asks for (docs/lane-packs/K10.md).
+  `foldClaimRound` to `roundM`.
 * **d[0] out** (`Mul` per entry, h = 0): `d0[J] = d[J] · s`.
 
 **Theorems.**

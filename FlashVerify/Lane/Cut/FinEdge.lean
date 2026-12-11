@@ -9,7 +9,7 @@ set_option relaxedAutoImplicit false
 /-!
 # The 353/354 export cut (place «F:1» → K12's `enterFinish`)
 
-Route (lead's ruling, 14 Nov): anchor on the chain block edge, as for 339/340. The live relation
+Route: anchor on the chain block edge, as for 339/340. The live relation
 at the edge is `ErasedEq` (`Serial/Erase.lean`), the cut relation `FirstRelW`
 (`Serial/ValueLawRel.lean`).
 
@@ -29,7 +29,7 @@ exactly those `c`s: across the edge the group's rows agree only after `rowErase`
 (`finRows_erased`). So:
 
 * **`FinExport s rows`**: the group under test's rows at the edge record `s` are `rows`, forms
-  included. Class (b), owner Encoding (place 353's chunk at its exit: the front pushes the group
+  included. Class (b), belongs to Encoding (place 353's chunk at its exit: the front pushes the group
   with no rows, `finishFrontQ`; the switch appends `swRows` to it). Its producer is the F:1 chunk
   instance (not built); this statement is what that instance must export.
 * **`seatRows_of_export`**: the export at `s`, `enterFinish s = .ok t`, and for each exported row a
@@ -40,7 +40,7 @@ exactly those `c`s: across the edge the group's rows agree only after `rowErase`
   The context crosses exactly (`rowStatementFrame_stErase`); only the row tie needs the export.
 
 Also: `enterFinish_erased` (the K12 entry across the edge: `st` up to `stErase`, all else exact)
-and `codes_stErase` (so `codes.lengthsOk` crosses; Prox's `PROX6-ERASE-ENTRY.md`).
+and `codes_stErase` (so `codes.lengthsOk` crosses).
 -/
 
 namespace FlashVerify.Lane.Cut.FinEdge
@@ -61,7 +61,7 @@ def finRows (s : S) : Option (Array OnBytes.Row) :=
   | _ => none
 
 /-- **The 353/354 export**: at the edge record `s`, the group under test's rows are `rows`,
-forms included. Class (b), owner Encoding (place 353's chunk at its exit). -/
+forms included. Class (b), belongs to Encoding (place 353's chunk at its exit). -/
 def FinExport (s : S) (rows : Array OnBytes.Row) : Prop := finRows s = some rows
 
 /-! ## 2. What `ErasedEq` carries at the finish -/
@@ -221,7 +221,7 @@ its Spec holds on input `i`, its context cells read the Statement `ctx` (through
 which reads no form), its group cell is `g`, and its row cells represent `row` exactly, forms
 included (`rowAbs`; the target is framed out because `rowL` never reads it).
 These three ties are class (a); whether they hold for the cells the 354 chunk actually holds is the
-cell-binding design question (UNOWNED). Register row: "FrontChecked's ties at the 354 chunk", shared
+cell-binding design question (open). The question is shared
 with `FinEdgeSeat.FrontChecked`, the front circuit's equivalent. -/
 def RowChecked {w : FrontSize} (codes : OnBytes.Codes) (bounds : FrontBounds w codes)
     (capacity : RowCapacity w.row) (layout : RowInput (rowContextSize w codes) w.row (F P))

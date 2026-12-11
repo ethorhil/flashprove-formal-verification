@@ -4,7 +4,7 @@ import Johnson.Top.H0.K2Hands.RowsGround
 /-!
 # The first chain's `ShapeOk`: kept by the ground functions (part 2, all but `addRowP`)
 
-Front 4.4, `FirstRelW` instantiation; design in `docs/lane-notes/firstrelw-inst.md`. Part 1
+Front 4.4, `FirstRelW` instantiation. Part 1
 (`FirstShapeKeep.lean`) has `addRowP`. Here: every other function of
 `Johnson/Desc/First/Base/Ground.lean` that changes `d.st` (`elsewhereP` under a premise, below).
 
@@ -23,12 +23,12 @@ each open-row form of the new state is an open-row form of the old one (`OpenFro
   `sendP` hands in `formMade` rows, which start from `{ kind := .sample }` (no form); that is owed by
   the block that calls `sendP`, not proved here.
 
-**`elsewhereP`, the 4th writer of stored forms** (register row, owner Front 4.4): it copies ANOTHER
+**`elsewhereP`, the 4th writer of stored forms** (belongs to Front 4.4): it copies ANOTHER
 statement's sample rows, forms included, renamed. `stOk_elsewhereP` keeps `StOk` only under a
 PREMISE on that other statement's rows (they fit here and are `PlainForm`), on the shape of
 `Serial/NoFormsSteps.lean`'s `elsewhereP_keeps` (chains 2/3); `stOk_modifyOracle` is the generic
 step. Upstream's `RowsGround.lean` header says "no block of the first chain calls it, by grep";
-that is a grep claim, and the per-block proofs must SHOW it (Lead 3, 15 Nov), or discharge the
+that is a grep claim, and the per-block proofs must SHOW it, or discharge the
 premise for any block that does call it.
 -/
 
@@ -435,7 +435,7 @@ theorem stOk_modifyOracle {S : Statement} {o : Nat} {F : OnBytes.Oracle → OnBy
 /-- **`elsewhereP` keeps `StOk` IF the other statement's sample-row forms fit HERE** (at
 `d.st.tableBits mine .main`) and are `PlainForm`. Shape of `NoFormsSteps.elsewhereP_keeps` (chains
 2/3). The premise is the caller's: a first-chain block that calls `elsewhereP` must discharge it;
-whether any does is settled by the per-block proofs (Lead 3, 15 Nov). -/
+whether any does is settled by the per-block proofs. -/
 theorem stOk_elsewhereP {d d' : Desc.Plain.DState L} {mine theirs : Nat} {other : Statement}
     (hS : StOk d.st)
     (hO : ∀ y, other.oracles[theirs]? = some y → ∀ row ∈ y.sampleRows.toList,

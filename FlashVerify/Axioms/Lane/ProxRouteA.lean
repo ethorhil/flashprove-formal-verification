@@ -7,11 +7,11 @@ import FlashVerify.Lane.Prox.K12ChunkBaseReadG
 import FlashVerify.Lane.Prox.K12OpensBridge
 import FlashVerify.Lane.Prox.K12PathHalf
 
-/-! Axiom audit: Prox route (A) and the K12 duty, RE-TYPED onto the run stack (Gate C; rulings
-134/184; route (i) for the run value, 188 Q2 / 231). Static `K : Arm.BCfg`, per-proof `Arm.RunCtx`
-in the state; no `BCtx` and no run value is a family parameter. Full names, so the gate's tail match
+/-! Axiom audit: Prox route (A) and the K12 duty, RE-TYPED onto the run stack (route (i) for
+the run value). Static `K : Arm.BCfg`, per-proof `Arm.RunCtx`
+in the state; no `BCtx` and no run value is a family parameter. Full names, so a tail-name match
 cannot credit them from another namespace. Every `theorem` of the 8 modules (59), plus the defs
-`k12Duty₁` and `withCtx` (they carry proofs). State: `docs/lane-notes/PROX-GATEC-STATE.md`. -/
+`k12Duty₁` and `withCtx` (they carry proofs). -/
 
 #print axioms FlashVerify.Lane.Prox.K12ChunkSeqG.readPart_some'
 #print axioms FlashVerify.Lane.Prox.K12ChunkSeqG.guard

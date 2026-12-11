@@ -16,10 +16,10 @@ fact of the carried first-chain state, laid by the front chunk and kept by every
   `startReqP`, checked by the front chunk on the public tokens) gives it.
 * **`tokensFit_of_reqFit`**: at the plan's `T = P.y.T` and `V = P.V`, it is K4's `hTk`.
 
-**`ReqFit` IS NOT THE RIGHT CUT CONJUNCT; `s.reqOk T V = true` IS** (14 Nov, 4.4). `reqOk`
+**`ReqFit` IS NOT THE RIGHT CUT CONJUNCT; `s.reqOk T V = true` IS** (step 4.4). `reqOk`
 (upstream `First/State.lean:901`) is three tests, and `ReqFit` keeps only the first two: it DROPS
 `r < e ≤ T` (`rowR < rowE`, `rowE ≤ T`). A state can satisfy `ReqFit` and still fail `startOk` —
-Head's counterexample `reqFit_shape_not_startOk` (`lane/head`, `K6Start.lean`). `reqOk` reads
+Head's counterexample `reqFit_shape_not_startOk` (`Lane/Head/K6Start.lean`). `reqOk` reads
 `s.req` alone, exactly as `ReqFit` does, so carrying the WHOLE test across a cut costs nothing:
 
 * `reqOk_of_req`, `reqOk_of_stays`: `reqOk` carries over wherever the request's words do.
@@ -29,7 +29,7 @@ So: a cut should carry `s.reqOk T V = true`; `ReqFit` stays only as what K4's `h
 `reqFit_of_reqOk`.
 
 **These are CARRYING lemmas, not a repair of a hole — Lookup has already closed the entry side.**
-`K3LayLift.owes_of_edge_startOk` (landed on `integ/next`, `:115`) hands K6
+`K3LayLift.owes_of_edge_startOk` (`Lane/Lookup/K3LayLift.lean`) hands K6
 `FromK3Lay6 … ∧ startOk X t'.rcd = true`, and upstream's `startOk` is **definitionally `reqOk` at
 K6's numbers** (`Johnson/Stored/HeadSeatAt.lean:171`: `startOk W s := s.reqOk (2 ^ W.hS.lt) W.hS.V`),
 so what arrives at K6 is already the whole test and not `ReqFit`. The lemmas below are what carries

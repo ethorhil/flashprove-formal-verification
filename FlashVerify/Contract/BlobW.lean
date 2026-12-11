@@ -1,7 +1,7 @@
 import FlashVerify.Contract.Blob
 
 /-!
-# Witnessed blob split (value-law r2/r2b, `docs/lane-notes/value-law-r2.md` section 4)
+# Witnessed blob split (value-law r2/r2b)
 
 `PartSplit` with the `k` blobs no longer a function of the state: they come from a **witness**
 `w : W` (a history behind hash handles) that the state `Allows`. `WitSplit` is the witness's blobs

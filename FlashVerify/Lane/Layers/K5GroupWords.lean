@@ -9,7 +9,7 @@ set_option relaxedAutoImplicit false
 /-!
 # K5 group: the sent words are below the prime, and the run's views pass `wordsOK`
 
-Ruling 297 (15 Nov): `stepAt`'s guard asks every sent word `< P` (K5's chunk circuit already checks
+`stepAt`'s guard asks every sent word `< P` (K5's chunk circuit already checks
 it for every sent word, `K5C.ElemW.Spec` via `DrawL`; `K5GroupGad.elemsW_lt`). LAYER: the facts
 here are about runs of the sequence spec `Q5G`, i.e. at the chunk layer, whose rows establish `Q5G`
 (`K5GroupDuty*`); they are not statements at the stored files.
@@ -21,9 +21,9 @@ here are about runs of the sequence spec `Q5G`, i.e. at the chunk layer, whose r
   columns, given the words; the drawn half is upstream's `drawRound_ok` (no premise).
 * `wordsAt`: the K5 P3 note's `WordsAt` conjunct, as a theorem (its definition's body, verbatim).
 
-**First caller (ruling 216): none yet, owed by Layers' P3** (`K5G.stepG_of_run` in `K5GroupStep.lean`, branch
-`layers/k5-p3`, HELD by rulings 273/293/297): once this lands, P3's `DoneG` drops its `WordsAt` conjunct and
-`stepG_of_run` cites `wordsAt`; P3 itself lands with P5. Until then this file is PROVED, NOT WIRED.
+**First caller: none yet, owed by Layers' P3** (`K5G.stepG_of_run` in `K5GroupStep.lean`): once this is
+wired, P3's `DoneG` drops its `WordsAt` conjunct and `stepG_of_run` cites `wordsAt`; P3 itself is
+wired together with P5. Until then this file is PROVED, NOT WIRED.
 -/
 
 namespace FlashVerify.Lane.Layers.K5G

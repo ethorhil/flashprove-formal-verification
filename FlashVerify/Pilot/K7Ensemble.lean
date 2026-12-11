@@ -90,7 +90,7 @@ Padding rows run the row's constraints and pull like any other row (their emit h
 So the padding input must be a valid row: entered, no reply, the zero chain value, token 0, nonce 0,
 and the next chain value **computed by upstream's `queryW`** at the row's `(lab, r)`. With the zero
 default the padding rows fail `ent = 1` and pull a round fact (`next = 0`) no round row can make, and
-the witness generator never stops (measured on the build server, 8 Nov). -/
+the witness generator never stops (measured). -/
 
 /-- The little-endian `u64` at word `k` of `b`. -/
 def leWord (b : ByteArray) (k : ℕ) : ℕ :=

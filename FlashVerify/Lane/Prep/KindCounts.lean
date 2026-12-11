@@ -1,4 +1,4 @@
--- Imported from Codex 4.6 prep (build server codex/4-6-lanes @ 9a6362d, Job1/Counts.lean).
+-- Imported from the step-4.6 preparation (Job1/Counts.lean).
 import FlashVerify.Census.Total
 import FlashVerify.Census.Draws
 

@@ -7,7 +7,7 @@ round passes at all) depends on call 0 alone: blocks 0 and 1 of the answer both 
 the work test reads block 0, and the next chain value is block `firstBlock w - 1 ∈ {0, 1}`.
 So a chunk row that carries `rho` and hashes call 0 only gives exactly upstream's chain step;
 the other calls (the trits, `cfF`) are a function of the same inputs and can be recomputed later
-from `rho` (lane note K8-0, section 4; contract 16.2 rule 1).
+from `rho` (contract 16.2 rule 1).
 -/
 import Fmt.Rules5
 

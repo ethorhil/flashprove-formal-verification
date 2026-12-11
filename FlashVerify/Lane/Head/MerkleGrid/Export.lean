@@ -15,7 +15,7 @@ over Goldilocks at the LogUp balance, through CLean's lowering and Plonky3 print
 private input is three hint tables: `hintN 13 1 13` (1 cell: the grid hint row count),
 `hintRow 13 1 13` (`H` rows of `rowW 13 = 417` cells: key, 13 parents), `readerKey` (`R` rows, every
 reader cell). `withProverInput` only declares them; tables, channels and verifier are the proved
-ensemble's (`exported_opened`). Driven by `tools/rc2_fixture.lean`.
+ensemble's (`exported_opened`).
 -/
 
 namespace FlashVerify.Lane.Head.MerkleGrid.Export

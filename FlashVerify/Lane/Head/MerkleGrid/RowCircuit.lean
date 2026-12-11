@@ -6,7 +6,7 @@ set_option relaxedAutoImplicit false
 /-!
 # RC-2, stage 2a: the slot-row circuit (`SlotRowGadget`)
 
-Card RC-2 stage 2a (Head lane). The circuits whose constraints `MerkleGrid/Row.lean` reads:
+RC-2 stage 2a.The circuits whose constraints `MerkleGrid/Row.lean` reads:
 
 * `slotC` (one slot, `SIn`): bits, links with inverses, order, copies, crosses, one `vertex` pull per
   level gated by `en`, the tree selector. Sound and complete for its value statement `SlotOK`.

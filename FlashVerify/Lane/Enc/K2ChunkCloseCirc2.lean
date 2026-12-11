@@ -12,17 +12,16 @@ them — `hcols`, `hc`, `ho`, `hw`, `hx` and the data `av`, `w`, `left`, `idx` t
 in-circuit checks on the row's own cells, and leaves the rest named (`Ties2`):
 
 * `LimbRows` (K2-CT2r) on the logged columns `h.lg.cols` and on the fused ones `h.rest`: every G16
-  limb cell `< 2^32` **and every assembled word `< P`** (route (A), 14 Nov). Gives `hx` via
+  limb cell `< 2^32` **and every assembled word `< P`** (route (A)). Gives `hx` via
   `K2ClosePos.hx_of`, and the below-prime third of `wordsOK` via `K2ColsBelow`; class **a**.
-  **As of 15 Nov this is called from `closeMain` and lands in `CSpec.l1`/`CSpec.l2`** — it used to
+  **This is called from `closeMain` and appears in `CSpec.l1`/`CSpec.l2`** — it used to
   be a hypothesis in `XSpec` with the circuit called nowhere.
 * `PosSet` (K2-CT3) on `posC`: the column is group 0's position cell down the rows (`Lay2.off 0`),
   the draws are the rounds cells `h.q.poss`, the product chains are the hint cells `t`, the copies
   are the other groups' position cells (`Lay2.off (q+1)`); gives `hcols` (`colsOk_of`), `hc`
   (`hc_of`), `ho` (`ho_of`, `left = []`), `hw` (`hw_of`); class **a**.
 
-What each remaining premise of `Ties2` is, by class, is in `docs/lane-notes/K2-CT6.md`. The new
-layout premises are plan constants (class **c**: `hlay`, `hoff`, `hnod`, `hlenT`, `hkey`, `hW`,
+The new layout premises are plan constants (class **c**: `hlay`, `hoff`, `hnod`, `hlenT`, `hkey`, `hW`,
 `hidx`) or the rounds row's guard (class **b**: `hposB`, `hmod`, from `K2ChunkGuard.guardK_facts`'
 G34 `inRange`). No honest-run lemma is used.
 
@@ -82,11 +81,10 @@ def posC {α : Type} (h : CHz z α) (t : ProvableVector (fields (L2.n + 1)) (L2.
 
 /-- **What the v2 row's extra check says** (`PosSet`).
 
-**`LimbRows` is no longer here.** Until 15 Nov this structure carried `l1`/`l2`
+**`LimbRows` is no longer here.** This structure used to carry `l1`/`l2`
 (`K2LimbRange.RowSpec` on the logged and the fused positions) as HYPOTHESES, and
 `K2LimbRange.LimbRows.circuit` was called from no row at all — the check was proved and not wired
-(CT6 steps 1–3 of `docs/lane-notes/K2-CT2r.md:27-36`, written 13 Nov, never done). `closeMain`
-now calls it twice, so `CSpec.l1`/`CSpec.l2` are facts the row DISCHARGES and `ties_of` takes them
+(CT6 steps 1–3). `closeMain` now calls it twice, so `CSpec.l1`/`CSpec.l2` are facts the row DISCHARGES and `ties_of` takes them
 as arguments instead of binding them. -/
 -- NOTE the arity: `XSpec L2 h t`, NOT `XSpec Ly L2 h t`. Dropping `l1`/`l2` removed the only
 -- fields that mentioned `Ly`, so Lean no longer auto-binds that section variable here and the

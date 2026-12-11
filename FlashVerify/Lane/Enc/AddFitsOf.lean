@@ -11,7 +11,6 @@ set_option relaxedAutoImplicit false
 Enc-K12 states the fields in `K2Join.lean` (`AddFits`, :387); Enc-SW proves them here and Enc-K12
 wires them in. Classes: (a) a check in the circuit of the chunk that consumes the fact, (b) an
 earlier chunk's fact that crosses by the cut relation or a finished channel, (c) plan/public data.
-See `docs/lane-notes/SW-ADDFITS.md`, section "Prover's findings".
 
 * `check_of_holds` — `AddFits.check` from SW-4's `Target.circuit` (a wrapper of
   `Target.targetOk_of_holds`; soundness direction only).

@@ -106,7 +106,7 @@ theorem prefix_of_parts {ft : Nat} {P : P15} {es : List Fmt.Entry}
 theorem why_some (cs : Ground.Clauses) (x : Option St) (s : St) (h : x = some s) :
     why cs x = .ok s := by simp [why, h]
 
-/-- Adapter from this card's named point refinement to the actual block's decide. -/
+/-- Adapter from the named point refinement to the actual block's decide. -/
 theorem point_decide (P : P15) (es : List Fmt.Entry) (s : St) (r : Fmt.RoundView)
     (cs : List (List (Nat × List UInt64)))
     (h : Ground.ok (Ground.groupL s.st.codes P.S.code P.S.maskCode) = true) :

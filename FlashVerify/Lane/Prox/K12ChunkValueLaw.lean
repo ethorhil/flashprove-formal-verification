@@ -26,15 +26,15 @@ The hist/tie part is generic (`HistLaw`): chain 1's instance `chain1Law` uses 4.
 stage recursion `claimV`/`keptV` (first proposal: fold = `lowV`, switch = `choiceV`, kept =
 `scaleV foldKeptFactor`).
 
-Gaps against 4.4's main files (written down, not patched; `docs/lane-notes/K12-C.md`):
+Gaps against 4.4's files (written down, not patched):
 * `ValOps` has no switch operation: `K12Ops.choiceV` is a Prox-side parameter.
 * `FirstRelW`/`FormTie`/`slotOf` are on `First.S`; K12's cuts are `T12` records inside `atFinish`
-  and the carried claim (`pass`) has no `FSlot`. Until 4.4's generic `Serial/ValueLawG.lean` lands,
+  and the carried claim (`pass`) has no `FSlot`. Until 4.4 has a generic `Serial/ValueLawG.lean`,
   K12 keeps a local slot/erase view (`SlotView`, generic `FormTie`) with K12 as the instance
   `k12View` (slots `Slot12`: `chain FSlot`, or the carried claim with `toFSlot = none`); the
   statement slots agree with 4.4's `slotOf` (`stSlot_eq_slotOf`).
 * Which closing's carried row is K12's input claim (`K12Ops.entry`) is not in 4.4's API.
-* No canonical bytes for `HistCell` on main: the hist's cell bytes `cb` are a parameter.
+* No canonical bytes for `HistCell` yet: the hist's cell bytes `cb` are a parameter.
 
 To reach the equality-only MS-1 interface the relation is quotiented by `EV12` (erased equality,
 same form positions, same form values): `Rel` is closed under it on the domain, and `unique` holds
@@ -101,11 +101,10 @@ theorem formAt12_erase (t : T12) (p : Pos12) :
   | passC => exact passForm12_erase t.pass _
   | passKept k => exact passForm12_erase t.pass _
 
-/-! ## The slot/erase state interface (local copy until 4.4's `Serial/ValueLawG.lean` lands)
+/-! ## The slot/erase state interface (local copy, pending 4.4's `Serial/ValueLawG.lean`)
 
 4.4 will state `FirstRelW`/`FormTie`/`slotOf` over a slot/erase state interface with `First.S` as
-one instance; K12 becomes another (`k12View`). Until then this is K12's local copy. The ops K12
-needs are listed in `docs/lane-notes/K12-C.md` ("Interface ops K12 needs from ValueLawG"). -/
+one instance; K12 becomes another (`k12View`). Until then this is K12's local copy. -/
 
 /-- **A slot/erase state view**: a state's stored forms by position, the state with its forms
 erased, and the slot of a position (read on the erased state, as 4.4's `slotOf (eraseForms s)`). -/
@@ -212,7 +211,7 @@ structure StageH where
   gammas : List OnBytes.E
   choice : List OnBytes.E := []
 
-/-- **Gap (owner 4.4 / Batch)**: what K12's stages need beyond 4.4's `ValOps` and `Parts`: the
+/-- **Gap (belongs to 4.4 / Batch)**: what K12's stages need beyond 4.4's `ValOps` and `Parts`: the
 switch's value operation, and the closing whose carried row is K12's input claim. -/
 structure K12Ops (ops : ValOps) where
   choiceV : List OnBytes.E → ops.V → ops.V
@@ -311,7 +310,7 @@ end Chain1
 /-! ## The cut relation -/
 
 /-- The record handle's cells, and the run-context handle's cells (`ArmCut.RunCtxH`, the BCtx
-split's one handle over the per-proof `Arm.RunCtx`; ruling 252 Q2 / 261). `relE` reads `recH` only;
+split's one handle over the per-proof `Arm.RunCtx`). `relE` reads `recH` only;
 `ctx` is read only by the context law `ctxLaw`. -/
 structure RecCut (F : Type) where
   recH : Digest32 F
@@ -343,7 +342,7 @@ theorem carry_unique {R : Nat} (x : Head.RoundChannel.CarryCut R (F P)) {c c' : 
 
 variable (RB : Ledger.BlobFor T12) (R : Nat) (H : CutHashI) (hH : H.InStatement)
 
-/-- **K12's context law** (ruling 261: the static relation, the handle read from the cells):
+/-- **K12's context law** (the static relation, the handle read from the cells):
 `ctxLaw E x R := x.ctx.Holds E R`. `E : CtxEnc` is the public context encoding (static). -/
 def ctxLaw (E : FlashVerify.Contract.ArmCut.CtxEnc) (x : Cells R (F P)) (Rc : Arm.RunCtx) : Prop :=
   x.ctx.Holds E Rc

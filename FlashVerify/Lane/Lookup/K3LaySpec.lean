@@ -6,8 +6,6 @@ set_option relaxedAutoImplicit false
 /-!
 # K3-lay's local spec: the record side of K3's head-calls place
 
-Notes: `docs/lane-notes/K3-lay-spec.md`.
-
 Upstream runs K3's place as a block (`Law.blockVia`, Via.lean:73): the chain reader
 (`Fmt.Rules8.step`) reads the place's rounds, each giving one `Fmt.RoundView` (`vals` from the
 message, `drawn` from the chain's answer); then the block's `decide := fun s rs _ => decideVia seat p
@@ -145,9 +143,9 @@ theorem owes_lay {h3 : Shape}
   owes_local claim X p h6 iU3 p3 lt lPd nsP hp hs hX hcensus ht hns hZ hXZ (L3 := layQ claim p3 n) LayS.rcd 0
     (n + 1) (fun _ _ hseg => segment_decide claim p3 n (Nat.zero_le n) hseg)
 
-/-- **The owed fact through a block-local lens** (4.4's L_c ruling). `ℓ : Lens Lloc (layQ …)` is
+/-- **The owed fact through a block-local lens**. `ℓ : Lens Lloc (layQ …)` is
 K3-lay's lens into the block's shared local run, placed at `j₀`; `hdown` is `Placed.down` at
-`p = 0`, `p' = n + 1` (from `Placed ℓ j₀` and `LensDown ℓ`, lane/front44 `ChainSeqBlock`). The
+`p = 0`, `p' = n + 1` (from `Placed ℓ j₀` and `LensDown ℓ`, `ChainSeqBlock`). The
 conclusion is the `hstep` of `MidFrame.owesAt_trans j₀ … (j₀ + n + 1)`: with the block's
 `OwesAt j₀ (Entry3 p3 ∘ rec ∘ ℓ.get)` (class (b)) it gives
 `OwesAt (j₀ + (n + 1)) (fun t => FromK3Lay6 … (ℓ.get t).rcd)`. -/
@@ -171,16 +169,16 @@ theorem owes_step {h3 : Shape}
     owes_lay claim X p h6 iU3 p3 lt lPd nsP n hp hs hX hcensus ht hns hZ hXZ (get t) (get t') he
       (hdown t t' hseg)
 
-/-- **`Join.K3LayOwes` through a block-local run** (W3, lead 3, 15 Nov). The handover's K3 lens is
+/-- **`Join.K3LayOwes` through a block-local run** (W3). The handover's K3 lens is
 onto the block's local run `Lloc` — **not** onto `layQ`, where `Handover.ℓ3` cannot exist for a
-chain-advancing block (`docs/obligations.md`, the `Join.Lens Lloc (layQ …)` row) — and K3-lay is
+chain-advancing block (the `Join.Lens Lloc (layQ …)` case) — and K3-lay is
 read off `Lloc` by a plain projection `get`, exactly as in `owes_step`. `hdown` is the down-direction
 over the lens's span `lpos lo = j₀ … lpos k₆ = j₀ + (n + 1)` (`hlo`, `hk6`); `K3Lloc.hdown_lloc`
 supplies it at `Lloc := K3Lloc.lloc …`, `get := LState.lay`, `j₀ := 0`. `hFr` matches the
 handover's `FromK3Lay6` to this one; `hrec` says the handover's record is K3-lay's.
 
 **What stays bound:** `h` itself, i.e. a law-carrying `Join.Lens Q Lloc` (an **instantiation
-obligation**, register row, OPEN); `hFr`, `hrec`, `hlo`, `hk6` (facts of that handover); the class
+obligation**, OPEN); `hFr`, `hrec`, `hlo`, `hk6` (facts of that handover); the class
 (c) premises `hp … hXZ` as in `owes_lay`. No `hlay` premise is left: it is `segment_decide` after
 `hdown`.
 

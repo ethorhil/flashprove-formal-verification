@@ -4,9 +4,6 @@ import Johnson.Desc.Own.SwitchRows
 /-!
 # Enc-SW: the value law's switch and sample parts (`openRowV`, `sampleRowV`, `formTie_switch`)
 
-Design: `docs/lane-notes/value-law-r2.md` §2, §9; survey and open premises:
-`docs/lane-notes/SW-VL.md`.
-
 - **Where the forms come from (upstream).** The K2 block (`First.K2.decideWith`, three arms) pushes
   an empty group (`newGroupP`), sends the new messages (`sendP`: their `sampleRows` have no forms),
   and adds `Own.swRows … = carried :: oldSamples ++ gens.flatten` to it (`switchBehind`,
@@ -222,7 +219,7 @@ theorem slotOf_eq_openRow {e : S} {q : FPos} {g r m : Nat} (h : slotOf e q = .op
 /-- **Off the open rows, a slot's value does not read `h.cur`, when `sampleRowV` does not.**
 The sample-row premise `hS` is needed: `Parts.RecipeLocal` constrains only `recipeV`, so a general
 `P`'s `sampleRowV` may read `h.cur`. (A premise-free version was tried first and is false for that
-reason; `docs/lane-notes/SW-VL.md`. For our `parts`, `sampleRowV` is constant zero, so `hS` is
+reason. For our `parts`, `sampleRowV` is constant zero, so `hS` is
 `fun _ _ _ => rfl`.) -/
 theorem valueOf_setCur_of (P : Parts Pl NL StageH ops) (hR : P.RecipeLocal) (pl : Pl)
     (h : Hist NL StageH) (pos : Option Positions) (seeds : List E)
@@ -284,7 +281,7 @@ variable (formVals : OnBytes.Form → ops.V) (recipeV : RecipeV Pl NL StageH ops
   (SV : SwVals Pl NL StageH ops) (pl : Pl)
 
 /-- **The switch keeps the tie.** `s → s'` is the K2 block; the hist moves by `setCur (some pos)
-seeds`. Premises (see `docs/lane-notes/SW-VL.md` for producers):
+seeds`. Premises:
 - step facts (a, from unfolding `First.K2.decideWith`): `hf`, `hcar`, `hrows`, `hother`,
   `hdraws`, `hblk`;
 - `hOpenKeep` (b): old open-row forms keep their value (vacuous: no open-row forms at a K2 start);

@@ -4,7 +4,7 @@ import FlashVerify.Contract.State
 /-!
 # Step 4.1 contract, part 9: composing digest-joined chunks (docs/contract.md section 13.4 item 4)
 
-Form B (`Statement.lean`, the owner's Q7 decision of 7 Nov 2026): the layout is `N` chunk ensembles,
+Form B (`Statement.lean`, decision Q7): the layout is `N` chunk ensembles,
 chunk `i` carrying the sequence from cut `i` to cut `i + 1`, its public cells the shared `pub` and
 the two cut digests. This file proves, once and generically, that all chunks accepting with matching
 digests gives the whole run **or an explicit collision** of the cut hash:
@@ -23,7 +23,7 @@ digests gives the whole run **or an explicit collision** of the cut hash:
   `StateRelR.ofLogs` (core by abstraction, each log by digest, length and open tail). The
   composition theorems take any `E` and never use `unique`.
 * `Cuts Q N`: the cut positions (`0 = pos 0 ≤ … ≤ pos N = len`).
-* `ChunkSpecR` (forward form, 8 Nov 2026; `ChunkSpec`, functional, the old form): what chunk `i`'s
+* `ChunkSpecR` (forward form; `ChunkSpec`, functional, the old form): what chunk `i`'s
   own soundness theorem proves about its public cells: every state behind its input digest leads,
   by a segment, to a state behind its output digest (or a collision); chunk `0` also gives a start
   state, chunk `N - 1` the finish test.
@@ -270,7 +270,7 @@ structure Cuts (Q : SeqSpec) (N : ℕ) where
 variable {Q : SeqSpec}
 
 /-- **What chunk `i` proves about its public cells** (its CLean soundness spec), **forward form**
-(lead's decision, 8 Nov 2026, docs/contract.md section 14.9): for **every** carried cells `x` behind
+(design decision, docs/contract.md section 14.9): for **every** carried cells `x` behind
 `digIn` and upstream state `s` they represent, there are cells `x'` behind `digOut` representing a
 state `s'` with the sequence running from `s` at cut `i` to `s'` at cut `i + 1`, and the last chunk's
 `x'` passes the finish test — or a collision; chunk `0` also gives start cells behind `digIn`

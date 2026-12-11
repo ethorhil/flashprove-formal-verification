@@ -3,7 +3,7 @@ import FlashVerify.Lane.Lookup.K3Open
 import Johnson.Top.H.EqPort.EqBits
 
 /-!
-# Lane Lookup, card K3-4b: the leaves' sumcheck is closed in the tail claims
+# Lane Lookup, K3-4b: the leaves' sumcheck is closed in the tail claims
 
 `K3Open.openV_eq` leaves the leaves' sumcheck open (no row). In the proof file the row is made in
 the tail claims, `eqCounts` (Johnson/Desc/First/TailClaims/Equations.lean:170):

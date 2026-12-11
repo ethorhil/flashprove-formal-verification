@@ -6,8 +6,7 @@ set_option relaxedAutoImplicit false
 /-!
 # The head front's chunk kind: the origin step at place 338 («H:1»'s front half)
 
-Design: `docs/lanes/head/enterHead-survey.md` ("Design"). Upstream: `K2.headFrontQ`
-(`Johnson/Top/H0/Tw/K2C/Head.lean:70`); it hashes nothing (survey, "Settled").
+Upstream: `K2.headFrontQ` (`Johnson/Top/H0/Tw/K2C/Head.lean:70`); it hashes nothing.
 
 * `HFP`: the part of the record the step reads and writes: `bt` (between and unmarked), `ent`
   (entered, unopened: K7's `entS`), `inL` (`check.inLink`), `link` (`check.frame.link`), `fr` (the

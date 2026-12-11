@@ -17,11 +17,11 @@ open OnBytes OnBytes.Model OnBytes.Model.HTailF2
 
 **DELIBERATELY UNUSED — do not "fix" this as duplication, and do not take it for load-bearing.**
 Nothing cites it: `coefBody_LS` below proves through `simp [onRow, …]`, the *definition*, not this
-lemma. It is kept on the lead's ruling (14 Nov) because its cost is two lines plus a build-time
+lemma. It is kept because its cost is two lines plus a build-time
 check, and an audited orphan is not dead weight the way an unaudited one would be — the
 `#print axioms` line *performs* a check rather than documenting one.
 
-**The general form lives on main and is stronger: `FKeep348.OnlyTrees.onRow`** (Batch), where
+**The general form is stronger: `FKeep348.OnlyTrees.onRow`** (Batch), where
 `OnlyTrees F F' := { F' with trees := F.trees } = F` — every non-`trees` field, against this one
 field. Cite that, not this, for anything new. Note `OnlyTrees` means only-trees *within `F`*: it says
 nothing about `tl`. -/

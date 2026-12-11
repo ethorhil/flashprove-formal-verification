@@ -25,8 +25,7 @@ row 0 is never read, the step counter starts at 1). `tools/k2_fixture.lean` writ
 * **`exported_capCuts`**: for every position chunk `i` (`1 ≤ i ≤ c`) of the cap schedule `capCuts`,
   the printed ensemble at that chunk's length is sound to `ChunkSpecR` for chunk `i`.
 
-The rounds chunk (`i = 0`) and the close chunk (`i = c + 1`) are not in this export (see
-docs/lane-notes/K2-C.md, "K2-C export").
+The rounds chunk (`i = 0`) and the close chunk (`i = c + 1`) are not in this export.
 -/
 
 namespace FlashVerify.Lane.Enc.K2Chunk.Export

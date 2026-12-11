@@ -5,8 +5,6 @@ import Johnson.Desc.ProofFile.Honest.K3.Shape.ClaimRuns
 /-!
 # K4-front's plan premise `P` as two (a) checks on the stored constant
 
-Design: `docs/lane-notes/k4-skel-design.md` §5 (supersedes §4), `docs/lane-notes/k4-skel-bc-cut.md`.
-
 K4-front's skeleton law holds only under two stable facts about the PLAN (`plan s = chainSh s`):
 the ledger is sized (`vp.size = mf.size = gotF.size = ns`, upstream `sizedB` on the ledger's
 shape) and every degree of the K4 owner's two sumchecks (`ow.H.tV.p`, `ow.H.fo.leaves`) is at
@@ -26,10 +24,8 @@ plan premise `P` of `ClaimSplit.SkelLawP`.
   by `FrontPCk pl₀`.
 -/
 
--- STATUS (13 Nov): UNCHECKED. No Lean check of this file has completed: a local scratch check
--- (sections 1-2 only, SkRun inlined) printed nothing, not even for a deliberately false `example`,
--- so it did not run; build server job chk-batch-20261113-122831-54402 queued, no result. See
--- docs/lane-notes/k4front-p-state.md. No `sorry` written; every proof below is unverified.
+-- STATUS: UNCHECKED. No Lean check of this file has completed.
+-- No `sorry` written; every proof below is unverified.
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

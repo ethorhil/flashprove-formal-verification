@@ -5,37 +5,35 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# A lane's block duty directly over `Q` (rulings 213, 216; Front run stack (2))
+# A lane's block duty directly over `Q` (Front run stack (2))
 
 `ChainSeq.blockDutyPlaced` (ChainSeqBlock.lean) is generic in the sequence `L` and the frame
 `B : BFrame nP nO L`, and `ChainSeq.MidFrame` has no chain-specific field. So a block lane (Head, K3,
 Layers) builds its duty **directly over `Q`**, with `B := QFrameData.qB D`, and gets a
 `Duty (qB D) Fs k (k + 1)` (the shape `Meets.ofSpans` takes). No `liftChain`, no `LiftQData.hwrap`,
-no wrapper chunk. This file is the once-written part (revised after Head (5)'s review,
-`side-session-notes/head-5/review-qblock.md`):
+no wrapper chunk. This file is the once-written part (revised after a design review):
 
 * `frameQ`: a mid record frames the run state `s` when `s` is in the chain's phase, the record's
   frame-handle cells `hx x` ARE the frame handle of the rest of the run (`fh (ℓ.frame s)`), and its
   run digest `hQ x` wraps (`W`) a chain digest standing for the chain state. Carrying the handle as
-  cells is what lets the exit chunk write the next cut without a binding lemma (review item 3).
+  cells is what lets the exit chunk write the next cut without a binding lemma.
   `frameQ_copy`: a chunk that copies both keeps the frame.
 * `WBind W`: the wrapper's digest relation binds its two parts, up to a collision (a property of a
   hash-shaped `W`; the instance proves it once). `frameQ_of_cutQ` (**entry converter**): a run cut
   in `cutQ` form at `d`, the chain's phase, and the record's opening of `d` into `(di₀, hx x)` frame
   the record, or a collision.
-* `ph_of_phaseAt_proof` (review item 2): the chain's phase at a block position, from
+* `ph_of_phaseAt_proof`: the chain's phase at a block position, from
   `Q.PhaseAt` (which `phaseFacts` in `Fs` supplies at every position).
 * `midQ`, `wholeStepQ`: the lane's `MidFrame` over `Q` and the whole-step lemma at `Q` from the
-  lane's at its chain; `Done` sees the chain's START state too (review item 4: K6's local state
+  lane's at its chain; `Done` sees the chain's START state too (K6's local state
   carries no `RunCtx`).
 * `cutQ_put`, `cutQ_put_of_frame` (**exit converter**): the run cut after the step at a digest the
   exit chunk wrote from the record's handle cells.
-* `Duty.oneChunk` (review item 1): the one-chunk block duty (K6 at 341 and K11 at 346 are each the
+* `Duty.oneChunk`: the one-chunk block duty (K6 at 341 and K11 at 346 are each the
   only chunk of their block), entry `Bnd k`, exit `ArmCut (k+1) ∧ Out`.
 
-**First intended caller (ruling 216, so this does not land proved-but-unwired): Head (5)'s K6 block,
-link 24 piece 4 of the first chain (`K6Stored.chunkSoundR_wired6C`, whole-run index 341; plan
-`side-session-notes/head-5/exits-to-Q-203.md` §1, ruling 203), through `Duty.oneChunk`,
+**First intended caller (so this is not left proved-but-unwired): Head's K6 block,
+link 24 piece 4 of the first chain (`K6Stored.chunkSoundR_wired6C`, whole-run index 341), through `Duty.oneChunk`,
 `wholeStepQ`, `cutQ_put_of_frame`; then K11 (index 346) and K3 (Lookup piece 4, the first user of
 `frameQ`/`frameQ_copy` in mid chunks). Until one of them calls this file, everything here is PROVED,
 NOT WIRED.**

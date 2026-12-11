@@ -7,8 +7,6 @@ set_option relaxedAutoImplicit false
 /-!
 # K7 at its real entry cut: the lens, `ReadsTie`, and K7's chunk soundness about the true state
 
-Analysis: `docs/lanes/head/K7-premises.md` ("At the real cut").
-
 The whole run `Q` (block level, 4.4/4.7's `Join.blockQ`; its state is not fixed yet) holds the first
 chain's record. K7's lens into it is **stated as a structure hypothesis** `Lens7`: a contract
 `Join.Lens Q (q7 lab r V)` whose `get` is K7's lens `k7Get` on the record `recOf q` and a chain value
@@ -28,10 +26,10 @@ chain's record. K7's lens into it is **stated as a structure hypothesis** `Lens7
   `q'` behind the lifted exit cut, a whole-run segment `q → q'`, frame kept, whose record has the
   same reply. Or a `Blake2bCollision`.
 
-**Edited by front44 (15 Nov 2026), not by Head:** `front44/chain-carry` weakens `Join.Lens.get_put`
+**Edited for a 4.4 change, not by Head:** 4.4's chain-carry change weakens `Join.Lens.get_put`
 to segment-reachable `t` and adds `∨ Blake2bCollision` to `CopiesHandle`/`WrapsStmt`, so the change
-that forces these four edits carries them (Lead 3): `copies_of_wraps` passes the collision through,
-`k7_sound_lens`'s exit disjunct widens `HashCollision` → `Blake2bCollision` (approved, forced), and
+that forces these four edits carries them: `copies_of_wraps` passes the collision through,
+`k7_sound_lens`'s exit disjunct widens `HashCollision` → `Blake2bCollision` (forced), and
 the two `get_put` rewrites take the segment `hseg'`.
 
 No honest-run or completeness lemma is used; nothing here cites `AtMgA`/`reply_kept_but`.

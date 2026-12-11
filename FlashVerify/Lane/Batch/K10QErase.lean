@@ -4,10 +4,9 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# The closing's erased core is a function of the erased core (D8, closing case; Batch (8), ruling 243)
+# The closing's erased core is a function of the erased core (D8, closing case; Batch (8))
 
-The erasure-congruence row (UNOWNED, sizing note `front44-4-relf-bridge.md`; ruling 243 gives Batch the
-close[0]/close[1]/close[2] cases) asks, for a writer of chain 1's record, that its effect on
+The erasure-congruence obligation (its close[0]/close[1]/close[2] cases belong to the Batch part) asks, for a writer of chain 1's record, that its effect on
 `firstCore ∘ eraseForms` be fixed by the erased core and the witness. `FirstRelHBlock.PutRecErasedCore g`
 is that statement for the closing's write `K9.putRec`. This file **proves** it for a concrete `g`:
 
@@ -19,15 +18,15 @@ is that statement for the closing's write `K9.putRec`. This file **proves** it f
 
 So a writer that holds the opened erased core and the record computes the new erased core in-circuit,
 and `firstRelH_putRec_fn` gives the new relation (`K10QExit.write_putRec`). **This is the WRITE half of
-close[1]'s erasure congruence only** (rulings 302/303): the record `r` is computed by `Close.kind P` from
+close[1]'s erasure congruence only**: the record `r` is computed by `Close.kind P` from
 `recOf s`, whose `st` and `live.frame` are not erased, and that the kind's step respects erasure is NOT
 proved here. **Not covered here (still owed):** that kind-step half; `Inv s'` (`InvF` at `putRec s r`:
-the row's "must keep `Inv`"); the frame form-fits preservation of ruling 294/299; close[0]
+the obligation's "must keep `Inv`"); the frame form-fits preservation; close[0]
 (`oneEquation`). (close[2], `shut`: `K9ShutErase`.)
 
 **Cited by** `K10QExit.write_putRec`, which `K10QExit.exit_claimRelD` (chunk D's exit law) cites.
-**First caller of that chain (ruling 216):** chunk D's one-chunk duty at each link's close[1] (D6 of
-`docs/lane-notes/batch8-chunkD-q-plan.md`). Until the duty cites it, PROVED, NOT WIRED.
+**First caller of that chain:** chunk D's one-chunk duty at each link's close[1] (D6).
+Until the duty cites it, PROVED, NOT WIRED.
 -/
 
 namespace FlashVerify.Lane.Batch.K10QErase

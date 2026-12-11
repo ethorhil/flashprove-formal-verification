@@ -7,7 +7,7 @@ trits `cfF` abstract.
 and combinations are the place's, (t) `tabs`), and then its result is `seat.lay` of the drawn trits
 and the place's first columns. The trits enter only through `lay`: the checks read the record and
 the place alone. So a chunk can check `Pre` on the carried record and leave `cfF` as the recipe
-`trits ρ_K8` (contract 16.2 rule 1; lane note K8-0), recomputed in the door chunk.
+`trits ρ_K8` (contract 16.2 rule 1), recomputed in the door chunk.
 -/
 import Johnson.Desc.First.K8.Hear
 

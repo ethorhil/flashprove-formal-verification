@@ -1,4 +1,4 @@
--- Imported from Codex 4.6 prep (build server codex/4-6-lanes @ 9a6362d, Job1/LinkEntries.lean).
+-- Imported from the step-4.6 preparation (Job1/LinkEntries.lean).
 import FlashVerify.Census.Link
 set_option autoImplicit false
 set_option maxRecDepth 100000

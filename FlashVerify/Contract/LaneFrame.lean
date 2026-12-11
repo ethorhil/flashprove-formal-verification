@@ -6,7 +6,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# The generic frame wrapper, contract side (Layers; 4.7 review task 7)
+# The generic frame wrapper, contract side (Layers; step 4.7)
 
 A lane proves its chunks on its **local** sequence `L` (state `L.σ`). In the whole run `Q` its state
 is one part of a bigger state; the rest (the **frame**, `ℓ.Fr` of the lane's `Lens`) must ride

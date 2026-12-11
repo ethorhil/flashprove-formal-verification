@@ -7,7 +7,7 @@ Writes `slice-k1/out/k1.rs`: `exportK1 lab r0 1 1` at the label and counter of
 (the honest run passes for any `R0 < 2^32 - 2`; its value is a plan fact of `tie_send`) and the step's
 padding row = the honest step row with `en = 0`. The input cells
 (`fixtures/k1/input.json`: 98 public, 295 prover) come from `tools/k1_fixture.lean`.
-Run from the repo root (build server): `lake env lean --tstack=262144 tools/k1_export.lean`.
+Run from the repo root: `lake env lean --tstack=262144 tools/k1_export.lean`.
 
 **K1-Cr (rows).** Now `exportK1R … msK1`: the chunk on `Send.circuitRows` with the stand-in message
 plans `Export.msK1`; the input has `295 + 6 nr` prover cells (`nr = cellsL msK1`). Paths: `K1_INPUT`

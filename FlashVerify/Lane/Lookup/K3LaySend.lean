@@ -7,11 +7,11 @@ set_option relaxedAutoImplicit false
 /-!
 # Lane Lookup, row A step 2 (cont.): the K3-lay SEND rows (S8 and the other message rounds)
 
-Ruling 211 (1): the K3-lay rows check nothing beyond the chain; they LOG what each round sent and
-drew, and the record chunk replays the log (ruling 211 (2), sizing note §7, §8). `K3LayDraw.dStep`
+The K3-lay rows check nothing beyond the chain; they LOG what each round sent and
+drew, and the record chunk replays the log. `K3LayDraw.dStep`
 is that row for a round that sends nothing. This file is the row for a round that **sends `k ≥ 1`
 elements** (`3 k` message words) and draws `d`: S8 (open), and later the Sum/Level rounds, whose
-arithmetic the tie concludes from the views (ruling 211 (1)), not from the rows.
+arithmetic the tie concludes from the views, not from the rows.
 
 * `sStep lab k sh q hq`: `dStep` plus the elements of the message (`K5G.ElemsW`, K5's round row: each
   element's three words canonical, the cells their value); the log update is the sent elements, then
@@ -23,9 +23,9 @@ arithmetic the tie concludes from the views (ruling 211 (1)), not from the rows.
 That only shrinks what the circuit accepts, so it is sound for "circuit accepts ⇒ verifier accepts";
 the honest prover's words are field elements, canonical.
 
-**First caller (ruling 216): `K3LayKindF.sendFam`** (cites `sStep`, `sDuty`, `sStep_names`), which is itself PROVED,
-NOT WIRED: `K3LayKindF.kind3F` has no caller yet; the first caller will be the K3-lay ensemble at a K3 place (sizing
-note §4 step 4, then `k3DutyLloc`); not written.
+**First caller: `K3LayKindF.sendFam`** (cites `sStep`, `sDuty`, `sStep_names`), which is itself PROVED,
+NOT WIRED: `K3LayKindF.kind3F` has no caller yet; the first caller will be the K3-lay ensemble at a K3 place
+(then `k3DutyLloc`); not written.
 -/
 
 namespace FlashVerify.Lane.Lookup.K3LayC
@@ -222,7 +222,7 @@ theorem roundStepV_shape (lab k : ℕ) (sh : Shape) (hn : sh.n = 3 * k) :
   subst hn
   rfl
 
-/-- **The sent words are below `P`** (ruling 297): `ElemsW`'s spec gives each word `.toU.toNat < P`
+/-- **The sent words are below `P`**: `ElemsW`'s spec gives each word `.toU.toNat < P`
 (`K5C.ElemW.Spec`'s first conjunct), so the words the round's view hashes are field words. -/
 theorem elemsW_words_lt {k : ℕ} {msg : Vector (Word (F P)) (3 * k)} {vs : Vector (Ext (F P)) k}
     (h : Layers.K5G.ElemsW.Spec k msg vs) : ∀ x ∈ msg.toList.map wordOf, x.toNat < P := by

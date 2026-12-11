@@ -11,7 +11,7 @@ ds` (SW-1/SW-2). `readOld` does no arithmetic before G16: G8–G15 are look-ups 
 plan's), the book update, and a layout of the opened columns. So the work splits in three:
 
 * **Static** (`staticOk i L`, a Bool on the **live** switch input `i.book`/`i.st`/`i.old`; no stored
-  file holds it, so it is NOT decided at the stored files (soundness audit, 9 Nov): it comes from
+  file holds it, so it is NOT decided at the stored files: it comes from
   SW-3d's circuit check or SW-3t's `BookTie.StaticFits.static_ok`): G13 (places), G14, G8–G11 at every opened tree (`openS`,
   which also makes the book update), every opened tree at the positions' range `L` (the only case
   supported: then a tree's own list is `pos.all`, no `% 2^logN` re-sort, no `idxOf?`), and the

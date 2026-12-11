@@ -9,14 +9,14 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# `BlocksDecomp` for the stored chain 1 (Front run stack (4), ruling 125/260 Q6, plan P3)
+# `BlocksDecomp` for the stored chain 1
 
 `ChainSeq.BlocksDecomp c n linkOf` (`Contract/ChainSeq.lean`) is a named hypothesis that the chain's
 links are `linkOf 0 … linkOf (n-1)`. This file proves it for the stored proof description's first
 chain `Arm.Stored.FStored.first`, **from upstream's driver**, with `n = 25` and each `linkOf j` the
 driver's segment `First.linkAt H j (IM.subW j)` behind the reply guard.
 
-Route (upstream file:line, `docs/lane-notes/qchains-plan.md` § P3):
+Route (upstream file:line):
 1. `onlineDescription … = .ok FStored` (`pseat_name`) unfolds through `onlineDescriptionAfterTests`
    (`Johnson/Desc/ProofFile/OnlineDescriptionFromBlockTables.lean:299-306`) to
    `chainBy Z base frames road = .ok c` and `FStored = fileDescBy … c`, whose `.first` is `c`
@@ -36,8 +36,8 @@ link `j` were not the driver's segment at number `j` and sort `subW j`. **`H` is
 `fill` of the stored base blocks, upstream's `chainBy_first_fill`); a consumer that needs `H`'s blocks
 gets them only through `First.linkAt H`/`First.blockAt H`, as `Lane/Head/K6Stored.lean` does.
 
-**First caller (ruling 216): none yet.** Owed by Head (`Lane/Head/K6Stored.lean`'s `hD : BlocksDecomp …`,
-now bindable to `blocksDecomp_stored`) and by Lookup's arm_lemma; wiring is the consumer's, noted by Front run stack.
+**First caller: none yet.** Owed by Head (`Lane/Head/K6Stored.lean`'s `hD : BlocksDecomp …`,
+now bindable to `blocksDecomp_stored`) and by Lookup's arm_lemma; wiring is the consumer's.
 -/
 
 namespace FlashVerify.Front.RunSt
@@ -118,7 +118,7 @@ theorem chain1_driver :
   rw [hsubs] at hfc
   exact ⟨_, _, c, hF, hfc⟩
 
-/-- **`BlocksDecomp` for the stored chain 1** (plan P3), with the per-link equation that carries its
+/-- **`BlocksDecomp` for the stored chain 1**, with the per-link equation that carries its
 content (module doc, non-vacuity): link `j < 25` is the driver's segment at number `j` and sort
 `IM.subW j`, behind the reply guard. -/
 theorem blocksDecomp_stored :

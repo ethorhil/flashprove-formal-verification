@@ -1,7 +1,7 @@
 # Step 4.2 census
 
-7 November 2026. Base `ce0bd8c`; upstream `9e2bdd8f`. Proof census reused from
-the M4 pack. Lean ties committed as `b36f02a` on `codex/4-2-census`.
+7 November 2026. Upstream `9e2bdd8f`. Proof census reused from an earlier
+extraction.
 
 **Estimate: budget 23–30 billion main cells. Chunking with proved composition
 looks necessary for the current backend.** This is a sizing model, not an
@@ -131,7 +131,7 @@ impossible. The large uncached closures were inventoried and not built:
 
 Inventories describe the initial cache, before small dependency repairs; see
 `missing-*.json`. These are missing build artifacts, not failed mathematical
-proofs. All traced steps have an owner; unresolved bindings are listed in
+proofs. All traced steps are assigned to a lane; unresolved bindings are listed in
 [untraced.json](../evidence/census/untraced.json).
 
 ## Ownership and integration
@@ -141,18 +141,17 @@ proofs. All traced steps have an owner; unresolved bindings are listed in
 unassigned step instances. Model-link frames belong to Layers or Head and
 reply; key lookup frames to Lookup and range; shared/third/link frames to
 Proximity and link; outer first-chain frames to Batch and close. Integration
-also owns enclosing `runCore`/slot tests; the map does not make them vanish.
+also covers the enclosing `runCore`/slot tests; the map does not make them vanish.
 
 **Tested:** source pins, the two independent link extractions, typed K14 versus
 dry key entries, complete ownership and contiguous offsets. Negative controls
 reject a missing roundless row, a changed kind and a shifted offset.
 The full default `lake build` passed (7,922 jobs). Its final guarded run used
 one Lean process and peaked at 10,165,896 KiB aggregate RSS (about 9.7 GiB).
-The initial broad attempt was interrupted when more dependents needed rebuilding;
+An earlier broad attempt was interrupted when more dependents needed rebuilding;
 its aggregate concurrency was not measured. No resource failure was observed.
 See [build-validation.json](../evidence/census/build-validation.json).
 
-Lead action: import `FlashVerify.Census.Proof`, `.Key`, `.Link`, `.Draws` in the
-shared audit and copy its 36 `#print axioms` entries from `Census/Axioms.lean`
-(or import that file). No edits were made to `FlashVerify.lean` or
-`FlashVerify/Axioms.lean`, and no pinned statement was changed.
+The shared audit imports `FlashVerify.Census.Proof`, `.Key`, `.Link`, `.Draws` and
+prints the axioms of the census theorems (`FlashVerify/Axioms/Census.lean`). No
+pinned statement was changed.

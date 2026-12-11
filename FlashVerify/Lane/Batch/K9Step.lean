@@ -9,7 +9,7 @@ This small circuit is a component of chunk D; it is not a full `ChunkVm` step ro
 
 The draw, addition guards, equation, asRow, addRowP and clear circuits remain unimplemented.
 The whole-state shut row is developed separately in K9ShutStep.lean; this file retains the
-smaller projection interface. See ../out/REPORT.md for the validation status.
+smaller projection interface.
 -/
 
 set_option autoImplicit false

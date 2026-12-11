@@ -12,8 +12,8 @@ Upstream (read-only): `Johnson/Desc/First/Batch/Kind.lean` `adds` (`:159-175`: `
 Lane-level proof (D-L): no cuts, no circuit. The claims of all runs but K8's come from CL-1's claim
 ledger (`Lane/Batch/Claims.lean`, per-run interface `InvR`/`FactB`/`claimsInBy_of_appendsR`) through
 the in-chunk channel (`claimRead_channel`) or the hashed log (`holds_invR`); K8's run `K8.equations`
-bypasses the ledger (K8-7) and its claims are spliced back in at its message's `base` (lead decision
-K9-2, 8 Nov, `docs/step4-status.md`).
+bypasses the ledger (K8-7) and its claims are spliced back in at its message's `base` (design decision
+K9-2).
 
 **1. Claim intake.**
 * **`intakeR b k8 w F₀`**: the reader. Decode the whole stream `w` (`decAllClaims`, no count), splice
@@ -178,7 +178,7 @@ theorem intake_of_all {w : List (F P)} {chan : List Cl} (hw : decAllClaims w = s
   rw [List.append_nil] at this
   exact intake_of_dec _ _ F₀ chan [] this
 
-/-! ## 1b. The intake with K8's claims spliced in (K9-2b, lead decision of 8 Nov)
+/-! ## 1b. The intake with K8's claims spliced in (K9-2b)
 
 K8's run `K8.equations` bypasses the log (K8-7); every other run of the order logs its claims. The
 log (channel) therefore carries the claims of all runs but K8's, and upstream's `claimsInBy` list
@@ -255,7 +255,7 @@ theorem claimsUpTo_congr {f g : ℕ → List Cl} :
     rw [claimsUpTo_succ, claimsUpTo_succ, claimsUpTo_congr n (fun t ht => h t (by omega)),
       h n (by omega)]
 
-/-- **K8's claims put back** (the lead's `claimsUpTo_splice`): where every run below `n` but `j` is
+/-- **K8's claims put back** (`claimsUpTo_splice`): where every run below `n` but `j` is
 logged, all runs' claims are the logged ones with run `j`'s spliced in at the count before `j`. -/
 theorem claimsUpTo_splice (logged : ℕ → Bool) (ys : ℕ → List Cl) {n j : ℕ} (hj : j < n)
     (hoff : logged j = false) (hon : ∀ k, k < n → k ≠ j → logged k = true) :
@@ -302,7 +302,7 @@ theorem k8Logged_on {i j : ℕ} (hnd : order.Nodup) (hj : order[j]? = some (i, "
   obtain ⟨hk', ek⟩ := List.getElem?_eq_some_iff.1 he
   exact (List.Nodup.getElem_inj_iff hnd).1 (ek.trans ej.symm)
 
-/-- **At the end of the claim phase, K8's claims spliced in** (K9-2b, the lead's restatement of
+/-- **At the end of the claim phase, K8's claims spliced in** (K9-2b, a restatement of
 `intake_link`). The order's runs, each accepted by the ledger with its lane's fact `FactB` for its
 flag `k8Logged` (so K8's `FactB false` at run `j`: `ys j = k8`, its message handed the count `b`);
 the reader's stream `w` balancing the channel's pushes. Then the channel decodes to `chan`,

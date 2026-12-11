@@ -26,7 +26,7 @@ views** (`Exit`): the entry state `s0` (the copied core and rest represent it), 
 
 * `relO`: phase ≠ 1 is `relIn` = `K10RowVals.relRV … K` (skeleton plus values: the run-row handle
   read as `rowHandleV K s`; over core `CC × VC`; the view cells are scratch at entry), phase 1 is
-  `Exit`. (Until 9 Nov this was `K10RowCut.relR`, the full-stream handle; swapped here, only `relIn`
+  `Exit`. (This used to be `K10RowCut.relR`, the full-stream handle; swapped here, only `relIn`
   and `base_of_in` changed.)
 * `toIn`, `entry_of_in` (the previous chunk's duty: `K10RowVals.entry_of_rowsV`,
   `K10CoreView.entry_of_view`), `base_of_in` (the entry core and rest represent the entry state).

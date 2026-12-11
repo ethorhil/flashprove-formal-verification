@@ -4,7 +4,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# The stored key description and the key file's chain lists (Front run stack (4), plan P4)
+# The stored key description and the key file's chain lists
 
 Upstream `FlashProve.kseat_name` (`Johnson/Goal/Description/KeySeat.lean:27-35`) gives, at public
 files that are live, `X₀ m X N P` with `descAt X₀ lay fixedDigest = .ok (descriptionFromSource X N P)`
@@ -26,7 +26,7 @@ key chains' `ClT` is `Key.Claim`.
 * `chainsStoredK saltB`, `chainsStoredK_stored`: a `ChainsPub` with every settled field at the stored
   files, and `StoredT`, `StoredB`, `StoredCfg` proved.
 
-**Still a parameter (named instantiation obligation, owner Front run stack):** the leaf-salt length
+**Still a parameter (named instantiation obligation of the front part):** the leaf-salt length
 `saltB`, one value for all three files (plan P6: `plan.salt` or `32 + plan.salt`, bits/bytes composition
 open). **Not proved here (P5):** that the executable link arm walks `Census.linkBlocks` (traced as a
 definitional function of `linkProtocolChain frP`, no theorem).
@@ -38,8 +38,8 @@ copies the order in which `Fmt/Parsed.lean:315` lists them; that `chainSeq`'s `l
 description's (e.g. the proof file's, or an empty list: `KdStored`'s chain 1 is the key's first chain
 over the stored `X`, upstream `Desc.lean:51`).
 
-**First caller (ruling 216): none yet.** Owed by Lookup and range's arm_lemma (`ArmLemmaQ`: its `StoredB`/
-`StoredT` hypotheses can be discharged by `chainsStoredK_stored`); noted by Front run stack.
+**First caller: none yet.** Owed by Lookup and range's arm_lemma (`ArmLemmaQ`: its `StoredB`/
+`StoredT` hypotheses can be discharged by `chainsStoredK_stored`).
 -/
 
 namespace FlashVerify.Front.RunSt
@@ -96,12 +96,12 @@ def labTStored : Ch → ℕ
   | .two => 0x4c494e01
   | .three => 0x4c494e02
 
-/-- **The configuration and salt fields at the stored files** (plans P5/P6, `qchains-plan.md` § P5/P6):
+/-- **The configuration and salt fields at the stored files** (P5/P6):
 the three files share ONE configuration digest (upstream `cB Z`, `Vals/FastFull.lean:145`, passed to
 `armTAt`/`armLAt`/`armBAt`) and ONE leaf-salt length (`pAt (saltG G)`, `FastFull.lean:154, 206-282`, plan data);
 the link chain's label is `Params.labelLink = 0x4c4e4b01` (`OnBytes/Params/Chains.lean:48`) and its first own
 tree is `0` (`Desc/Link/OneChainFileDescription.lean` `runEnd`). The salt's VALUE is not fixed here (bits/bytes
-composition open, `qchains-plan.md` § P6); only that the three files share it. -/
+composition open, P6); only that the three files share it. -/
 structure ChainsPub.StoredCfg {ClT ClL ClB : Type} (P : ChainsPub ClT ClL ClB) : Prop where
   cfgT : P.KT.cfg = cStored
   cfgL : P.KL.cfg = cStored

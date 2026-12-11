@@ -2,7 +2,7 @@ import FlashVerify.Lane.Layers.K5Tables
 import FlashVerify.Lane.Layers.K5PlanStored
 
 /-!
-# Step 4.6 K5 (c-audit H2, E1, D8): the K5 premises closed at the stored public files
+# Step 4.6 K5 (H2, E1, D8): the K5 premises closed at the stored public files
 
 * **H2.** Every group g < 12 of the attention at the stored files has a configuration
   `Attention.fill Stored.PWc yFull sW l g = .ok cf` and a shape `Attention.shape cf = .ok S`, where
@@ -17,7 +17,7 @@ import FlashVerify.Lane.Layers.K5PlanStored
   (`A_stored`, from `planOk_stored'`).
 * **D8 (existence half).** At the stored W, K5's live block `k5AtN W l g before` exists for every
   g < 12 and every `l`, `before` (`k5AtN_stored`). Which block of the contract's list it is stays
-  open (class b, see the c-audit).
+  open (class b).
 -/
 
 set_option maxRecDepth 100000

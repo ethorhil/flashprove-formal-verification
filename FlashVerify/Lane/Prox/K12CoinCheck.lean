@@ -4,7 +4,7 @@ import FlashVerify.Lane.Prox.K12Coins
 # K12-COIN: the gadget "drawn stage coins = the decl block entries"
 
 A K12 stage chunk includes `stageCheck`: equality of its drawn-coin cells with the declC cells at
-the plan-fixed offsets of `K12Coins.Layout`. Kind (a), owner Prox.
+the plan-fixed offsets of `K12Coins.Layout`. Kind (a), belongs to Prox.
 
 * `cellEq N n a b`: generic assertion `xs[a q] = xs[b q]` for `q < n` on one cell vector
   (no count unrolled in a proof); soundness and completeness.

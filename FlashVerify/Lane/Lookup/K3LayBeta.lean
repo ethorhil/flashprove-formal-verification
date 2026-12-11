@@ -9,7 +9,7 @@ set_option relaxedAutoImplicit false
 /-!
 # Lane Lookup, row A: β ≠ 0 at the K3 places comes from the chain, not from a row check
 
-Ruling 211 (4) asks: does every Sum/Level call's β (the one element its "PSC Y" round draws) lie
+The question: does every Sum/Level call's β (the one element its "PSC Y" round draws) lie
 among the elements the round draws with `Fmt.drawNZ`? If yes, `SumOps`' `hβ` (upstream's
 `isZeroE β = false`) holds of the views the `Q3L` chain derives and the K3-lay rows need no zero
 check; if not, a Y row would need an in-circuit inverse check.
@@ -21,7 +21,7 @@ check; if not, a Y row would need an in-circuit inverse check.
   `isZeroE (E.ofTriple b) = false`. The view's draws are `Fmt.drawRound` of the round's row by
   `roundStepV`'s definition; `drawRound` draws the plain elements first and the `drawNZ` ones
   **last** (`HA.drawRound_elems`) — so the `drawNZ` elements are a **suffix** of the draws, not a
-  prefix as ruling 211 (4) phrased it. With `drawE = drawNZ = 1` the suffix is the whole list, so
+  prefix as the question was first phrased. With `drawE = drawNZ = 1` the suffix is the whole list, so
   the two readings agree here; for a shape with `drawE > drawNZ ≥ 1` only the LAST `drawNZ` elements
   carry the fact.
 * **Plan layer** (`key_y`, `proof_y`, by `decide`): in `K3ChunkKey.shapes` (place `key:c1:l0:p2`)
@@ -31,14 +31,14 @@ check; if not, a Y row would need an in-circuit inverse check.
 
 **Scope, stated so it is not over-read.** (1) The plan facts are about these Lean shape tables. That
 the tables are the stored places' shapes is the open class (c) row *"K3-C's `planStr` ↔ the stored
-place"* (`docs/obligations.md`), unchanged by this file. (2) Which rounds of a K3-lay plan run
+place"*, unchanged by this file. (2) Which rounds of a K3-lay plan run
 `SumOps`' Y op is fixed by the `Q3L` codes, which are not instantiated per place yet; the tie must
 place the Y op only on these shapes. (3) Nothing consumes these lemmas yet: their consumer is the
 tie theorem's Sum/Level part (`hβ`), after HA-1's composites.
 
-**First caller (ruling 216): none yet — PROVED, NOT WIRED.** The first caller will be the tie
+**First caller: none yet — PROVED, NOT WIRED.** The first caller will be the tie
 theorem's Sum/Level part, discharging `hβ` of `SumOk` / `LevelOk` / `BitsOk` at the K3 places
-(after `SumOps`/`LevelOps`, both on main); not written.
+(after `SumOps`/`LevelOps`); not written.
 -/
 
 namespace FlashVerify.Lane.Lookup.K3LayC

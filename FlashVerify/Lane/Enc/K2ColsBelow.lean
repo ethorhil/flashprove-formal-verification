@@ -9,7 +9,7 @@ set_option relaxedAutoImplicit false
 
 `FlashVerify.Arm.armStepB` gates on `wordsOK vs (w.leaves.map colOfLeaf)`, upstream's
 `viewWordsBelowPrime` (`Johnson/Desc/Block.lean:681-691`). That predicate is **three** tests under
-one name (lead's decomposition, 14 Nov): the rounds' `drawn.elems`, the rounds' `vals`, and
+one name: the rounds' `drawn.elems`, the rounds' `vals`, and
 **`v.opened`, the opened columns' words** — the third, and the only one the K2 chunk's own cells
 produce.
 

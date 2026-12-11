@@ -23,7 +23,7 @@ Writes `fixtures/k5/run<j>.json` (cut-in / cut-out `K5Cut` cells with `m = n`, d
 step hints `SH`: message words, nonce, next chain value, drawn element) and
 `fixtures/k5/input[-run<j>].json` (harness input). `K5_EXPORT=1` also writes the Rust file
 `slice-k5/out/k5.rs` (`K5C.Export.exportK5`). `lake env lean slice-k5/k5_fixture.lean` from the
-worktree root.
+repository root.
 -/
 
 open Lean FlashVerify.Lane.Layers.K5C

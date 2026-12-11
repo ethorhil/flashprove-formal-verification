@@ -7,9 +7,9 @@ set_option relaxedAutoImplicit false
 /-!
 # K5-C: the live route's tie to K5's decision, at the stored plan (D7 cited, not bound)
 
-Premise table row **D7** (`docs/lane-notes/layers-hypotheses.md`): the K5 group route's tie to K5's
+Premise table row **D7**: the K5 group route's tie to K5's
 decision (`K5GroupIff.decide_of_hrun`) needs `p.own = K5.ownC` (K5's own rounds are the stored
-ones). Until 15 Nov the route's top theorems bound it as a hypothesis. Here it is closed at the
+ones). Earlier the route's top theorems bound it as a hypothesis. Here it is closed at the
 stored public files and **cited**:
 
 * **`K5.own_stored`**: at the stored public value `W` (`publicOfO` at `storedPublicFiles`), every
@@ -22,12 +22,12 @@ stored public files and **cited**:
   They take `hW` and `hA` and cite `own_stored`.
 
 What stays open: **which** block the verifier runs (`g`, `l`, `before`, and that the block is
-`k5AtN W l g before`) is D8's block tie. It is an **instantiation obligation**, owner Layers (lead
-ruling 90, 15 Nov), NOT class (b) and not owed by 4.7 (CORRECTED: this docstring said "class (b),
-owed by 4.7" when D7 was gated). `(g, l = 2g+1, before)` are fixed by the stored plan, the same for
+`k5AtN W l g before`) is D8's block tie. It is an **instantiation obligation**, belonging to the
+Layers part, NOT class (b) and not owed by step 4.7 (CORRECTED: this docstring said "class (b),
+owed by 4.7" when D7 was bound). `(g, l = 2g+1, before)` are fixed by the stored plan, the same for
 every pub (upstream `Ground` is computed from the public files alone); the instance sets them to the
 plan's values and cites a placement theorem (candidate closer: upstream `IM.k5_of`, not yet cited).
-See `layers-hypotheses.md`, "D8 provenance". `W` is fixed by the stored public files (an
+`W` is fixed by the stored public files (an
 instantiation obligation on a public value). `hA` names the stored plan of group `g`; it is not a
 property of prover data.
 -/

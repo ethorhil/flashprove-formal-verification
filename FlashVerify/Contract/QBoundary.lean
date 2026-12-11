@@ -5,10 +5,9 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# The six boundary duties: a template whose hypotheses are the checklist (ruling 185)
+# The six boundary duties: a template whose hypotheses are the checklist
 
-Builder Composition; owner of record Front run stack (ruling 166). The obligations, their provenance and a size
-estimate are in `docs/lane-notes/composition-boundary.md`.
+Part of the Front run stack, built in Composition.
 
 **This file proves nothing about any circuit.** `Duty.boundary` packages a one-chunk duty `k … k + 1` from
 exactly the three things a boundary circuit must supply, and each hypothesis is NAMED for that thing:
@@ -26,11 +25,11 @@ span equations `Meets.ofSpans` asks for, so each instance is one row of the join
 `QFrameData.<k>Duty` constructors then state it at the chain cuts that `qB_bnd_<k>` names, so an instance writes
 its soundness against `cT`/`cL`/`cB` directly, never against `qCut`'s `if` chain.
 
-**First callers (rulings 216/218/220; nothing cites this file yet, so it is PROVED, NOT WIRED):** (1) the join
-table `joinTable` / `meets_run` in `Contract/MeetsSpans.lean` (ruling 166; owed by Composition, waits for `Layout`
-and `Q` on main), one row per boundary position `tc12, tc23, tl, lb, c12, c23`; (2) the six boundary CIRCUITS
-(ruling 224: owner Front run stack, builder Composition), each an instance of one `QFrameData.<k>Duty`.
-`Contract/MainB.lean`'s six boundary leaves (on `composition/mainb-map`, which never lands) are the map, not a caller.
+**First callers (nothing cites this file yet, so it is PROVED, NOT WIRED):** (1) the join
+table `joinTable` / `meets_run` in `Contract/MeetsSpans.lean` (owed by Composition, waits for `Layout`
+and `Q`), one row per boundary position `tc12, tc23, tl, lb, c12, c23`; (2) the six boundary CIRCUITS
+(provided by the Front run stack, built in Composition), each an instance of one `QFrameData.<k>Duty`.
+`Contract/MainB.lean`'s six boundary leaves are the map, not a caller.
 -/
 
 namespace FlashVerify.Contract.JoinB
@@ -235,7 +234,7 @@ def c23Duty (sets : RunSt → Prop) (chunk : Ensemble (F P) (ChunkPub nP nO))
   Duty.boundaryAt D.qB Fq D.qB_bnd_c23.1 D.qB_bnd_c23.2 sets chunk chunk_opens_entry_writes_exit
     step_keeps step_makes
 
-/-! ### The proof-side duties on the concrete steps (ruling 186)
+/-! ### The proof-side duties on the concrete steps
 
 `Front/BndSteps.lean` defines `stepLb`, `stepC12`, `stepC23` with their `_eq_some` iff lemmas, but does not
 instantiate `QSteps.bnd` with them. So each constructor below takes that instantiation as a NAMED hypothesis
@@ -331,12 +330,12 @@ def c23DutyOfStep {W₁ W₂ WJ : Type} (cfgP : FlashVerify.Front.RunSt.Bnd.ArmB
       · exact Or.inr hc)
     step_keeps step_makes
 
-/-! ### Any boundary on any step function, and the key side (ruling 186; Lead 5 after it)
+/-! ### Any boundary on any step function, and the key side
 
 `bndDutyOfStep` is the general form of the three constructors above: a boundary position `k` (its `posAt`
 lemma), the cut equations `qB_bnd_<k>`, a step function `stp` with its witness map `toW`, and the instantiation
 `h_bnd_is_step`. The key-side constructors below take `stp` itself as a parameter, because `front`/`tc12`/`tc23`/`tl`
-have no concrete step on any ref yet. When Front run stack lands `stepTc12`, `stepTc23` and `stepTl`, each instance
+have no concrete step yet. When the Front run stack provides `stepTc12`, `stepTc23` and `stepTl`, each instance
 is `stp := step<k> cfgP`, and the checklist becomes that step's `_eq_some`. -/
 
 /-- **A boundary duty at position `k` on a step function `stp`.** -/

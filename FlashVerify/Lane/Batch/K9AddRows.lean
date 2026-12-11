@@ -3,10 +3,10 @@ import FlashVerify.Lane.Batch.K9Sums
 /-!
 # K9-3 for Lookup's `BatchRows`: an ordered, routed relation `Adds`, sound and complete for `addList`
 
-Lookup's K8-7 (`FlashVerify.Lane.Lookup.K8Claims.BatchRows`, branch `lane/lookup`, not on main yet)
+Lookup's K8-7 (`FlashVerify.Lane.Lookup.K8Claims.BatchRows`, not imported here)
 asks Batch for `Adds : Fork → List Claim → Fork → Prop` with `Adds f cs g ↔ K9.addList f cs = .ok g`
-(the two fields `sound`, `complete`), built from Batch's row gadgets. When `lane/lookup` reaches main
-the instance is `⟨Adds, adds_sound, adds_complete⟩` (or `batchRows_fields`).
+(the two fields `sound`, `complete`), built from Batch's row gadgets. The
+instance is `⟨Adds, adds_sound, adds_complete⟩` (or `batchRows_fields`).
 
 **What `Adds f cs g` contains** (five fields, all from `K9Sums.lean`):
 * `fits` — **the guards**: for a non-empty list, `ListFits f cs` (door open, `chi` drawn, the numbers

@@ -2,7 +2,7 @@ import FlashVerify.Pilot.K3Tie
 import Johnson.Desc.First.Look.K3Whole
 
 /-!
-# Lane Lookup, card K3-7: the bits' sumcheck and the three roundless steps behind a K3 place
+# Lane Lookup, K3-7: the bits' sumcheck and the three roundless steps behind a K3 place
 
 * `bitsCall_shapeOk`, `bitsCall_ownSlots`, `bitsCall_hiding`: the bits' call (`K3.bitsCall`,
   Rounds.lean:203): m variables at a point, degree 3, ends `⟨2,1⟩`; `2m + 3` own slots.

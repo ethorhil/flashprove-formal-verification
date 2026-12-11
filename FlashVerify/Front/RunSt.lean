@@ -10,7 +10,6 @@ import Johnson.Desc.ProofFile.Pub
 /-!
 # RunState v2: the whole run's state for the block-level global `Q` (4.7 design §§1–5)
 
-Design: `docs/reviews/fable52-4-7-design.md` §1 (the global `Q` and `RunSt`), §5 (arm B beyond chain 1).
 Types, accessors and tiny lemmas only: no step function, no relations (the block-level `Q` and
 `ArmCut` are the next piece). v1 (`FlashVerify/Front/RunState.lean`) is kept as it is.
 
@@ -43,14 +42,14 @@ Types, accessors and tiny lemmas only: no step function, no relations (the block
     `FinAskedFacts`; so no part of `s₁`'s reply or request is kept after `c12`.
   - Phases 2 and 3 keep **chain 1's sent trees** `Sent₁` (its run value and sent roots, set at
     `c12`): chain 3 takes chain 1's trees, but `c12` drops chain 1's carry.
-  - **Every chain phase STORES its per-proof context `ctx : Arm.RunCtx`** (BCtx split, ruling 134;
+  - **Every chain phase STORES its per-proof context `ctx : Arm.RunCtx`** (BCtx split;
     `FlashVerify/Arm/StepR.lean`): the run value, the statement bytes and the taken senders that the
     chain's step reads through `Arm.BCtx.of K ctx`. It is set once, by the boundary that starts the
     chain (with the carry's first value, upstream `startChainW`, `lean/Fmt/Rules4.lean:248-263`):
     proof chain 1 at `lb`, chain 2 at `c12`, chain 3 at `c23` (chain 3's `taken` has TWO senders,
     chain 1's trees and the shared chain's Omega tree); key chains at `front`, `tc12`, `tc23`; the
     link chain at `tl`. It is STORED, not derived from `front`, because a chain lens's `getA_putA`
-    must hold for every value (design `export-cut-bctx-split.md` §4 item 5). Its tie to `pub` is a
+    must hold for every value. Its tie to `pub` is a
     class (a) check in the making chunk; the cut digest carries it after that (`ArmCut.RunCtxH`).
   - `ArmT` mirrors it with the key file's chain-1 state `Key.FirstState`; phase 2 keeps what the
     key file's `start₃` reads of `s₁` (`Key.firstOf s₁` and `s₁.lin`,
@@ -65,15 +64,13 @@ Types, accessors and tiny lemmas only: no step function, no relations (the block
   is the cut fact: made at `c12`, read at `c23` and `fin`, carried untouched as a set-once
   `JoinB.Fact` (`FlashVerify/Contract/LaneBnd.lean:77`). `finFacts_of` makes it. The key arm's
   twin is `KeyFinFacts` (`firstEndOk`, `up/Johnson/Desc/Key/Chain1.lean:76`), made at `T.c12`.
-* **`RunSt`: a product `FrontRec × ArmT × ArmL × ArmB`, not a sum** (4.4 lead's correction): every
+* **`RunSt`: a product `FrontRec × ArmT × ArmL × ArmB`, not a sum** (step 4.4): every
   arm is present; an unstarted arm holds its fixed start value `pre`, a finished one keeps its last
   state. Reason: a lane's `Lens Q L` (`FlashVerify/Contract/LaneLens.lean:33`) needs a total
   `get`/`put` with `get_put`, `frame_put` and `inj`; a sum has none. `Q`'s step is chosen by the
   position, so the arm is `Layout.armAt k`, a function of the position, not of the state. It is a
   four-field structure (named projections, `{ s with armB := t }`, `rfl` lemmas) with the same
   content as the nested product; `RunSt.equivProd` states that.
-
-Open points: see `docs/lane-notes/runst-v2.md`.
 -/
 
 set_option autoImplicit false
@@ -351,7 +348,7 @@ structure ArmB2 where
   /-- chain 1's sent trees, for chain 3 (set here at `c12`) -/
   sent₁ : Sent₁
   /-- chain 1's seal (the closing digest of its seal round, read at `c12`), for chain 3's statement
-  `Fmt.secondStm seal₁ seal₂` at `c23` (Front run stack (2), `Front/BndSteps.lean`; per proof, so
+  `Fmt.secondStm seal₁ seal₂` at `c23` (`Front/BndSteps.lean`; per proof, so
   state, never a parameter) -/
   seal₁ : ByteArray
   /-- the shared chain's per-proof context (set at `c12`; its run value is the binding tree's root) -/
@@ -437,7 +434,7 @@ structure ArmT2 where
   st : _root_.Desc.K14.St
   carry : ChainCarry
   /-- the key file's chain 1's sent trees, for its chain 3's `taken` (set at `tc12`; mirrors
-  `ArmB2.sent₁`, Head-5 review RISK-2) -/
+  `ArmB2.sent₁`) -/
   sent₁ : Sent₁
   /-- the key file's chain 1's seal (read at `tc12`), for its chain 3's statement
   `Fmt.secondStm seal₁ seal₂` at `tc23` (mirrors `ArmB2.seal₁`; `Front/BndSteps.lean`) -/

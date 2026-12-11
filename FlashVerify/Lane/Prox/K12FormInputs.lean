@@ -13,7 +13,7 @@ the missing row recipes or position history.
 
 The proposed unconditional reads-only lemma is false: `reads_not_formFits` and
 `reads_not_sameForm` give counterexamples. Arithmetic consumers are extensional under the shape
-premises of upstream's value laws. See docs/lane-notes/K12-6c.md for the consumer audit.
+premises of upstream's value laws.
 -/
 
 set_option autoImplicit false

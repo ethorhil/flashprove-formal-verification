@@ -8,9 +8,9 @@ set_option relaxedAutoImplicit false
 /-!
 # MS-1: multi-shape chunk kinds (a shape-indexed family of step tables plus a plan)
 
-Built from the reviewed spec (docs/ms-1-spec.md r2, `Lane/Layers/MS1Spec.lean`, and the Fable
-review's changes, docs/step4-status.md "MS-1 r2"). `ChunkVm.lean`, `ChunkVmStd.lean` and
-`ChunkVmEx.lean` are unchanged; a one-shape `ChunkVm.Kind` embeds as `ofKind`.
+Built from the reviewed spec (docs/ms-1-spec.md r2, `Lane/Layers/MS1Spec.lean`).
+`ChunkVm.lean`, `ChunkVmStd.lean` and `ChunkVmEx.lean` are unchanged;
+a one-shape `ChunkVm.Kind` embeds as `ofKind`.
 
 A multi-shape kind (`MKind`):
 * **the ends** (`Ends`): the chain guarantee `G` (`Reach` at the state messages, `hstate`; nothing
@@ -33,8 +33,8 @@ A multi-shape kind (`MKind`):
   `rowCompleteness`), the VM over `[entry] ++ List.ofFn steps ++ [exit]` (`vmL`, `MKind.vm`,
   `vmStmt`), and `MKind.soundness`.
 
-Inside a chunk a ledger is **write-only** (review change 1): a writing step absorbs its cells into a
-running log handle in `C` through `LogTable.Pull` (10-cell blocks, review change 2); a value read
+Inside a chunk a ledger is **write-only**: a writing step absorbs its cells into a
+running log handle in `C` through `LogTable.Pull` (10-cell blocks); a value read
 later in the same chunk rides in `C`. No table here is filled by the prover.
 -/
 
@@ -1026,7 +1026,7 @@ theorem Ends.ofPubKind_G (K : ChunkVmPub.Kind nP nO R cuts sb Start Finish i C R
 
 end OfPub
 
-/-- **Mid-chain chunks ignore `Finish`** (review change 4: a public-view kind runs `ChunkVmPub` in
+/-- **Mid-chain chunks ignore `Finish`** (a public-view kind runs `ChunkVmPub` in
 every chunk, with `pv := 0` mid-chain; only the last chunk binds the view). -/
 theorem chunkSpecR_mid {nP nO : ℕ} {Q : SeqSpec} {R : StateRelR Q.σ} {N L : ℕ} {cuts : Cuts Q N}
     {sb : StateBytes R.Cells L} {Start F1 F2 : PubIn nP nO (F P) → R.Cells (F P) → Prop} {i : Fin N}
@@ -1440,7 +1440,7 @@ theorem vm_tables : K.vm.tables = [K.ends.entryC] ++ List.ofFn K.stepC ++ [K.end
 
 theorem vm_verifier : K.vm.verifier = K.ends.verifier := rfl
 
-/-- The VM's tables need no assumptions (review change 3: the trivial `hA` facts). -/
+/-- The VM's tables need no assumptions (the trivial `hA` facts). -/
 theorem vm_assumptions : ∀ t ∈ K.vm.tables, ∀ input data, t.Assumptions input data := by
   intro t ht
   rw [vm_tables] at ht
@@ -1480,7 +1480,7 @@ theorem soundness {balance : Balance (F P)} (ens : SoundVmEnsemble (F P) (ChunkP
 
 end MKind
 
-/-- **The VM (spec `VmStmt`, with review change 3's assumption facts).** -/
+/-- **The VM (spec `VmStmt`, with the assumption facts).** -/
 def VmStmt {nP nO : ℕ} {Q : SeqSpec} {R : StateRelR Q.σ} {N L : ℕ} {cuts : Cuts Q N}
     {sb : StateBytes R.Cells L} {Start Finish : PubIn nP nO (F P) → R.Cells (F P) → Prop} {i : Fin N}
     {C : TypeMap} [ProvableType C] {RC : C (F P) → Q.σ → Prop} {ρ : ℕ → ℕ} {n : ℕ} {name : String}

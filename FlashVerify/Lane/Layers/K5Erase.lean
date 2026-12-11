@@ -4,9 +4,9 @@ import FlashVerify.Lane.Layers.K5HearOk
 /-!
 # Step 4.6 K5 converters: K5's seat and its lay, read through `eraseForms`
 
-The K5 group Duty's converter chunks (ruling 260; plan `docs/lane-notes/k5-converters-plan.md` §3–§4 on
-`lane/layers`) open the first chain's core **erased**, `firstCore (eraseForms s)`, never `s` itself. Two facts
-let them work there. **Layer: the state layer** (`First.S`); no circuit, no cells, no hash.
+The K5 group Duty's converter chunks open the first chain's core **erased**,
+`firstCore (eraseForms s)`, never `s` itself. Two facts let them work there. **Layer: the state
+layer** (`First.S`); no circuit, no cells, no hash.
 
 **What `eraseForms` touches** (READ, `Serial/Erase.lean:175-196`): `st` (`stErase`), `check`
 (`eraseCheck`) and `here` (`eraseHere`), and inside `here` only the `OnBytes.Form` fields: for `.att a`,
@@ -15,14 +15,14 @@ only `a.L` (`eraseLink`, i.e. `a.L.check.frame.rows.c` and its `kept[*].c`; `Era
 `noneWaits` (upstream `Johnson/Desc/First/State.lean:726-729`) reads only `rowsOwed`. Here the erased link is
 `eraseAtt a := { a with L := eraseLink a.L }`, and `eraseHere (.att a) = .att (eraseAtt a)` by definition.
 
-* **Seat facts** (§3 step 5): `seatOk_erased` (real → erased, at `eraseAtt a`), `seatOk_of_erased`
+* **Seat facts** (the converters' seat check):`seatOk_erased` (real → erased, at `eraseAtt a`), `seatOk_of_erased`
   (erased → real: the real link exists, erases to the one read, and the real seat holds),
   `exists_seatOk_erased_iff`; the ledger `a.F` is the same on both sides (`eraseAtt_F`), so `Sized a.F`,
   `F.next`, `Free a.F …`, `vp.size`, `mf.size` read off the erased link are the real ones.
   **Not an iff at a fixed link**: the erased state does not determine `a.L`'s forms, so
   `SeatOk (eraseForms s) (eraseAtt a) → SeatOk s a` is false in general (another real link with different
   forms erases to the same one); the converse direction is stated existentially instead.
-* **Erasure congruence for `laid`** (the K5 instance of the UNOWNED row in `Serial/FirstRelHBlock.lean`'s
+* **Erasure congruence for `laid`** (the K5 instance of the open obligation in `Serial/FirstRelHBlock.lean`'s
   header, in `PutRecErasedCore`'s shape): `eraseForms_laid` (state form), `firstCore_eraseForms_laid`
   (`= laidCore (firstCore (eraseForms s)) (eraseAtt a) h G`), and `firstCore_eraseForms_laid_of`, where the
   link is read off the erased core itself (`laidCoreOf`), so a writer needs only the opened core and `h`, `G`.
@@ -57,7 +57,7 @@ theorem eraseHere_att (a : AttOwn) : eraseHere (.att a) = .att (eraseAtt a) := r
 
 /-- `eraseHere` keeps the constructor `.att`, and the erased link is the erasure of a real one.
 Non-vacuity: if false, an erased core tagged `.att` could come from a real state at another mark (or with a
-different ledger), and §3 step 5's tag check on the opened core would say nothing about the real seat. -/
+different ledger), and the converters' tag check on the opened core would say nothing about the real seat. -/
 theorem eraseHere_eq_att {h : Here} {b : AttOwn} (hh : eraseHere h = .att b) :
     ∃ a, h = .att a ∧ eraseAtt a = b := by
   cases h with
@@ -70,7 +70,7 @@ theorem eraseHere_eq_att {h : Here} {b : AttOwn} (hh : eraseHere h = .att b) :
 /-! ## 1. `SeatOk` through erasure -/
 
 /-- **Real seat → erased seat.** Non-vacuity: if false, a converter reading the erased core could refuse an
-honest seat (the completeness side of §3 step 5's checks). -/
+honest seat (the completeness side of the converters' seat checks). -/
 theorem seatOk_erased {s : S} {a : AttOwn} (hs : SeatOk s a) : SeatOk (eraseForms s) (eraseAtt a) where
   owed := hs.owed
   here := by simp [hs.here, eraseHere_att]
@@ -80,7 +80,7 @@ theorem seatOk_erased {s : S} {a : AttOwn} (hs : SeatOk s a) : SeatOk (eraseForm
 
 /-- **Erased seat → real seat.** The seat facts checked on the erased state (`firstCore (eraseForms s)` is what
 e₀/e₁ open) hold of the real state, at a real link that erases to the one read, with the same ledger.
-Non-vacuity: if false, §3 step 5 could pass on an erased core while the real state is not at K5's seat
+Non-vacuity: if false, the seat check could pass on an erased core while the real state is not at K5's seat
 (owed rows, another mark, the lookup not laid, K5 already heard, or a failure mark), and `decide_succeeds` /
 `decide_iff` could not be cited at `s`. -/
 theorem seatOk_of_erased {s : S} {b : AttOwn} (hs : SeatOk (eraseForms s) b) :

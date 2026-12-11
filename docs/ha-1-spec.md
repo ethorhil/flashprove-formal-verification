@@ -1,9 +1,9 @@
 # HA-1: the hear arithmetic of K3, K4 and K5 — inventory and gadget spec
 
-Card HA-1 (decision of 9 Nov: "Multi-shape chunks and the hear arithmetic").
+Task HA-1: "Multi-shape chunks and the hear arithmetic".
 This file is the **inventory and the gadget list**, not the gadgets. Nothing here is proved or built.
 Tags: **[read]** = read off upstream or our files; **[derived]** = counted from the stored plans
-(`K5Chain.planStrS`, Lookup's `K3ChunkKey.planStr0` (commit 68edee1 of the working repository), `fixtures/k4/payload.json`)
+(`K5Chain.planStrS`, Lookup's `K3ChunkKey.planStr0`, `fixtures/k4/payload.json`)
 and the stage scripts; **[guess]** = an estimate.
 
 Instances counted:
@@ -47,9 +47,9 @@ Upstream paths are relative to `../upstream/FlashProve/lean`.
    **recipe** (first slot, plan-fixed variables, the challenges already in the heard table, the
    claim, eps, S0, T). Compute the coefficients with the same RowForm gadget where the claim is
    used.
-6. **Corrections to the earlier K5-C notes.** A K5 group step runs **8** masked sums, not seven:
+6. **Corrections to earlier K5-C counts.** A K5 group step runs **8** masked sums, not seven:
    2 score units, division, below, on, atIndex, key, cells. It draws **4** batch elements, not
-   three: gam (2 rows), om, om′, om″ (20 rows each). The other counts there (1,072 slots,
+   three: gam (2 rows), om, om′, om″ (20 rows each). The other counts (1,072 slots,
    162 rounds) agree.
 7. **`decide` adds no arithmetic** for any of the three kinds. Beyond `hear`, it only tests state
    flags and plan constants:
@@ -118,27 +118,27 @@ messages are linear in cells (`(j, v)` tuples), well under the rule: lookups ≤
 degree-3 row constraint instead of three Mul gadgets.
 
 "Spec side" names the lemma that already states what the gadget must meet. **to add** = not yet
-written; hours are inside the gadget's estimate.
+written.
 
-| id | Gadget | Inputs → outputs (cells) | Spec it meets | Spec side (existing / to add) | Cost | Est. h |
-|----|--------|--------------------------|---------------|-------------------------------|------|--------|
-| G0 | **Engine bridge** (spec only) | — | `MaskedSum.hear/row` ↔ `Fl.pscBegin/pscEnds/pscRow`; `Var` ↔ `Weight`; `hidingAt` ↔ `Psc.hidingWalk`; `powersFrom` ↔ `Model.powers` | upstream `toPsc`, `weightOf` (`Via/Rounds.lean:297-309`); K4Hear `Sc`/`beginP`/`endedP`; **to add**: `powers_eq_powersFrom`, `hidingAt_eq_walk` | 0 | 2–3 |
-| G1 | **LedgerTable**: prover-filled table, row k = value slot `j_k` (plan map), cells `(k, vp)`; finished; step rows pull it | write: `(k, vp)` pull by the writer step (vp = its computed or read value); content → exit blob through `CutHashI` | write-once ledger: `hide`/`hideRun` on free slots; `shown j = vp` after the write | K3Tie `setW`, `applyW`, `runW`, `hideRun_eq`, `steps_eq`, `freeIn_setW`, `runW_frame`, `applyW_ns/next/sizes`; **to add**: `take_eq` (K5 `take` = `runW F.next v 1`, via `hideRun_eq`), the "function table" lemma (one value per index) | per value slot: 1 table row (4 cells + multiplicity); 4 cells per pull; blob ≈ 3 cells per slot hashed (~1 compression per 5 E3) | 6–8 |
-| G2 | **SlotRead** | `j` (plan) → `vp` (3) | `F.shown j = some vp` | K3Tie `whole_eq`'s `shownEnds` step (`hsh`), `runW_frame`; **to add**: `shown_applyW` (read after a run) and the entry-blob seeding for slots written before the chunk | 4 cells per pull | 1–2 |
-| G3 | **FormValue** (publicPart of a plan-shaped form) | k reads `v_b`, weights `w_b` (cells or consts), const → T (3) | `F.publicPart C = some T`, C = const + Σ w_b·slot(s_b) | K5Sum `batched_eq/_zero/_succ` (form shape); **to add**: `publicPart_eq` (foldlM = sum of `coef·shown`) | k MAdd = 3k cells (+ k G2) | 2–3 |
-| G4 | **Begin** | mu (3, from the message), eps (3, drawn), T (3) → c0 (3) | `claim = mu + eps·T`; record start/target/eps/first | K4Hear `beginP`, `Sc`; K4Decide `pscBegin_out`; K3Tie `heardOf` | 1 MAdd = 3 cells | 1 |
-| G5 | **EndRound + EndValues** | c (3), dY sent (3dY), β (3) → c' (3); n end values (3n) → n G1 writes with factor β | `Round.PscRound dY 0` at moments `(1,0,…,0)` (equality at 0); `hideRun sEnd v β` | Round/Psc `round_spec_tie`, `equality_fixedInv`; K3Tie `tieClaim_round` (pattern), `whole_eq` (`wholeW` first part); K4Hear `sc_endP`, `endedP_same` | PscRound(dY) + n G1 pulls; factor β is a recipe (per-sum β in the heard table) | 2 |
-| G6 | **Powers** | x (3), n (plan) → n members (3n) | `powersFrom x n 1` (= `Model.powers x n`) | K5Sum `batch_eq`, `batch_iff`, `powersFrom_getD`, `powersFrom_length`; Batch K13Batt `tw_powersLoop`; G0 bridge | n − 1 Mul = 3(n−1) cells | 2 |
-| G7 | **HidingWalk** | the sum's challenges (from the heard table), plan vars → u (3·|u|), P (3) | `hidingAt (vars.zip r)` / `Psc.walk` read in the field | Batch K13Batt `hideM`, `tw_hidingWalk` (plain 3 only); K3Tie `tie_hiding` (one var); **to add**: `tw_hidingAt` for mixed point/plain vars | point var: d − 2 Mul; plain var: d − 1 Mul + 1 for the suffix product P (needs a reverse pass or one Inv per var, below) | 5–7 |
-| G8 | **RowForm** | first (plan), c, eps, S0, T, C's coefficients (plan or cells), u, P → row record: const (3) + slot coefficients, or the recipe (no cells) | `MaskedSum.row` / `Psc.rowForm` and its skeleton writes | K3Tie `whole_eq` (form = `rowForm …`), `tie_row`, `onSlots_eq`, `addMul_ents/slots/const`; K4Decide `pscRow_out`; **to add**: generic `rowForm_tw` (ents, slots, const in the field) | const: 2–3 Mul (+1 per C slot); coefficients: G7 | 4–6 |
-| G9 | **EndTerm** (menu: `a·b`, `a²·b`, `v0 − k·v1²·v2`, `x² − x`, 0) | ≤ 3 end values (3 each), const → S0 (3) | the caller's `endTerm` | K3Tie `tieEnd`; upstream `ProdV.level`, `tieV`, `partsV`, `bitsCall`, `levelIn` | 1–3 Mul (or one degree-3 row) | 1–2 |
-| G10 | **NonZero + Scale** | a (3) → a⁻¹ (3); optional form scale by −a⁻¹ | `isZeroE a = false`; `KT = row.scale (−1/eps)` | E3 `invSpec`; K4Hear `HearRuns.terms` | Inv = 3 cells; scale = 1 Mul per coefficient | 1–2 |
-| G11 | **StepDown** (K3 levels) | vL, vR (G2), xi (drawn) → next T (3); next form and point as recipe | `ProdV.stepDown` then `publicPart` | E3 `foldSpec` (a + g·(b − a)); **to add**: `stepDown_publicPart` | 1 FoldPair = 3 cells | 1 |
-| G12 | **EqTab** (exists) | k coords → 2^k entries | `eqTab z` | `FlashVerify/Field/EqTable.lean` (`EqTable k`) | 2^k − 1 Mul | 0.5 (wiring) |
-| G13 | **HeardTable + Lay**: challenges r, eps, claim, T, β and points, indexed by position or sum (same table pattern as G1); the step's lay writes the record's value fields | drawn and computed values → table rows; plan fields (first, sEnd, vars, forms' shapes) are recipes | K5 `laid` (Heard + G); K4 `laidS`; K3 `seat.put` | K5Seat `laid`, `lay_some_iff`, `decide_iff`, `decide_frame`; K4Decide `laidS`, `decide_iff`, `decide_frame`; K4Hear `HearRuns`; Lookup K3-8 seat | per value: 1 table row, 4 cells | 4–6 |
-| G14 | **Counter / Room** | entry cut's `next` and `ns` → equality with the plan constants | `F.next = p.first + offset(pos)`, `FreeIn F next (next + k)`, `next ≤ ns` | K3Tie `FreeIn` lemmas; K5HearOk "free slots" premise; K4 `hear_returns` room | 1 linear constraint per chunk + 1 range check | 1–2 |
+| id | Gadget | Inputs → outputs (cells) | Spec it meets | Spec side (existing / to add) | Cost |
+|----|--------|--------------------------|---------------|-------------------------------|------|
+| G0 | **Engine bridge** (spec only) | — | `MaskedSum.hear/row` ↔ `Fl.pscBegin/pscEnds/pscRow`; `Var` ↔ `Weight`; `hidingAt` ↔ `Psc.hidingWalk`; `powersFrom` ↔ `Model.powers` | upstream `toPsc`, `weightOf` (`Via/Rounds.lean:297-309`); K4Hear `Sc`/`beginP`/`endedP`; **to add**: `powers_eq_powersFrom`, `hidingAt_eq_walk` | 0 |
+| G1 | **LedgerTable**: prover-filled table, row k = value slot `j_k` (plan map), cells `(k, vp)`; finished; step rows pull it | write: `(k, vp)` pull by the writer step (vp = its computed or read value); content → exit blob through `CutHashI` | write-once ledger: `hide`/`hideRun` on free slots; `shown j = vp` after the write | K3Tie `setW`, `applyW`, `runW`, `hideRun_eq`, `steps_eq`, `freeIn_setW`, `runW_frame`, `applyW_ns/next/sizes`; **to add**: `take_eq` (K5 `take` = `runW F.next v 1`, via `hideRun_eq`), the "function table" lemma (one value per index) | per value slot: 1 table row (4 cells + multiplicity); 4 cells per pull; blob ≈ 3 cells per slot hashed (~1 compression per 5 E3) |
+| G2 | **SlotRead** | `j` (plan) → `vp` (3) | `F.shown j = some vp` | K3Tie `whole_eq`'s `shownEnds` step (`hsh`), `runW_frame`; **to add**: `shown_applyW` (read after a run) and the entry-blob seeding for slots written before the chunk | 4 cells per pull |
+| G3 | **FormValue** (publicPart of a plan-shaped form) | k reads `v_b`, weights `w_b` (cells or consts), const → T (3) | `F.publicPart C = some T`, C = const + Σ w_b·slot(s_b) | K5Sum `batched_eq/_zero/_succ` (form shape); **to add**: `publicPart_eq` (foldlM = sum of `coef·shown`) | k MAdd = 3k cells (+ k G2) |
+| G4 | **Begin** | mu (3, from the message), eps (3, drawn), T (3) → c0 (3) | `claim = mu + eps·T`; record start/target/eps/first | K4Hear `beginP`, `Sc`; K4Decide `pscBegin_out`; K3Tie `heardOf` | 1 MAdd = 3 cells |
+| G5 | **EndRound + EndValues** | c (3), dY sent (3dY), β (3) → c' (3); n end values (3n) → n G1 writes with factor β | `Round.PscRound dY 0` at moments `(1,0,…,0)` (equality at 0); `hideRun sEnd v β` | Round/Psc `round_spec_tie`, `equality_fixedInv`; K3Tie `tieClaim_round` (pattern), `whole_eq` (`wholeW` first part); K4Hear `sc_endP`, `endedP_same` | PscRound(dY) + n G1 pulls; factor β is a recipe (per-sum β in the heard table) |
+| G6 | **Powers** | x (3), n (plan) → n members (3n) | `powersFrom x n 1` (= `Model.powers x n`) | K5Sum `batch_eq`, `batch_iff`, `powersFrom_getD`, `powersFrom_length`; Batch K13Batt `tw_powersLoop`; G0 bridge | n − 1 Mul = 3(n−1) cells |
+| G7 | **HidingWalk** | the sum's challenges (from the heard table), plan vars → u (3·\|u\|), P (3) | `hidingAt (vars.zip r)` / `Psc.walk` read in the field | Batch K13Batt `hideM`, `tw_hidingWalk` (plain 3 only); K3Tie `tie_hiding` (one var); **to add**: `tw_hidingAt` for mixed point/plain vars | point var: d − 2 Mul; plain var: d − 1 Mul + 1 for the suffix product P (needs a reverse pass or one Inv per var, below) |
+| G8 | **RowForm** | first (plan), c, eps, S0, T, C's coefficients (plan or cells), u, P → row record: const (3) + slot coefficients, or the recipe (no cells) | `MaskedSum.row` / `Psc.rowForm` and its skeleton writes | K3Tie `whole_eq` (form = `rowForm …`), `tie_row`, `onSlots_eq`, `addMul_ents/slots/const`; K4Decide `pscRow_out`; **to add**: generic `rowForm_tw` (ents, slots, const in the field) | const: 2–3 Mul (+1 per C slot); coefficients: G7 |
+| G9 | **EndTerm** (menu: `a·b`, `a²·b`, `v0 − k·v1²·v2`, `x² − x`, 0) | ≤ 3 end values (3 each), const → S0 (3) | the caller's `endTerm` | K3Tie `tieEnd`; upstream `ProdV.level`, `tieV`, `partsV`, `bitsCall`, `levelIn` | 1–3 Mul (or one degree-3 row) |
+| G10 | **NonZero + Scale** | a (3) → a⁻¹ (3); optional form scale by −a⁻¹ | `isZeroE a = false`; `KT = row.scale (−1/eps)` | E3 `invSpec`; K4Hear `HearRuns.terms` | Inv = 3 cells; scale = 1 Mul per coefficient |
+| G11 | **StepDown** (K3 levels) | vL, vR (G2), xi (drawn) → next T (3); next form and point as recipe | `ProdV.stepDown` then `publicPart` | E3 `foldSpec` (a + g·(b − a)); **to add**: `stepDown_publicPart` | 1 FoldPair = 3 cells |
+| G12 | **EqTab** (exists) | k coords → 2^k entries | `eqTab z` | `FlashVerify/Field/EqTable.lean` (`EqTable k`) | 2^k − 1 Mul |
+| G13 | **HeardTable + Lay**: challenges r, eps, claim, T, β and points, indexed by position or sum (same table pattern as G1); the step's lay writes the record's value fields | drawn and computed values → table rows; plan fields (first, sEnd, vars, forms' shapes) are recipes | K5 `laid` (Heard + G); K4 `laidS`; K3 `seat.put` | K5Seat `laid`, `lay_some_iff`, `decide_iff`, `decide_frame`; K4Decide `laidS`, `decide_iff`, `decide_frame`; K4Hear `HearRuns`; Lookup K3-8 seat | per value: 1 table row, 4 cells |
+| G14 | **Counter / Room** | entry cut's `next` and `ns` → equality with the plan constants | `F.next = p.first + offset(pos)`, `FreeIn F next (next + k)`, `next ≤ ns` | K3Tie `FreeIn` lemmas; K5HearOk "free slots" premise; K4 `hear_returns` room | 1 linear constraint per chunk + 1 range check |
 
-Total for the generic set: **33–48 h** [guess]. That is the gadgets with their spec ties. It leaves
+The generic set is the gadgets with their spec ties. It leaves
 out each kind's small-step `hear` (next section).
 
 ### Composites (no new cells: wiring of the gadgets)
@@ -168,7 +168,7 @@ Counts cover HA gadgets and table pulls, not the Psc rounds, the message parse o
 - **K4 + K5**: G6 batch powers. K3 uses G6 too, inside G7: `hidingAt` is built on `powersFrom`.
 - **K3 + K4**: G9 end terms, G10 nonzero, G12 eqTab.
 - **K3 only**: G11 step-down; the tie's end terms; `f.factor θ α`; `planesV` (CLAIMS, not hear).
-- **K4 only** (owner K4-C; they use G3/G12, but their content is K4's): `joinStart` (`joinPart`
+- **K4 only** (they use G3/G12, but their content is K4's): `joinStart` (`joinPart`
   per call, padding sum over `eqTab zy`), `stackEnd` (panels), `normsStart`'s weight products,
   `KT` (G10 scale), the merged-point equality (`Hear.lean:77`), `weightClaims`/`wsForkEnd` recs,
   `pointsOf`/`funsOf` (point assembly, no arithmetic).
@@ -209,7 +209,7 @@ Counts cover HA gadgets and table pulls, not the Psc rounds, the message parse o
 1. **G1 + G2 + G14** (ledger table, reads, counter): every other gadget writes or reads it. Settle
    the "prover-filled indexed table" pattern and its blob digest through `CutHashI` first.
    - Its interface with MS-1's cut cells (entry-blob seeding of pre-chunk slots) is the first
-     review point.
+     interface to settle.
 2. **G4, G5, G3, G0** → the Sum composite without row.
 3. **G6, G13** → K5's whole hear as micro-ops. This is the first complete user: no rows, no
    nonzero, no kind-specific forms.
@@ -217,39 +217,18 @@ Counts cover HA gadgets and table pulls, not the Psc rounds, the message parse o
 4. **G7, G8, G9, G10** → K3's `sumV` and K4's five hear rows. Do the recipe vs value decision for
    rows before G8's circuit.
 5. **G11, G12** → K3 levels and table root; K4 `normsStart`, `gatedC`.
-6. Hand the kind-specific builders to their owners. K4-C gets `joinStart`, `stackEnd`, `KT` and the
-   merged point. Lookup/K3-C gets the tie terms and `factor`.
+6. The kind-specific builders stay with their kinds: `joinStart`, `stackEnd`, `KT` and the
+   merged point belong to K4; the tie terms and `factor` belong to Lookup's K3-C.
 
 **Not in HA-1, but needed after it** [guess]: each kind's small-step `hear` (the micro-op run) and
 its equivalence with upstream `hear`.
-- K5: 6–10 h (K5Rounds' `Cons` algebra and `hear_cons` give the stage structure).
-- K4: 10–15 h (`hearFl_runs`/`HearRuns` give the seven sums).
-- K3: 8–12 h (Lookup; `Via/Rounds.lean`'s pieces).
+- K5: K5Rounds' `Cons` algebra and `hear_cons` give the stage structure.
+- K4: `hearFl_runs`/`HearRuns` give the seven sums.
+- K3: in Lookup, with `Via/Rounds.lean`'s pieces.
 
-## 6. Hours summary
+## 6. Built (first batch, 9 Nov, `FlashVerify/Lane/Layers/HA/`)
 
-| Gadget | h |
-|--------|---|
-| G0 engine bridge | 2–3 |
-| G1 ledger table | 6–8 |
-| G2 slot read | 1–2 |
-| G3 form value | 2–3 |
-| G4 begin | 1 |
-| G5 end round + values | 2 |
-| G6 powers | 2 |
-| G7 hiding walk | 5–7 |
-| G8 row form | 4–6 |
-| G9 end terms | 1–2 |
-| G10 nonzero + scale | 1–2 |
-| G11 step down | 1 |
-| G12 eqTab wiring | 0.5 |
-| G13 heard table + lay | 4–6 |
-| G14 counter / room | 1–2 |
-| **Total** | **≈ 33–48 h** [guess] |
-
-## 7. Built (first batch, 9 Nov, `FlashVerify/Lane/Layers/HA/`)
-
-**MS-1 r2 overrides sections 2 and 4 here (Fable review, commit 6e0e842): inside a chunk the ledger is
+**MS-1 r2 overrides sections 2 and 4 here (after a design review): inside a chunk the ledger is
 write-only.** There is no ledger table, no heard table and no pull-to-read. A writer absorbs its
 writes into the running log handle carried in `C`, in 10-cell blocks through the pilot's
 `LogAppend`/`LogTable.Pull`. A value read later in the same chunk rides in `C` (or is a premise
@@ -260,9 +239,9 @@ challenges). The skeleton writes (0, −1) are plan data and are not logged.
 | id | file | circuit | soundness / completeness | spec side |
 |----|------|---------|--------------------------|-----------|
 | G1 | `LogWrite.lean` | `LogWrite t n` (one `LogTable.Pull t (8n)`, writes coded as `Ev.write`: 8 cells), `LogWriteTail t n` (`t + 8n < 10`: no cell) | `LogWrite.soundness`/`.completeness`, `LogWriteTail.soundness`/`.completeness` | `view_append` (new digest, `+ (t+L)/10` blocks, new tail of any `splitOf` state), `evF_enc` (cells = `Ser` codes of `us.map evOfW`), `writesOf_enc` |
-| G1, capped (9 Nov) | `PullN.lean` | `PullN B m L` (`(m+1) B = L`, `B % 10 = 0`): one update of `L` cells as `m + 1` `pullIf en` of `log:0:B`, chained through `m` hint digests (`Dig`); `en` boolean asserted inside | `soundness`/`completeness` (`PullN` bundles them) | `NSpec`: on an enabled row `LogAppend.Spec 0` of the whole update, the same spec as one `LogTable.Pull 0 L`, so a row proof keeps its statement; `spec_chain` (pieces of whole blocks compose, `chunks10_append`); `NHonest`: the `mid` are the digests after each piece. Same cells in the same order, so the log stream, its decode (`writesOf`, `chalsOf`) and `view_append` are unchanged. Used by K5's values codes `d`/`p` with `B = 10` |
+| G1, capped | `PullN.lean` | `PullN B m L` (`(m+1) B = L`, `B % 10 = 0`): one update of `L` cells as `m + 1` `pullIf en` of `log:0:B`, chained through `m` hint digests (`Dig`); `en` boolean asserted inside | `soundness`/`completeness` (`PullN` bundles them) | `NSpec`: on an enabled row `LogAppend.Spec 0` of the whole update, the same spec as one `LogTable.Pull 0 L`, so a row proof keeps its statement; `spec_chain` (pieces of whole blocks compose, `chunks10_append`); `NHonest`: the `mid` are the digests after each piece. Same cells in the same order, so the log stream, its decode (`writesOf`, `chalsOf`) and `view_append` are unchanged. Used by K5's values codes `d`/`p` with `B = 10` |
 | G14 | `Counter.lean` | `CounterAt` (`FormalAssertion`, 1 linear constraint, 0 cells) | in the bundle | `next_val`, `freeIn_next`, `freeIn_runW`, `take_eq` (K5 `take` = `runW F.next v 1`) |
-| G4, G5 (+ plain rounds) | `Begin.lean` | **lifted from commit c727439 of the working repository** (`K11HaLocal.lean`, names kept): `Begin`, `Plain n`, `EndRound n` | `plain_soundness`/`plain_completeness`, `end_soundness`/`end_completeness`; `Begin = MAdd` | `begin_tie`, `plain_tie`, `endRound_tie`; added `endRound_tie_ms` (MaskedSum form) |
+| G4, G5 (+ plain rounds) | `Begin.lean` | **lifted from `K11HaLocal.lean`** (names kept): `Begin`, `Plain n`, `EndRound n` | `plain_soundness`/`plain_completeness`, `end_soundness`/`end_completeness`; `Begin = MAdd` | `begin_tie`, `plain_tie`, `endRound_tie`; added `endRound_tie_ms` (MaskedSum form) |
 | G3 | `FormValue.lean` | `FormValue k` (k MAdd) | `form_soundness`/`form_completeness` | `publicPart_eq`, `formValue_tie`, `batched_slots`/`batched_const`/`batched_value` |
 | G0 | `Bridge.lean` | none | — | `tw_complete`, `tw_round`, `tw_after`, `powersFrom_eq`, `tw_powersFrom`, `tw_modelPowers`, `tw_hidingAt` (upstream `MaskedSumTie` at `Reading.gl`) |
 | G6 | `Powers.lean` | `Powers k` (`k` hint cells checked by `k` products, `MulAssert`; output `1, x, m…`) | `pow_soundness`/`pow_completeness` | `powers_tie`, `batch_tie` (with `K5Sum.batch_iff`) |
@@ -270,8 +249,7 @@ challenges). The skeleton writes (0, −1) are plan data and are not logged.
 | — | `K5Use.lean` | none (no step circuit) | — | `opsOf` (micro-ops per round), `opsOf_length`, `moves_eq`, `moves_ownC` (1072), `opsOf_ownC_length` (162), `auxOf` (slot, tail), `tail_lt` |
 
 Degrees: every constraint is ≤ 2 (MAdd, PscRound, MulAssert); the pulls' messages are linear in
-cells. Hours (actual, 9 Nov 01:42–02:45, ~1.1 h wall clock for the batch): G1 ~0.3 h, G14 ~0.1 h, G4/G5 lift ~0.1 h, G3 ~0.15 h,
-G0 ~0.1 h, G6 ~0.2 h, G13 ~0.1 h, K5Use ~0.1 h. All far under the estimates (section 6).
+cells.
 
 Open after this batch: the represented ledger with plan-side skeleton writes (writes to distinct
 slots commute; a `Rep` lemma for K5); the tail length `t` is a Lean constant per gadget, so a
@@ -302,10 +280,7 @@ that element with `Fmt.drawNZ`, which never gives `(0, 0, 0)`. So a pulled round
 hearing step (`nz_of_roundOK`, `beta_ne_zero`); `RoundFactD.row`'s `DrawNZE` pays for it once. K4's
 `ε` (a plain draw) needs `NzInv` (3 cells).
 
-Degrees: rows ≤ 3 (`Mul3` only), everything else ≤ 2; no lookup messages added. Hours (actual,
-9 Nov 02:31–04:00, ~1.5 h wall clock): G7 ~0.35 h, G8 ~0.3 h, G9–G12 ~0.4 h together; all far under
-the estimates (section 6: 12.5–18.5 h). Also: the layers branch was merged into main (c1eee92, for
-the K3 files).
+Degrees: rows ≤ 3 (`Mul3` only), everything else ≤ 2; no lookup messages added.
 
 Open: a composite that chains the G7 blocks of one sum (the caller chains them; `walkM`'s equations
 are the interface); `kept ≠ {}` in `RowConst` (no K3/K4 hear row has it; `rowForm_tw` covers it on the

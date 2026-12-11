@@ -18,7 +18,7 @@ rounds left `rs`, it writes `fixtures/k2/arm_record.json`:
 * `rec_pre` = H(encS s) (the rounds chunk's cut-in handle), `rec_open` = H(encO (s, rs.take 2))
   (the cut-out handle, which the position chunks copy), `frH` = frS s;
 * sizes and timings (also on stderr as it goes).
-Run from the repo root (build server; the full verify needs 9–16 GB):
+Run from the repo root (the full verify needs 9–16 GB):
 `lake env lean -j1 --tstack=262144 tools/k2_arm_record.lean`. `K2_FULLSIZE` overrides the
 full-size example folder (default `../upstream/FlashProve/examples/full-size/`), `K2_ARM_OUT`
 the output file. -/

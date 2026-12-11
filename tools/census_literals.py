@@ -1,4 +1,4 @@
-"""Small literal reader reused from the M4 prep pack's schedule_census.py.
+"""Small literal reader reused from an earlier schedule census script.
 Discovery only. Rejects unsupported syntax; never treated as a Lean proof.
 """
 import json

@@ -124,7 +124,7 @@ set_option quotPrecheck false in
 local notation "LinkS" => W4M.linkFF _ (hds ▸ Equiv.refl _) (PV.RunPure.Full.KAll DK DPc) c hc32
   (({} : PV.RunPure.Full.Turn).pdL (PV.RunArgsF.pdLOf FlashVerify.Contract.sevenStored))
 
--- Elaboration cost (docs/lanes/arm-ties-handoff.md): `subst` of the 16 stored-instantiation
+-- Elaboration cost: `subst` of the 16 stored-instantiation
 -- equations hit the recursion and heartbeat limits in turn. Cause: `subst h` with `h : x = t` runs
 -- `whnf t` first (Lean `substEq`), which evaluates the stored value; the size of the context was
 -- not the cause. Fix, no raised limits: every equation is flipped to `t = x` before `subst`, and

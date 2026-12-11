@@ -5,8 +5,7 @@ import Johnson.Desc.First.Walk.Frame
 /-!
 # The F layout at place 348: `testsP` can change only `F.trees`
 
-Batch's answer to Head's F-layout question for place 348 half B
-(`docs/lanes/head/frame348-cuts.md`, "F layout (Batch)").
+Batch's answer to Head's F-layout question for place 348 half B.
 
 **The decision: no new layout. `Fork` stays as it is, and half B's writes go through the existing
 upstream `HTailF2.onRow`.** The point of this file is that Head's condition — "half B's writes stay
@@ -49,7 +48,7 @@ Place 352 reads the record through `countsHead` and `leftHead`
 
 **Not one of them is a `trees` field.** So all of 352's readings survive half B, and
 "352 is not gated on 348 half B" is provable — which is exactly the implication Head wanted.
-`F.nClaim` and `F.kapMapF` are also on half B's own "not read" list (`frame348-cuts.md`), so half B
+`F.nClaim` and `F.kapMapF` are also on half B's own "not read" list, so half B
 neither reads nor writes them; this file proves the writing half.
 
 ## Status of each statement below — read this before relying on any of it
@@ -62,8 +61,8 @@ plus the algebra for chaining steps.
 `mu` over `NM`) are over run-time-length lists and so need genuine induction, not unfolding. That is
 the remaining obligation and it is Batch's. **Until it is discharged, "half B changes only `trees`"
 is established for the single writer and ARGUED, not proved, for the whole of `coefBody`** — the
-argument being the write-chain audit above. I am not recording it as proved, and there is no `sorry`
-standing in for it.
+argument being the write-chain audit above. It is not recorded as proved, and no `sorry`
+stands in for it.
 -/
 
 -- `lake env lean` ignores the lakefile's `leanOptions` (docs/lean-pitfalls.md), so set them here.

@@ -64,7 +64,7 @@ measured by us, or inferred.
 
 ## 3. Lean version bridge (measured)
 
-**Update, same day:** tested on a rented machine; the backport works. See
+**Update, same day:** the backport was tested and works. See
 [lean-probe-results.md](lean-probe-results.md). The hardware worry below was too
 pessimistic: the closure built in 20 min with a 20 GB peak.
 
@@ -92,9 +92,9 @@ pessimistic: the closure built in 20 min with a 20 GB peak.
     CompPoly.
 - **Hardware.** Development needs a machine that can build the 860k-line closure.
   The final end-to-end check needs FlashProve's full build: a large machine
-  for a few hours. A 16 GB laptop will not do either comfortably.
+  for a few hours. A machine with 16 GB will not do either comfortably.
 
-## 4. Getting to Ethereum (web survey, sources in the survey notes)
+## 4. Getting to Ethereum (web survey)
 
 - **Nothing off the shelf turns a foreign Plonky3 proof into a BN254 SNARK.** No
   gnark, Halo2 or Solidity verifier exists for arbitrary Plonky3 AIRs.

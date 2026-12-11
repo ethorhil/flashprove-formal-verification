@@ -1,4 +1,4 @@
--- Imported from Codex 4.6 prep (build server codex/4-6-lanes @ 9a6362d, Job2/Counts.lean).
+-- Imported from the step-4.6 preparation (Job2/Counts.lean).
 import FlashVerify.Census.Total
 import Johnson.G.DryProofLit
 import Johnson.Top.H.KeyRangesFull
@@ -211,4 +211,4 @@ theorem selected_log_subtotal :
 
 end FlashVerify.Lane.Prep.Carried
 
--- Job 2 axiom audit (kept local to the owned lane).
+-- Axiom audit.

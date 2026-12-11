@@ -7,7 +7,7 @@ set_option relaxedAutoImplicit false
 /-!
 # Lane Lookup, row A step 2: the K3-lay draw rows (S1 theta, S2 alpha, S5 rho, S9 r5)
 
-One step family for every draw stage of the course, built from existing gadgets only (ruling 160):
+One step family for every draw stage of the course, built from existing gadgets only:
 K3-C's round row (`K3Chunk.stepMain`: `en` boolean, the counter's inverse, the round fact pulled
 gated by `en`) plus K5's point row's log update (`K5G.jMain`: the drawn elements as heard values,
 `HA.evHV`, then K5's row pads, `K5G.padV`, one capped update `HA.PullN`).

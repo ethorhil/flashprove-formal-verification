@@ -7,14 +7,13 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# Lane Lookup, card K3-C piece 4: the chain step that keeps its round view
+# Lane Lookup, K3-C piece 4: the chain step that keeps its round view
 
 **The fact this file is built on.** `K3Chunk.roundStep` (`:66-72`) calls `Fmt.Chain.queryW` and
 matches `some (c, _)` — it **discards `blocks`**. And `blocks` is exactly where the draws live:
 `Contract.RoundOK` (`Channels.lean:80`) is `queryW … = some (…, blocks) ∧ drawnOf m.drawn =
 Fmt.drawRound .two e k (Fmt.rowOf blocks)`. So a round's view is a function of the chain state and
-the witness, computed by the very call `roundStep` throws away
-(`docs/lane-notes/K3-piece4-sizing.md` §12).
+the witness, computed by the very call `roundStep` throws away.
 
 **`roundStepV` is that call, discarding less**: the next chain state *and* the round's
 `Fmt.RoundView`. It is the step the block-local spec for link 24's K3-calls block (`p3`) needs, so
@@ -31,7 +30,7 @@ block-local spec, its two lenses and `LensDown` come next, on top of a checked b
 under one. The remaining tie — that the view `roundStepV` derives from the witness is the view
 `K3ChunkView.viewOfRow` builds from a step row's cells — needs `wordsBA` injectivity, which exists
 and is audited (`Lane/Head/RoundChannel/Slot.lean:95`), with its equal-lengths side condition free
-here; **where that lemma should live is an open interface question with the lead** (§14a), so this
+here; **where that lemma should live is an open interface question**, so this
 file does not reach for it yet.
 -/
 
@@ -69,7 +68,7 @@ theorem roundStepV_fst (lab : ℕ) (sh : Shape) (s : TS) (w : List UInt64 × ℕ
   unfold roundStepV roundStep
   -- `split` alone takes the FIRST `if` it finds, which is one side's only: the two bodies are
   -- separate definitions even though they are written alike, so the other side keeps an unreduced
-  -- `if` and `rfl` cannot close either branch (gate `chk-...-120232-39884`, two errors at one line).
+  -- `if` and `rfl` cannot close either branch.
   -- Split both sides together on the shared condition, then case the one shared `queryW` call.
   by_cases hl : w.1.length = sh.n
   · rw [if_pos hl, if_pos hl]
@@ -100,10 +99,9 @@ layers meet.
 
 `wordsBA_inj` is **Head's** (`Lane/Head/RoundChannel/Slot.lean:95`, audited at
 `Axioms/Lane/Head.lean:229`), imported rather than copied: a local copy would be unaudited while
-sharing a bare name with an audited one, and `branch-check:582` credits any audited full name
+sharing a bare name with an audited one, and the axiom audit credits any audited full name
 ending in `.<bare name>` — so the copy would be **reported as audited with nothing having printed
-its axioms** (lead's ruling, 15 Nov, option 2). Head's module is on `main`, so this import carries
-no landing-order constraint. **No audit line is added here for it: it is Head's declaration and
+its axioms**. **No audit line is added here for it: it is Head's declaration and
 Head audits it.**
 
 Note the equality is injectivity **at equal lengths**, and the side condition is free: `roundStep`
@@ -133,14 +131,14 @@ theorem view_eq_of_roundOK {n : ℕ} {e : Fmt.Entry} {kd : Fmt.Kind} {h : RH n e
 Head's shape, not a new one. `K7Lens.Lens7` takes `Lens Q (q7 …)` where `q7`'s state is
 `k7Get s rho = ⟨entS s, s.out.reply, rho⟩` — **the record's fields and the chain value together** —
 with `ω = List UInt64 × ℕ` and a step that calls `queryW` (`Pilot/K7Chunk.lean:47`,
-`Lane/Head/K7Tie.lean:180`). That is the only shape that can work here, and §16 says why: a lens
+`Lane/Head/K7Tie.lean:180`). That is the only shape that can work here: a lens
 whose local spec omits the chain puts the chain in the **frame**, and `frame_put` then pins it
 across a span whose positions are rounds.
 
 So `LState` carries both, `ω` is the **chain** witness, and the record's view is **derived** by
 `roundStepV` rather than witnessed independently. `layQ`'s own `ω` is `List Fmt.RoundView`; this
 spec supplies those views instead of quantifying over them, which is what makes the down-direction
-provable by construction (`docs/lane-notes/K3-piece4-sizing.md` §7a, §12, §16).
+provable by construction.
 -/
 
 /-- **The block-local state at K3's positions**: the chain inside the place, and the record with
@@ -285,7 +283,7 @@ stated reason:
   carried across the cut, as in `owes_step`.
 
 Not touched here: `course_of_rows`'s `DrawOk`-at-the-course-window premises (still open). The
-register's `LensDown`/`hdown` row is front44's generic route and is **not** discharged by this
+generic route for the `LensDown`/`hdown` obligation is **not** discharged by this
 instance. -/
 
 /-- **K3-lay's owed fact on the block-local run `lloc`**, with the down-direction supplied by
@@ -319,7 +317,7 @@ theorem owes_lloc (lab : ℕ) {m : ℕ} (shapes : Fin m → Shape) (plan : List 
 `j₀ := 0` and `hdown := hdown_lloc` supplied.
 
 **Still bound, and why:** `h : Join.Handover Q (lloc …) L6 S` — its `ℓ3` is a **law-carrying
-`Join.Lens Q (lloc …)`**, an **instantiation obligation** (register row, OPEN): it needs the
+`Join.Lens Q (lloc …)`**, an **instantiation obligation** (OPEN): it needs the
 block-level whole run `Q`, which this lane does not build, so it is **not constructed here**;
 `hFr`, `hrec`, `hlo`, `hk6` are facts of that handover; `hp … hXZ` are class (c) as in `owes_lloc`. -/
 def k3LayOwes_lloc (lab : ℕ) {m : ℕ} (shapes : Fin m → Shape) (plan : List (PlanE m 0))
@@ -350,7 +348,7 @@ def k3LayOwes_lloc (lab : ℕ) {m : ℕ} (shapes : Fin m → Shape) (plan : List
 
 /-! ## The up-direction's decide: what the missing K3-lay chunk must deliver
 
-**Ruled by lead 3, 15 Nov (window-w step, option (b) then (a)).** On the `layQ` route the decide's
+**Design decision (window-w step, option (b) then (a)).** On the `layQ` route the decide's
 success *is* the spec, so `K3LayCourse.course_of_rows` matters only on the **up-direction**: a K3
 chunk's accepted rows must make `lloc`'s decide step at position `n` return `.ok`.
 `decide_ok_of_rows` states exactly that, and it is `course_of_rows`'s **first consumer**.
@@ -362,12 +360,12 @@ proved here from the run itself: the view `lloc` appends at a draw round of a no
 draw view (`view_draws`), with no step row needed, because `roundStepV` derives the view's draws
 from the chain's own blocks.
 
-**⚠ NO CONSUMER until `k3DutyLloc`, and `k3DutyLloc` waits on the K3-lay chunk** (register row
-*"K3-lay chunk obligation"*, `docs/obligations.md`). `s3`, `s4`, `s6`, `s7`, `s8`, `s10`, `Tail`
+**⚠ NO CONSUMER until `k3DutyLloc`, and `k3DutyLloc` waits on the K3-lay chunk** (the open
+*"K3-lay chunk obligation"*). `s3`, `s4`, `s6`, `s7`, `s8`, `s10`, `Tail`
 and `toHeard` are **BOUND here** (`LayChunkObl`) **and must become circuit outputs** of that chunk:
 they are properties of the prover's views, and `MainStatementB` forbids assuming them. The seat
 facts at the entry record (`SeatEntry`) are new **(b)** carries; `DrawAt` at the stage rounds is an
-**instantiation obligation** at the public plan (R4.3). Two further register rows name those.
+**instantiation obligation** at the public plan (R4.3). Two further open obligations name those.
 -/
 
 section Up
@@ -487,7 +485,7 @@ structure SeatEntry {Cl : Type} (claim : Aff → Cl) (s : VerifiableInference.De
   owed : ((seatCalls claim).owed s).noneWaits = true
   next : F0.next = p3.first
 
-/-- **The K3-lay chunk obligation** (register row of that name): what a K3-lay chunk must deliver
+/-- **The K3-lay chunk obligation**: what a K3-lay chunk must deliver
 about the views `rs` K3's rounds produced — the course's values `c`, the ten stage windows, the six
 **non-draw** stages, the tail, the heard record, and, at the four draw stages, that the window is the
 one view at that stage's round with `c`'s value equal to what it drew. **Every field is about
@@ -536,7 +534,7 @@ record, the draw rounds `DrawAt` of the public plan, and the place's public shap
 (class (b)), `hd1 … hd9` (instantiation obligation), `hs`, `hNC`, `hok` (public place facts).
 **No consumer until `k3DutyLloc`, which waits on the K3-lay chunk.**
 
-**The draw facts come from the RUN'S view, not from a K3-C step row** (lead 4, ruling 122).
+**The draw facts come from the RUN'S view, not from a K3-C step row**.
 `K3Chunk.stepDuty` checks a row's `RoundAt` but **discards its draws conjunct** (`obtain ⟨blocks,
 hq, -⟩`, `K3Chunk.lean:~228`), so the K3-C circuit's draw checks are **not** what this route relies
 on. That is sound here — the decide reads the views `roundStepV` derives from the chain witness,

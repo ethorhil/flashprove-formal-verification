@@ -4,21 +4,21 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# How a chain-1 step carries `ClaimTie`: three generic laws (Lead 7 ruling 312; Composition (4), 15 Nov 2026)
+# How a chain-1 step carries `ClaimTie`: three generic laws (Composition (4))
 
-Design note: `docs/lane-notes/composition-claimiface-laws.md`. `ClaimTie I pl w h s` (`ClaimTie.lean`) reads the
+`ClaimTie I pl w h s` (`ClaimTie.lean`) reads the
 state `s` only through `I.pendingDoor`, `I.ahead` and `I.OtherOk`; `ClaimIface` has no law for how a block step moves
 them. These three laws are generic in `I`, stated once for every lane:
 
 * **L1 `ClaimFrame I pl s s'`**: the step keeps the three fields; **`claimTie_frame`** carries `ClaimTie` with the SAME
   witness and hist. (Batch's close[2] `hpend`/`hahead`/`hother` are its three conjuncts at `shut`.)
-* **L2 `ClaimView I view`** (an INSTANCE law, owner Batch, ruling 312): the three fields read `s` only through `view`;
+* **L2 `ClaimView I view`** (an INSTANCE law, belongs to Batch): the three fields read `s` only through `view`;
   **`frame_of_view`** turns L1 for a step into `view s' = view s`.
 * **L3 `ClaimStep I pl w h s w' h' s' δ`**: a claim-writing step, where both sides of `ClaimTie`'s equation grow by the same
   `δ` (`ops.V` has no cancellation, so never a difference); **`claimTie_step`**. Each lane owes its own L3 per step
-  that changes `view` (ruling 312).
+  that changes `view`.
 
-**Layer.** The value-law (spec) layer: nothing about cells. **First citer** (lands with it, rulings 273/312): Batch's
+**Layer.** The value-law (spec) layer: nothing about cells. **First citer:** Batch's
 close[2] exit (`K9ShutExit`) or Head's K11 `cut₁` match; until then PROVED, NOT WIRED.
 -/
 

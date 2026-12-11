@@ -692,7 +692,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Batch.MaskCarry.ties_mask_of
 #print axioms FlashVerify.Lane.Batch.MaskCarry.ties_carried
 
-/-! BX-3 M4: G29 for the carried row without reading d (`FlashVerify.Lane.Batch.MaskCarryG29`, Codex build server). -/
+/-! BX-3 M4: G29 for the carried row without reading d (`FlashVerify.Lane.Batch.MaskCarryG29`). -/
 #print axioms FlashVerify.Lane.Batch.MaskCarryG29.ShapeFacts.with_d
 #print axioms FlashVerify.Lane.Batch.MaskCarryG29.carried_spares
 #print axioms FlashVerify.Lane.Batch.MaskCarryG29.carried_padClause
@@ -702,7 +702,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Batch.MaskCarryG29.carried_g29_any_c
 #print axioms FlashVerify.Lane.Batch.MaskCarryG29.carried_g29_any_cd
 
-/-! BX-3: K2 cut bits (`FlashVerify.Lane.Batch.MaskCarryK2`, Codex build server). -/
+/-! BX-3: K2 cut bits (`FlashVerify.Lane.Batch.MaskCarryK2`). -/
 #print axioms FlashVerify.Lane.Batch.MaskCarryK2.reqGroupAt_rest_bits
 #print axioms FlashVerify.Lane.Batch.MaskCarryK2.reqGroupsFrom_rest_bits
 #print axioms FlashVerify.Lane.Batch.MaskCarryK2.reqGroups_rest_bits
@@ -876,7 +876,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Batch.K10RowIn.place_math
 #print axioms FlashVerify.Lane.Batch.K10RowIn.place_cmath
 
-/-! K9-C first piece (Codex, build server): K9Seq, K9Step, K9Chunk, K9ShutState, K9ShutStep. -/
+/-! K9-C first piece: K9Seq, K9Step, K9Chunk, K9ShutState, K9ShutStep. -/
 #print axioms FlashVerify.Lane.Batch.K9Seq.door_step
 #print axioms FlashVerify.Lane.Batch.K9Seq.door_step_of_oneOk
 #print axioms FlashVerify.Lane.Batch.K9Seq.shut_blockStep
@@ -908,7 +908,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Batch.K9ShutStep.simulates
 #print axioms FlashVerify.Lane.Batch.K9ShutStep.segment_of_spec
 
-/-! OwnBatchFits (Codex, build server). -/
+/-! OwnBatchFits. -/
 #print axioms FlashVerify.Lane.Batch.OwnBatchFits.ceilLog2_eq
 #print axioms FlashVerify.Lane.Batch.OwnBatchFits.le_two_pow_ceilLog2
 #print axioms FlashVerify.Lane.Batch.OwnBatchFits.layout_eq
@@ -946,7 +946,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Batch.OwnBatchFits.combine_returns
 #print axioms FlashVerify.Lane.Batch.OwnBatchFits.batch_returns
 #print axioms FlashVerify.Lane.Batch.OwnBatchFits.fits_of_rowIn'
-/-! K10Vals (Codex, build server). -/
+/-! K10Vals. -/
 #print axioms FlashVerify.Lane.Batch.K10Vals.closeVals_iff
 #print axioms FlashVerify.Lane.Batch.K10Vals.holds_empty
 #print axioms FlashVerify.Lane.Batch.K10Vals.holds_eq
@@ -991,7 +991,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Batch.K10Vals.fold_arithmetic_length
 #print axioms FlashVerify.Lane.Batch.K10Vals.foldRowCircuit
 #print axioms FlashVerify.Lane.Batch.K10Vals.written_bat_fold
-/-! K13Recipes (Codex, build server). -/
+/-! K13Recipes. -/
 #print axioms FlashVerify.Lane.Batch.K13Recipes.weights
 #print axioms FlashVerify.Lane.Batch.K13Recipes.masks
 #print axioms FlashVerify.Lane.Batch.K13Recipes.scale_vars
@@ -1002,7 +1002,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Batch.K13Recipes.out_masks
 #print axioms FlashVerify.Lane.Batch.K13Recipes.combined_onTable
 #print axioms FlashVerify.Lane.Batch.K13Recipes.combined_weights
-/-! K13Seq (Codex, build server). -/
+/-! K13Seq. -/
 #print axioms FlashVerify.Lane.Batch.K13Seq.proofCut_unique
 #print axioms FlashVerify.Lane.Batch.K13Seq.proof_set_frame
 #print axioms FlashVerify.Lane.Batch.K13Seq.proof_enter_frame
@@ -1023,7 +1023,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Batch.K13Seq.keySeq_batch
 #print axioms FlashVerify.Lane.Batch.K13Seq.keySeq_send
 #print axioms FlashVerify.Lane.Batch.K13Seq.keySeq_chain
-/-! K13Step (Codex, build server). -/
+/-! K13Step. -/
 #print axioms FlashVerify.Lane.Batch.K13Step.shape_soundness
 #print axioms FlashVerify.Lane.Batch.K13Step.shape_size
 #print axioms FlashVerify.Lane.Batch.K13Step.shape_completeness
@@ -1127,7 +1127,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Batch.K10RowCheck.tenD_item
 #print axioms FlashVerify.Lane.Batch.K10RowCheck.run_item
 
-/-! K10CoreView (Codex, build server). -/
+/-! K10CoreView. -/
 #print axioms FlashVerify.Lane.Batch.K10CoreView.base_iff
 #print axioms FlashVerify.Lane.Batch.K10CoreView.view_length
 #print axioms FlashVerify.Lane.Batch.K10CoreView.blockRel_iff
@@ -1142,16 +1142,16 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Batch.K10CoreView.coreCells_size
 #print axioms FlashVerify.Lane.Batch.K10CoreView.relD_size
 #print axioms FlashVerify.Lane.Batch.K10CoreView.cut_overhead
-/-! K13Seq (Codex, build server). -/
+/-! K13Seq. -/
 #print axioms FlashVerify.Lane.Batch.K13Seq.proofCore_transport
 #print axioms FlashVerify.Lane.Batch.K13Seq.proofArmCut_unique
-/-! K13Chunk (Codex, build server). -/
+/-! K13Chunk. -/
 #print axioms FlashVerify.Lane.Batch.K13Chunk.pair_segment
 #print axioms FlashVerify.Lane.Batch.K13Chunk.stepOK
 #print axioms FlashVerify.Lane.Batch.K13Chunk.proof_stepOK
 #print axioms FlashVerify.Lane.Batch.K13Chunk.key_stepOK
 #print axioms FlashVerify.Lane.Batch.K13Chunk.chunkSoundR
-/-! K13Effects (Codex, build server). -/
+/-! K13Effects. -/
 #print axioms FlashVerify.Lane.Batch.K13Effects.tests_soundness
 #print axioms FlashVerify.Lane.Batch.K13Effects.tests_size
 #print axioms FlashVerify.Lane.Batch.K13Effects.tests_completeness
@@ -1170,9 +1170,9 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Batch.K13Effects.MaskRun.length
 #print axioms FlashVerify.Lane.Batch.K13Effects.maskRun_of_into
 #print axioms FlashVerify.Lane.Batch.K13Effects.takeMasks_iff_trace
-/-! K13Export (Codex, build server). -/
+/-! K13Export. -/
 #print axioms FlashVerify.Lane.Batch.K13Export.exported_soundness
-/-! K13RecipeShape (Codex, build server). -/
+/-! K13RecipeShape. -/
 #print axioms FlashVerify.Lane.Batch.K13RecipeShape.blockBits_le
 #print axioms FlashVerify.Lane.Batch.K13RecipeShape.block_vars
 #print axioms FlashVerify.Lane.Batch.K13RecipeShape.stretch_vars
@@ -1182,7 +1182,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Batch.K13RecipeShape.recipeShape_size
 #print axioms FlashVerify.Lane.Batch.K13RecipeShape.recipe_onTable_of_shape
 #print axioms FlashVerify.Lane.Batch.K13RecipeShape.logged_onTable
-/-! K13RowsEffects (Codex, build server). -/
+/-! K13RowsEffects. -/
 #print axioms FlashVerify.Lane.Batch.K13RowsEffects.JoinCheck.step
 #print axioms FlashVerify.Lane.Batch.K13RowsEffects.JoinRun.step
 #print axioms FlashVerify.Lane.Batch.K13RowsEffects.rows_of_checks
@@ -1613,8 +1613,8 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Batch.BX2Sparse.k12_p5
 #print axioms FlashVerify.Lane.Batch.BX2Sparse.k12_p5_dense
 
--- ClaimSplit: SkelLawP, the plan-level premise beside Inv (lane-batch-5, 13 Nov; checked on the Mac
--- with a planted must-fail control, and grepped for sorryAx by name).
+-- ClaimSplit: SkelLawP, the plan-level premise beside Inv (checked with a planted must-fail
+-- control, and grepped for sorryAx by name).
 #print axioms FlashVerify.Lane.Batch.ClaimSplit.skelLawP_of_skelLaw
 #print axioms FlashVerify.Lane.Batch.ClaimSplit.skeleton_of_planP
 #print axioms FlashVerify.Lane.Batch.ClaimSplit.skeleton_of_planP_in
@@ -1635,7 +1635,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Batch.K10DoorOrder.doorOrder_at_entry
 #print axioms FlashVerify.Lane.Batch.K10DoorOrder.gate_at_entry
 
--- ClaimPlanShape: built for the FIRST time on 13 Nov (lane-batch-5); it had never compiled before.
+-- ClaimPlanShape: built for the FIRST time in this audit; it had never compiled before.
 #print axioms FlashVerify.Lane.Batch.ClaimPlanShape.segRun_cons
 #print axioms FlashVerify.Lane.Batch.ClaimPlanShape.shape_of_segment
 #print axioms FlashVerify.Lane.Batch.ClaimPlanShape.adds_claims
@@ -1645,7 +1645,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Batch.ClaimPlanShape.k9_replay
 #print axioms FlashVerify.Lane.Batch.ClaimPlanShape.k9_claimPoint
 
--- FormTieDoor: built for the FIRST time on 13 Nov (lane-batch-5). Its `sorryAx` was never a planted
+-- FormTieDoor: built for the FIRST time in this audit. Its `sorryAx` was never a planted
 -- `sorry` — it came from `formTie_door` being REJECTED (field-notation and index-binder errors), so
 -- Lean gave its callers sorry bodies. With those fixed the module is clean.
 #print axioms FlashVerify.Lane.Batch.FormTieDoor.formTie_door
@@ -1656,7 +1656,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Batch.FormTieDoor.doorDeltas_tie
 
 -- K4FrontP: the two (a) checks on the plan constant, the `P` they give, and `hpres` for the K4-front
--- order. Built for the FIRST time on 13 Nov (lane-batch-5).
+-- order. Built for the FIRST time in this audit.
 #print axioms FlashVerify.Lane.Batch.K4FrontP.frontP_of_ck
 #print axioms FlashVerify.Lane.Batch.K4FrontP.FrontP.sized
 #print axioms FlashVerify.Lane.Batch.K4FrontP.FrontP.degV
@@ -1667,7 +1667,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Batch.K4FrontP.skeleton_of_storedP
 #print axioms FlashVerify.Lane.Batch.K4FrontP.skeleton_of_storedP_front
 
--- K13PadRep: built for the FIRST time on 13 Nov (lane-batch-5). Note from the repair, already in the
+-- K13PadRep: built for the FIRST time in this audit. Note from the repair, already in the
 -- file's docstring: if the plan puts a pad place inside W's laid vector (a "hit" place) the circuit
 -- cannot be satisfied. That costs COMPLETENESS for such a plan, never soundness.
 #print axioms FlashVerify.Lane.Batch.K13PadRep.padCircuit
@@ -1678,19 +1678,19 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Batch.K13PadRep.padClause_erasedEq
 #print axioms FlashVerify.Lane.Batch.K13PadRep.pads_stErase
 
--- DoorClosed: built for the FIRST time on 13 Nov; all 41 theorems audited, standard axioms only.
+-- DoorClosed: built for the FIRST time in this audit; all 41 theorems audited, standard axioms only.
 #print axioms FlashVerify.Lane.Batch.DoorClosed.prodW_split
 #print axioms FlashVerify.Lane.Batch.DoorClosed.tieAcc_eq
 
--- RecipeV, LinkHWrite: both built 13 Nov after single-token repairs.
+-- RecipeV, LinkHWrite: both built after single-token repairs.
 #print axioms FlashVerify.Lane.Batch.RecipeV.horner_split_at
 #print axioms FlashVerify.Lane.Batch.LinkHWrite.arrayN_length
 
--- Triage 13 Nov (docs/lane-notes/axiom-triage.md): category (c) rows. Each theorem below is NOT
--- reachable from any soundness root (tools/soundness_roots/batch.txt) or any other audited theorem,
--- so it is audited by nothing else; no category (a) or (b) row lacked a line. #print axioms is
--- transitive, so the 97 other unaudited-by-name theorems in the changed modules are covered by the
--- lines above and are deliberately not repeated here.
+-- Category (c) rows. Each theorem below is NOT reachable from any soundness root
+-- (tools/soundness_roots/batch.txt) or any other audited theorem, so it is audited by nothing else;
+-- no category (a) or (b) row lacked a line. #print axioms is transitive, so the 97 other
+-- unaudited-by-name theorems in the changed modules are covered by the lines above and are
+-- deliberately not repeated here.
 
 -- (c) BatchIdx: 45 theorem(s) unreachable from any audited root
 #print axioms FlashVerify.Lane.Batch.BatchIdx.Laid.at_carried
@@ -1881,7 +1881,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Batch.RecipeV.recipeV_local
 
 -- FKeep348: the F layout at place 348 -- `onRow` (half B's only writer) touches only `F.trees`,
--- so every field place 352 reads survives half B. Decision for Head's frame348-cuts.md.
+-- so every field place 352 reads survives half B.
 -- NOT here, and NOT proved: whole-of-`coefBody` confinement (needs a loop invariant; Batch owes it).
 #print axioms FlashVerify.Lane.Batch.FKeep348.OnlyTrees.refl
 #print axioms FlashVerify.Lane.Batch.FKeep348.OnlyTrees.onRow
@@ -1895,7 +1895,7 @@ no other file needs editing. -/
 #print axioms FlashVerify.Lane.Batch.FKeep348.OnlyTrees.weightsOut_eq
 
 -- K10TieRight: tieRight's entry-by-entry closed form -- the weights of linTie's THIRD tie run
--- (gtTree[mu] row 0), which DoorClosed does not cover. Q1b: docs/lane-notes/q1b-third-tie-run.md.
+-- (gtTree[mu] row 0), which DoorClosed does not cover.
 #print axioms FlashVerify.Lane.Batch.K10TieRight.tieRight_isSome
 #print axioms FlashVerify.Lane.Batch.K10TieRight.tieRight_entry
 #print axioms FlashVerify.Lane.Batch.K10TieRight.tieRight_size
@@ -1915,10 +1915,10 @@ no other file needs editing. -/
 -- arrays out of the state and puts them back, so confinement is syntactic in the reassembly.
 #print axioms FlashVerify.Lane.Batch.K10PushRuns.onlyTrees_pushRuns
 
--- K10LsCanon: LS stays canonical through BOTH slot installers -- read (i)'s remaining content
--- (docs/lane-notes/LSOK-B-READ-I.md). pushSlot and addSlot have identical bodies and differ only
--- in the monad, so canon_modify_add is the whole arithmetic content; the folds reuse
--- K10Seq.foldlM_keep and K9Sums.foldlM_steps. ctlCanonNotVacuous is the vacuity control.
+-- K10LsCanon: LS stays canonical through BOTH slot installers -- read (i)'s remaining content.
+-- pushSlot and addSlot have identical bodies and differ only in the monad, so canon_modify_add is
+-- the whole arithmetic content; the folds reuse K10Seq.foldlM_keep and K9Sums.foldlM_steps.
+-- ctlCanonNotVacuous is the vacuity control.
 #print axioms FlashVerify.Lane.Batch.K10LsCanon.canon_modify_add
 #print axioms FlashVerify.Lane.Batch.K10LsCanon.canon_pushSlot
 #print axioms FlashVerify.Lane.Batch.K10LsCanon.canon_addSlot

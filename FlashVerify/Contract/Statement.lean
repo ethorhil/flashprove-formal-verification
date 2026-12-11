@@ -7,7 +7,7 @@ import FlashVerify.Transcript.Rounds
 /-!
 # Step 4.1 contract: the main statement (docs/contract.md section 1)
 
-**The theorem is fixed, the layout is free** (PLAN.md, 7 Nov 2026). This file holds the fixed part:
+**The theorem is fixed, the layout is free** (PLAN.md). This file holds the fixed part:
 
 * `execVerifier`: FlashProve's `executableVerifier`, written out (its module,
   `AtFullSide/Face/ExecutableVerifierIsLeanVerifier.lean:40`, is not in the built closure; the body
@@ -151,11 +151,11 @@ theorem soundSpec_of_honest {chains : FormBytes → List ChainData} {pub : PubIn
 
 /-! ## Form B: digest-joined chunks (PLAN.md decisions 10–11; docs/contract.md section 13)
 
-the owner's choice of 7 Nov 2026 (Q7 = B). The layout is a fixed family of `N` chunk ensembles, each
+Design decision (Q7 = B): the layout is a fixed family of `N` chunk ensembles, each
 with the shared public cells and two cut digests; chunks are glued by equal digests. The theorem
 has a second conclusion, an explicit BLAKE2b collision (`Blake2bCollision`: two different inputs
-with one `Fmt.formatHash` value under one label and one start; PLAN.md decision 13, the owner, 9 Nov
-2026), and needs no assumption. The cut hash's own collision (`HashCollision`, label 255) is the
+with one `Fmt.formatHash` value under one label and one start; PLAN.md decision 13), and needs no assumption.
+The cut hash's own collision (`HashCollision`, label 255) is the
 case the composition finds (`HashCollision.toBlake2b`); a Merkle vertex collision (label 166) is
 another case. `SoundSpec`, `MainStatement` and `CompletenessStatement` above are unchanged;
 `MainStatement` remains the statement of one unchunked ensemble (and of `N = 1`). -/
@@ -181,7 +181,7 @@ collision of the same BLAKE2b that FlashProve's roots and transcript rely on. -/
 def stateHash (bytes : ByteArray) : ByteArray :=
   Fmt.formatHash cutLabel 0 0 (Fmt.zeroBytes 32) bytes
 
-/-- **A BLAKE2b collision, at any label** (PLAN.md decision 13; the owner, 9 Nov 2026): two different
+/-- **A BLAKE2b collision, at any label** (PLAN.md decision 13): two different
 byte strings with one `Fmt.formatHash` value under the **same** label (`number`, `tree`, `index`)
 and the same `start`. `formatHash number tree index start` is one BLAKE2b function (digest length
 `dlen number`, salt and personalization from `start`) applied to `label number tree index ++ bytes`,
@@ -192,7 +192,7 @@ def Blake2bCollision : Prop :=
     a ≠ b ∧ Fmt.formatHash number tree index start a = Fmt.formatHash number tree index start b
 
 /-- **The cut hash's collision:** two different byte strings with one `stateHash`, of any lengths
-(the owner, 7 Nov 2026, docs/contract.md section 14.1: the cut states and the side logs' blocks have
+(docs/contract.md section 14.1: the cut states and the side logs' blocks have
 different lengths, and a collision of BLAKE2b is one whatever the lengths). The composition
 (`Compose.lean`) and the lanes find this one; it is a `Blake2bCollision` at label `cutLabel`. -/
 def HashCollision : Prop :=

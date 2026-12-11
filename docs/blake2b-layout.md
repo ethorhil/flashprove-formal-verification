@@ -45,7 +45,7 @@ Rust should compile and proofs should stay small. The LogUp lookup columns
 the main unknown, and the cost test measures it.
 
 **Proofs needed later (not for the cost test):**
-- `G` soundness: already proved by the earlier team (`GFormal.lean`, ported).
+- `G` soundness: already proved earlier (`GFormal.lean`, ported).
 - `Compress` soundness: it composes 96 G specs plus SIGMA wiring. New, but
   similar to CLean's verified BLAKE3 `Compress`.
 - Channel specs: `blake2b_g` guarantees "this is G(a,b,c,d,x,y)", and

@@ -10,14 +10,14 @@ set_option relaxedAutoImplicit false
 
 h4 is `(runForests Fs (readsF Fs)).det (Fq … (Pe …)) = true`. `runForests_famFQ_match`
 (`Merkle/ForestMatch.lean`) closes it from one `ForestMatch` per forest. Head's `ForestSide`
-(lane/head 4bc0527, `Lane/Head/MerkleGrid/ForestExport.lean`, proved there as `forestSide hB`) turns
+(`Lane/Head/MerkleGrid/ForestExport.lean`, proved there as `forestSide hB`) turns
 one tree's sorted, path-checked slots into the grid message, valuation and reads (`ForestGTV`,
 `ForestMatch.reads`), or a collision. This file adds the remaining `ForestMatch` fields from the
 slots (`forestMatch_of_side`) and wires all forests to h4 (`h4_of_slots`).
 
-Head's file isn't in this branch's build, so `ForestSideL` below restates `ForestSide` at one
+Head's file is not imported here, so `ForestSideL` below restates `ForestSide` at one
 carrier `L` (with `PathOKA` = Head's `PathOK`, same body); `fun … => forestSide hB …` gives it by
-definitional unfolding at the merge.
+definitional unfolding once the two files are combined.
 
 **What is left of h4** (`h4_of_slots` + `forestsOfX_split` + `slotsFor_of_checks`; never the
 honest thread):

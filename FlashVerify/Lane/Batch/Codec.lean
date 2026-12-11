@@ -3,7 +3,7 @@ import OnBytes.Field.WordEq
 import OnBytes.Field.MulEq
 
 /-!
-# A self-delimiting cell codec (CL-1 review item (e); shared by the claim ledger and K13's pile)
+# A self-delimiting cell codec (shared by the claim ledger and K13's pile)
 
 A value's cells, a reader that takes a value from the front of a stream, and the two laws that make
 the stream a faithful carrier:

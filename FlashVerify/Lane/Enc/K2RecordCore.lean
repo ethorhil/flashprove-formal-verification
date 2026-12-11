@@ -437,7 +437,7 @@ theorem limbs_lt {H : CutHashI} {T : Type} (p : Parts H T) (s : T) (k : ℕ)
 
 end FlashVerify.Lane.Enc.K2RecordCore
 
-section AxCheck  -- axiom listing for the card check (CT1)
+section AxCheck  -- axiom listing (CT1)
 open FlashVerify.Lane.Enc.K2RecordCore
 #print axioms liveCells_length
 #print axioms gamCells_length

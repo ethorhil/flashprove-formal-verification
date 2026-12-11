@@ -9,12 +9,12 @@ import FlashVerify.Serial.ClaimRelWH
 /-!
 # The concrete arm cut of the proof arm at chain level (4.4; value law r2b §5.3/§7, r3 `CutW`)
 
-**BCtx split (Front run stack seat, ruling 134; design `export-cut-bctx-split.md`, ruling 118).**
+**BCtx split.**
 The chain state is `ChainSt St = (St × ChainCarry) × Arm.RunCtx`: the per-proof context (run value,
 statement bytes, taken senders) is part of the STATE, not an argument of the sequence
 (`Lk K lab ch`, `K : Arm.BCfg` static). The cut layout gets a fourth part, **`RunCtxH`**: one hash
 handle over the context, `WitSplit.handleC` under a public encoding `CtxEnc` (the same handle and
-lemmas Front 4.4's `wholeRelH` uses for the first chain's core, agreed 15 Nov; the two sit in different
+lemmas Front 4.4's `wholeRelH` uses for the first chain's core; the two sit in different
 cut parts and do not overlap). So the cut digest carries the context, a chunk that needs a field opens
 the handle (`RunCtxH.holds_inj`: unique up to a collision), and the value is tied to `pub` once, by the
 chunk that starts the chain. `CtxEnc` (blob/cell split of `RunCtx`, injective) is an instantiation
@@ -29,18 +29,18 @@ block duty over it needs (`K12DutyGen.blockDutyN`'s `hE`, `hX`, `hkeep`, `hmakes
    `cutOf FC LC FrontOk Law E sb`: the layout `front ‖ law ‖ carry ‖ ctx`. `ChainCut.At C d x`: the digest is the hash of cells
    standing for `x`.
 2. **Chain 1 (`Cut1`).** `claimRelD … encD`: r3's claim relation with the declared coins PINNED to the
-   STATE's context. **Re-based (ruling 242 (3), composite 4; Composition (3)):** its core is now
+   STATE's context. **Re-based (Composition (3)):** its core is now
    `firstRelH` at the one split (`Serial/FirstSplit.lean`, `ClaimRelWH`), chain 1's ONE record form;
-   ~~`ClaimRelW`, the core decoded from raw cells `CC`/`absCore`~~ (STRUCK: the raw decode is option A of
-   `abscore-cell-binding.md`, rejected by ruling 126). The declC and hist conjuncts are unchanged. Was: r3's
+   ~~`ClaimRelW`, the core decoded from raw cells `CC`/`absCore`~~ (STRUCK: the raw decode is a rejected
+   design option). The declC and hist conjuncts are unchanged. Was: r3's
    `ClaimRelW` with the declared coins PINNED to the
-   STATE's context, `encD w.declC = ctx.decl` (ruling 158). ~~PINNED to the run's constant `declC`
-   (value-law-r3-delta §22: `declC` is constant for the run and lives in the
+   STATE's context, `encD w.declC = ctx.decl`. ~~PINNED to the run's constant `declC`
+   (`declC` is constant for the run and lives in the
    handle; the running claim `T` and `pend` move, so they stay existential per cut).~~ **STRUCK:** a
    `declC` parameter is bound with the family, before `∀ pub`, but the declared coins are the
-   prover's, per proof ("constant for the run" is not "constant across `pub`"; the same pattern as
-   ruling 105). Now `declC` lives in the chain's `RunCtx.decl`, set once at `lb`, constant along the
-   chain (`chainSeq_ctx_const`), carried by `RunCtxH`; every coin drawn later is checked against it
+   prover's, per proof ("constant for the run" is not "constant across `pub`"). Now `declC` lives
+   in the chain's `RunCtx.decl`, set once at `lb`, constant along the chain (`chainSeq_ctx_const`),
+   carried by `RunCtxH`; every coin drawn later is checked against it
    (`claimTie_close`/`claimTie_stage`). `T` and `pend` move, so they stay existential per cut.
    `cut₁ := cutOf FC _ FrontOk (claimRelD … encD) E sb`. Chains 2 and 3 (`cut₂`, `cut₃`) are the same
    template with their chain's law as a parameter (r2b Q1: `Law₂`, `Law₃` are open).
@@ -204,8 +204,8 @@ variable {Pl : Type} {NL : Nat} {StageH : Type} {ops : ValOps}
   {kw : Nat} {Wc : Type} (ws : WitSplit (CutW I) kw Wc) (cb : Wc → ByteArray)
   (HC : TypeMap) [ProvableType HC] (absH : HC (F P) → ByteArray)
 
-/-- **Chain 1's law at a boundary**: `ClaimRelWH` (the core behind the one split's handle, ruling 242), with the witness's declared coins encoding to the
-STATE's `ctx.decl` (ruling 158; `encD` a public encoding). `T` (`w.claim`) and `pend` move from cut
+/-- **Chain 1's law at a boundary**: `ClaimRelWH` (the core behind the one split's handle), with the witness's declared coins encoding to the
+STATE's `ctx.decl` (`encD` a public encoding). `T` (`w.claim`) and `pend` move from cut
 to cut, so they stay existential; the context is constant along the chain (`chainSeq_ctx_const`), so
 every cut of the chain pins the same declared coins (`claimRelD_same`, for an injective `encD`). -/
 def claimRelD (encD : I.DeclC → ByteArray)

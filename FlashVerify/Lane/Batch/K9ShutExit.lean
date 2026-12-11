@@ -17,13 +17,13 @@ file assembles it from the entry's:
 * **`exit_claimRelD_shut`**: the exit relation: `write_shut` for the core, the hist cells and the
   witness COPIED (`shut` draws no coin and closes no hist link), the tie carried by state-only laws.
 
-**Bound as hypotheses, NOT closed (rows in `docs/obligations.md`, owner Batch, OPEN):** `hI` (`InvF` after
-`shut`, the keep-law's `Inv s'`, ruling 302); `hpend`, `hahead`, `hother` (the `ClaimIface` terms read
+**Bound as hypotheses, NOT closed (open; belongs to Batch):** `hI` (`InvF` after
+`shut`, the keep-law's `Inv s'`); `hpend`, `hahead`, `hother` (the `ClaimIface` terms read
 the state, and `shut` must leave them alone); `hform` (`FormTie` after `shut`: the frame is copied as
 itself, so INFERRED from `formAt` and `slotOf` being kept, NOT checked).
 
-**First caller (ruling 216):** Batch's close[2] one-chunk duty at each link (`QBlock.Duty.oneChunk`, the K9
-zero-round block after chunk D; `docs/lane-notes/batch8-chunkD-q-plan.md` §9). Until it cites this file,
+**First caller:** Batch's close[2] one-chunk duty at each link (`QBlock.Duty.oneChunk`, the K9
+zero-round block after chunk D). Until it cites this file,
 PROVED, NOT WIRED; inside it, `write_shut` is cited by `exit_claimRelD_shut`.
 -/
 

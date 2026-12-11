@@ -7,7 +7,7 @@ set_option relaxedAutoImplicit false
 /-!
 # RC-2, stage 2a: a grid row against RC-1's tree reader, and the measured cells
 
-Card RC-2 stage 2a (Head lane).
+RC-2 stage 2a.
 
 * `opened_of_row`: RC-1's `tree` reader (`TreeReader`) whose slot rows and set check hold, and a
   `SlotRowGadget` row whose circuit spec holds and which pushes (`mult ≠ 0`), with the reader's pulled

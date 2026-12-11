@@ -8,9 +8,9 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# Close[2]'s one-chunk duty: K9's `shut` as a block duty over `Q` (Batch (8), ruling 309)
+# Close[2]'s one-chunk duty: K9's `shut` as a block duty over `Q` (Batch (8))
 
-Ruling 309: `exit_claimRelD_shut'` (close[2]'s exit law) had no caller, so close[2] was PROVED, NOT WIRED. This
+`exit_claimRelD_shut'` (close[2]'s exit law) had no caller, so close[2] was PROVED, NOT WIRED. This
 file is its caller: the **one-chunk block duty** (`QBlock.Duty.oneChunk`) for K9's `shut` at a link's close[2],
 whose forward chunk produces the exit cut by `K9ShutForms.exit_claimRelD_shut'`.
 
@@ -27,15 +27,15 @@ whose forward chunk produces the exit cut by `K9ShutForms.exit_claimRelD_shut'`.
   circuit is built here.**
 * **`shut_fwd`**, **`shutDuty`**: the forward chunk and the duty.
 
-**Hypotheses, each a row (owner Batch, OPEN) or an instantiation obligation:**
+**Hypotheses, each an open obligation of the Batch part or an instantiation obligation:**
 - `hin`/`hout`/`hph`: the run frame's cut at `k`/`k+1` is chain 1's `cut₁` under the lens (instantiation: the
-  concrete `QFrameData`, `qCut_proofOne` + `armB`; "Concrete `QFrameData`" row).
+  concrete `QFrameData`, `qCut_proofOne` + `armB`).
 - `hb`, `hr`, `hstep`: the chain's block at `ℓ.lpos k` has no rounds and steps as `shut` with a link open and no
   failure mark. DISCHARGED by `K9ShutPlace.close2_step` in `shut_fwd_of_place` / `shutDuty_of_place`, which take
   instead the driver facts (`hsame`, `linkAt`, the proof file's block at close[2]'s place) and `hlink` (the chain's
   block at `ℓ.lpos k` is the guarded link's close[2]: `BlocksDecomp` + D7's index).
-- `hShape`, `hRows`: `ShapeOk`/`RowsValid` survive `shut` (`InvF`'s other two conjuncts; ruling 302's `Inv s'`).
-- `hpend`, `hahead`, `hother`: the `ClaimIface` laws (rows added at `64d05a03`).
+- `hShape`, `hRows`: `ShapeOk`/`RowsValid` survive `shut` (`InvF`'s other two conjuncts; the keep-law's `Inv s'`).
+- `hpend`, `hahead`, `hother`: the `ClaimIface` laws.
 - `he`: the ensemble's soundness gives `ShutCirc` (the circuit).
 - `keeps`, `makes`: `Duty.oneChunk`'s own; `Out := True` is a NAMED placeholder.
 
@@ -307,7 +307,7 @@ def shutDuty_of_place {bsP : List (Block S ProofFile.Cl)} (ℓ : QLens Q (chainS
 
 /-- **Close[2]'s one-chunk duty with ONE claim-field law** (Composition's L1, `Serial/ClaimFrame.lean`): `shut`
 keeps `ClaimFrame` (the three fields `pendingDoor`, `ahead`, `OtherOk`), in place of `hpend`/`hahead`/`hother`.
-With a `ClaimView` for the chain-1 instance (ruling 312, Batch's), `frame_of_view` gives `hf` from
+With a `ClaimView` for the chain-1 instance (Batch's), `frame_of_view` gives `hf` from
 `view (shut x) = view x`. -/
 def shutDuty_frame {bsP : List (Block S ProofFile.Cl)} (ℓ : QLens Q (chainSeq K lab ft bsP)) (B : BFrame nP nO Q) (Fs : Facts Q) {k : ℕ}
     (hlo : ℓ.lo ≤ k) (hhi : k < ℓ.hi) (fh : ℓ.Fr → ByteArray) (W : Wrap)

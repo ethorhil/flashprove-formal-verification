@@ -1,0 +1,29 @@
+== 2026-12-11 21:05:32 clone
+commit e45bd9bd4dc1b1b8d98b7fb85136f77693c24fe3
+== 2026-12-11 21:05:32 fetch upstream
+Cloning into '<workdir>/flashprove-formal-verification/../upstream/FlashProve'...
+HEAD is now at 9e2bdd8f Initial public release (FlashProve 0.16.0-rc.26)
+upstream at 9e2bdd8ff5bf9c62f18263d7dac189b0400b260c
+== 2026-12-11 21:05:47 copy prebuilt upstream oleans (from the existing upstream build on this machine)
+== 2026-12-11 21:07:40 lake exe cache get (resolves the manifest, clones Mathlib and its dependencies, downloads Mathlib oleans)
+cache-get exit=0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+git status lines after cache get: 0
+== 2026-12-11 21:09:14 full-set build: lake build $(tools/all-modules)  [1077 targets]
+build exit=0
+== 2026-12-11 22:40:33 done
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:31:18
+	Maximum resident set size (kbytes): 15227520
+Build completed successfully (37278 jobs).
+Built FlashVerify: 1077
+Built Clean: 92
+Built other: 0
+Replayed: 19641
+errors: 0
+sorry warnings: 0
+sorryAx: 0
+warning lines for FlashVerify: 1513
+axiom blocks, all: 110598 ; for FlashVerify files: 11483 ; axiom names there: {'propext': 11461, 'Quot.sound': 10282, 'Classical.choice': 7697}
+git status lines: 0

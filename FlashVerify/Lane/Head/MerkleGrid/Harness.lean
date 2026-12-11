@@ -6,7 +6,7 @@ set_option relaxedAutoImplicit false
 /-!
 # RC-2W (3): a reader table whose rows come from the prover, and its ensemble
 
-Card RC-2W (Head lane). `ens`'s reader table (`readerComp`) answers no demand: its rows come from
+RC-2W. `ens`'s reader table (`readerComp`) answers no demand: its rows come from
 the consumer's chunk, and `ens` alone has an empty verifier, so an honest witness of it is empty.
 To run the grid's witness generation end to end, this file gives the route-B reader (`treeBC`, the
 same circuit) **rows from the prover**: `readerGen … R` is a preallocated table of `R` rows (a power

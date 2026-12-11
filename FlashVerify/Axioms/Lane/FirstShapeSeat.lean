@@ -20,7 +20,7 @@ import Johnson.Desc.ProofFile.Law.MakerPublic
 and start parts), Front 4.4.
 
 A focused audit on the `Cut353.lean` pattern. Not imported by `FlashVerify/Axioms.lean` (a shared
-file); the integrator may add it there. The upstream chain is printed separately (ruling 177), so a
+file); it may be added there. The upstream chain is printed separately, so a
 contaminated result says where it enters. -/
 
 #print axioms FlashVerify.Serial.FirstShapeOk.StOkOpen
@@ -59,7 +59,7 @@ contaminated result says where it enters. -/
 #print axioms FlashVerify.Serial.FirstShapeOk.stOk_blank
 #print axioms FlashVerify.Serial.FirstShapeOk.stOk_startS
 
--- upstream chain, printed separately (ruling 177): TidySeat side
+-- upstream chain, printed separately: TidySeat side
 #print axioms Meaning.K2.descPure_fits
 #print axioms Meaning.K2.seatKeepsF_of
 #print axioms Meaning.K2.seatBackF_of
@@ -92,7 +92,7 @@ contaminated result says where it enters. -/
 #print axioms VerifiableInference.Desc.First.K2.yes_keeps_whole
 #print axioms VerifiableInference.Desc.Ground.GroundKeeps.quiet
 
--- upstream chain, printed separately (ruling 177): BothFrontS side
+-- upstream chain, printed separately: BothFrontS side
 #print axioms VerifiableInference.Desc.First.K2.keepsBoth_front
 #print axioms VerifiableInference.Desc.First.K2.both_front_good
 #print axioms VerifiableInference.Desc.First.K2.both_front

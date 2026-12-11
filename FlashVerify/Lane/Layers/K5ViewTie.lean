@@ -26,7 +26,7 @@ be K5's declared rounds at the stored plan, so no per-round tie to `Q5G`'s codes
 about the block the verifier runs.
 
 **Not done here** (the rest of `ViewTie`): the per-round tie of the 162 declared rounds to `planG`'s
-codes and the induction `crun` = `readRounds`; see the lane notes / report.
+codes and the induction `crun` = `readRounds`.
 -/
 
 namespace FlashVerify.Lane.Layers.K5G

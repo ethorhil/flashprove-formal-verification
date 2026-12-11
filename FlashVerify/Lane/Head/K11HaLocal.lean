@@ -7,7 +7,7 @@ set_option relaxedAutoImplicit false
 /-!
 # K11-D: local HA-1 gadgets (generic in the sizes, no K11 import)
 
-Layers owns HA-1 (docs/ha-1-spec.md on lane/layers). K11-D is its first user. These three are
+HA-1 belongs to the Layers part (docs/ha-1-spec.md). K11-D is its first user. These three are
 generic, so HA-1 can lift them as they are:
 
 * **G4 `Begin`**: the first running claim `mu + eps · T`, one `E3.MAdd` (3 cells).

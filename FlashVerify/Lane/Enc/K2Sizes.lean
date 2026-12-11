@@ -112,7 +112,7 @@ def piCells (mM nT NP G kk K : Nat) : Nat :=
 /-- The uniform capacities: `mM = 7, nT = 3, NP = 6, G = 1, kk = 8, K = 2`, 259 cells. -/
 theorem piCells_w : piCells 7 3 6 1 8 2 = 259 := rfl
 
-section AxCheck  -- axiom listing for the card check (K2-SZ)
+section AxCheck  -- axiom listing (K2-SZ)
 #print axioms grp_target
 #print axioms k_le
 #print axioms h_zero

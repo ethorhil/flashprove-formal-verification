@@ -7,7 +7,7 @@ set_option relaxedAutoImplicit false
 /-!
 # HA-1 G1: `LogWrite`, slot writes absorbed into the running log handle
 
-**MS-1 r2 (Fable review, lead 6e0e842) changes G1:** inside a chunk the ledger is **write-only**.
+**MS-1 r2 (a design review) changes G1:** inside a chunk the ledger is **write-only**.
 There is no ledger table and no pull-to-read. A writer absorbs its writes `(slot, v, factor)` into
 the running log handle that the chunk carries in `C` (digest, open tail), in 10-cell blocks
 through the pilot's `LogAppend`/`LogTable.Pull`. A value read later in the same chunk rides in the

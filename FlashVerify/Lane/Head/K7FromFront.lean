@@ -38,7 +38,7 @@ open FlashVerify.Lane.Head.K7Tie (entS entS_iff Tie tie_step viewW)
 open FlashVerify.Pilot.K7Chunk (K7P q7 elemOf)
 
 /-- **Named hypothesis**: the entered flag is kept from the front's exit record `s'` to K7's entry
-record `s₇` (owner: upstream `HeadRest.placeH2_rest` / `reply_unheard` for any frames between; the
+record `s₇` (source: upstream `HeadRest.placeH2_rest` / `reply_unheard` for any frames between; the
 two records are equal when K7's cut directly follows the front's cut). -/
 def KeptFromFront (s' s₇ : S) : Prop := entS s₇ = entS s'
 

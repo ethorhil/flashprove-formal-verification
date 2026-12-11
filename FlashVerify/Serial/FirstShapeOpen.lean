@@ -5,8 +5,7 @@ import Johnson.Top.H0.Walk.FrameLaw
 /-!
 # The first chain's `ShapeOk`, open rows: a `GroundKeeps` and an `StKeeps` relation
 
-Front 4.4, per-block preservation; plan in `docs/lane-notes/firstrelw-inst.md` ("Per-block
-preservation: PLAN"). `StOk st` (`FirstShapeOk.lean`) is split into its open-row clause
+Front 4.4, per-block preservation. `StOk st` (`FirstShapeOk.lean`) is split into its open-row clause
 (`StOkOpen`) and its sample-row clause (`StOkSample`), `stOk_iff`.
 
 **Why split.** Upstream's per-block machinery (`Johnson/Desc/AtSeats/Fit/TidySeat.lean`,

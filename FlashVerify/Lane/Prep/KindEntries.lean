@@ -1,4 +1,4 @@
--- Imported from Codex 4.6 prep (build server codex/4-6-lanes @ 9a6362d, Job1/Entries.lean).
+-- Imported from the step-4.6 preparation (Job1/Entries.lean).
 import Johnson.G.DryProofLit
 import Johnson.Desc.Link.LinkWritten
 set_option autoImplicit false

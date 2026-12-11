@@ -5,7 +5,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# K5 group Duty, piece P1: the FRAMED K5 group kind, its ensemble and soundness (ruling 260)
+# K5 group Duty, piece P1: the FRAMED K5 group kind, its ensemble and soundness
 
 **Layer: the chunk (CLean ensemble) layer.** Everything here is about one K5 group chunk's ensemble
 and what its balance check gives about the public tuple; nothing here is about the run `Q`, the
@@ -22,17 +22,17 @@ frame wrapper `MKind.frame` (`Pilot/ChunkVmFrameKind.lean`) needs a kind at chun
   `(0 : Fin 1).succ` of `shiftCuts cuts1`; `kindS`: `kindG` re-stated there. Only `ends` and `mono`
   mention the cuts (`MKind`, ChunkVmM.lean:1368-1369); every other field is `kindG`'s, so the
   step circuits, their duties (`stepS`) and the plan check are literally K5's proved ones
-  (`kindS_step`, `kindS_check`: `rfl`). This is the "redefinition" option of the P1 brief: a cast of
+  (`kindS_step`, `kindS_check`: `rfl`). This is the "redefinition" option: a cast of
   `kindG` along `cutsG_eq_shift` would block the `rfl`/`simp` table lemmas below.
 * `kindF`: `MKind.frame bf kindS endsP rfl frameG_names hintHG`, at chunk `(0 : Fin 1).succ` of
   `frameCuts cuts1` over `withFrame (Q5G …) Fr`. `Fr` and its `BlobFor` stay PARAMETERS: the run
   frame K5 carries is `lensProof .one`'s, whose handle `fhB .one` is a `QFrameData` field
   (QFrame.lean:125) with no concrete instance yet; P2 instantiates them.
 * `ensembleF`: K5's chips, plan table, round-fact rows and log table (`baseG2`, unchanged) plus
-  `kindF`'s VM. `ensembleF_soundness`, `ensembleF_indep`, `ensembleF_soundness'` (ruling 172).
+  `kindF`'s VM. `ensembleF_soundness`, `ensembleF_indep`, `ensembleF_soundness'`.
 
 Static parameters `lab r0 wk n0` stay parameters (instance values: P4/P7, instantiation
-obligations per ruling 260 Q4).
+obligations).
 -/
 
 namespace FlashVerify.Lane.Layers.K5G
@@ -407,14 +407,13 @@ theorem ensembleF_soundness :
           · intros; trivial
           · rcases ha with rfl <;> intros <;> trivial)
 
-/-- The tables, channels and verifier of the framed ensemble do not depend on the balance check
-(ruling 172). -/
+/-- The tables, channels and verifier of the framed ensemble do not depend on the balance check. -/
 theorem ensembleF_indep (b b' : Balance (F P)) :
     (ensembleF lab r0 wk n0 hwk hlab b hr hA bf (nP := nP) (nO := nO)).ensemble =
       (ensembleF lab r0 wk n0 hwk hlab b' hr hA bf (nP := nP) (nO := nO)).ensemble := rfl
 
-/-- **`ensembleF_soundness` at every balance check** for the ensemble built at one `b` (ruling 172;
-chunk layer). Non-vacuity as for `ensembleF_soundness`. -/
+/-- **`ensembleF_soundness` at every balance check** for the ensemble built at one `b` (chunk
+layer). Non-vacuity as for `ensembleF_soundness`. -/
 theorem ensembleF_soundness' (b : Balance (F P)) :
     ∀ balance' : Balance (F P),
     (ensembleF lab r0 wk n0 hwk hlab b hr hA bf (nP := nP) (nO := nO)).ensemble.Soundness balance'

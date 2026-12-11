@@ -7,7 +7,7 @@ import FlashVerify.Lane.Lookup.K3Log
 
 Chunk C (the door chunk: K1, K3b, K9's θ and claims with the K8 matrix recomputed, `settle`)
 cuts into chunk D (K10's closing). Batch's chunk D reads its entry through
-`K10RowVals.relRV CC absCore n Q ft K` (lane/batch dd0b31a, read-only here): the old chunk-D
+`K10RowVals.relRV CC absCore n Q ft K` (read-only here): the old chunk-D
 relation (4.4's `FirstBlockRel` and the phase cell) plus
 
 * the **shape view** `ShapeCells n` (36 + 17 n cells), read at phase 0 as `shapeV (recOf s)`
@@ -21,7 +21,7 @@ This file lays those cells and discharges both premises from what C knows at its
 `((core, rest), phase)`. `exit_rel`: the old relation, `hv` and `hh` give `relRV`.
 `cut_size`: `size CC + 65 + 17 n`; `cut_extra`: 44 + 17 n cells over the old chunk-D cut.
 
-**The handle: the constant route (lead decision), proved.** `rowHandleV K s` is the cut hash of
+**The handle: the constant route, proved.** `rowHandleV K s` is the cut hash of
 `1 :: bits` where `bits` are the run-row tensors' pair bits (one per dense variable). If the run
 rows at the frame's group are in order (`DoorOrder s`: upstream's `OrderRow`, each dense variable
 named once and with the pair (1, 1)), every bit is 1 (`bitsS_true`), so under `Gate K s`
@@ -34,12 +34,12 @@ compressions, 0 local cells, 0 constraints** (`constC`, `const_length`).
   whoever plays (`Johnson.AtFull.Shape.closeInOrdB_at_closing`, under the head `P5J.AtMgA`;
   `closeInOrdB` is `DoorOrder` as a Bool test). So it is a fact of the verifier's reached states,
   not an honest-prover assumption, but we may not use `AtMgA`.
-* **13 Nov (lead): order is no longer a C exit premise** (`DoorExit` has no `order`). What the
+* **Order is no longer a C exit premise** (`DoorExit` has no `order`). What the
   constant handle needs is only `DoorBits s` (every pair bit 1; `rowHandleV_of_bits`), and
   `bits_of_const` shows no weaker C-side duty exists. `exit_const`/`exit_copy` take `hb : DoorBits s`
   as an open premise. D-side forms: `bits_of_closeOrdB`, `rowHandleV_of_closeOrdB`,
   `kOk_of_closeOrdB`. D's own `closeOrdB` is read through this handle, so it cannot discharge `hb`
-  (circular); the routes that can are in `docs/lane-notes/K8-C-door.md` §1.
+  (circular).
 * `ConstOk H K kc`: the 8 constant cells spell `H`'s digest of `1 :: 1…1`; a build-time equation on
   the plan constant `K` (with `H = stateHashI` it is `absHandle kc = rowConst K`), shared with chunk
   D's comparison against the same constant.
@@ -115,11 +115,11 @@ theorem bits_of_const {K : RowK} {s : S} (h : rowHandleV K s = rowConst K) :
   · exact Or.inl ⟨hg, fun b hm => by rw [hb] at hm; exact List.eq_of_mem_replicate hm⟩
   · exact Or.inr hc
 
-/-! ### D-side forms of the order lemmas (lead decision 13 Nov: order is not a C exit premise)
+/-! ### D-side forms of the order lemmas (order is not a C exit premise)
 
 Each takes chunk D's own check `closeOrdB s = true` (class (a), D's circuit: `K10Chunk.BeforeD.ord`,
-proved in `K10ChunkSound.stepS` by `K10Wire.ord_of_items`) in place of `DoorOrder s`. **Caveat**
-(`docs/lane-notes/K8-C-door.md` §1): in today's chunk D, `ord_of_items` reads the run rows through
+proved in `K10ChunkSound.stepS` by `K10Wire.ord_of_items`) in place of `DoorOrder s`. **Caveat**:
+in today's chunk D, `ord_of_items` reads the run rows through
 the cut's handle conjunct (`runRowsRead` ← `read_at_cut` ← `relRV`'s `hh`), so D's `closeOrdB`
 cannot in turn discharge C's handle duty; these lemmas are for D's own use. -/
 
@@ -133,9 +133,9 @@ theorem rowHandleV_of_closeOrdB {K : RowK} {s : S} (hg : Gate K s)
     (h : ProofFile.Honest.K10.YesFree.closeOrdB s = true) : rowHandleV K s = rowConst K :=
   rowHandleV_of_bits hg (bits_of_closeOrdB h)
 
-/-! ### The bits from the forms' order alone (fallback route, 13 Nov)
+/-! ### The bits from the forms' order alone (fallback route)
 
-The real-value handle does not fit chunk C (`docs/lane-notes/K8-C-door.md` §0: C holds only the
+The real-value handle does not fit chunk C (C holds only the
 bits of the door tensors it writes itself; the carried door tensors' bits sit in earlier links'
 Δ blobs, ~1.4k compressions per earlier link to reopen). Upstream puts every dense-variable tensor
 of the run rows into a **form**: the door tensors (`laidTensor`, `ReqRows.lean:174`) into the door
@@ -557,10 +557,10 @@ theorem exit_rel {o : OldCells CC (F P)} {v : ShapeCells n (F P)}
 * `old`: C's normal exit, the old chunk-D relation (4.4's `FirstBlockRel` and the phase cell);
   C's chunk kind owes it (K8-7's equation circuit and the door rows);
 * `view`: the record's shape view is the link's plan view `V` (plan law at the door);
-* `gate`: the run-row skeleton is the plan's `K` (Batch's open plan law, K10-rowvals note 6).
-The order invariant is no longer a field (lead decision 13 Nov). The constant handle still needs
+* `gate`: the run-row skeleton is the plan's `K` (Batch's open plan law).
+The order invariant is no longer a field. The constant handle still needs
 `DoorBits s` (`bits_of_const`: no weaker C-side duty exists); `exit_const`/`exit_copy` take it as a
-separate premise `hb`, open (`docs/lane-notes/K8-C-door.md` §1). -/
+separate premise `hb`, open. -/
 structure DoorExit (V : ShapeV) (o : OldCells CC (F P)) (s : S) : Prop where
   old : (K10Chunk.relD Q ft CC absCore).Rel o s
   view : shapeV (K9.recOf s) = V

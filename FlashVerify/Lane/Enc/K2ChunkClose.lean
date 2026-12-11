@@ -18,7 +18,7 @@ terms of the K2 lemma rows, so the circuit only has to meet these premises:
 * `RestPre` + `rest_of_behind` / `rest_of_behindRows`: K2-2b's `behind_of_rows` plugged into
   `K2Common.Rest.behind` (the switch's behind part at `behindArgs …`). `behind_of_rows` keeps
   `staticOk`/`g16Ok` (tests on the live record at the switch, not decidable at the stored files;
-  card SW-3d, `Lane/Enc/ReadOldLive.lean` on lane/enc-sw, will discharge them),
+  SW-3d, `Lane/Enc/ReadOldLive.lean`, will discharge them),
   `hTie` and the join rows' `JTie`s as its explicit premises; they stay explicit here.
 * `ColsOk`: `Block.step`'s column test (key, position, width of every column) read on the cells.
 * `close_link`: at a link (`chainFirstEW`, 23 of the 25 instances), K2-3's `LinkRows`, the round

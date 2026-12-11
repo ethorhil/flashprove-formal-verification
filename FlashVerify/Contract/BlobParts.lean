@@ -4,7 +4,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# Contract 16.6 item 1, addendum: a record blob whose cells hold blob handles (K2-Cs, 9 Nov 2026)
+# Contract 16.6 item 1, addendum: a record blob whose cells hold blob handles (K2-Cs)
 
 `Ledger.BlobFor` asks for a one-to-one cell form. A carried record that keeps its frozen components
 behind handles (SW-0b/0c: `d[0]`, generator rows) has cells that are one to one only **up to a

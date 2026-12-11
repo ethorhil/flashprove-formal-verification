@@ -4,12 +4,11 @@ import FlashVerify.Contract.LaneDutyK3
 /-!
 # Shared blocks of `L_c`: the placed-lane bundle, `blockDutyL`, and the `Done` combinators
 
-Additive companion of `ChainSeqDuty.lean`, owed by 4.4 from its round-3 `L_c` rulings
-(`docs/lane-notes/chain-seq-for-lanes.md`, "L_c rulings, round 3"). Nothing in `ChainSeq.lean` or
+Additive companion of `ChainSeqDuty.lean`, owed by 4.4 for `L_c`. Nothing in `ChainSeq.lean` or
 `ChainSeqDuty.lean` is changed; `blockDuty`, `blockDuty_fwd_of_local`, `blockDutyLc₁`, `WholeStep`,
 `fwd_end`, `fwd_whole`, `WholeStepW`, `fwd_endW`, `fwd_wholeW` stand as published.
 
-1. **A lane placed in a shared block** (ruling 3). A lane whose chunks cover a slice of block `k`'s
+1. **A lane placed in a shared block**. A lane whose chunks cover a slice of block `k`'s
    local run `Lloc` works through a local lens `ℓ : Lens Lloc L3` at offset `j₀` (`Placed ℓ j₀`:
    lens bounds and `ℓ.lpos (j₀ + p) = p`). `Placed.up` turns "my slice stepped" into a
    `Lloc.Segment` over the WHOLE local state; `Placed.down` (with `LensDown ℓ`) is the converse;
@@ -18,11 +17,11 @@ Additive companion of `ChainSeqDuty.lean`, owed by 4.4 from its round-3 `L_c` ru
    slice reading and the frame pin), and `fwd_mid_slice` is `fwd_mid` with the lane's chunk stated
    on its slice only. The frame law belongs to the block's `Lloc` and ships with the owner's
    `MidFrame`; one `MidFrame` (one `Frame`) per block.
-2. **`blockDutyL`** (ruling 2, assembly): entry chunk `Bnd k → cut (js 0)`, `N` mid chunks
+2. **`blockDutyL`** (assembly): entry chunk `Bnd k → cut (js 0)`, `N` mid chunks
    `cut (js i) → cut (js (i+1))`, end chunk `cut (js N) → ArmCut (k+1) ∧ Out`; positions
    `k, …, k, k+1`; general `Facts` with `makes` as a hypothesis. `blockDutyPlaced` is the form for a
    placed lane (`js i = j₀ + cuts.pos i`), the generalisation of Lookup's `blockDutyN`.
-3. **`Done` combinators** (ruling 4): a contributing lane proves `OwesAt j owes` (local terms only);
+3. **`Done` combinators**: a contributing lane proves `OwesAt j owes` (local terms only);
    the owner conjoins `Done t s' := DoneCore t s' ∧ Carry t s'` (`carryRec recOf loc` for the
    `Fact.ofRec` family). `wholeStep_carry` / `wholeStepW_carry` lift the owner's whole-step lemma,
    `fwd_end_carry` / `fwd_endW_carry` give the end chunk's `ChunkFwd` with `Out` derived from
@@ -86,8 +85,8 @@ namespace MidFrame
 variable (M : MidFrame nP nO L Lloc)
 
 /-- **The block's `Rel` read through a lane's lens**: `Rel x t` is the lane's reading `R` of the
-slice `ℓ.get t` and the pin `HF` of everything outside it, `ℓ.frame t` (ruling 3's
-`Rel x t := R x (ℓ.get t) ∧ HF x t`). -/
+slice `ℓ.get t` and the pin `HF` of everything outside it, `ℓ.frame t`
+(`Rel x t := R x (ℓ.get t) ∧ HF x t`). -/
 def RelSplit (ℓ : Lens Lloc L3) (R : M.X → L3.σ → Prop) (HF : M.X → ℓ.Fr → Prop) : Prop :=
   ∀ x t, M.Rel x t ↔ R x (ℓ.get t) ∧ HF x (ℓ.frame t)
 
@@ -198,7 +197,7 @@ theorem fwd_endW_owes {E : Prop} {j k : ℕ} (hj : j ≤ Lloc.len)
   · exact Or.inl ⟨s', hB, hW s t' w s' (Lloc.segment_trans (Nat.zero_le j) hj hseg hseg') hD⟩
   · exact Or.inr hE
 
-/-- **The owner's end chunk, with the carry** (ruling 4): `Done := DoneCore ∧ Carry`; the chunk's
+/-- **The owner's end chunk, with the carry**: `Done := DoneCore ∧ Carry`; the chunk's
 local run ends in `t'` with `DoneCore t' s'`, `Carry t' s'` and the arm exit `Arm`; the contributing
 lanes' `owes` holds at the local end (`OwesAt Lloc.len owes`); `hout` reads `Out s'` off `owes t'`
 and `Carry t' s'`. Result: the end chunk's exit `Arm ∧ Out` and `L.Segment k (k+1)`. -/
@@ -311,11 +310,11 @@ theorem dcutL_last (B : BFrame nP nO L) (Fs : Facts L) (k k' M : ℕ) (Mid : ℕ
     dcut B Fs k k' M Mid Out j = fun pub d s => B.ArmCut k' pub d s ∧ Out s := by
   unfold dcut; rw [if_neg h0, if_pos hM]
 
-/-- **The block duty with `N` mid segments** (`blockDuty` generalised; round-3 ruling 2): entry
+/-- **The block duty with `N` mid segments** (`blockDuty` generalised): entry
 chunk `Bnd k → mf.cut (js 0)`, mid chunk `i` from `mf.cut (js i)` to `mf.cut (js (i+1))` (zero steps
 of `L`; from any lane in the block, through `fwd_mid` / `fwd_mid_slice`), end chunk
 `mf.cut (js N) → ArmCut (k+1) ∧ Out`; general facts, `keeps` and `makes` as hypotheses. One
-`MidFrame` `mf` for the whole block (ruling 3). -/
+`MidFrame` `mf` for the whole block. -/
 def blockDutyL (B : BFrame nP nO L) (Fs : Facts L) (mf : MidFrame nP nO L Lloc) (k : ℕ) {N : ℕ}
     (js : ℕ → ℕ) (Out : L.σ → Prop) (e₀ e₁ : Ensemble (F P) (ChunkPub nP nO))
     (em : Fin N → Ensemble (F P) (ChunkPub nP nO))

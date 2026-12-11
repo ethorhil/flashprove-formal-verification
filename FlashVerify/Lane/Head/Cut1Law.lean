@@ -7,7 +7,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# Chain 1's cut law carried across K11's and K6's steps (ruling 300, the `cut₁` match; head-6, 16 Nov 2026)
+# Chain 1's cut law carried across K11's and K6's steps (the `cut₁` match)
 
 `cut₁`'s law cells are `claimRelD` (`Contract/ArmCut.lean:211`): the record in `firstRelHS (InvF ShapeOk RowsValid)`
 beside a hist handle pinning a witness `w` whose declared coins encode to the run context's `decl` and whose hist
@@ -18,19 +18,19 @@ hist cells, with the SAME witness and hist.
 * the record part: `FirstCoreH.rel1_frame` (rest kept: `K11Chunk.rest_of_decide`, `K6Stored.rest_of_k6Decided`;
   `InvF` kept: `K11Plan.invKept_invF`, `K6Stored.invKept6_invF`);
 * `FormTie`: `InvFKeep.formTie_same` (the steps keep every form and slot: `sameForms_decide`, `sameForms_k6Decided`);
-* `ClaimTie`: `ValueLaw.claimTie_frame` (L1, `Serial/ClaimFrame.lean`, Composition (4), ruling 312; landed with its
-  first citer, Batch's `K9ShutDuty.shutDuty_frame`, at main `ac3a47fa`) under **`ClaimFrame I pl s s'`, a NAMED
+* `ClaimTie`: `ValueLaw.claimTie_frame` (L1, `Serial/ClaimFrame.lean`, Composition (4); first
+  citer: Batch's `K9ShutDuty.shutDuty_frame`) under **`ClaimFrame I pl s s'`, a NAMED
   HYPOTHESIS**: the step leaves the claim fields alone. It discharges from the chain-1 instance's `ClaimView`
-  (`frame_of_view`) once the instance and its `view` exist (owner Batch, ruling 312). If
+  (`frame_of_view`) once the instance and its `view` exist (belongs to the Batch part). If
   K11's merge or K6's claims write into that `view`, this is the wrong law for them and L3 (`ClaimStep`) is owed.
 
-**First caller (ruling 216): none yet, owed by Head** — the step duty of K11's and K6's kinds once they are
-restated on `cut₁`'s cells (head-handoff-7 §2 item 2(a)). Until then `claimRelD_k11`/`claimRelD_k6` are PROVED, NOT
+**First caller: none yet, owed by Head** — the step duty of K11's and K6's kinds once they are
+restated on `cut₁`'s cells. Until then `claimRelD_k11`/`claimRelD_k6` are PROVED, NOT
 WIRED; this file is a citer of `Serial/ClaimFrame.lean` (the second, after Batch's
 `K9ShutDuty.shutDuty_frame`), not yet anyone's callee.
 
 **Not done here:** Head's chunk cut cells are not yet `cut₁`'s layout (front cells, `CarryCutH` for RC-1's
-`CarryCut R`, the run-context handle); and the non-vacuity witness (289). These two theorems are what that
+`CarryCut R`, the run-context handle); and the non-vacuity witness. These two theorems are what that
 restatement's step duty will cite.
 -/
 

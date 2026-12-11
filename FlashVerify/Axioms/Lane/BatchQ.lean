@@ -20,10 +20,10 @@ import FlashVerify.Lane.Batch.K9DoorErase
 `Lane/Batch/FirstSplitWrite.lean`) D4b (`Lane/Batch/K10QHist.lean`) and D8's close[1]/close[2]
 cases (`Lane/Batch/K10QErase.lean`, `Lane/Batch/K9ShutErase.lean`), chunk D's exit law
 (`Lane/Batch/K10QExit.lean`) and close[2]'s (`Lane/Batch/K9ShutExit.lean`,
-`Lane/Batch/K9ShutForms.lean`), and close[2]'s duty (`Lane/Batch/K9ShutDuty.lean`, `Lane/Batch/K9ShutPlace.lean`), rulings 243, 309; chunk D's duty (`Lane/Batch/K10QDuty.lean`, `Lane/Batch/K10QDutyPlace.lean`); close[0]'s E2 (`Lane/Batch/K9DoorErase.lean`).
+`Lane/Batch/K9ShutForms.lean`), and close[2]'s duty (`Lane/Batch/K9ShutDuty.lean`, `Lane/Batch/K9ShutPlace.lean`); chunk D's duty (`Lane/Batch/K10QDuty.lean`, `Lane/Batch/K10QDutyPlace.lean`); close[0]'s E2 (`Lane/Batch/K9DoorErase.lean`).
 
 A focused audit on the `Cut353.lean` pattern: its import closure is those modules'. Imported by
-`FlashVerify/Axioms.lean` since integrator batch 5 (`28961c9a`). -/
+`FlashVerify/Axioms.lean`. -/
 
 #print axioms FlashVerify.Front.RunSt.QBlock.segmentQ_of_block
 #print axioms FlashVerify.Front.RunSt.QBlock.segmentQ_of_plainBlock

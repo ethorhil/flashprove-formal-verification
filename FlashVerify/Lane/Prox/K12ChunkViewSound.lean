@@ -37,7 +37,7 @@ theorem forward_of_chunkSpecR (Start : PubIn nP nO (F P) → R.Cells (F P) → P
     (c : ChunkPub nP nO (F P)) (h : ChunkSpecR R cs sb Start Finish i c) :
     Forward R cs sb Finish i c := h.2
 
-/-- At a non-first global cut (the lead's rule: K12's chunks are never the run's
+/-- At a non-first global cut (K12's chunks are never the run's
 first chunk, which is 4.7's), `Forward` is the whole shared `ChunkSpecR`. -/
 theorem chunkSpecR_of_forward (Start : PubIn nP nO (F P) → R.Cells (F P) → Prop)
     (hi : i.val ≠ 0) (c : ChunkPub nP nO (F P)) (h : Forward R cs sb Finish i c) :

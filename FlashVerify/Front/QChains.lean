@@ -7,12 +7,12 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# `qChains`: the run's seven chains with their slots (Front run stack (3), ruling 257)
+# `qChains`: the run's seven chains with their slots
 
 `Q`'s chains (`Contract/Q.lean` `QChains`) were a parameter everywhere (`qSteps y C …`). This file
 fixes their SHAPE: each chain is `ChainSeq.chainSeq K lab ft bs` (4.3's step at the state's context,
 `Arm.armStepR`), and each sits in its arm's phase through a concrete `Slot`. Consumer: Lookup and
-range's arm_lemma (`docs/lane-notes/arm-lemma-plan.md` §1, §5 item 5, lane/lookup 9b996eac).
+range's arm_lemma.
 
 **Provenance, field by field** (the circuit-family rule: a family parameter may be fixed only by
 configuration (R4.9) or plan (R4.3) data, never per-proof or per-commitment data). The chains'
@@ -26,9 +26,9 @@ public parameters are the record `ChainsPub`:
 | `bsT c`, `bsL`, `bsB c` | each chain's flat block list | **plan only** (the file description's chains) |
 
 None of these is per-proof: each chain's run value, statement and taken trees are in the STATE's
-`RunCtx` (the BCtx split, ruling 134), never in `K`. `Fd.run` (which reads the proof file's 32
+`RunCtx` (the BCtx split), never in `K`. `Fd.run` (which reads the proof file's 32
 random bytes) is a FUNCTION fixed by the description; the bytes are its run-time input and live in
-`RunCtx` (provenance trace, seat (3), 15 Nov: upstream `pseat_name`, `ProofSeat.lean:26` takes only
+`RunCtx` (provenance trace: upstream `pseat_name`, `ProofSeat.lean:26` takes only
 the policy, layout and words files).
 
 `ωT/ωL/ωB` are proofs (`ArmSeqR`'s witness is `BlockWit`), no data. `RT/RL/RB` and the slots are
@@ -254,11 +254,11 @@ theorem qChains_LB_one : (qChains J P).LB .one = chainSeq P.KB (P.labB .one) 0 P
 
 end Chains
 
-/-! ## 4b. Slot disjointness (ruling 264) -/
+/-! ## 4b. Slot disjointness -/
 
 /-- **The chains that share an arm are never in phase at once**: key chains 1/2/3 on `armT`, proof
 chains 1/2/3 on `armB` (the link chain is alone on `armL`). Needed by Composition's `keepOf`
-(`composition-facts-keep-plan.md` item 5). Stated for any `QChains`; proved for `qChains P`. -/
+(`Contract/RunKeep.lean`). Stated for any `QChains`; proved for `qChains P`. -/
 def SlotsDisjoint (C : QChains) : Prop :=
   (∀ c c' : Ch, c ≠ c' → ∀ a : ArmT, (C.slT c).InPhase a → ¬ (C.slT c').InPhase a) ∧
     (∀ c c' : Ch, c ≠ c' → ∀ a : ArmB, (C.slB c).InPhase a → ¬ (C.slB c').InPhase a)
@@ -298,7 +298,7 @@ theorem slotsDisjoint (J : ChainsJunk) {ClT ClL ClB : Type} (P : ChainsPub ClT C
 /-! ## 5. The instantiation obligation at the stored files (proof file and link chain) -/
 
 /-- **`P` is the stored files' proof file and link chain** (an INSTANTIATION OBLIGATION, not yet
-discharged; owner Front run stack). The block lists are compared with `HEq` because
+discharged; belongs to the front part). The block lists are compared with `HEq` because
 `FdStored.S₁/S₂/S₃/Cl` are fields of a `.choose`'d description (`Arm/Stored.lean:100,127`), equal to
 `First.S`, `K14.St`, `Third.S₃`, `ProofFile.Cl` only by a lemma through `onlineDescription`'s `.ok` value
 (not yet proved). The labels are the format's constants (upstream `Fmt/Parsed.lean:315,322`); that

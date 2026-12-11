@@ -6,8 +6,7 @@ import FlashVerify.Lane.Batch.K10Kind
 # `PosInv₁`: the zero-cell position invariant of the proof arm's chain 1 (4.4)
 
 Chain 1's state is `First.S × ChainCarry`. `PosInv₁ rb T V k s c` collects the chain-wide facts
-that hold at every block boundary `k` of chain 1 (design: `docs/lane-notes/value-law-r2.md` §6,
-`docs/reviews/fable52-4-7-design.md` §2 table). It costs no cells: it is a conjunct of the
+that hold at every block boundary `k` of chain 1. It costs no cells: it is a conjunct of the
 block-boundary cut `ArmCut k` (contract §19, `JoinB.BFrame.ArmCut`), not of `Keep` (no `k`).
 
 Conjuncts (all reused, none redefined):

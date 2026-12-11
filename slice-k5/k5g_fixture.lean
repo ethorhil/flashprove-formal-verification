@@ -27,7 +27,7 @@ Writes `fixtures/k5/group.json` (cut-in/out cells and digests, per-position code
 `fixtures/k5/input-group.json` (harness input: public 98, prover = `k5gin` then per code
 `k5g:<tag>`, 163 rows, row `k` = position `k - 1`), and with `K5G_EXPORT=1` the Rust file
 `slice-k5/out/k5g.rs` (`K5G.Export.exportK5G`). `lake env lean --tstack=262144 slice-k5/k5g_fixture.lean`
-from the worktree root.
+from the repository root.
 -/
 
 open Lean FlashVerify.Lane.Layers.K5G

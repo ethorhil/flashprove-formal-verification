@@ -12,11 +12,11 @@ Upstream (read-only, pinned `9e2bdd8f`): `OnBytes/Iop/Tensor.lean` (`Tensor.fixL
 `Tensor.entry_val`, `Form.entry_scale`), `OnBytes/Iop/Fold.lean` (`foldOutput`:
 `c := row.c.fixLow gamma eps`, `kept := row.kept.map (·.c.scale factor)`).
 
-**The next closing does not fold the door slices** (docs/lane-notes/K10-delta.md §1): a link's
+**The next closing does not fold the door slices**: a link's
 switch target has `main := {bits := 0}` (`OnBytes/Iop/Req.lean:97-99`). `sliceOf_fixLow_uncut`: a
 fold that cuts no dense variable keeps the slice. So Δ_i keeps whole slices.
 
-**Kept forms have door parts** (K10-delta.md §5, upstream trace): a link's own messages with
+**Kept forms have door parts** (upstream trace): a link's own messages with
 `life > 0` join its group as kept (`Req.lean:303`), the link's one equation has terms on every
 listed array (`OnBytes/Model/Trees.lean:437-442`), and a term on a kept member goes into its kept
 form (`Ground.lean:1213-1215`). So Δ_i has a **kept section**: one section per kept form of the
@@ -32,7 +32,7 @@ closing's output (`DeltaI.kept`, `DeltaKeptSpec`, `delta_of_closing_kept`).
 section `kept`, both canonical; `DeltaI.blob` (one to one), `delta_read`. Cells: `blob_cells` =
 `deltaCells raw + keptCells kept`.
 
-**Section 4, plan-fixed layout (Fable 5.2 F7).** A plan gives each section's slots (`TSlot`: pairs,
+**Section 4, plan-fixed layout.** A plan gives each section's slots (`TSlot`: pairs,
 dense variables) and its number of single entries (`SecPlan`). The writer pads: a missing tensor is
 a zero tensor in its slot, the entries are filled up with `(0, 0)` (`DeltaRaw.pad`). `fits_pad`:
 the padded section fits the plan; `cells_of_fits`: then its cells are `planCells`, a function of
@@ -968,7 +968,7 @@ theorem delta_of_closing_kept (S : Statement) (F : FoldShape) (row : GroupRow) (
 
 end Closing
 
-/-! ## 6. The cells by kind (item 3 of the Fable 5.2 review) -/
+/-! ## 6. The cells by kind -/
 
 /-- A tensor's pair cells: the length, then 6 per pair. -/
 def pairCells (d : DeltaT) : Nat := 1 + 6 * d.pairs.length

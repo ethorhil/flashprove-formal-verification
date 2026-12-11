@@ -5,11 +5,11 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# The seat certificate at the REACHED record (Front 4.4, Lead 6 ruling 246, 15 Nov)
+# The seat certificate at the REACHED record (Front 4.4)
 
 `FinEdgeSeat.seat_zero_cell_at_edge` (step 1) proves the K12 seat certificate on a partner record `s'`
 (`ErasedEq s s'`) and so needs the cut's form obligation `CutFormObligation s'.st` as a hypothesis (`hob`).
-Ruling 246: the certificate is needed at the REACHED entry `t = enterFinish s`, where Prox's
+The certificate is needed at the REACHED entry `t = enterFinish s`, where Prox's
 `EntryProvenance` holds. There the obligation is not owed:
 
 * **`cutFormObligation_of_sourceValid`**: `SourceValid S → CutFormObligation S`. Layer: the Statement.
@@ -26,11 +26,11 @@ Ruling 246: the certificate is needed at the REACHED entry `t = enterFinish s`, 
 **Not a payment of `hob` at a partner `s' ≠ s`.** `stErase` blanks exactly the forms' `c` that
 `CutFormObligation` reads, so no fact at `s` gives it at an arbitrary erased-equal `s'`; that case
 would need the obligation carried with `s'` (an `Inv` of the cut relation). No consumer of that case
-exists (ruling 246).
+exists.
 
-**First caller (ruling 216): NONE YET; this file is UNWIRED.** Checked 15 Nov over `github/main` and every
-lane ref: no theorem calls `seat_zero_cell_at_reached`, `cutFormObligation_at_reached`, or step 1's
-`FinEdgeSeat.seat_zero_cell_at_edge`. The intended consumer is the K12 entry tie at the 353/354 cut, where
+**First caller: NONE YET; this file is UNWIRED.** No theorem calls `seat_zero_cell_at_reached`,
+`cutFormObligation_at_reached`, or step 1's `FinEdgeSeat.seat_zero_cell_at_edge`. The intended
+consumer is the K12 entry tie at the 353/354 cut, where
 `FinEdgeSeat`'s steps 1-3 are to be combined at the reached entry; it replaces step 1 there. Until that
 theorem exists, these results are proved, not wired.
 -/
@@ -63,7 +63,7 @@ theorem cutFormObligation_at_reached {i : StoredInstance} {s : S} {t : K12.T12}
   obtain ⟨o, -, -, -, rfl⟩ := enterFinish_ok_iff.mp ht
   exact cutFormObligation_of_sourceValid (entryProvenance_sources entry)
 
-/-- **The seat certificate on the reached entry** `t = enterFinish s` (ruling 246). Step 1's
+/-- **The seat certificate on the reached entry** `t = enterFinish s`. Step 1's
 premises minus the partner `s'`, `hE` and `hob`; `_ht` only records which record `t` is. -/
 theorem seat_zero_cell_at_reached {i : StoredInstance} {p : K12.P12} {s : S} {t : K12.T12}
     (_ht : K12.enterFinish s = .ok t) (plan : SeatPlan i p) (entry : EntryProvenance i t.st)

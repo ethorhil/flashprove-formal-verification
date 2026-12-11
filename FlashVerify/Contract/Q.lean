@@ -17,11 +17,11 @@ positions of `Q`.
   must be extended, not `Q` weakened.
 * `lE` and `fin` are REFUSING IDENTITY positions: they test and leave the state alone. Their
   duties are `JoinB.Duty.idStep` (`QLens.lean` §4).
-* ~~`BCtx` is a PARAMETER (§6.3, as corrected 13 Nov): `cfg`, `statement`, `saltB` are public plan
+* ~~`BCtx` is a PARAMETER (§6.3): `cfg`, `statement`, `saltB` are public plan
   data and arrive through `pub`, so `X₁ X₂ X₃ : Arm.BCtx` are parameters of the chains, not state.
   `taken` is the only runtime part, and only CHAIN 3 of the proof file reads it: the fact
-  `takenFact` made at `c12` ties `X₃.taken` to the state's `Sent₁`.~~ **STRUCK (15 Nov, rulings 105,
-  118, 123, 134).** That text omitted `run`, THE per-proof field (32 random bytes of the proof file,
+  `takenFact` made at `c12` ties `X₃.taken` to the state's `Sent₁`.~~ **STRUCK.** That text omitted
+  `run`, THE per-proof field (32 random bytes of the proof file,
   FORMAT.md:877), was wrong about `statement` (it varies with `pub`'s commitment, and chain 3's holds
   two per-proof seals), and was wrong that chain 3's `taken` is `Sent₁` alone (it has two senders:
   chain 1's trees and the shared chain's Omega tree). Fixing per-proof data as chain parameters puts
@@ -37,14 +37,14 @@ Sections:
 2. `QWit`: the witness family. Every position's witness is `BlockWit × BW k`: a block position
    reads only the `BlockWit` (as `ArmSeq` does), a boundary position only `BW k`, the boundary
    witness family. `BW` is a parameter; §2 documents the fields each boundary's step reads
-   (`bnd-key-steps.md`, `bnd-arm-steps.md` §1-4) as the structures `FrontWit … FinWit`.
+   as the structures `FrontWit … FinWit`.
 3. `QSteps`, `Q`: the spec. Block positions delegate to their chain's step through a `Slot`;
    boundary positions are the refusing steps `St.bnd`.
 4. `PhaseAt`, `phaseFact`: the position fact that the arm is in the position's chain's phase.
 5. `blockLens`: the phase-conditioned lens (`JoinB.QLens`) of a chain into `Q`, and
    `Duty.liftChain`: a `JoinB.Duty` over `Lc_i F K lab` as a `Duty` over `Q`.
 
-**Named hypotheses left open** (like `ChainSeq.BlocksDecomp`; see `docs/lane-notes/q-lenses.md`):
+**Named hypotheses left open** (like `ChainSeq.BlocksDecomp`):
 `LayoutFits` (§3) — the `Layout` ↔ `blocksInOrder` length tie.
 -/
 
@@ -294,10 +294,10 @@ end Layout
 
 /-! ## 2. The witness family
 
-Each boundary's step reads, beside the state and the public plan data, the fields listed below
-(`docs/lane-notes/bnd-key-steps.md` §1-4, `docs/lane-notes/bnd-arm-steps.md` §1-4). Those notes do
-not pin the upstream TYPE of most of these fields, so each structure below is parameterised over
-the types it cannot name; a lane instantiates them when it writes the boundary step. -/
+Each boundary's step reads, beside the state and the public plan data, the fields listed below.
+The upstream TYPE of most of these fields is not pinned down, so each structure
+below is parameterised over the types it cannot name; a lane instantiates them when it writes
+the boundary step. -/
 
 /-- `front`: the front message and the front round. The seed answers are NOT witness (the chunk
 recomputes them as oracle outputs); `idOk`, tokens `< V`, `seed0`, `okStart` are tests on
@@ -324,7 +324,7 @@ structure SeamWit (SI : Type) where
 
 /-- `tl`: the link file's front data and the leaf-pair cells. The leaf pair itself is NOT witness
 (it is in `FrontRec` from `init` on; at `tl` it becomes a handle in the cells).
-`leafRoot0` / `leafAnswers0Eq` are refusals here (ruling of 13 Nov), not facts. -/
+`leafRoot0` / `leafAnswers0Eq` are refusals here, not facts. -/
 structure TlWit (EI LB : Type) where
   /-- the link file's front data (`EntryIn`: `e.cfg e.o e.tab e.tx`), for `linkStart` -/
   linkFront : EI
@@ -526,7 +526,7 @@ def stpB (c : Ch) (i : ℕ) (t : (C.LB c).σ) (w : BlockWit) : Option ((C.LB c).
 end QChains
 
 /-- **The steps of `Q`**: the seven chains with their slots, and the nine boundary steps. The
-boundary steps are refusing steps of `RunSt` (`bnd-key-steps.md`, `bnd-arm-steps.md` §1-4); they
+boundary steps are refusing steps of `RunSt`; they
 stay a parameter here, with `BW k` their witness. -/
 structure QSteps (BW : ℕ → Type) where
   /-- the chains -/
@@ -732,7 +732,7 @@ def liftChain {Bq : BFrame nP nO (Q y BW inhB St)} {Fq : Facts (Q y BW inhB St)}
 def posFactChain (c : Ch) (R : ℕ → (St.C.LB c).σ → Prop) (k : ℕ) : Fact (Q y BW inhB St) :=
   posFact_lift (lensProof (y := y) (inhB := inhB) c) R k
 
-/-! ### ~~The one runtime part of `BCtx`~~ (STRUCK 15 Nov, BCtx split, ruling 134)
+/-! ### ~~The one runtime part of `BCtx`~~ (STRUCK, BCtx split)
 
 `TakenTied`, `SentFixed` and `takenFact` are deleted. They asserted that the state's `Sent₁` equals a
 FIXED parameter `X₃.taken`, which no chunk can make true for every `pub` (the same shape as K12's

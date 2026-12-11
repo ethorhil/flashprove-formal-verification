@@ -9,7 +9,7 @@ set_option relaxedAutoImplicit false
 # K2-V: Batch's carried-row facts plugged into K2 (BX-3 swap), and K2's relation up to `E`
 
 **A. The swap.** K2 took Batch's `d[0]` byte form as a parameter named after Batch
-(`d0Blob : Ledger.BlobFor CanonD`). `Lane/Batch/MaskCarry.lean` is now on this branch, so:
+(`d0Blob : Ledger.BlobFor CanonD`). `Lane/Batch/MaskCarry.lean` is now available, so:
 * `canonD_eq`: `SwitchState.CanonD` is `MaskCarry.CanonArr` (`rfl`);
 * `k2PartsB` = `k2Parts MaskCarry.d0Blob`; `d0_handle_k2` says the record's `d[0]` handle is the
   hash of Batch's `d0Bytes` (`rfl`);
@@ -24,7 +24,7 @@ the ones downstream should cite.
 **B. Contract 18.** K2's cut cells carry no form cells: the record is bound by the exact hash of its
 serialization (`encS`/`encO`, one to one), so `unique` gives `=`. `relE` restates `K2ChunkCells.rel`
 as a `StateRelR (St S) (StE E)` for any reflexive `E` (e.g. `ErasedEq`, contract 18 r2; see `K2ValueLaw.relErased`), through
-`StateRelR.weaken`. See docs/lane-notes/K2-C.md, "Contract 18".
+`StateRelR.weaken`.
 -/
 
 namespace FlashVerify.Lane.Enc.K2BatchSwap

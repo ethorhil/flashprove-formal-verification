@@ -18,7 +18,7 @@ set_option relaxedAutoImplicit false
 `shared` is the upstream front followed by `blocksOr`; `sharedComposite` preserves
 its order using `Block.andThen`. `SharedSteps` has only whole-block step fields.
 The two sends belong to Encoding K14-7/K1-1. Open record checks below are one
-`RecordOk` per block, owned by PX-R, never bindings to predicate-valued cells.
+`RecordOk` per block, belonging to PX-R, never bindings to predicate-valued cells.
 RC-1 (Head) supplies `Fits`, `ColsMatch`, `StoredRead`, and `stepOfReady`.
 
 The third-chain block has a different state type. `AcrossSteps` keeps the shared
@@ -221,7 +221,7 @@ theorem split_decide (p : P14) (u : Array OnBytes.OracleNotice)
     pure, Option.getD_some]
   rfl
 
-/-! ## Adapters: executable results and RC-1 readiness, with owned record obligations -/
+/-! ## Adapters: executable results and RC-1 readiness, with record obligations -/
 
 theorem point_blockStep (ft : Nat) (p : P14) (u : Array OnBytes.OracleNotice)
     (hu : Desc.K14.withU p.S = some u) (s : St) (w : BWit) (r : Fmt.RoundView)
@@ -560,10 +560,10 @@ theorem startThird_ok_gates {p : P14} {s₁ : First.S} {e₂ : St} {s₃ : Third
       · simp [Desc.K14.ended, ht] at he
       · rfl
 
-/-- Whole suffix steps and the actual start, owned by arm integration (4.7).
+/-- Whole suffix steps and the actual start, belonging to arm integration (4.7).
 The second part remains a whole-block field until its PX-R obligations are supplied.
 `s₁` is the first chain's end state, as upstream's `start₃` reads it (`get s₁`); by the value law
-it reaches the c23 boundary through the first chain's end (docs/step4-status.md). -/
+it reaches the c23 boundary through the first chain's end. -/
 structure AcrossSteps (ft₂ ft₃ : Nat) (c : OnBytes.Model.Verify.Chains) (p : P14) (s : St)
     (suffix : List (Block St Unit)) (s₁ : First.S) where
   blocks : SharedSteps ft₂ c p s

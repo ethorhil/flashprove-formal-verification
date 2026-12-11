@@ -5,8 +5,7 @@ import FlashVerify.Lane.Enc.ReadOldSymbols
 
 `ReadOld.staticOk i L` and `Sym.g16Ok i pl` are Bools on the switch input `i : SwIn` (its book
 `i.book`, statement `i.st`, carried rows `i.old`). That is the run's live state, which no stored
-file holds, so they cannot be decided at the stored files (lead decision, card SW-3c of the lead =
-SW-3d here). This file checks them in the circuit instead.
+file holds, so they cannot be decided at the stored files. This file checks them in the circuit instead.
 
 **The cells** (`LiveIn m nT NP G`): the numbers both tests read, at the switch's `m` members, the
 fresh mask and `nT` tree slots (capacities, not values: `NP` parts per tree, `G` groups per part):

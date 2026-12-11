@@ -1,4 +1,4 @@
--- Imported from Codex 4.6 prep (build server codex/4-6-lanes @ 9a6362d, Job1/Shapes.lean).
+-- Imported from the step-4.6 preparation (Job1/Shapes.lean).
 import Johnson.Desc.K1.Send
 import Johnson.Top.H0.Tw.K2C.Kind
 import Johnson.Desc.First.K4.Block

@@ -1,8 +1,7 @@
 # Chunk soundness roots for lane batch (tools/soundness_closure.lean).
 #
-# Covers every FlashVerify/Lane/Batch module CHANGED on lane/batch versus main (18 of them), plus
-# K10ChunkSound, which is unchanged on this branch but holds chunk D's own soundness
-# (soundnessD_row, StepDuty) that the integrator named. A `module` line contributes as roots every
+# Covers the 18 FlashVerify/Lane/Batch modules of the last change set, plus K10ChunkSound, which
+# holds chunk D's own soundness (soundnessD_row, StepDuty). A `module` line contributes as roots every
 # soundness-named theorem declared in it; modules with none contribute nothing, which is why some
 # lines below are listed for completeness rather than because they carry a root.
 #
@@ -12,7 +11,7 @@
 # roots above when it is used): BatchIdx, ClaimPlanShape, ClaimPsi, ClaimSplit, DoorClosed,
 # FormTieDoor, K10DoorOrder, K10RowPlan, K4FrontP, LinkHWrite, RecipeV.
 
-# chunk D's soundness (named by the integrator; unchanged on this branch)
+# chunk D's soundness
 module FlashVerify.Lane.Batch.K10ChunkSound
 
 # changed modules that carry soundness-named theorems
@@ -24,7 +23,7 @@ module FlashVerify.Lane.Batch.K9StaticProgram
 module FlashVerify.Lane.Batch.K9StaticUpdates
 module FlashVerify.Lane.Batch.K9WeightedProgram
 
-# the rest of the changed set, listed so the file covers the branch
+# the rest of the changed set, listed so the file covers all of it
 module FlashVerify.Lane.Batch.BatchIdx
 module FlashVerify.Lane.Batch.ClaimPlanShape
 module FlashVerify.Lane.Batch.ClaimPsi

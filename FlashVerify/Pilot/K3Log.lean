@@ -5,7 +5,7 @@ import FlashVerify.Log.Split
 /-!
 # Step 4.5 pilot: the key-K3 in-link state behind a cut (`LogStateFor`, part level)
 
-Inside a key K3 the composition cuts between sumcheck rounds (lead's decision: cuts inside a link
+Inside a key K3 the composition cuts between sumcheck rounds (design decision: cuts inside a link
 only there). Upstream's hearing (`MaskedSum.whole`, `K3.sumV`) reads a sumcheck's rounds at once; our
 sequence runs them one by one (`K3.maskedSeq`). So, at the part level (the frame keeps the rest):
 

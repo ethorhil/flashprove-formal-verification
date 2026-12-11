@@ -12,7 +12,7 @@ import FlashVerify.Arm.StepR
    context (`FlashVerify/Arm/StepR.lean`): Head's `readRounds` on the carry, the value-level path
    check of every opened leaf (`opensOK`), then `Contract.blockStep` of `bs[k]`. This is exactly the
    step `Ledger.ArmBFold.step₁/₂/₃` names (`FlashVerify/Contract/Ledger.lean:162`).
-   **BCtx split (ruling 134):** only the static `K : Arm.BCfg` (`cfg`, `saltB`: configuration and
+   **BCtx split:** only the static `K : Arm.BCfg` (`cfg`, `saltB`: configuration and
    plan) is an argument of the sequence; the per-proof `run`, `statement` and `taken` are the
    state's `RunCtx`, constant along the chain (`chainSeq_ctx_const`) and set at the chain's start by
    the boundary that starts it. Before the split this was `chainSeq (X : Arm.BCtx) …`, which bound
@@ -23,10 +23,10 @@ import FlashVerify.Arm.StepR
    the same `verifyWholeX` with three chains: the same three names at the key file's `F`/`K`.
    The link arm (one chain) is `chainSeq` at its chain; not instantiated here.
 
-2. **Identity positions (review F5): none.** Decision: `L_c` has one position per block and no
+2. **Identity positions: none.** Decision: `L_c` has one position per block and no
    idle slots. A zero-step kind (K12 settle, a re-split of a lane's cells) is a **mid chunk of the
    duty that consumes its result**, with `posAt i = posAt (i+1)` and its own `Mid` cut (item 3).
-   Why this is enough and sound: K12 settle (`wt/enc-sw-settle: Lane/Prox/K12SettleChunk.lean`,
+   Why this is enough and sound: K12 settle (`Lane/Prox/K12SettleChunk.lean`,
    `K12SettleEnd.lean`) makes no fact on the arm state; its accumulator is the deferred BASE value
    that the BASE block's step consumes (`K12SettleEnd`: "the final BASE value binding"), i.e. local
    progress inside that block. The block-boundary layout `ArmCut k` is one layout per chain
@@ -42,7 +42,7 @@ import FlashVerify.Arm.StepR
    `fwd_end` (the chunk that ends the block: local `j … Lloc.len` + the lane's whole-step lemma
    `WholeStep` ⇒ `L.Segment k (k+1)`; K2's `block_of_runs` shape). All are generic in the
    collision exit `E` (lanes put `Blake2bCollision`), so they match `Join.ChunkFwd` by unfolding.
-   **Additive W form** (round-2 ruling): `WholeStepW k (Done : L.σ → Lloc.σ → L.ω k → L.σ → Prop)`
+   **Additive W form:** `WholeStepW k (Done : L.σ → Lloc.σ → L.ω k → L.σ → Prop)`
    (`Done` sees the block's start state and the step's witness) with `fwd_endW` / `fwd_wholeW` (same
    `∨ E` and `Bout` shape) and adapters `wholeStepW_of_wholeStep`, `wholeStep_of_wholeStepW(_forall)`,
    `wholeStepW_of_step`. `WholeStep` / `fwd_end` / `fwd_whole` are unchanged. Concrete-chain form
@@ -56,7 +56,7 @@ import FlashVerify.Arm.StepR
    slot lemmas `link_slot_*`. **`BlocksDecomp` for the stored chain 1 is not proved here**: the
    chain is built by upstream's driver (`Johnson/Desc/First/Driver/Chain.lean:237`,
    `links := ls`); its intended proof unfolds the driver's link loop once per link shape (odd,
-   even, head) at a generic link index. Left to the next worker.
+   even, head) at a generic link index. Still to do.
 
 The mini `JoinB.Duty` instance over `L_c` is in `ChainSeqDuty.lean` (it needs `LaneBnd`).
 -/
@@ -189,7 +189,7 @@ abbrev Lc₃ {Xi : Type} (F : FileDescription Xi) (K : Arm.BCfg) (lab : ℕ) : S
 theorem Lc₁_σ {Xi : Type} (F : FileDescription Xi) (K : Arm.BCfg) (lab : ℕ) :
     (Lc₁ F K lab).σ = ((F.S₁ × ChainCarry) × Arm.RunCtx) := rfl
 
-/-- **The bridge to the concrete chain** (round-2 ruling 4): `Lc₁ F K lab` is `Lk K lab F.first`,
+/-- **The bridge to the concrete chain**: `Lc₁ F K lab` is `Lk K lab F.first`,
 definitionally, for every `F`; at the proof arm's `F` (`F.S₁ = First.S`, `F.Cl = ProofFile.Cl`) the
 right side is `Lk` at a `Chain First.S ProofFile.Cl`, so a duty stated over `Lk K lab c` with
 `c := F.first` is a duty over `Lc₁ F K lab` with no cast. -/
@@ -272,7 +272,7 @@ theorem fwd_whole {E : Prop} {k : ℕ} {Done : Lloc.σ → L.σ → Prop} (hW : 
   · exact Or.inl ⟨s', hB, hW s t' s' hseg hD⟩
   · exact Or.inr hE
 
-/-! ### The variant with start state and witness (additive; round-2 ruling 1)
+/-! ### The variant with start state and witness (additive)
 
 `WholeStep`'s `Done t s'` sees neither the block's start state `s` nor the step's witness. The
 variant `WholeStepW` gives `Done` both: `Done s t w s'` with `w : L.ω k` (the witness type of `L` at

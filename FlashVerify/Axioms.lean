@@ -25,6 +25,6 @@ import FlashVerify.Axioms.Lane.ClaimFrame
 
 FlashProve's library allows only `propext`, `Classical.choice` and `Quot.sound`. `lake build` builds
 this module, so one build prints every audited theorem's axioms. The `#print axioms` lines live in
-`FlashVerify/Axioms/*.lean`, one file per area; each step-4.6 lane edits only its own
-`FlashVerify/Axioms/Lane/<Lane>.lean` (orchestration S6), never this file.
+`FlashVerify/Axioms/*.lean`, one file per area; each step-4.6 lane keeps its lines in its own
+`FlashVerify/Axioms/Lane/<Lane>.lean`, not in this file.
 -/

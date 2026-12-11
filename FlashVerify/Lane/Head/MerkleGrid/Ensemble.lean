@@ -8,7 +8,7 @@ set_option relaxedAutoImplicit false
 /-!
 # RC-2, stage 2b (2): the Merkle grid as a CLean table, in an ensemble with a tree reader
 
-Card RC-2 stage 2b (Head lane).
+RC-2 stage 2b.
 
 * `gridComp a` (the **grid table**): one `SlotRow 1 a 1 a` per row (one slot per row, route B's
   default), circuit `rowC`. It pulls one `vertex` fact per level from the existing BLAKE2b vertex

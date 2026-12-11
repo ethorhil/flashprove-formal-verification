@@ -5,7 +5,7 @@ set_option relaxedAutoImplicit false
 set_option maxHeartbeats 1000000
 
 /-! Contract 18 relation on the shared E-parametric `Compose.StateRelR S E`
-(4.1's E parameter has landed; `StateRelE` is now that shared type).
+(`StateRelE` is that shared type, with 4.1's E parameter).
 No strict uniqueness of raw forms is required.
 `ViewSpec` is the K12-CI view interface; `StoreOrder` belongs to Rel itself.
 The typed blob/log relation is applied to the normalized view, never to a

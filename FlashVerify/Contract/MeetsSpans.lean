@@ -4,16 +4,15 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# `Meets` from per-duty span equations (ruling 166)
+# `Meets` from per-duty span equations
 
-The plan of record for `mainB`'s join table (ruling 166, accepting the draft in
-`docs/lane-notes/composition-k3-probe.md` on `composition/mainb-map`): at the run's `Q` there is
+The plan of record for `mainB`'s join table: at the run's `Q` there is
 **one duty per position `1 … fin`, each spanning `k … k + 1`**, and the front ends at `k₀ = 1`. Then
 `Meets` is index arithmetic, and the leaf `meets` reduces to one pair of span equations per duty,
 each discharged by that duty's own `pos0`/`posM`.
 
 This file is the generic half, provable now: `Meets.ofSpans`. The run-specific half (`joinTable`,
-`meets_run`) waits until `Layout` and `Q` are on `main` (ruling 166); it will read
+`meets_run`) waits until `Layout` and `Q` are available; it will read
 `joinTable y dAt := (List.range' 1 (y.total - 1)).map dAt` and apply `Meets.ofSpans dAt (y.total - 1) 1`.
 
 **State the layer:** this is a fact about the `Meets` predicate of `LaneBnd.lean`, i.e. equations of

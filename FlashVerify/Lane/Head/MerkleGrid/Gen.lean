@@ -6,7 +6,7 @@ set_option relaxedAutoImplicit false
 /-!
 # RC-2W (2): the honest grid row and its hint rows
 
-Card RC-2W (Head lane). What `gridInput` (`MerkleGrid/GenInput.lean`) fills, on values, and why the
+RC-2W. What `gridInput` (`MerkleGrid/GenInput.lean`) fills, on values, and why the
 row circuit accepts it.
 
 * `gridRow a T d cfg lv p mult`: the grid row of position `p` (tree `p / 2^d`, leaf `p % 2^d`) of the

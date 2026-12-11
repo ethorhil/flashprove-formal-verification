@@ -23,7 +23,7 @@ cell is `g`, the row blocks are `rows` with targets framed out. Here:
   `y`, `rows` with `swRows … y = some rows`, hence the close's `hRowL` shape
   (`∀ y rows, … → swRows (S3 i) … y = some rows → RowLTie cR (S3 i) i.grp rows`).
 
-Premise classes (lane note `docs/lane-notes/K2-CT5.md`): `hctx` (b), `hgrp` (a)+(c), `hcells` (a).
+Premise classes: `hctx` (b), `hgrp` (a)+(c), `hcells` (a).
 -/
 
 namespace FlashVerify.Lane.Enc.K2RowLView

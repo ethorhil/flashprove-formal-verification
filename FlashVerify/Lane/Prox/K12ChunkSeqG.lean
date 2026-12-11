@@ -6,13 +6,13 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 set_option maxHeartbeats 4000000
 
-/-! # Route (A): K12's local step with `armStepB`'s two checks (prox-6, 14 Nov)
+/-! # Route (A): K12's local step with `armStepB`'s two checks
 
 **Why.** `OpensTie` (`K12ArmLift.lean`) has to hold for *every* input list a K12 run accepts. But
 `readPart` is only `readRounds` + `blockStep`, and `blockStep` checks neither Merkle paths nor
 words below the prime. `armStepB` (`Arm/Step.lean`) does both checks *beside* `blockStep`, so a
-local run implies neither, and `OpensTie` as stated cannot be paid (lead's ruling, 14 Nov:
-reclassified; `K12ArmLift` is in effect open). Route (A), ruled class (a): the local step does the
+local run implies neither, and `OpensTie` as stated cannot be paid (it was
+reclassified; `K12ArmLift` is in effect open). Route (A), class (a): the local step does the
 same checks `armStepB` does. The words check copies upstream `runCore`'s
 `need … (viewWordsBelowPrime vᵢ)` (`Johnson/Desc/Block.lean:736`), which runs before any chain.
 
@@ -25,14 +25,14 @@ Per part → whole uses `K12OpensSplit.opensOK_append` (roots carried by `readRo
 
 **Not here: who pays the guard.** The chunk soundness pays it from the cells (`K12ChunkBaseReadG`).
 Its words half needs `value < P` on each message and column word cell, which is **the circuit's
-obligation** (a `canonicalWord` range check per word, ruled option (i)). It is never assumed of
+obligation** (a `canonicalWord` range check per word). It is never assumed of
 prover-supplied data.
 
-The words test is spelled `Arm.wordsOK views w.base.cols` (`Arm/Step.lean:177`, `rfl` to upstream's
+The words test is spelled `Arm.wordsOK views w.base.cols` (`Arm/Step.lean`, `rfl` to upstream's
 `viewWordsBelowPrime ⟨views, w.base.cols⟩`), so there is ONE definition by name, the one agreed with
-Enc (ruling 252 Q1).
+Enc.
 
-**Context in the state (Gate C, ruling 134, route (i)).** `guard X`, `readPartG X`, `runPartsG X` and
+**Context in the state (route (i)).** `guard X`, `readPartG X`, `runPartsG X` and
 their lemmas take a VALUE-LEVEL `X : Arm.BCtx`; they are sound when `X := Arm.BCtx.of K R` with `R`
 read from the state. The sequence is `seqGR i K lab ft` (state `State × Arm.RunCtx`, static `K`), whose
 segments are guarded `runPartsG (BCtx.of K R)` runs (`runPartsG_of_segmentR`) and keep `R`
@@ -40,7 +40,7 @@ segments are guarded `runPartsG (BCtx.of K R)` runs (`runPartsG_of_segmentR`) an
 done in this change**: `Lloc₁₂ := seqGR` (`K12Duty.lean`), `armLift` through `opensTie_of_runPartsG`
 with `OpensTie` dropped (`K12ArmLift.lean`). The guarded `chunkSoundR` twin over `seqGR` is `K12ChunkSoundG.chunkFwdRG` / `chunkSoundRG`; it pays
 `K12Duty.FwdR` (the duty's `hK`) in `K12ChunkSoundG.hK_of_twin`, wired into
-`K12ChunkSoundG.k12Duty₁_sound_twin` (ruling 252). -/
+`K12ChunkSoundG.k12Duty₁_sound_twin`. -/
 
 namespace FlashVerify.Lane.Prox.K12ChunkSeqG
 
@@ -69,7 +69,7 @@ def readPartG (X : Arm.BCtx) (lab ft : Nat) (b : Block T12 Unit) (s : State) (w 
   | none => none
   | some (views, _) => if guard X b s w views then readPart lab ft b s w.base else none
 
-/-- **The guarded local sequence, context in the state** (ruling 134; route (i)): the state is
+/-- **The guarded local sequence, context in the state** (route (i)): the state is
 `State × Arm.RunCtx`, the guard is checked at `Arm.BCtx.of K R` for the state's own `R`, and `R` is
 kept. Only the static `K : Arm.BCfg` (configuration R4.9, plan R4.3) is a Lean argument; the run
 value, statement, taken trees and `decl` are per proof and live in the state (`Arm/StepR.lean`).

@@ -13,7 +13,7 @@ import FlashVerify.Lane.Batch.K10Kind
 `Zp.s₀` stands on the written full-size request (`shape = ReqLit.shapeFull`) and its groups are
 the request's own (`groups = reqGroups shape`). This is Batch K10-C's frame invariant
 `K10Kind.WrittenGroups` at the chain's start; every closing keeps it (`K10Seq.written_closeOut`,
-lane/batch), and the chain-level induction to chunk D's entry is 4.7's.
+in Batch), and the chain-level induction to chunk D's entry is 4.7's.
 
 * `startFrame_eq`: wherever the plain road returns `Zp`, the start state's frame (as `check` and
   as K9's record view `(K9.recOf Zp.s₀).frame`) has shape `Zp.first.shape` and groups

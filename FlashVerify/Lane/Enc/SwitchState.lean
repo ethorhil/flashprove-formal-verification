@@ -479,7 +479,7 @@ theorem perDraw_eq : perDraw = 3 := by
   rw [nPosRows_split, nPos_eq] at h
   omega
 
-/-! ## SW-0e/SW-0i: the hand-off as cells, handles and recipes (lead decisions of 8 and 9 Nov 2026)
+/-! ## SW-0e/SW-0i: the hand-off as cells, handles and recipes
 
 The last K2 and the last K12 do not fit one chunk at a 16k cap, so the fragment crosses a cut. It
 goes as contract 16.2 lays carried data, and every width is a plan constant: **`widthB_eq : widthB
@@ -507,13 +507,13 @@ are equal, or `H` has a collision (the blob analogue of SW-0b's `cellsW_inj`). *
 fragments laid by the same cells have `frag`s that agree up to the carried form (`FragAgreeR`:
 equal but for the carried row's `c`, both accepted by `R.rel i`; `agree_of_fragR`), or a collision.
 
-**SW-0f: `d[0]`'s byte form is Batch's `d0Blob`** (lead decision 3; BX-3 M1,
-`Lane/Batch/MaskCarry.lean` on lane/batch: dense, 3 cells an element, no length cell, type
+**SW-0f: `d[0]`'s byte form is Batch's `d0Blob`** (BX-3 M1,
+`Lane/Batch/MaskCarry.lean`: dense, 3 cells an element, no length cell, type
 `Ledger.BlobFor CanonArr`). K10's writer, K2 and K12 all use those bytes, never `Serial.cellsOf`.
-`MaskCarry` is not on this branch, so the layout keeps the byte form as the parameter
+The layout keeps the byte form as the parameter
 `bD : BlobFor CanonD`, and `CanonD` is the same term as `MaskCarry.CanonArr` (`{v : Array E //
 ∀ e ∈ v.toList, Log.canonE e}`); the carried row's `d[0]` is held as a `CanonD`. **At the call
-site** (once lane/batch is on main):
+site:**
 * `bD := MaskCarry.d0Blob` (its type `Ledger.BlobFor MaskCarry.CanonArr` is `BlobFor CanonD` as it
   stands; no cast);
 * `v : CanonD` in `SwitchWidths.fragBW` / `expand_stored` := Batch's `CanonArr` of `old.d[0]`
@@ -559,7 +559,7 @@ theorem widthB_eq : widthB = 1413 := by
   rw [widthB, nSample0_eq, posCells_eq]
   simp only [carriedW, carriedB, handleW, tenantW, tenantB]
 
-/-! ### `d[0]` in Batch's byte form (SW-0f, lead decision 3) -/
+/-! ### `d[0]` in Batch's byte form (SW-0f) -/
 
 /-- **`d[0]` as Batch's blob value**: an array of canonical elements (every word below `P`). The
 same term as BX-3's `MaskCarry.CanonArr`, so `MaskCarry.d0Blob : Ledger.BlobFor
@@ -860,7 +860,7 @@ theorem fits_of_shape {b : FragB} (h : FitsShape b) : Fits b :=
 
 /-! ## Size facts (not carried; see contract 17)
 
-SW-0g/0h's exact-replay history (lead's option A), kept as proved size facts for Batch's Δ_i and
+SW-0g/0h's exact-replay history (option A), kept as proved size facts for Batch's Δ_i and
 Prox's K12 (contract 17 moved the earlier positions and seeds into Batch's per-link delta blobs, and
 `c`, `d[1]` out of the switch fragment). `HistB` stays a standalone type: Prox's K12-C internal cut
 reuses its encoding. `widthA sW pW` is option A's hand-off width as SW-0g/0h laid it (the history
@@ -880,7 +880,7 @@ theorem histW_eq : histW = 1125 := by
   show nSeg * closingW = 1125
   rw [nSeg_eq, closingW_eq]
 
-/-- **The earlier switches' positions** (SW-0g, lead's option A: exact replay): switches 1 … 24,
+/-- **The earlier switches' positions** (SW-0g, option A: exact replay): switches 1 … 24,
 each in draw order with duplicates, one cell a position (below 2^32), padded to `nPos = 219` a link.
 (Prox K12-6d `K12Replay`: `24 · 219`.) -/
 def prevPosW : ℕ := (nSeg - 1) * nPos

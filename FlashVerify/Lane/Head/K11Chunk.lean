@@ -20,7 +20,7 @@ one block with `lk + 4` rounds (22 at lk = 18), no opened tree and one claim run
   no column). `blockStep_iff`: that step is `roundsFit` and `headMergeDecide` (no `StepOfReadyFact`
   needed: K11's groups are empty, `groupsOf_plain`). `segment_decide`: a segment of the sequence
   unpacks to the reads and **`k11_decide`**'s conditions.
-* **§2 Cut cells** `Cut R` (RE-STATED 15 Nov, head-6, rulings 242/250/251): the first chain's record in
+* **§2 Cut cells** `Cut R`: the first chain's record in
   its one form `Serial.FirstSplit.firstRelHS Inv H hH` (chain 1's cut law since composite 4): the
   core handle `core : CoreHCut` (one `Digest32`, the k = 3 split's handle of the ERASED core
   `(st, rowsOwed, failed, check, here)`) and the rest's log cells `rest : RestCut` (20), then RC-1's
@@ -53,7 +53,7 @@ one block with `lk + 4` rounds (22 at lk = 18), no opened tree and one claim run
   being `pscRow`'s form (`K11.k11_claim`).
 
 **Premises carried** (named, never `sorry`): the gadget
-structures `Rounds` (RC-1 stage 2b) and `Merge` (K11's decision in cells, a follow-up card); `InvKept`
+structures `Rounds` (RC-1 stage 2b) and `Merge` (K11's decision in cells, a follow-up piece); `InvKept`
 (K11's decision keeps the relation's `Inv`); Batch's ledger part `PosSpecB` (its circuit is Batch's,
 CL-1 answer 1); the claim cells' decode / canonicity.
 -/
@@ -281,7 +281,7 @@ structure MIn (Hr Hm : TypeMap) (F : Type) where
 deriving ProvableStruct
 
 /-- **The merge gadget** (K11's decision on the core handle: the cell form of `K11.hear1`, a later
-card): if the input handle is `s`'s erased core's (`coreHdl`), `headMergeDecide` accepts the rounds
+piece): if the input handle is `s`'s erased core's (`coreHdl`), `headMergeDecide` accepts the rounds
 gadget's views and the output is the new erased core's handle, or the cut hash collides. -/
 structure Merge (H : CutHashI) (mp : HeadMergeP) {lab : ℕ}
     {ds : List Fmt.DeclaredRound} (RG : Rounds lab ds) where
@@ -589,7 +589,7 @@ theorem k11_claim_step (mp : HeadMergeP) {logged : ℕ → Bool} {ys : ℕ → L
   obtain ⟨h1, h2, h3, -⟩ := claimPos_step hx hI hs hf
   exact ⟨h1, h2, h3⟩
 
-/-! ### If the merge claim crosses a cut (lead b9edd38)
+/-! ### If the merge claim crosses a cut
 
 Today it does not: K11's claim run (`headMergeClaim`) is a step of the claim phase, inside K9's
 batching block (the door chunk), and reads the merge's output `a.wo` from the record, which crosses

@@ -10,7 +10,7 @@ set_option relaxedAutoImplicit false
 
 The record the rounds and close chunks carry, as SW-0b/0c lay it out:
 * **`d[0]`**: one blob in Batch's byte form (`d0Blob : Ledger.BlobFor CanonD`; `CanonD` is the same
-  term as Batch's `MaskCarry.CanonArr`, BX-3 M1 on lane/batch 691e3d6, not on this branch, so
+  term as Batch's `MaskCarry.CanonArr`, BX-3 M1;
   `d0Blob` is a parameter with Batch's name); the record's `d[0]` is
   `s.check.frame.rows.d[0]` (`d0OfS`, made canonical by `toCanon`, else empty);
 * **the generator rows**: one blob per row, **without the stretch tail** (`stripTail`), at SW-0e's

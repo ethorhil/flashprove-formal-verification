@@ -33,7 +33,7 @@ gadget on a map of the input).
 comparisons): `ConstOk Q.k Q.rows m`, `2 (m+1) < 2^32`, `(onesK K).all cellOkB` (numbers below `P`,
 pair bits all set, at most 31 dense variables per tensor), `foldOkB K` (fold operands below `P`).
 **Named hypothesis** `RvShaped Q rv` (the reading `rv` of the view cells gives `2 + k` rounds of
-the right shapes): a property of the reading, not of any constraint; owner: whoever fixes `VC`/`rv`
+the right shapes): a property of the reading, not of any constraint; belongs to whoever fixes `VC`/`rv`
 (chain composition 4.7).
 -/
 
@@ -805,7 +805,7 @@ def layK : Layout VC K.fold.eqs.length K.fold.les.length K.fold.nes.length where
   fold _ := foldVals K
   views := rv
 
-/-- **Named hypothesis (owner: whoever fixes `VC`/`rv`, chain composition 4.7)**: the reading of
+/-- **Named hypothesis (belongs to whoever fixes `VC`/`rv`, chain composition 4.7)**: the reading of
 the round-view cells gives `2 + k` rounds of the closing's shapes ("BAT", "FOLD epsilon", "FOLD
 round"s). A property of the reading `rv` (fixed-size round cells), not of any constraint. -/
 def RvShaped : Prop := ∀ v : VC (F P), (rv v).1.length = 2 + Q.k ∧ ShapedAll (rv v).1
@@ -874,8 +874,8 @@ theorem stepRow_ll (a : Var (KX (relE Q ft CC VC absCore rv m K).Cells VC) (F P)
 
 set_option maxHeartbeats 2000000 in
 /-- **Chunk D's ensemble soundness on the concrete row.** Left as hypotheses: the kind plumbing
-(`NeZero`, `h2`, `hL`, `name`, `hG`, `stepN`, hints and pads; owner K10-C kind instantiation), the
-ensemble (`hv`, `hA`; owner lead / 4.x), the reading's shape `RvShaped` (owner: whoever fixes
+(`NeZero`, `h2`, `hL`, `name`, `hG`, `stepN`, hints and pads; belongs to the K10-C kind instantiation), the
+ensemble (`hv`, `hA`; belongs to 4.x), the reading's shape `RvShaped` (belongs to whoever fixes
 `VC`/`rv`), and the decidable plan conditions `hc`, `hm`, `hKc`, `hF`, `hK`. -/
 theorem soundnessD_row (nP nO : ℕ) [NeZero (ProvableType.size (relE Q ft CC VC absCore rv m K).Cells)]
     (h2 : 2 ≤ ProvableType.size (relE Q ft CC VC absCore rv m K).Cells)

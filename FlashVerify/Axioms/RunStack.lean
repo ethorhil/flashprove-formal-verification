@@ -26,12 +26,12 @@ import FlashVerify.Front.ZpStored
 import FlashVerify.Front.LinkStored
 
 /-!
-# Axiom audit: the run stack's BCtx split (Front run stack seat, ruling 134)
+# Axiom audit: the run stack's BCtx split
 
 Focused audit file (the `Cut353` pattern), so the run stack's new theorems are audited without
 editing `Axioms/Contract.lean`. Every theorem below must list only `propext`, `Classical.choice`,
 `Quot.sound`. `ChainSeq`'s re-typed theorems keep their audit lines in `Axioms/Contract.lean`
-(names unchanged). The transplanted run-stack files (from `lane/front44` 14ef7473) are audited here
+(names unchanged). The transplanted run-stack files are audited here
 by full name, one line per `theorem` (generated from the source, private theorems none).
 -/
 
@@ -214,7 +214,7 @@ by full name, one line per `theorem` (generated from the source, private theorem
 #print axioms FlashVerify.Front.RunSt.inv_phaseFacts
 #print axioms FlashVerify.Front.RunSt.cast_symm_cast
 
--- Contract/QFrame: the run-level boundary frame over Q (rulings 140, 166)
+-- Contract/QFrame: the run-level boundary frame over Q
 #print axioms FlashVerify.Front.RunSt.liftQ_iff_cutQ
 #print axioms FlashVerify.Front.RunSt.hin_of_cut
 #print axioms FlashVerify.Front.RunSt.hout_of_cut
@@ -244,7 +244,7 @@ by full name, one line per `theorem` (generated from the source, private theorem
 #print axioms FlashVerify.Contract.Join.chunkFwd_liftAtQ
 #print axioms FlashVerify.Contract.Join.Duty.ofFramedConvQ
 
--- Front/BndSteps: the concrete boundary steps c12, c23 (ruling 186)
+-- Front/BndSteps: the concrete boundary steps c12, c23
 #print axioms FlashVerify.Front.RunSt.Bnd.stepC23_eq_some
 #print axioms FlashVerify.Front.RunSt.Bnd.stepC12_eq_some
 #print axioms FlashVerify.Front.RunSt.Bnd.stepLb_eq_some
@@ -263,7 +263,7 @@ by full name, one line per `theorem` (generated from the source, private theorem
 #print axioms FlashVerify.Front.RunSt.Bnd.bndAt_c23
 #print axioms FlashVerify.Front.RunSt.Bnd.bndAt_fin
 
--- Contract/QBlock: a lane's block duty directly over Q (ruling 213)
+-- Contract/QBlock: a lane's block duty directly over Q
 #print axioms FlashVerify.Front.RunSt.QBlock.frameQ_copy
 #print axioms FlashVerify.Front.RunSt.QBlock.frameQ_of_cutQ
 #print axioms FlashVerify.Front.RunSt.QBlock.wholeStepQ
@@ -271,7 +271,7 @@ by full name, one line per `theorem` (generated from the source, private theorem
 #print axioms FlashVerify.Front.RunSt.QBlock.ph_of_phaseAt_proof
 #print axioms FlashVerify.Front.RunSt.QBlock.cutQ_put_of_frame
 #print axioms FlashVerify.Front.RunSt.QBlock.Duty.oneChunk
--- front_exported (Front run stack (3), ruling 235): the step-0 reduction at qB and the one-step front VM
+-- front_exported (Front run stack (3)): the step-0 reduction at qB and the one-step front VM
 #print axioms FlashVerify.Front.RunSt.FrontQ.q_step_zero
 #print axioms FlashVerify.Front.RunSt.FrontQ.segment_front
 #print axioms FlashVerify.Front.RunSt.FrontQ.qCut_one
@@ -290,12 +290,12 @@ by full name, one line per `theorem` (generated from the source, private theorem
 #print axioms FlashVerify.Pilot.FrontQVm.Kind.vm
 #print axioms FlashVerify.Pilot.FrontQVm.Kind.soundness
 #print axioms FlashVerify.Pilot.FrontQVm.toFrontE
--- InitRun (Front run stack (3), ruling 257): the run's start state of a public input
+-- InitRun (Front run stack (3)): the run's start state of a public input
 #print axioms FlashVerify.Front.RunSt.InitRun.eq_init
 #print axioms FlashVerify.Front.RunSt.InitRun.pubParts
 #print axioms FlashVerify.Front.RunSt.InitRun.of_init
 #print axioms FlashVerify.Front.RunSt.InitRun.front_init
--- qChains (Front run stack (3), rulings 257, 264): the seven chains, their slots, slot disjointness
+-- qChains (Front run stack (3)): the seven chains, their slots, slot disjointness
 #print axioms FlashVerify.Front.RunSt.slotT₁
 #print axioms FlashVerify.Front.RunSt.slotT₂
 #print axioms FlashVerify.Front.RunSt.slotT₃
@@ -310,18 +310,18 @@ by full name, one line per `theorem` (generated from the source, private theorem
 #print axioms FlashVerify.Front.RunSt.tagT_of_inPhase
 #print axioms FlashVerify.Front.RunSt.tagB_of_inPhase
 #print axioms FlashVerify.Front.RunSt.slotsDisjoint
--- Arm/StoredTypes (Front run stack (3), ruling 257 plan P1): the stored proof description's state types
+-- Arm/StoredTypes (Front run stack (3), plan P1): the stored proof description's state types
 #print axioms FlashVerify.Arm.Stored.afterTests_ok
 #print axioms FlashVerify.Arm.Stored.fromPublicPart_ok
 #print axioms FlashVerify.Arm.Stored.onlineDescription_types
 #print axioms FlashVerify.Arm.Stored.FStored_types
--- QChainsStored (ruling 257 plan P2): proof file + link chain at the stored files
+-- QChainsStored (plan P2): proof file + link chain at the stored files
 #print axioms FlashVerify.Front.RunSt.tyB₁
 #print axioms FlashVerify.Front.RunSt.tyB₂
 #print axioms FlashVerify.Front.RunSt.tyB₃
 #print axioms FlashVerify.Front.RunSt.chainsStored
 #print axioms FlashVerify.Front.RunSt.chainsStored_storedB
--- Chain 1's one record form (ruling 242 (3), composite 4; Composition (3)): the split and ClaimRelWH.
+-- Chain 1's one record form (composite 4; Composition (3)): the split and ClaimRelWH.
 #print axioms FlashVerify.Serial.FirstSplit.firstRelHS_core
 #print axioms FlashVerify.Serial.FirstSplit.cbF_inj
 #print axioms FlashVerify.Serial.ValueLaw.claimRelWH_rel_iff
@@ -342,11 +342,11 @@ by full name, one line per `theorem` (generated from the source, private theorem
 #print axioms FlashVerify.Front.RunSt.chainsStoredK_B
 #print axioms FlashVerify.Front.RunSt.chainsStoredK_cfg
 #print axioms FlashVerify.Front.RunSt.chainsStoredK_stored
--- LbFacts (ruling 305, Front run stack (4)): chain 1's local fact 0, made at lb
+-- LbFacts (Front run stack (4)): chain 1's local fact 0, made at lb
 #print axioms FlashVerify.Front.RunSt.Bnd.headOf_round
 #print axioms FlashVerify.Front.RunSt.Bnd.roundsBefore_zero
 #print axioms FlashVerify.Front.RunSt.Bnd.lb_makes_posR₁
--- LbStored (ruling 305, Front run stack (4)): lb's obligations from field equations at the stored files
+-- LbStored (Front run stack (4)): lb's obligations from field equations at the stored files
 #print axioms FlashVerify.Front.RunSt.Bnd.pubPlain_stored_ok
 #print axioms FlashVerify.Front.RunSt.Bnd.ZStored
 #print axioms FlashVerify.Front.RunSt.Bnd.ZStored_spec

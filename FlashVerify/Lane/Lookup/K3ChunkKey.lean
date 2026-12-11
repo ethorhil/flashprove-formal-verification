@@ -4,7 +4,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# Lane Lookup, card K3-C: the place chunk kind at `key:c1:l0:p2` (MS-1 instance)
+# Lane Lookup, K3-C: the place chunk kind at `key:c1:l0:p2` (MS-1 instance)
 
 Written by `tools/k3_chunk_gen.py` from `fixtures/key/key_c1_l0_p2/payload.json` (9581 rounds, 12 shapes). The kind, the
 ensemble and their soundness are generic (`Lane/Lookup/K3Chunk.lean`); this file only fixes the
@@ -12,13 +12,13 @@ shapes (first appearance order; a repeated upstream name gets its coefficient co
 the channel name is the only thing the name feeds), the plan (one letter per round, `'a'` + shape),
 the label and the hint widths, and decides the side facts (`hok`, `hR`, `hall`).
 
-**⚠ WHAT `ensemble_soundness` DOES AND DOES NOT SAY (lead ruling, 15 Nov).** It is soundness **for
+**⚠ WHAT `ensemble_soundness` DOES AND DOES NOT SAY.** It is soundness **for
 the plan `planStr` denotes** — not for the stored place. Nothing in Lean ties `planStr` to that
 place at `VerifierAndGoals.storedPublicFiles`: the generator and the fixture named above are
 **provenance, not proof**, and `planStr` is `@[irreducible]` precisely so that no kernel check
 unfolds it, which forecloses a `decide` tie. That tie is **class (c)**, one obligation shared by
-this file, `K3ChunkKey`, `K3ChunkProof` and `K3ChunkHead` — see the row *"K3-C's `planStr` ↔ the
-stored place"* in `docs/obligations.md`. It is **OPEN and the closer is UNOWNED**; the likely route
+this file, `K3ChunkKey`, `K3ChunkProof` and `K3ChunkHead` — see the open obligation *"K3-C's
+`planStr` ↔ the stored place"*. It is **OPEN and no part owns the closer yet**; the likely route
 is a digest-level tie rather than an unfolding, so **do not start by trying `decide`**.
 -/
 

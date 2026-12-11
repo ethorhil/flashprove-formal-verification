@@ -3,7 +3,7 @@ import Johnson.AtFull.Public.Join
 import AtFullSide.Layout.Size
 
 /-!
-# Step 4.6 K5-3a (review fix): K5's `planOk` at the stored plans
+# Step 4.6 K5-3a: K5's `planOk` at the stored plans
 
 At the stored files every one of the twelve attention plans `W.A[g]` has the written own rounds
 `ownW` (upstream's `AtFull.Public.publicOfO_zFull_of_rest`, `Johnson/AtFull/Public/Join.lean`), and

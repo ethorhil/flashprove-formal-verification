@@ -4,8 +4,8 @@ import FlashVerify.Pilot.K3S
 # Step 4.5 pilot: the tie's steps never read the side log (the one-consumer rule, on the model)
 
 The forward `Compose.ChunkSpecR` asks a writing or carrying chunk for its segment **for every**
-state behind its input digest, i.e. for every content of the closed log (contract.md section 14.9;
-4.1's review of `2e165fa`). That holds when the sequence's steps never read the log: they depend on
+state behind its input digest, i.e. for every content of the closed log (contract.md section 14.9).
+That holds when the sequence's steps never read the log: they depend on
 the state only through its core and **append** to the log. Stated once on the model:
 
 * `q3_step_log`: a step of `K3S.q3` from `s` is the step from `s` with an empty log, with `s`'s log

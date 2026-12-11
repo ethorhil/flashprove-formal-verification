@@ -1,20 +1,19 @@
 # MS-1 spec (r2): multi-shape chunk kinds (shape-indexed step tables plus a plan)
 
-Card MS-1 (Layers, decision of 9 Nov). **Spec only.** It was written for a Fable design review,
+MS-1 belongs to the Layers part. **Spec only.** It was written for a design review,
 and nothing builds on it before that review. Lean signatures:
 `FlashVerify/Lane/Layers/MS1Spec.lean` (checked with `lake env lean --tstack=262144`, no `sorry`).
 `ChunkVm.lean` is not changed.
 
 Starting points:
-- Lookup's K3-C (commit 68edee1 of the working repository, `Lane/Lookup/K3Chunk.lean`: `placeQ`,
+- Lookup's K3-C (`Lane/Lookup/K3Chunk.lean`: `placeQ`,
   `planL`, `stepRowJ`, `stepCompJ`, `vmM`, `vmM_soundness`);
 - K5's 16-shape, 162-round plan (`Lane/Layers/K5Chain.lean`);
 - K4's HEAR, which is 7 masked sumchecks over 4 loops (`K4Hear.lean`);
-- HA-1's needs (`docs/ha-1-spec.md` section 4, c3c048d);
-- Head's public-view chain `ChunkVmPub` (commit 34f0e1d of the working repository,
-  `Lane/Head/ChunkVmPub.lean`, moving to `Pilot/ChunkVmPub.lean`; MS-1 must include it).
+- HA-1's needs (`docs/ha-1-spec.md` section 4);
+- Head's public-view chain `ChunkVmPub` (`Pilot/ChunkVmPub.lean`; MS-1 must include it).
 
-**r2 changes** (after the r1 review round):
+**r2 changes:**
 1. public binding: `Ends` is now an interface over the chain guarantee, with a plain and a
    public-view (`ChunkVmPub`) variant; `oneShape` covers both;
 2. Q4: an append-only default for the ledger and heard tables;
@@ -54,8 +53,8 @@ MS-1 takes the ends as an interface (`Ends`) and changes only the middle.
   blobs are shape-free. The chunk cap stays a parameter. "A chunk fits" is a per-shape-cost sum
   over the stored plan, decided (`ChunkFits`).
 - One-shape kinds embed as `m = 1` with the free check (`oneShape`), on either variant: `ofKind`
-  (plain), and `ofPubKind` once `Pilot/ChunkVmPub.lean` lands. `ChunkVm.lean`, K7 and `ChunkVmEx`
-  are untouched.
+  (plain), and `ofPubKind` for the public-view kinds (`Pilot/ChunkVmPub.lean`). `ChunkVm.lean`, K7
+  and `ChunkVmEx` are untouched.
 
 ## 2. Lean signatures (`MS1Spec.lean`)
 
@@ -234,7 +233,7 @@ Proved in the spec file:
       `F.next = p.first + offset(pos)`; challenges, points and per-sum `eps`/`claim`/`T` are
       written once each, in round order;
     - K4: the same `claimsIn`/`pscEnds` writes through `hideRun` at the next slot [likely; tie to
-      upstream `hear_slots`/`HearNums` when K4-C builds it].
+      upstream `hear_slots`/`HearNums` when K4's chunk is built].
   - **Default design:**
     1. **Function table.** The table `T` has a fixed index column (row `r` is slot `base + r`) and a
        value column, so one value per index holds by construction, with no sort and no
@@ -284,7 +283,7 @@ the balanced chain into the verifier's guarantee, and `soundness_of_ends` (prove
 ## 7. One-shape kinds (plain and public view)
 
 - **Unchanged.** `ChunkVm.lean`, `ChunkVmStd.lean` and `ChunkVmEx.lean` are not touched, and neither
-  is Head's `ChunkVmPub`. K7 (head branch), K1, the front and the counter example build exactly as
+  is Head's `ChunkVmPub`. K7, K1, the front and the counter example build exactly as
   now. MS-1's implementation goes in a new `Pilot/ChunkVmM.lean`, which imports `ChunkVm` and
   `ChunkVmPub` and reuses `Msg`, `Reach`, the two `Guar`s and chains, `EnIn`/`ExIn`, the entry and
   exit rows, the verifiers and both `Std`s.
@@ -299,8 +298,8 @@ the balanced chain into the verifier's guarantee, and `soundness_of_ends` (prove
     (`rfl`): the verifier is `K.vm.verifier` and the chain is `ChunkVm.chain`, so
     `MKind.soundness` at `ofKind K` is `Kind.soundness`.
   - `ofPubKind K := oneShape (Ends.ofPubKind K) K.step …` for `ChunkVmPub.Kind`: the same line,
-    written in the build once `Pilot/ChunkVmPub.lean` is on main. The spec file cannot import it
-    yet (it is on the head branch only), so it mirrors the guarantee (`PubGuar`, `pubGuar_state`).
+    written in the build step. The spec file was written before `Pilot/ChunkVmPub.lean` was
+    available and does not import it, so it mirrors the guarantee (`PubGuar`, `pubGuar_state`).
 
   New inputs:
   - `hpos` (positions below `P`; trivial for one-shape kinds);
@@ -409,18 +408,18 @@ satisfiable at the padding row instead (e.g. `x = 0`).
   handed to the exit. The gadgets are HA-1's (G1, G13, G14). MS-1 supplies the gated pull, the plan
   indices (`aux`) and the room in `C`.
 
-## 11. Estimates for the build step (after the review)
+## 11. Work for the build step (after the review)
 
-- generic layer in `Pilot/ChunkVmM.lean`: 7–10 h. It covers:
+- generic layer in `Pilot/ChunkVmM.lean`. It covers:
   - `planL` with `q` columns, the slice and the read-back, `PlanCheck.table`;
   - `stepRowM` soundness and completeness on any `Ends`, `stepCompM`, `MKind.vm`, `addAux`;
   - `Ends.ofKind` / `Ends.ofPubKind`, `ofPubKind`;
-- port Lookup's K3-C key instance onto it: 2–3 h (Lookup lane);
-- K5 chain-only instance: 2 h.
+- port Lookup's K3-C key instance onto it;
+- K5 chain-only instance.
 
-The Lean builds are chunk-sized, so they go to the build server.
+These Lean builds are chunk-sized.
 
-## 12. Open questions for the Fable review
+## 12. Open questions for the design review
 
 Settled since r1:
 - Q5 (a plan slice per chunk, keyed globally) is decided.
@@ -471,14 +470,14 @@ Open:
 Files: `FlashVerify/Pilot/ChunkVmM.lean` (generic), `FlashVerify/Pilot/ChunkVmMEx.lean` (a
 two-shape example) and `FlashVerify/Pilot/ChunkVmMPubEx.lean` (a one-shape public-view kind through
 `ofPubKind`). `ChunkVm.lean`, `ChunkVmStd.lean`, `ChunkVmEx.lean`, `ChunkVmPub.lean` are unchanged.
-`ChunkVmM` imports `Pilot/ChunkVmPub.lean` (main e5e2ae7).
+`ChunkVmM` imports `Pilot/ChunkVmPub.lean`.
 
 Every spec statement is now a proved theorem:
 `planReadBack` (`PlanReadBackStmt`), `slice_get` (`SliceStmt`), `tableCheck` (`TableCheckStmt`),
 `rowSound` (`RowSoundStmt`), `rowComplete` (`RowCompleteStmt`), `vmStmt` (`VmStmt`); plus
 `MKind.soundness`, `soundness_of_ends`, `ofKind`, `ChunkFits` decidable.
 
-Changes from r2 (review changes 1–4 and the decisions applied; then K12's needs):
+Changes from r2 (the design review's changes 1–4 and the decisions applied; then K12's needs):
 1. **Ledger write-only inside a chunk** (review 1). No function table and no in-chunk reads in the
    layer; nothing here is prover-filled. A writing step absorbs into a log handle in `C` with
    `LogTable.Pull` (10-cell blocks, review 2); a value read later in the chunk rides in `C`.

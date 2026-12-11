@@ -19,9 +19,7 @@ So the remaining content of this run was never the adder. It is the **compositio
 `K10TieRight.tieRight_entry` into that general adder, so the column value is stated in `gam` and
 `lo` rather than in an opaque `wr`. That is what this file does, and it is two rewrites.
 
-**This file is therefore a consumer of `DoorClosed`.** The lead parked `DoorClosed` and ruled that
-the park lifts "when something inside it gains a consumer, not when something beside it does".
-`readV_runLoop0` now has one. Reporting that, not acting on it: the park is the lead's call.
+**This file is therefore a consumer of `DoorClosed`**: `readV_runLoop0` now has a consumer.
 
 ## What is still not here
 

@@ -2,7 +2,7 @@ import Johnson.Desc.ProofFile.OnlineDescription
 import Lean.Data.Json
 
 /- Runtime fixture extraction only. No theorem imports this file. Uses the same
-strict reader as the original out/job4/Extract.lean (commit 9a6362d), then the
+strict reader as the original extraction script, then the
 actual descriptor's blocks and ordered claim runs. All writes are local. -/
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

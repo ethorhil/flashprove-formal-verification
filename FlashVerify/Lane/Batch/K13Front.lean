@@ -26,7 +26,7 @@ enter. Claims and after-checks: none.
 
 What the flag cells leave to others: `rowsOn` (every pile row's masks name the index-mask
 message, its point has `kCol` coordinates, its weights `kRow` variables) is a test on the pile's
-rows; the pile is K13-5's side log (step4-status: pile log on CL-1's gadget), whose reader binds
+rows; the pile is K13-5's side log (on CL-1's gadget), whose reader binds
 the flag to the logged rows. `imThere` and the shape cells are fields of the statement's oracle
 record, bound by the statement's carried cells (contract 14, common base).
 -/

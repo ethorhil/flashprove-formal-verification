@@ -5,9 +5,9 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# Chunk D's one-chunk duty: K10's closing (close[1]) as a block duty over `Q` (Batch (8), ruling 309)
+# Chunk D's one-chunk duty: K10's closing (close[1]) as a block duty over `Q` (Batch (8))
 
-Ruling 309: `exit_claimRelD` (chunk D's exit law, `K10QExit`) had no caller, so close[1]'s write half was PROVED, NOT
+`exit_claimRelD` (chunk D's exit law, `K10QExit`) had no caller, so close[1]'s write half was PROVED, NOT
 WIRED. This file is its caller: chunk D's **one-chunk block duty** (`QBlock.Duty.oneChunk`), whose forward chunk produces
 the exit cut by `K10QExit.exit_claimRelD` (→ `write_putRec` → `K10QErase.putRec_erasedCore`; → `K10QHist.claimRelD_close`).
 It is the close[1] counterpart of `K9ShutDuty.shutDuty`.
@@ -20,15 +20,14 @@ It is the close[1] counterpart of `K9ShutDuty.shutDuty`.
   the new core handle `closeCore (erased core) r`; the entry's hist witness `w` opened from the hist cells; the drawn
   χ/ε/γ of the closed link equal to `declC`'s; the new hist handle; the new carry; and the block's own step on its rounds
   returning `putRec x r` (with `readRounds` on the carry and `wordsOK`). **That `r` is the record the closing computes
-  from the state is part of this obligation: proving it from the erased record is close[1]'s kind-step erasure half
-  (ruling 303), OPEN.**
+  from the state is part of this obligation: proving it from the erased record is close[1]'s kind-step erasure half, OPEN.**
 * **`close_fwd`**, **`closeDuty`**: the forward chunk and the duty.
 
-**Hypotheses, each a row (owner Batch, OPEN) or an instantiation obligation:** `he` (`KCirc`, the circuit = D5);
+**Hypotheses, each an open obligation of the Batch part or an instantiation obligation:** `he` (`KCirc`, the circuit = D5);
 `hb`/`hplain` (the block at `ℓ.lpos k` is close[1] and stores/opens nothing: `K10Place.close1_step` + `BlocksDecomp`, D7);
 `hin`/`hout`/`hph` (frame instantiation); `hcb` (the hist split's cell bytes injective); `hI` (`InvF` after the closing,
-ruling 302's `Inv s'`); `hrun`/`hp`/`hA`/`ho`/`hft` (the D4b laws, rows since `94c9d4db`; with Batch's chain-1
-`ClaimIface` instance, ruling 312); `keeps`/`makes`; `Out := True` NAMED.
+the keep-law's `Inv s'`); `hrun`/`hp`/`hA`/`ho`/`hft` (the D4b laws, open; with Batch's chain-1
+`ClaimIface` instance); `keeps`/`makes`; `Out := True` NAMED.
 
 **First caller:** the join table's duty at each link's close[1] (Composition's instantiation). Until then the duty is
 PROVED, NOT INSTANTIATED; the exit theorems are now CITED by it.

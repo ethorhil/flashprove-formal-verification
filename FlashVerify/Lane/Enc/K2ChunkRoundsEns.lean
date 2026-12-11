@@ -23,7 +23,7 @@ on `ChipBase.base`, as `K1ChunkEnsemble` does for K1:
 * `chunkSoundR`: the same for the ensemble built at any balance (the tables do not depend on it).
 
 The record's layout stays a parameter: `bf` (its serializer), `RV` (its validity gadget, whose
-lookups must be on the chips, `hRVg`, and which pushes nothing, `hRVr`), `hi` (chunk `i` is not the run's first: the start clause is the front's, lead 4.7). So do the round shapes (`e1`, `e2`, `w1`, `K1`, `w2`, `K2`, `nR`) with their plan facts,
+lookups must be on the chips, `hRVg`, and which pushes nothing, `hRVr`), `hi` (chunk `i` is not the run's first: the start clause is the front's). So do the round shapes (`e1`, `e2`, `w1`, `K1`, `w2`, `K2`, `nR`) with their plan facts,
 the hash (BLAKE2b here; `kindR` is the any-hash form) and the cap (`cuts`).
 -/
 

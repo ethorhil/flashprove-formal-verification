@@ -1,12 +1,12 @@
 import FlashVerify.Serial.WholeRelH
 
 /-!
-# `relF`'s lemmas on `firstRelH` (Front 4.4 (4), rulings 214 and 218, step (1), 15 Nov 2026)
+# `relF`'s lemmas on `firstRelH` (Front 4.4 (4))
 
 **UNWIRED.** Nothing cites this file yet. Its intended FIRST CALLER is Lookup's door chunk C
 (`Lane/Lookup/K8CutD.lean`, whose `DoorExit.old` carries chunk D's relation, built on
 `K10Chunk.relF = (Serial.FirstBlockRel CC absCore).rel`); Batch's chunk D (`Lane/Batch/K10CoreView.lean`,
-`K9Carry.lean`, `K9CarrySteps.lean`) comes after it, once Batch resumes. Until one of them cites these lemmas
+`K9Carry.lean`, `K9CarrySteps.lean`) comes after it. Until one of them cites these lemmas
 in place of the `FirstBlockRel` ones, the file is proved, not wired.
 
 What it is: the generic lemmas a consumer of `relF` uses, restated on `firstRelH`
@@ -27,16 +27,16 @@ What it is: the generic lemmas a consumer of `relF` uses, restated on `firstRelH
 * `PutRecErasedCore g`, `firstRelH_putRec_fn`: the writer's form of `firstRelH_putRec`, under a NAMED
   HYPOTHESIS (below).
 
-**Owed elsewhere, NOT proved here: the erasure-congruence obligation** (UNOWNED; sizing note
-`front44-4-relf-bridge.md`, ruling 214). A consumer's step must have its effect on `firstCore ∘ eraseForms`
+**Owed elsewhere, NOT proved here: the erasure-congruence obligation** (open).
+A consumer's step must have its effect on `firstCore ∘ eraseForms`
 fixed by the erased core, the rest and the witness, and must keep `Inv`. Here it appears only as
 `PutRecErasedCore g` (putRec's erased core is `g` of the old erased core and the record), taken as a
 hypothesis by `firstRelH_putRec_fn`; `firstRelH_putRec` and `firstRelH_frame` instead leave the new handle
 (`hc`) and `Inv s'` to the caller. An erased analogue of `recOf_of_core` is also owed and not stated.
 
 **Layer and limits.** This is the relation layer. `firstRelH` is up to `ErasedEq`, and `ChunkVm.Kind`
-takes `StateRelR Q.σ` (E = `Eq`), so a Kind cannot take these relations until step (2) of ruling 218
-widens Kind's binder (a shared file, not this one). No arm-state (`S × ChainCarry`) version: `firstRelH`
+takes `StateRelR Q.σ` (E = `Eq`), so a Kind cannot take these relations until Kind's binder is
+widened (a shared file, not this one). No arm-state (`S × ChainCarry`) version: `firstRelH`
 is on `S` only, so `firstChain_putRec` has no counterpart here.
 -/
 
@@ -125,7 +125,7 @@ theorem firstRelH_putRec {x : ProvablePair HC RestCut (F P)} {s : S}
 end Block
 
 /-- **NAMED HYPOTHESIS, the putRec instance of the erasure-congruence obligation (owed elsewhere,
-UNOWNED; not proved here):** the erased core after writing the record `r` is `g` of the erased core before
+open; not proved here):** the erased core after writing the record `r` is `g` of the erased core before
 and `r`. A writer that computes `g` in-circuit can then write the new handle from the opened old core. -/
 def PutRecErasedCore
     (g : FirstCore → VerifiableInference.Desc.First.Close.Rec → FirstCore) : Prop :=

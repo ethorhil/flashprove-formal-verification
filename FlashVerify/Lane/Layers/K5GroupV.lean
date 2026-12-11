@@ -10,7 +10,7 @@ set_option relaxedAutoImplicit false
 `vStep n keep m`: the gated round fact (no draw), `n` elements, one gated log update (the `n` writes
 `(slot + own + i, v_i, β)`, then the pads), the odd 20 elements carried when `keep`. `vDuty`.
 
-**Capped log update (9 Nov):** the update (`vL n` cells: 320 for `d`, 1,650 for `p`) is absorbed as
+**Capped log update:** the update (`vL n` cells: 320 for `d`, 1,650 for `p`) is absorbed as
 `m + 1 = vL n / 10` pulls of the one-block table `log:0:10` (`HA.PullN`), chained through `m`
 intermediate digests carried as hint cells (`VH.mid`), instead of one pull of `log:0:(vL n)`. Same
 spec (`VSpec` unchanged); the tables `log:0:320` and `log:0:1650` are gone from the ensemble.

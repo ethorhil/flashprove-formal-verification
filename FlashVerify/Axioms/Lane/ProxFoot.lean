@@ -2,14 +2,13 @@ import FlashVerify.Lane.Prox.K12Base
 import FlashVerify.Lane.Prox.K12FoldRound
 
 /-! Axiom audit: the `K12Base` / `K12FoldRound` declarations whose only `#print axioms` line was at
-their source file's foot, which no gate reads (register list `docs/lane-notes/foot-of-file-audit-gap.txt`,
-47 names, measured on main `f594cf05`).
+their source file's foot, which the audit does not read (47 names).
 
-Full names, so the gate's tail match cannot credit them from another namespace. This file carries
+Full names, so a tail-name match cannot credit them from another namespace. This file carries
 38 of the 47. The other 9 (`K12Base.row_soundness`, `row_completeness`, `rows_soundness`,
 `rows_completeness`, `point_soundness`, `point_completeness`; `K12FoldRound.tw_word`, `spec_iff`,
-`localLength`) are already printed by full name in infra's `Axioms/Sweep/FullNameBacklog.lean`
-(`infra/fullname-backlog` `da655f4c`) and are not repeated here. If that file does not land, those
+`localLength`) are already printed by full name in `Axioms/Sweep/FullNameBacklog.lean`
+and are not repeated here. If that file is not included, those
 9 are unaudited again. The foot lines stay in place: they are harmless. -/
 
 #print axioms FlashVerify.Lane.Prox.K12Base.baseDecide_of_spec

@@ -11,7 +11,7 @@ gadgets (`Add64`, `Xor64`, `Rotation64`) and the free byte rotation `Rotation64B
 (rotations by 32, 24, 16 bits are whole bytes). The argument order follows FlashProve's
 `Run.Blake2b.G s0 s1 a b c d`.
 
-Spec: a natural-number reference `refG` (adapted from the earlier FlashProveMac.GSemantics).
+Spec: a natural-number reference `refG` (adapted from an earlier `GSemantics` module).
 The tie to FlashProve's `UInt64` definition is `FlashVerify.G.refG_eq` (G/Bridge.lean).
 -/
 

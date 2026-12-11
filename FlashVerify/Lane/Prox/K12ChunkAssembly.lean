@@ -28,7 +28,7 @@ variable {Q : SeqSpec} {C : TypeMap} [ProvableType C]
   (inst : K12Kind.Instance) (ns : List Nat) (off n : Nat) (name planName : String)
 
 /-- K12-C implementation obligations, still to be filled by concrete shape
-wrappers. These are not external-card hypotheses or an assumed whole-kind
+wrappers. These are not hypotheses owed elsewhere or an assumed whole-kind
 soundness theorem. Every semantic duty is the actual MS-1 position duty. -/
 structure Rows where
   H : Fin 9 → TypeMap

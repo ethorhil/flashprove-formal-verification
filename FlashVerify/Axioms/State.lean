@@ -86,7 +86,7 @@ import FlashVerify.Lane.Prep.MaskRows
 #print axioms FlashVerify.Serial.blockViewV_putRec
 #print axioms FlashVerify.Serial.blockViewRelV_size
 
-/-! Step 4.6 prep (Codex, build server `codex/4-6-lanes` @ 9a6362d): per-kind counts, trees, shapes and entry
+/-! Step 4.6 prep: per-kind counts, trees, shapes and entry
 catalogues (`Lane.Prep.Kind*`, `LinkEntries`), carried-state counts and encodings (`Lane.Prep.Carried*`), and
 the mask-row lifetime and batching facts (`Lane.Prep.MaskRows`). -/
 #print axioms FlashVerify.Lane.Prep.Kinds.proof_K1

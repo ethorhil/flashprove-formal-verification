@@ -14,10 +14,10 @@ import Johnson.Desc.ProofFile.Law.MakerPublic
 import Johnson.Top.H0.Walk.Reach
 
 /-! Axiom audit for `Serial/FirstFrameOrder.lean` (`OrderAll`'s 12 frame-copy paths at every state
-reached in the first chain's front; Lead 5 rulings 199/200), Front 4.4.
+reached in the first chain's front), Front 4.4.
 
 A focused audit on the `Cut353.lean` pattern. Not imported by `FlashVerify/Axioms.lean` (a shared
-file). The upstream chain is printed separately (ruling 177): the two seat instances, every lemma
+file). The upstream chain is printed separately: the two seat instances, every lemma
 `seatKeeps_carr`'s and `seatBack_carr`'s bodies call, the seat theorem and its direct calls, the
 reach bridge and the start. -/
 
@@ -29,7 +29,7 @@ reach bridge and the start. -/
 #print axioms FlashVerify.Serial.FirstShapeOk.pub_eq
 #print axioms FlashVerify.Serial.FirstShapeOk.chain_eq_of_fileDescBy
 
--- upstream: the carried-rows instances and every lemma their bodies call (ruling 177)
+-- upstream: the carried-rows instances and every lemma their bodies call
 #print axioms Johnson.AtFull.Shape.seatKeeps_carr
 #print axioms Johnson.AtFull.Shape.seatBack_carr
 #print axioms Johnson.AtFull.Shape.carr_ord

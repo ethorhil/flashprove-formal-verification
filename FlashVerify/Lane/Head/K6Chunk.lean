@@ -22,9 +22,9 @@ one position** of a chunk (as K7: `n = 1`, `w = 1`), in the standard many-row fo
   proved: `k6_drawsCounted` (every head round counts its draws, `rounds_counted`).
 * §3 **The sequence and the cut cells**: `readSeq lab ft bs` is a chain's flat block list read from
   the transcript: position `j` reads block `j`'s rounds at the chain carry (`readRounds`) and runs
-  `blockStep` (`Compose.blocksSeq` with the views read, not handed). Cut cells `K6Cells`
-  (RE-STATED 15 Nov, head-6, rulings 242/250/251): the record's core handle `core : CoreHCut` and
-  rest log `rest : RestCut` (chain 1's one form), and the carry `CarryCut 0` (K6 sends no root). The
+  `blockStep` (`Compose.blocksSeq` with the views read, not handed). Cut cells `K6Cells`: the record's
+  core handle `core : CoreHCut` and rest log `rest : RestCut` (chain 1's one form), and the carry
+  `CarryCut 0` (K6 sends no root). The
   record form is a parameter `RF : RecH6 S` (a relation on the core and rest cells up to `RF.E`, the
   handle `RF.hdl` the core cells hold, and a transport `RF.frame` for a step that keeps `RF.Kept`);
   at the first chain it is **`recH6First Inv H hH`**, i.e. `Serial.FirstSplit.firstRelHS`, up to
@@ -45,16 +45,16 @@ one position** of a chunk (as K7: `n = 1`, `w = 1`), in the standard many-row fo
 * §6 **The four claims through CL-1's in-chunk channel** (no claim crosses a cut, no hash):
   `pos_chunk_step` (the `ClaimPos` form of CL-1's `claim_chunk_step`) and `k6_pos_step`: a claim
   row's channel spec and K6's `FactB` (K6-2b, by decoding) give upstream's claim step.
-  **No K6 claim crosses a cut** (lead decision b9edd38 needs no premise here): K6's four runs are
+  **No K6 claim crosses a cut** (no premise is needed here): K6's four runs are
   `Block.claims` runs, which upstream calls in the link's claim phase (`claimsInBy`, inside K9's
   batching block, rule 0: never cut) on the record K6's decision left. That record crosses from
   K6's chunk as state (`core`, `rest`), not as claims; the runs' claims are made and read by K9 in the
   claim-phase chunk, so they stay on the in-chunk channel.
 
-**Request and reply (ruling 250(b)/266, route (c)), and a padding caveat.** K6's decision reads
+**Request and reply (route (c)), and a padding caveat.** K6's decision reads
 tokens only at the checked positions `r+1..e` (upstream `HeadCells`:58), with `r = nP-1` and
 `e = nP-1+nO` from `PubIn` (upstream `RequestOfTokens`:45-52), so K6's cut opens only blob 1 of the
-core (`here`) and needs no rest-log read gadget. CAVEAT (head-5, `trace-tokens-hwk.md`, INFERRED): upstream
+core (`here`) and needs no rest-log read gadget. CAVEAT (INFERRED): upstream
 laws that take `htok` over all `t < 1024` (`K06Means`:90, `K6Cut`:308, `K6Own24`:210, `K6Comp`:105,
 `K6Index`:140, `LibLetters`:56) need the padding positions to agree too; a route that CITES them pays
 that cost even though the decision never reads padding. The all-`T` range test is the start's
@@ -274,7 +274,7 @@ deriving ProvableStruct
 
 section Rel
 
-/-- **A record form on K6's record cells** (head-6, 15 Nov): the relation of the core and rest cells
+/-- **A record form on K6's record cells**: the relation of the core and rest cells
 to a record, up to `E`; the handle `hdl` the core cells hold; and the transport: a record that keeps
 `Kept` from one behind the cells is behind the new handle beside the same rest cells. At the first
 chain it is `recH6First` (`firstRelHS`). -/
@@ -288,7 +288,7 @@ structure RecH6 (S : Type) where
   frame : ∀ {c r s s'}, Rel c r s → Kept s s' → ∀ c' : Serial.FirstSplit.CoreHCut (F P),
     digestOf c'.coreH = hdl s' → Rel c' r s'
 
-/-- **The first chain's record form**: `firstRelHS Inv H hH` (rulings 242/250/251), up to `ErasedEq`;
+/-- **The first chain's record form**: `firstRelHS Inv H hH`, up to `ErasedEq`;
 the handle is the erased core's (`coreHdl`); a step keeps the rest and `Inv`. -/
 def recH6First (Inv : First.S → Prop) (H : CutHashI) (hH : H.InStatement) : RecH6 First.S where
   E := Serial.ErasedEq

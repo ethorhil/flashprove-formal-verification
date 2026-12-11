@@ -22,8 +22,7 @@ cells) and the step hint is `SHR` (K1-C's 153, then the row cells): the honest r
 computed here from the drawn seed with upstream's own functions (`Send.front` main/mask, every pad
 unit's coefficient `unitOf … .coeff`, K1-1f's `RowCells`), at the stand-in message plans
 `Export.msK1`. Cut-in row cells are 0. The output path is `K1_INPUT` (default
-`fixtures/k1/input.json`; the K1-Cr run wrote `fixtures/k1/input-rows.json`, see
-docs/lane-notes/K1-C.md).
+`fixtures/k1/input.json`; the K1-Cr run wrote `fixtures/k1/input-rows.json`).
 -/
 
 open Lean FlashVerify.Lane.Enc.K1Chunk

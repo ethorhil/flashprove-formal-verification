@@ -4,7 +4,7 @@ import FlashVerify.Compose.Laws
 import Johnson.Desc.Claim
 
 /-!
-# CL-1: the shared claim ledger (docs/lane-notes/CL-0.md, section 4; review 8 Nov, step4-status.md)
+# CL-1: the shared claim ledger
 
 The pending claims of a link's claim phase (`Contract.claimSeq`, state `List Cl × S`, `Cl` =
 upstream's `Desc.Claim`) go from the claim runs (K3, K4, K5, K6, K8, K11) to one reader (K9's
@@ -12,11 +12,11 @@ upstream's `Desc.Claim`) go from the claim runs (K3, K4, K5, K6, K8, K11) to one
 the link instance is `claimsInBy L.each L.hear L.order`. Readers, the generic `Codec` and the
 `canonE` lemmas for upstream's field operations are in `Lane/Batch/Codec.lean`.
 
-**Transport (review item (d)), corrected by CL-1e:** the pending list never crosses a cut (the
+**Transport, as corrected by CL-1e:** the pending list never crosses a cut (the
 claim phase runs inside K9's batching block, contract 16.2 rule 0, so `x.1 = []` at every cut),
 and the in-chunk channel (`ClaimPos`, `channel_read`) carries it inside chunk C. **But claim data
 does cross B/C:** K3a's claims are built at its hearing (`Heard.rows`, chunk B), and K4-front's
-are a function of chunk-B state (`Own`, `vp`). Under the lead's option (b) these 532 claims cross
+are a function of chunk-B state (`Own`, `vp`). Under option (b) these 532 claims cross
 as a plan skeleton plus a value blob (`Lane/Batch/ClaimSplit.lean`: `skel`/`vals`/`rebuild`,
 `ValCut`, `valRead`, `skeleton_of_plan`). The hash-chained log (`ClaimCut`, `ClaimLog`,
 `withClaimsState`) stays for a schedule that cuts the claim phase; `valLog_read` is its value-only
@@ -225,7 +225,7 @@ theorem encClaims_inj : ∀ (xs ys : List Cl), canonCls xs → canonCls ys →
 theorem canonCls_append {xs ys : List Cl} (h1 : canonCls xs) (h2 : canonCls ys) :
     canonCls (xs ++ ys) := fun c hc => (List.mem_append.1 hc).elim (h1 c) (h2 c)
 
-/-! ### What decodes is canonical (review item (c)) -/
+/-! ### What decodes is canonical -/
 
 theorem rdEnt_dec {l : List (F P)} {e : Ent} {r : List (F P)} (h : rdEnt l = some (e, r)) :
     canonEnt e ∧ l = encEnt e ++ r := by
@@ -624,7 +624,7 @@ theorem ClaimAppend.Fact.factB {m : ClaimAppend} {s s' : S} {ys : List Cl} (b : 
     (h : m.Fact each bs order s ys s') : m.FactB b each bs order s ys s' :=
   ⟨h.1, h.2.2.2, fun _ => ⟨h.2.1, h.2.2.1⟩⟩
 
-/-- **The lane's fact by decoding** (review item (c)): if the message's items decode to the run's
+/-- **The lane's fact by decoding**: if the message's items decode to the run's
 claims, nothing is left over, the claims are canonical and the items are their cells. The lane
 proves only the run part and the decode; `canonCls` comes from `decClaim_dec`. -/
 theorem ClaimAppend.Fact.ofDec {m : ClaimAppend} {s s' : S} {ys : List Cl}
@@ -841,7 +841,7 @@ theorem ClaimLog.holds_push {b : Bool} {x x' : ClaimLog (F P)} {c : ClaimAppendC
     (hx : x.Holds L) : L.accepts (c.msg items) ∧ x'.Holds (L.pushB b (c.msg items)) :=
   ⟨accepts_of_cells hx c items hs.1 hs.2.1, hs.2.2 L hx⟩
 
-/-- **One claim run inside a chunk, in one step** (review item (a)): the ledger part's spec, the
+/-- **One claim run inside a chunk, in one step**: the ledger part's spec, the
 lane's fact and the per-run invariant give upstream's claim step, new cells standing for the pushed
 ledger, the invariant kept, the counter on, and the new cells' claim part
 (`holds_push` → `accepts_of_cells` → `append_stepR` → `holds_invR`). -/
@@ -871,7 +871,7 @@ theorem claim_chunk_completes {logged : ℕ → Bool} {ys : ℕ → List Cl} {x 
     (claimSeq each bs order).Completes L.run y yEnd :=
   append_completesR hI (ClaimLog.holds_push hs hx).1 hf h
 
-/-! ### The in-chunk channel (review item (d))
+/-! ### The in-chunk channel
 
 The pending claim list crosses no chunk cut (contract 16.2, rule 0: the claim phase runs inside K9's
 batching block, after θ and before the door, and `addList` is never cut; chunk-B state the claim

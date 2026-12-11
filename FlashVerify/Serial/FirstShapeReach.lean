@@ -6,7 +6,7 @@ import Johnson.Top.H0.Walk.Reach
 /-!
 # The first chain's `ShapeOk` at every reached state of the FRONT
 
-Front 4.4, per-block preservation; plan in `docs/lane-notes/firstrelw-inst.md`. Puts together
+Front 4.4, per-block preservation. Puts together
 `FirstShapeSeat.lean`'s open-row part (`descPure_RO`: every block of the first chain fits `RO`) and
 upstream's sample-row part (`keepsBoth_front`: every block of the first `k ≤ (frontOf c).length`
 keeps `RowsInv QGoodS` on drawn-canonical rounds), at ONE chain (`chain_eq_of_fileDescBy`).

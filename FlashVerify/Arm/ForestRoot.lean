@@ -5,7 +5,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# Arm ties: the root and depth of an own forest (W-HCHK-4b, 13 Nov)
+# Arm ties: the root and depth of an own forest (W-HCHK-4b)
 
 `forestsBX_whole` (TreeLift.lean) ties every own check of h3's forests to the file's position of
 the tree want `.tree n e.2.j`, and records `e.2.root = F.treeRoot 0`, `e.2.depth = F.depth`. It

@@ -119,7 +119,7 @@ import FlashVerify.Lane.Prox.RecordFrontCarrier
 #print axioms FlashVerify.Lane.Prox.RecordFront.stored_front_cover
 #print axioms FlashVerify.Lane.Prox.RecordFront.stored_front_general_of_circuit
 
--- The first FrontSize value (RecordFrontCarrier, 5b86584e): gives storedK14Row_capacity a call site.
+-- The first FrontSize value (RecordFrontCarrier): gives storedK14Row_capacity a call site.
 #print axioms FlashVerify.Lane.Prox.RecordFront.storedRowFront_row
 #print axioms FlashVerify.Lane.Prox.RecordFront.storedRowFront_capacity
 #print axioms FlashVerify.Lane.Prox.RecordFront.storedRowFront_general

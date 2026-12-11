@@ -11,21 +11,21 @@ set_option maxRecDepth 100000
 set_option maxHeartbeats 4000000
 set_option Elab.async false
 
-/-! # The guarded twin of `K12Chunk.chunkSoundR` over Gate C's `seqGR` (rulings 188 Q1, 252)
+/-! # The guarded twin of `K12Chunk.chunkSoundR` over `seqGR`
 
-**What.** ONE guarded twin of `K12Chunk.chunkSoundR` (`K12ChunkValueLaw.lean:419`), over Gate C's
+**What.** ONE guarded twin of `K12Chunk.chunkSoundR` (`K12ChunkValueLaw.lean:418`), over the
 guarded local sequence `K12ChunkSeqG.seqGR i K lab ft` (state `K12ChunkSeq.State × Arm.RunCtx`; each
 part's guard runs at `Arm.BCtx.of K R` for the state's own `R`, and `R` is kept). The guard is
 `K12ChunkSeqG.guard`: `armStepB`'s paths (`Arm.opensOK`), words below the prime spelled
-`Arm.wordsOK views cols` (`Arm/Step.lean:177`, the predicate agreed with Enc, never restated), and
+`Arm.wordsOK views cols` (`Arm/Step.lean`, the predicate agreed with Enc, never restated), and
 the leaves' columns are the input's columns. There is one guard definition; the earlier words-only
-`seqW`/`readPartW` of this file is deleted (ruling 252: one guard, not two).
+`seqW`/`readPartW` of this file is deleted (one guard, not two).
 
 * `chunkFwdRG`: the twin's forward clause, `K12ChunkViewSound.Forward` at `K12Duty.relER` (the value
   law `relE` beside the context law `Ctx`) over `seqGR` cuts. Every chunk index, no `hgi`.
 * `chunkSoundRG`: the mirror of `chunkSoundR`'s statement, `ChunkSpecR (relER …)`, at a non-first
   global cut (`hgi`), from `chunkFwdRG`.
-* `hK_of_twin`: **discharges Gate C's `hK`** (`K12Duty.k12Duty₁`'s premise: `FwdR` over `seqGR` for
+* `hK_of_twin`: **discharges `hK`** (`K12Duty.k12Duty₁`'s premise: `FwdR` over `seqGR` for
   every chunk and every balance) from `chunkFwdRG` and `K12DutyEns.assembly_indep`.
 * `k12Duty₁_sound_twin`: `K12Duty.k12Duty₁_sound` with `ens` the assembled K12-C chunks and `hK`
   discharged by `hK_of_twin`. This is the twin's caller.
@@ -42,7 +42,7 @@ part's block witness; `wholeWords_of_segmentGR`: the same for the whole kind plu
 witness. `whole_of_segmentGR`: a whole segment keeps `R` and gives `runParts`, the leaves' columns,
 `opensOK` at `BCtx.of K R` and `wordsOK` of the whole view (via `K12ChunkSeqG.opensTie_of_runPartsG`).
 
-**The context law `Ctx` (ruling 252 Q2, sharpened by ruling 261).** Because the K12-C kind's type
+**The context law `Ctx`.** Because the K12-C kind's type
 mentions `Ctx`, `Ctx` is in effect a CIRCUIT-FAMILY parameter, and it is sound only as the STATIC
 relation `Ctx := fun x R => x.ctx.Holds E R` (the `ArmCut.RunCtxH` handle read from the cells,
 `E : ArmCut.CtxEnc` the public context encoding). That is the instantiation obligation. `hCtx`
@@ -53,14 +53,14 @@ K12ChunkValueLaw.ctxLaw_inj` (from `RunCtxH.holds_inj`, given `E.H.InStatement`)
 `K12Duty.relERctx` and `K12ChunkSoundG.k12Duty₁_sound_ctx`. Still open, at the CIRCUIT layer: that
 K12-C's cells really carry the chain's handle (the `KC` rows' (a) duty: the handle cells are copied
 from the cut, so `ctxLaw` holds at every cut), and which `CtxEnc` is used (ArmCut's instantiation
-obligation on main).
+obligation).
 Here `Ctx`, `hCtx` stay THEOREM VARIABLES of the generic statements; `KC` is typed against
 `quotientRel … (relVG … Ctx hCtx)`, so the relation the circuit must refine mentions `Ctx`.
 
 **Layer and what is NOT paid here.** This is the SeqSpec/ensemble layer. The twin is conditional on
 `KC : MKind … (cuts of seqGR) …` exactly as the original is on `K` over `seq`: K12-C's nine rows must
 refine `seqGR`, so at the CIRCUIT layer each row must check the guard: `value < P` on every view and
-column word cell (`canonicalWord`, ruled option (i)), and the opens (paths, from the start-from-cells
+column word cell (`canonicalWord`), and the opens (paths, from the start-from-cells
 tree fact: `StartTie`, class (b), OPEN, see `K12PathHalf`). That is a check the chunk performs
 (class (a)) carried by `KC`'s `PosDuty` premise, never assumed of prover-supplied data. -/
 
@@ -306,7 +306,7 @@ theorem relVG_closed : ∀ (x : K12ChunkValueLaw.Cells R (F P))
 end Rel
 
 /-- **The guarded twin's forward clause** (`K12ChunkViewSound.Forward` at `K12Duty.relER`, the value
-law beside the context law), over Gate C's `seqGR`: every record behind `digIn` standing for a local
+law beside the context law), over `seqGR`: every record behind `digIn` standing for a local
 state and context goes to a record behind `digOut` standing for a state reached by a GUARDED segment
 (paths at `BCtx.of K R`, `Arm.wordsOK`, leaves' columns), at the same context. Premises as
 `K12Chunk.chunkSoundR`: `RB`, `HL`, `ci` (the unchanged K12-CI), `KC` (K12-C, Ends and the nine rows
@@ -350,7 +350,7 @@ theorem chunkFwdRG {V : Type} (formVals : OnBytes.Form → V)
     (relVG_order RB R H hH HL Ctx hCtx) (relVG_closed RB R H hH HL Ctx hCtx)
     cs sb Start Finish gi KC base closure c heights ha hs
 
-/-- **The guarded twin of `K12Chunk.chunkSoundR`** (`ChunkSpecR` at `K12Duty.relER`), over Gate C's
+/-- **The guarded twin of `K12Chunk.chunkSoundR`** (`ChunkSpecR` at `K12Duty.relER`), over
 `seqGR`: `chunkSoundR`'s statement with `seq` replaced by `seqGR` in the cuts and in `KC`'s quotient
 sequence, and `relE` by `relER` (beside the context law). At a non-first global cut (`hgi`, 4.7). -/
 theorem chunkSoundRG {V : Type} (formVals : OnBytes.Form → V)
@@ -390,7 +390,7 @@ theorem chunkSoundRG {V : Type} (formVals : OnBytes.Form → V)
 
 end FlashVerify.Lane.Prox.K12ChunkSoundG
 
-/-! ## Wiring: the twin discharges Gate C's `hK` -/
+/-! ## Wiring: the twin discharges `hK` -/
 namespace FlashVerify.Lane.Prox.K12ChunkSoundG
 
 open FlashVerify.Contract FlashVerify.Contract.ChainSeq FlashVerify.Pilot
@@ -454,7 +454,7 @@ noncomputable def TwinChunk.ens {N : ℕ} {cs : Cuts (Lloc₁₂ K lab) N}
     Ensemble (F P) (ChunkPub nP nO) :=
   (K12ChunkAssembly.ensemble (Q := qG K lab formVals ci) T.KC (T.base T.b0) (T.cl T.b0)).ensemble
 
-/-- **Gate C's `hK`, discharged by the guarded twin.** For K12-C's chunks given as `TwinChunk`s,
+/-- **`hK`, discharged by the guarded twin.** For K12-C's chunks given as `TwinChunk`s,
 each chunk `gi`'s ensemble built at `b0` has the duty's guarded forward clause `K12Duty.FwdR` (over
 `seqGR` segments, at `relE` beside `Ctx`) at EVERY balance: `K12DutyEns.assembly_indep` moves to that
 balance's base, then `chunkFwdRG`. -/
@@ -506,7 +506,7 @@ theorem k12Duty₁_sound_twin (B : BFrame nP nO (Lc₁ FD K lab)) (Fs : Facts (L
     (hK_of_twin K lab formVals RB HL ci R H hH Ctx hCtx sb cs Start Finish T)
     hFr hkeep hmakes
 
-/-- **`k12Duty₁_sound_twin` with the context law paid** (ruling 252 Q2 / 261): `Ctx := ctxLaw R E`,
+/-- **`k12Duty₁_sound_twin` with the context law paid**: `Ctx := ctxLaw R E`,
 i.e. `fun x R => x.ctx.Holds E R` (the `ArmCut.RunCtxH` handle read from the cells, a static relation
 quantified over every context), and `hCtx := ctxLaw_inj R E hEH` (from `ArmCut.RunCtxH.holds_inj`).
 Neither `Ctx` nor `hCtx` is a premise any more; in their place the public context encoding

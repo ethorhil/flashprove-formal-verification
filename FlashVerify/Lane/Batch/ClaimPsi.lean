@@ -1,12 +1,11 @@
 import FlashVerify.Serial.ValueLaw
 
 /-!
-# The claim's linear layer: Ψ, `claimRun`, the pending door term (Batch, 13 Nov)
+# The claim's linear layer: Ψ, `claimRun`, the pending door term
 
-Design: `docs/reviews/fable52-delta-format.md` §2 and §5 (lead decision 13 Nov, "Δ FORMAT DECIDED").
 The cut carries `decl` (declared coins) and `T` (BASE's running claim); each chunk that lays rows
 adds their share Ψ to `T`; the chunk that draws a coin checks it against `decl`. 4.4 owns
-`ClaimTie`; this file is the generic layer it reads. Notes: `docs/lane-notes/claim-psi.md`.
+`ClaimTie`; this file is the generic layer it reads.
 
 Generic over `ValOps`; nothing here reads a form or a cell.
 

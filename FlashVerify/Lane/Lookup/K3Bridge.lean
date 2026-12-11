@@ -4,7 +4,7 @@ import Johnson.Desc.First.Look.K3Key
 import OnBytes.Slice.BlkTableRead
 
 /-!
-# Lane Lookup, card K3-7b: the key-file bridge and the `toHeard` record
+# Lane Lookup, K3-7b: the key-file bridge and the `toHeard` record
 
 Spec: upstream's own text.
 

@@ -7,8 +7,8 @@ import FlashVerify.Lane.Prox.RecordWordBridges
 drawn elements are below the prime (Head's half, from the draw rules), every round's `vals` are, and
 every opened column's words are. **This file proves the `vals` part for a reader's round** from the
 cells. The one assumption is `value < P` on each `RIn.msg` word cell. That is the `IsFieldWord`
-half that does the work (`Contract/Repr.lean:63`; `Word.Ok` is not needed, see `OpensTie`'s docstring
-on `prox/k12c-land`).
+half that does the work (`Contract/Repr.lean:63`; `Word.Ok` is not needed;
+`OpensTie`, whose docstring said why, is deleted).
 
 **Why it needs no per-word E3 identity.** `rvals d i = decodeItems d.items (i.msg.toList.map wordOf)`
 (`Reader.lean:183`), and `decodeItem` (`Reader.lean:49-54`) only *passes words through*: every
@@ -16,11 +16,11 @@ on `prox/k12c-land`).
 therefore moves from the cells to the values word by word. Head's `okE (ofTriple x)` identity is
 about E3 elements *as field cells*, which this route never builds. Nothing here duplicates it.
 
-**Where it is consumed.** Route (A) (lead's ruling, 14 Nov): K12's local `readPart` checks
+**Where it is consumed.** Route (A): K12's local `readPart` checks
 `wordsOK` before `blockStep`, mirroring `armStepB`, and the chunk soundness pays the check from
 cells. This lemma is that payment's `vals` part, at `K12ChunkBaseRead.inputOf`'s rounds. **Open:**
-who supplies `value < P` for the cells (circuit gadget or witness-shape obligation) — sent to the
-lead, not ruled at the time of writing. -/
+who supplies `value < P` for the cells (circuit gadget or witness-shape obligation) — not decided
+at the time of writing. -/
 
 set_option autoImplicit false
 

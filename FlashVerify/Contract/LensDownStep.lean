@@ -4,10 +4,10 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# `LensDown` from a per-step obligation (4.4, 15 Nov 2026)
+# `LensDown` from a per-step obligation (4.4)
 
 `LensDown ℓ` (`LaneBnd.lean`) asks that every WHOLE-run segment inside the lane's span project to a
-local segment of the lane's part. The lead ruled it an **instantiation obligation**: discharged when
+local segment of the lane's part. It is an **instantiation obligation**: discharged when
 the lens is CONSTRUCTED, not assumed. Nothing in the tree proves one; every occurrence is either the
 definition or a hypothesis (`ChainSeq.Placed.down`, `Placed.owes_local`, Lookup's `K3DutyB`).
 

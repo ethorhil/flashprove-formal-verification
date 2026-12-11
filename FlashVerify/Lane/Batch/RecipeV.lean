@@ -2,7 +2,7 @@ import FlashVerify.Serial.ValueLaw
 import FlashVerify.Lane.Batch.FormRecipeEq
 
 /-!
-# Batch's `recipeV` for the value law (value law r2 §2, `docs/lane-notes/value-law-r2.md`)
+# Batch's `recipeV` for the value law
 
 The value law (`Serial/ValueLaw.lean`, 4.4's) takes the value operations (`ValOps`) and the
 recipe parts (`Parts`) as parameters. This file gives Batch's.
@@ -102,7 +102,7 @@ inductive RecSrc
 def pastOf {NL : Nat} {StageH : Type} (h : Hist NL StageH) (n : Nat) : Nat → Option LinkH :=
   fun m => if m < n then h.closedAt m else none
 
-/-- **The per-source summand values** (parameters; owners in brackets). A summand is a main value
+/-- **The per-source summand values** (parameters; the providing part in brackets). A summand is a main value
 and one value per kept index (`V × (Nat → V)`, `V = Nat → K`), the row's recipe part only.
 `past` is `pastOf h n`. -/
 structure SrcVals (Pl : Type) (K : Type) where

@@ -103,7 +103,7 @@ theorem d0Blob_length (v : CanonArr) : (d0Blob.cells v).length = 3 * v.1.size :=
   show (v.1.toList.flatMap cellsE).length = _
   rw [flatMap_cellsE_length, Array.length_toList]
 
-/-- **The one byte form of `d[0]`** (lead, 8 Nov): the dense canonical encoding, one base cell
+/-- **The one byte form of `d[0]`**: the dense canonical encoding, one base cell
 (one canonical word below `P`) per 8 bytes (`u64n`), three cells per element. K10's writer, K2
 (Enc-SW / Enc-K12) and K12 all hash exactly these bytes; none uses `Serial.cellsOf`. -/
 def d0Bytes (v : CanonArr) : ByteArray := d0Blob.bytes v

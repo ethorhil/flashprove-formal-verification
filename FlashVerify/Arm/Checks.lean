@@ -2,7 +2,7 @@ import FlashVerify.Arm.H4Duty
 import FlashVerify.Arm.View
 
 /-!
-# `hchk`: the witness ↔ file link, per check (W-HCHK-2, arm-ties, 13 Nov)
+# `hchk`: the witness ↔ file link, per check (W-HCHK-2)
 
 `h4_of_duties` (`Arm/H4Duty.lean`) owes, per check of h3's forests, a leaf digest `lf` with
 `PathOKA c (digToBytes (Fo.treeRoot 0)) Fo.depth ch.2.j lf (ch.2.path.map digToBytes)` and

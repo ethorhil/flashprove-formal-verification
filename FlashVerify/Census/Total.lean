@@ -2,7 +2,7 @@ import FlashVerify.Census.Proof
 import FlashVerify.Census.Key
 import FlashVerify.Census.Link
 
-/-! Step 4.2 census totals (lead, on Codex's `9fa21be` census): 417 steps = proof 374 + key 35 +
+/-! Step 4.2 census totals: 417 steps = proof 374 + key 35 +
 link 8, and 67,381 rounds = 48,391 + 18,949 + 41.
 
 Proof lists are tied to upstream's written cuts (`proofFirst_tie` …), the link list is upstream's

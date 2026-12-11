@@ -29,7 +29,7 @@ and carried to K5's decision at the live seat (`K5Seat.decide_iff`):
   nothing), and `decide` says yes on the rounds without their sealed digest.
   **`blockStep_seat_iff`**: at the live seat with room, exactly when `roundsFit` and `Fits`.
 * The stored-plan facts (1072 slots, 162 rounds) are checked by `#eval` and kept in
-  `K5Chain.lean` (not committed with this file; see docs/lane-notes/K5-C.md).
+  `K5Chain.lean`.
 
 `Sized` and `Free` are facts the arm state carries (upstream: "facts that the fold must carry");
 they stay premises here, as in upstream.

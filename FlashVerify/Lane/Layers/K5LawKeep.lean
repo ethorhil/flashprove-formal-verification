@@ -3,12 +3,12 @@ import FlashVerify.Contract.ArmCut
 import FlashVerify.Serial.FirstRelHBlock
 
 /-!
-# Step 4.6 K5 group, ruling 291(4): `LawKeepK5`, chain 1's value law across K5's lay
+# Step 4.6 K5 group: `LawKeepK5`, chain 1's value law across K5's lay
 
 **Layer: the STATE layer** (first chain's `S`, the value law of `Serial/ValueLaw.lean` and
-`Serial/ClaimTie.lean`); no circuit, no cells beyond the copied ones. Owner: Layers (ruling 291(4)).
+`Serial/ClaimTie.lean`); no circuit, no cells beyond the copied ones.
 
-K5's exit converter e₁ (plan note `k5-converters-plan.md` §4) writes chain 1's cut at
+K5's exit converter e₁ writes chain 1's cut at
 `u = laid s a hd G` (`K5Seat.lean`). The hash half of `claimRelD` (`Contract/ArmCut.lean`) is the writer's
 (`firstRelH_frame`, `Serial/FirstRelHBlock.lean`, with `K5Erase`'s `firstCore_eraseForms_laid` and
 `firstRest_laid`). This file is the VALUE-LAW half: `InvF` and `∃ h, FormTie ∧ ClaimTie` at `u`.
@@ -102,7 +102,7 @@ def ShapeKeepK5 : Prop :=
 
 /-- **`RowsKeepK5`**: `RowsValid` of the erased state crosses K5's write (`eraseForms (laid s a hd G)` is
 `laid (eraseForms s) (eraseAtt a) hd G`, `eraseForms_laid`). A hypothesis because `RowsValid` is a parameter.
-Discharge: whoever fixes `RowsValid` (register row "`RowsValid` (PARKED)", planned statement-wide);
+Discharge: whoever fixes `RowsValid` (an open obligation, parked, planned statement-wide);
 `rowsKeepK5_of_st` discharges it for any `RowsValid` reading only the statement. It may be false for an
 instance reading `rowsOwed`, which `laid` sets to `none`. -/
 def RowsKeepK5 : Prop :=
@@ -162,7 +162,7 @@ variable (ShapeOk RowsValid I pl)
 
 /-! ## 4. `LawKeepK5` and the main theorem -/
 
-/-- **`LawKeepK5`** (ruling 291(4)): at every K5 seat (`SeatOk s a`, `K5HearOk.lean`) and for every hearing
+/-- **`LawKeepK5`**: at every K5 seat (`SeatOk s a`, `K5HearOk.lean`) and for every hearing
 record `hd` and ledger `G`, chain 1's value law crosses K5's write `laid s a hd G`: `InvF` holds after if it
 held before, and every witness `w` whose hist `h` ties the forms and the claim at `s` ties them at `u` with
 the SAME `w` and `h` (so e₁ copies the witness handle). This is exactly the value-law half of `claimRelD` at

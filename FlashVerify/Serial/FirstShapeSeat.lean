@@ -9,8 +9,7 @@ import OnBytes.Slice.BlkSend
 /-!
 # The first chain's `ShapeOk`: every block keeps the open-row clause; the sample and start parts
 
-Front 4.4, per-block preservation; plan in `docs/lane-notes/firstrelw-inst.md` ("Per-block
-preservation: PLAN"). Instantiates upstream's per-block machinery
+Front 4.4, per-block preservation. Instantiates upstream's per-block machinery
 (`Johnson/Desc/AtSeats/Fit/TidySeat.lean`, `descPure_fits`) at `RO` (`FirstShapeOpen.lean`), on the
 pattern of `Johnson/Desc/AtSeats/Fit/TidyTop.lean` (`TidyL`).
 

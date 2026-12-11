@@ -26,7 +26,7 @@ variable {lw kc hw sw rc tc k : Nat}
 abbrev Cells := StageCells lw kc hw sw rc tc k
 abbrev Deltas (k : Nat) := Fin k → Batch.K10Delta.DeltaI
 
-/-- Both payload families use their existing owner-supplied canonical codecs. -/
+/-- Both payload families use their existing canonical codecs. -/
 def Handles (H : CutHashI) (x : Cells (lw := lw) (kc := kc) (hw := hw) (sw := sw)
     (rc := rc) (tc := tc) (k := k) (F P)) (d0 : CanonArr) (ds : Deltas k) : Prop :=
   digestOf x.1.d0 = Batch.MaskCarry.d0Blob.handle H d0 ∧

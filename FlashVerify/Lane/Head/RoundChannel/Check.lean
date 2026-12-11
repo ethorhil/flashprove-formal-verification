@@ -6,7 +6,7 @@ set_option relaxedAutoImplicit false
 /-!
 # RC-1, stage 2b (3): a K12-shaped block read by the gadgets ends in `StepReady`
 
-Card RC-1 stage 2b (Head lane). Three rounds, as a K12 stage: two `FOLD round`s (the first sends a
+RC-1 stage 2b.Three rounds, as a K12 stage: two `FOLD round`s (the first sends a
 root, both send elements and draw one element), then a `CS` round that draws 4 positions and opens
 two own trees. The rounds are read by three `RoundReader` rows chained by the carry, the trees by
 two `TreeReader`s whose drawn-position cells are the `CS` row's drawn cells.

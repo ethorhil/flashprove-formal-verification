@@ -3,7 +3,7 @@ import FlashVerify.Census.Proof
 import Johnson.Desc.First.Look.K3Stated
 
 /-!
-# Lane Lookup, card K3-8: K3's 113 claim-list sites through CL-1's channel
+# Lane Lookup, K3-8: K3's 113 claim-list sites through CL-1's channel
 
 The proof file's K3 block at an address `a` is upstream's `K3.theStated claim readers X codes shape a`
 (Johnson/Desc/First/Look/K3Stated.lean): `Law.blockVia` with no guests (`theOwn`), a roundless block
@@ -34,7 +34,7 @@ Exported:
   `k3Sites_complete` (every K3 site of a census link is listed), **`census_factB`** (each of the 113:
   CL-1's `FactB true` from `Spec`, the link's test, the count and the decode).
 
-No claim crosses a cut (step4-status.md, CL-1 (d)): the channel is `ClaimPos` / `claimRead_channel`
+No claim crosses a cut (CL-1 (d)): the channel is `ClaimPos` / `claimRead_channel`
 (Batch); a K3 site supplies only the value-level fact above.
 -/
 

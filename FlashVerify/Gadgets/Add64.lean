@@ -5,7 +5,7 @@ import Clean.Utils.Tactics
 /-!
 Byte-constrained addition of raw 64-bit words. No whole word is encoded as
 one field element. The final carry is constrained even when callers discard it.
-Ported from the earlier FlashProveMac.Add64 (CLean f3abad7): the byte step now pulls from the
+Ported from an earlier version of this gadget (CLean f3abad7): the byte step now pulls from the
 `bytes` channel lookup instead of a legacy table, so the circuit is exportable.
 
 -/

@@ -4,7 +4,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# Chunk D's exit cut, hist half: `claimRelD` across the closing (D4b; Batch (8), ruling 243 + Lead 7's ack)
+# Chunk D's exit cut, hist half: `claimRelD` across the closing (D4b; Batch (8))
 
 Chain 1's cut law `ArmCut.claimRelD` (composite 4) is the core (`firstRelHS`, D4 read/write in
 `FirstSplitRead`/`FirstSplitWrite`) **and** a hist witness `w`: `encD w.declC = R.decl`, a hist `h`
@@ -16,19 +16,18 @@ run-Q route chunk D writes the exit cut, so it re-establishes the hist half at t
   for `w₀`.
 * **`claimRelD_close`**: the exit relation at the closing. The witness becomes
   `{ w with cur := (none, []) }` and the hist `h.close n l` (`claimTie_close`,
-  `Serial/ClaimTie.lean:289`); the context `R` and so `declC`'s pin are unchanged.
+  `Serial/ClaimTie.lean:286`); the context `R` and so `declC`'s pin are unchanged.
 
 **What the circuit checks (class (a)):** `hchi`, `heps`, `hgam`: the drawn χ/ε/γ of link `n` equal
 `declC`'s (opened from the hist handle); the new hist handle (`hc2`).
-**Bound as hypotheses here, NOT closed (rows in `docs/obligations.md`, owner Batch, OPEN):** the
+**Bound as hypotheses here, NOT closed (open; belongs to Batch):** the
 `ClaimIface` instance laws `hrun` (closing with the declared coins keeps `claimRun`), `hp` (the closing
 keeps the pending door term), `hA` (the closing keeps the ahead term), `ho` (`OtherOk` at the new
-state); and `hft` (`FormTie` at the new state and the closed hist). Batch's `ClaimIfaceInst` is not on
-main (checked 15 Nov ~22:30 with `claimTie_close` as the known-present control), so these stay
-hypotheses until it lands with the consumer.
+state); and `hft` (`FormTie` at the new state and the closed hist). Batch's `ClaimIfaceInst` is not in this
+tree, so these stay hypotheses until it is added together with the consumer.
 
-**First caller (ruling 216):** Batch's chunk D exit (D4b of `docs/lane-notes/batch8-chunkD-q-plan.md`
-§7), inside the one-chunk duty at each link's close[1]. Until it cites this file, PROVED, NOT WIRED.
+**First caller:** Batch's chunk D exit (D4b), inside the one-chunk duty at each
+link's close[1]. Until it cites this file, PROVED, NOT WIRED.
 -/
 
 namespace FlashVerify.Lane.Batch.K10QHist

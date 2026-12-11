@@ -1,11 +1,11 @@
 # Census evidence
 
-> **In this repo** (imported 7 Nov 2026 from Codex `9fa21be`): the audit of the census theorems is
-> in `FlashVerify/Axioms.lean` (Codex's `Census/Axioms.lean` was merged there, not copied), plus the
-> lead's `FlashVerify/Census/Total.lean`. `../logs/`, `../interim/` and `../serial-lean` below are
-> Codex's build server task folder (`<census-workdir>`), not here.
+> **In this repo:** the audit of the census theorems is in `FlashVerify/Axioms/Census.lean`, and
+> `FlashVerify/Census/Total.lean` holds the total. `../logs/`, `../interim/` and `../serial-lean`
+> below belong to the task folder in which this data was generated (`<census-workdir>`) and are not
+> part of this package.
 
-Generated for step 4.2 at project base `ce0bd8c`, upstream
+Generated for step 4.2, upstream
 `9e2bdd8ff5bf9c62f18263d7dac189b0400b260c`. See `docs/census.md` for conclusions.
 JSON/CSV are discovery data. Only the propositions in `FlashVerify/Census/`
 are Lean theorems; none proves that this entire evidence directory describes
@@ -13,8 +13,8 @@ an accepting `executableVerifier` run.
 
 | File | Meaning |
 |---|---|
-| `inputs/proof-steps.json`, `proof-claim-sites.json`, `proof-summary.json` | Reused M4 `codex-pack/evidence/schedule` output; no new proof-arm extraction |
-| `inputs/link-record-entries.json` | Reused M4 link-plan extraction, including the leading RECORD entry (excluded from the chain census) |
+| `inputs/proof-steps.json`, `proof-claim-sites.json`, `proof-summary.json` | Reused output of an earlier schedule extraction; no new proof-arm extraction |
+| `inputs/link-record-entries.json` | Reused earlier link-plan extraction, including the leading RECORD entry (excluded from the chain census) |
 | `key-link-steps.{csv,json}` | 43 instances, zero-based chain offsets with exclusive ends; chain numbers 1/2/3; `link = null` outside a model/lookup link |
 | `key-link-claims.{csv,json}` | Six named runs; exact body/seat/consumer references; no claim sites in link |
 | `key-lookup-parameters.json` | Full literal WfLookup records, including all part/run arrays, for the two key lookups |
@@ -27,7 +27,7 @@ an accepting `executableVerifier` run.
 | `merkle-cost.{csv,json}` | Per-tree opening slots, leaf/internal compressions; expectation and independent-path envelope |
 | `size-by-kind.csv`, `size-estimate.{json,md}` | Hash attribution and explicit arithmetic/layout assumptions; estimates only |
 | `kernel-measurements.{csv,json}` | Each original theorem body rechecked separately; cumulative profiler type-checking time, process wall time and RSS |
-| `axioms.txt` | Output for all 36 new theorem names from `Census.Axioms` |
+| `axioms.txt` | Output for all 36 new theorem names from the census audit |
 | `source-manifest.json`, `validation.json` | Source pins, reused-input hashes, cross-representation and mutation checks |
 | `build-validation.json` | Successful targeted/default builds, individual audit totals and resource-monitor result |
 | `missing-*.json` | Initial uncached import inventories, before small cache repairs; not failed proof attempts |
@@ -49,12 +49,11 @@ share a tree. `state_reads`/`state_writes` are source-reviewed subtree lenses;
 They are not a formal effect system. No K-kind law or state relation was
 replaced by this metadata.
 
-To reproduce in the supplied private checkout, first source the environment
-from BRIEF.md and set XDG_CACHE_HOME inside this task. Run at most two Lean
+To reproduce, set XDG_CACHE_HOME to a private cache directory. Run at most two Lean
 processes and keep the whole task under 20 GB. A single Lake command can launch
 parallel dependency builds: enforce a process semaphore before using these
-commands with an incomplete cache. The supplied task's final default build
-uses `LEAN_SYSROOT=../serial-lean` (absolute path), whose private launcher holds
+commands with an incomplete cache. The final default build
+used `LEAN_SYSROOT=../serial-lean` (absolute path), whose private launcher holds
 one `flock`; installed tools are untouched. Do not expand a large missing
 closure blindly. Per-theorem rechecks already run sequentially.
 
@@ -63,7 +62,7 @@ lake build FlashVerify.Census.Proof
 lake build FlashVerify.Census.Key
 lake build FlashVerify.Census.Link
 lake build FlashVerify.Census.Draws
-lake build FlashVerify.Census.Axioms
+lake build FlashVerify.Axioms.Census
 lake env lean --tstack=262144 tools/CensusDiscover.lean > ../logs/discover-final.log
 python3 - <<'PY'
 import json
@@ -87,9 +86,9 @@ The size reporter also writes `../interim/1-size.md`; create `../interim/` on
 a fresh checkout. `tools/census_generate_ties.py` reproduces `Census/Proof.lean`
 from the reused inputs; the other Lean files are maintained source. Generating
 a theorem candidate is not checking it. `census_literals.py` reuses the narrow
-literal reader from the M4 pack and rejects unsupported syntax.
+literal reader from the earlier extraction and rejects unsupported syntax.
 
-Raw build, profiler and `/usr/bin/time` logs stay in the task's `../logs/`.
+Raw build, profiler and `/usr/bin/time` logs are not part of this package.
 The profiler's `type checking` measures kernel checking of the fresh theorem,
 not imports or an independent rebuild of every upstream theorem. Peak RSS is
 for the complete process, including imports. No kernel-only RSS claim is made.

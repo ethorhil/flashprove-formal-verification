@@ -1,6 +1,6 @@
-# Step 4.7: whole-run composition — design (Fable design pass, 9 Nov 2026)
+# Step 4.7: whole-run composition — design
 
-This is the record of a Fable design pass. Statements are design shapes, not yet built.
+This is the record of a design review. Statements are design shapes, not yet built.
 
 ## 1. The global `SeqSpec Q`
 - **Positions** are the concatenation of the lanes' local sequences. Each lane kind is a segment of
@@ -46,14 +46,14 @@ This is the record of a Fable design pass. Statements are design shapes, not yet
 ## 4. Ledger
 - **Closed:** L0, L1, A, `WrittenGroupsStart`, `Encoder`, `start_exact` (wip), `frS_v`,
   `buildOk_stored`, `idOk_stored`.
-- **Open, with owners:**
+- **Open, with the part that owes each item:**
   - `WitnessWellFormed`, C (`ArmBFold`, `arm_of_runs`, `ModelFromArms`, `RequestFromArm`,
     `ArmLFold`), D (`WholeReplay`, `StartSpells`, …): 4.7;
   - E `ForestMatch`: Head RC-2 + 4.7;
   - F `TailS.FromPieces`: Lookup;
   - I schedule bridges: 4.7;
   - G `EnsembleCompletenessOpen`: 4.8.
-- **No owner yet:**
+- **Not assigned to any part yet:**
   - `laidT/L/B` (needs `LaidOfWF`);
   - `seed0/seedJ` (a small chunk);
   - `encOk` shape;
@@ -67,25 +67,25 @@ This is the record of a Fable design pass. Statements are design shapes, not yet
 | K4's FromK3Look/Merged | Lookup K3-C | K3-C's exit must expose `here = .lay a`, `a.fo`, `lookB/mergedB` |
 | `Room` and seat (K4, Head RecOpen6) | none yet | make them K3-C/lay exit conjuncts |
 | `tokensFit` | 4.4 | only if `ReqFit` is an `Inv` conjunct and `lb` checks `reqOk` |
-| Batch D's `Gate K`/`KOk` | Lookup K8-C `entry_of_rowsV` (uncommitted) | nobody computes `K` for chain 1 |
+| Batch D's `Gate K`/`KOk` | Lookup K8-C `entry_of_rowsV` (not yet in the tree) | nobody computes `K` for chain 1 |
 | `EntryD`/`WrittenGroups` | the start only | make it an `Inv` conjunct |
 | CL-1e items 2–3, K4-front `SkelLaw` | Batch/Layers | not built |
 | Enc-SW `AtR` | Prox K12-REL | still says `shape = shapeRecipe`; must be `ShapeOk` |
 | K13 `PadRep` | Batch | not a circuit, and its view isn't the `SEquiv` view |
-| `LeafG`, `VertexCollision→Blake2b` | lanes | not on main |
+| `LeafG`, `VertexCollision→Blake2b` | lanes | not yet in the tree |
 | `start₃`/`fin` read `s₁` whole | — | must be decidable from `firstCoreV` + rest; Prox checks `B.start` |
 
 ## 6. Order of work
-1. Build `wip/front`; Compose's `segment_of_chunksR`, `CutRels`, `ChunkSpecRI`, `mainB_of_chunksRI`
-   (1 d).
-2. `RunState` v2 and `lift_segment` (1–2 d).
-3. `sched`/`Q`/`cuts`/`chunks`/`CapOk`/`theChunks` (1 d + 1–2 d).
-4. The boundary chunks and the seed chunk (2 d).
-5. A dry-run of `mainB` that lists the premises (1 d).
-6. The join table goes to the lanes; they prove their exit conjuncts (3–5 d).
+1. Compose's `segment_of_chunksR`, `CutRels`, `ChunkSpecRI` and
+   `mainB_of_chunksRI`.
+2. `RunState` v2 and `lift_segment`.
+3. `sched`/`Q`/`cuts`/`chunks`/`CapOk`/`theChunks`.
+4. The boundary chunks and the seed chunk.
+5. A dry-run of `mainB` that lists the premises.
+6. The join table gives each lane its exit conjuncts to prove.
 7. The arm ties: `armB_of_run` (reader-free `whole_line`, `WholeReplay`), `ForestMatch`, `armT`,
-   `armL` (10–20 d, the **critical path**, start now).
-8. Ledger cleanup and the final `mainB cap` (1 d).
+   `armL` (the **critical path**; start it right away, without waiting for items 1–6).
+8. Ledger cleanup and the final `mainB cap`.
 
 ## 7. Risks
 1. **The chain-replay/forest tie** (`armB_of_run`): nothing of the reader-free route is built yet.

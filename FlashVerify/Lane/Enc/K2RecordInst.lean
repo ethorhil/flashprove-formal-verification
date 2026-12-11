@@ -12,7 +12,7 @@ K2-C's rounds-chunk ensemble (`K2ChunkRoundsEns.ensemble`) at:
 * the record with blobs (`Contract.Parts`: the `d[0]` handle via Batch's `d0Blob`, one handle per
   generator row, the core cells; form `p.form`, `Lr` cells, the core's cells `iR`/`iS`/`iG`), `RV Lr`
   (a 32-bit range row) with `hRVA` (`rv_assume`), `hRVg` (no lookups), `hRVr` (no pushes); chunk `i`
-  after the run's first (`hi`, lead 4.7: forward clause only, no start obligation);
+  after the run's first (`hi`: forward clause only, no start obligation);
 * the stored K2 place **A0:1** (`proof:c1:l1:p1`, the first of the 25 rows, `K2Instances.rows`):
   the two round entries `e1A`/`e2A` are the plan's (`entries_A`: `rounds pA` gives them, by `rfl`),
   the send plan `plK2` (own = false, a 29-coordinate seed point and its factor: 30 drawn elements,
@@ -101,7 +101,7 @@ theorem rvg (n : ℕ) : ∀ c ∈ (RV n).channelsWithGuarantees,
 The record is a `Parts` (`Contract/BlobParts.lean`: the `d[0]` handle, one handle per generator
 row, the core cells), its form `p.form`; `Lr` is its number of cells at the plan
 (`Parts.cells_length`: `32 + 32 · nG + |core|`), `iR`/`iS`/`iG` the core's roots / settled /
-group cells. Chunk `i` is not the run's first (`hi`, lead 4.7): the start clause is the front's,
+group cells. Chunk `i` is not the run's first (`hi`): the start clause is the front's,
 so no preimage of the record's handles is needed. -/
 
 variable (p : Parts stateHashI First.S) (Lr : ℕ) (iR iS iG : Fin Lr) (T iF : ℕ) [NeZero T] (hT : T < 2 ^ 50)

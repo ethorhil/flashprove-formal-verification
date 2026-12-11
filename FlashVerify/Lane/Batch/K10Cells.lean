@@ -4,7 +4,7 @@ import FlashVerify.Serial.WholeCut
 /-!
 # K10-C: the cells chunk D reads its shape checks from (layout decision and tie)
 
-**Layout decision (lane-internal, K10-C, 9 Nov).** Chunk D's entry state is cut by
+**Layout decision (lane-internal, K10-C).** Chunk D's entry state is cut by
 `Serial.wholeSplit partD`: a `Parting` of the first chain's state whose **touched part** is the
 small shape view `shapeV (recOf s)` below (core cells), and whose rest is the whole state in the
 side log (`other := id`, so `Parting.inj` is free and 4.4's `FirstChainRel` can swap the rest for its
@@ -23,7 +23,7 @@ in the order upstream's `closeShapeB_eq` / `closeG` read them (Johnson/Desc/K10/
 * the mask message at the begun shape: there, main/mask rows, mask code, answers, sampled, spent;
 * per member, its two tables at the statement itself (`tabV`: has main/mask rows, `tableBits`,
   `2 ^ tableBits`), and the group's two codes (K10RowIn.lean's `groupOkB` / `rowInB` read them;
-  6 n + 2 cells, added 9 Nov).
+  6 n + 2 cells).
 
 Every number is a cell; a Bool is the cell `0`/`1`; an option is a there-bit and a value
 (default `0`). Large per-row data (run rows' summands and tensors, for `rowInB`/`closeOrdB`/

@@ -33,7 +33,7 @@ import FlashVerify.Pilot.ChunkVmMPubEx
 
 /-! Axiom audit, step 4.5 pilot (`Pilot.*`, `Transcript.CallC`, `Transcript.QueryC`). -/
 
-/-! Step 4.5 pilot, K7 (`FlashVerify.Pilot.K7`; payload from Codex's prep, reviewed). -/
+/-! Step 4.5 pilot, K7 (`FlashVerify.Pilot.K7`). -/
 #print axioms FlashVerify.Pilot.K7.payload_soundness
 #print axioms FlashVerify.Pilot.K7.payload_completeness
 #print axioms FlashVerify.Pilot.K7.isToken_of_payload
@@ -185,7 +185,7 @@ gadget for a hash parameter (PLAN decision 12). -/
 #print axioms FlashVerify.Pilot.ExportChunkVmEx.exported_soundness
 
 /-! Shared chunk chain with a public view on the end message (`FlashVerify.Pilot.ChunkVmPub`;
-from lane Head K7-1b, shared by lead 8ef3aea). -/
+from lane Head K7-1b). -/
 #print axioms FlashVerify.Pilot.ChunkVmPub.chunkSpecR_mono
 #print axioms FlashVerify.Pilot.ChunkVmPub.verifier_aux
 #print axioms FlashVerify.Pilot.ChunkVmPub.Kind.vm

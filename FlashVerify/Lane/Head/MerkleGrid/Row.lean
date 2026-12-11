@@ -7,7 +7,7 @@ set_option relaxedAutoImplicit false
 /-!
 # RC-2, stage 2a: the slot row's circuit, on values
 
-Card RC-2 stage 2a (Head lane). The per-slot constraints of the sorted-neighbour slot row and what
+RC-2 stage 2a.The per-slot constraints of the sorted-neighbour slot row and what
 they mean, at the level of values (the circuits are in `MerkleGrid/RowCircuit.lean`).
 
 Per slot (`SIn`: the slot `x`, its predecessor `y`, the links, the tree selector, `en` and the gate

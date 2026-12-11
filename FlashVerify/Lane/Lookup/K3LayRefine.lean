@@ -6,8 +6,8 @@ set_option relaxedAutoImplicit false
 /-!
 # K3-lay refined: the decide spread over the place's rounds
 
-Notes: `docs/lane-notes/K3-lay-refine.md`. Refines `K3LaySpec.layQ` (whose position `n` runs the
-whole `decideVia` in one step) into `layQ'`, whose round positions carry the course of the hearing
+Refines `K3LaySpec.layQ` (whose position `n` runs the whole `decideVia` in one step) into
+`layQ'`, whose round positions carry the course of the hearing
 (`K3Place.Course`, upstream `messagesV`) stage by stage, each stage on the views it eats, and whose
 position `n` is a short finishing step (the four `need` tests, the course's two counts, `toHeard`,
 `put`).
@@ -435,8 +435,8 @@ theorem owes_lay' {Cl : Type} (claim : Aff → Cl) (X : OnBytes.Model.Verify.Pub
 
 /-- **The owed fact through a block-local lens** (as `K3LaySpec.owes_step`): `ℓ` is K3-lay's lens
 into the block's shared local run at `j₀`, `hdown` its `Placed.down`. The block's entry fact at
-`j₀` is now `Entry3` and the start state (`stage = 0`, `used = 0`), both (b) from the block
-owner's entry cut. -/
+`j₀` is now `Entry3` and the start state (`stage = 0`, `used = 0`), both (b) from the block's
+entry cut. -/
 theorem owes_step' {Cl : Type} (claim : Aff → Cl) (X : OnBytes.Model.Verify.Public)
     (p : VerifiableInference.Desc.Kinds.Head.Par) (h6 : OnBytes.Model.Head.Shape) (iU3 : ℕ)
     (p3 : VerifiableInference.Desc.First.Look.P) (lt lPd nsP n : ℕ) {h3 : Shape}

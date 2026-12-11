@@ -8,8 +8,8 @@ set_option relaxedAutoImplicit false
 
 `K3Lloc.LayChunkObl` asks, at the four draw stages, that the stage's window is the one view at that
 stage's round, that the course value `c.theta`/`c.alpha`/`c.rho`/`c.r5` is what that view drew, and
-that the ledger fork does not move (ruling 109). Under ruling 211 (1) the obligation is concluded at
-the tie, so these come out of the **choice of `c`** from the views the run certifies:
+that the ledger fork does not move. The obligation is concluded at the tie, so these come out of the
+**choice of `c`** from the views the run certifies:
 
 * `drawOf rs k`, `drawsOf rs k`: the value(s) the view at round `k` drew;
 * `DrawPart c rs …`: `c`'s draw values ARE those, and its forks are unchanged on draw rounds — a
@@ -27,12 +27,12 @@ the tie, so these come out of the **choice of `c`** from the views the run certi
 **What this moves, scoped.** The bound premise of the decide is now `LayRest` instead of
 `LayChunkObl`: the four `atᵢ` (value + fork + window position) are PROVED from the run. Still
 BOUND in `LayRest`: the non-draw stage specs `s3 s4 s6 s7 s8 s10`, `Tail`, `heard` (the Sum/Level
-stages after HA-1, and the record chunk of ruling 211 (2)), the windows' split and lengths, and
+stages after HA-1, and the record chunk), the windows' split and lengths, and
 `DrawPart`'s fork equations' partner values (`c.F4`, `c.F7`, `c.F11` are the course's, chosen with
 the rest of `c`). `SeatEntry` (row B) and `DrawAt` (row C) are unchanged.
 
-**First caller (ruling 216): none yet — PROVED, NOT WIRED.** The first caller will be `k3DutyLloc`
-(the Duty over `lloc` that replaces `K3DutyB.k3DutyB`; `docs/lane-notes/K3-rowA-sizing.md` §4 step 5),
+**First caller: none yet — PROVED, NOT WIRED.** The first caller will be `k3DutyLloc`
+(the Duty over `lloc` that replaces `K3DutyB.k3DutyB`),
 citing `decide_ok_of_q3l`; not written. `decide_ok_of_rest` is itself the first caller of
 `K3Lloc.decide_ok_of_rows`.
 -/

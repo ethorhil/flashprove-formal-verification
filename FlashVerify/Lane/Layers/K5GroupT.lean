@@ -15,7 +15,7 @@ set_option relaxedAutoImplicit false
   `Σ x^b maxima_b` (G6 + G3); logs the writes, `x`, the target.
 * `jStep`: 30 drawn coordinates logged.
 
-**Capped log updates (9 Nov):** `k`'s update (170 cells) and `j`'s (`e.drawE · 5`, 150 cells) are
+**Capped log updates:** `k`'s update (170 cells) and `j`'s (`e.drawE · 5`, 150 cells) are
 absorbed as one pull per block of the one-block table `log:0:10` (`HA.PullN`), chained through
 intermediate digests carried as hint cells (`KH.mid`, `VH.mid`). Same specs (`KSpec`, `JSpec`).
 -/

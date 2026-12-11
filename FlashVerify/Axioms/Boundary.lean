@@ -1,7 +1,7 @@
 import FlashVerify.Contract.QBoundary
 
 /-!
-# Audit: the boundary-duty template (Composition, ruling 185)
+# Audit: the boundary-duty template (Composition)
 
 `Contract/QBoundary.lean`: `Duty.boundary`, its cut-equation form, its span lemma, and the six per-boundary
 constructors over the run frame `qB`. Each must print only `propext`, `Classical.choice`, `Quot.sound`.
@@ -17,7 +17,7 @@ constructors over the run frame `qB`. Each must print only `propext`, `Classical
 #print axioms FlashVerify.Front.RunSt.QFrameData.c12Duty
 #print axioms FlashVerify.Front.RunSt.QFrameData.c23Duty
 
--- the proof-side duties on the concrete steps of Front/BndSteps (ruling 186)
+-- the proof-side duties on the concrete steps of Front/BndSteps
 #print axioms FlashVerify.Contract.JoinB.segment_one_of_step
 #print axioms FlashVerify.Contract.JoinB.Duty.boundaryStep
 #print axioms FlashVerify.Front.RunSt.QFrameData.bnd_segment

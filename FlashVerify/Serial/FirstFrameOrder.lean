@@ -6,7 +6,7 @@ import Johnson.IMR.SeatKeeps
 /-!
 # `OrderAll`'s frame-copy paths at every state reached in the first chain's FRONT
 
-Front 4.4 (Lead 5 rulings 199/200). `OrderAll s` (`Serial/ValueLaw.lean`) asks `OrderForm` of the
+Front 4.4. `OrderAll s` (`Serial/ValueLaw.lean`) asks `OrderForm` of the
 form at every one of `formAt`'s 16 paths (`Serial/Erase.lean`). This file covers the **12 frame-copy
 paths** only: `rowsC cp` and `rowsKept cp k` for the four copies `walk`, `link`, `headFr`, `finFr`.
 

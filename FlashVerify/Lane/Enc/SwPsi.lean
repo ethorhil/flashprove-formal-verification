@@ -3,7 +3,7 @@ import FlashVerify.Lane.Enc.SwPsiIface
 /-!
 # SW-PSI: Ψ of a link switch's main generator row (spec level)
 
-Statements: `docs/lane-notes/SW-PSI.md` §8. Upstream (read-only, pinned `9e2bdd8f`):
+Upstream (read-only, pinned `9e2bdd8f`):
 `OnBytes/Iop/Cs.lean` (`switchLift` :241, `switchGenerators` :472-486), `OnBytes/Iop/Ground.lean`
 (`addFormTo`: a member's form moved by `insertChoice a (k - a) (first / 2^a)` and scaled by the batch
 weight χ^i), `OnBytes/Iop/Fold.lean` (`foldOutput`: `c := row.c.fixLow gamma eps`).
@@ -970,7 +970,7 @@ theorem samplePsi_core {SC : Type} (C : SwCoins SC) (P : Nat → LinkPlan) (n i 
   split <;> rfl
 
 /-- **`SamplePsiSpec` holds.** The spec now carries the plan fact `rowBits o .main ≤ mainBits`
-that it was missing when first published; without it the spec is false (`SW-PSI.md` §10). -/
+that it was missing when first published; without it the spec is false. -/
 theorem samplePsiSpec : SamplePsiSpec ρ :=
   fun _ C P n i S L codes s o seed answer row places idx first nv G hrow hpad hf hk hm hnv hfit
     hidx hg hl hG => samplePsi_core ρ C P n i S L codes s o seed answer row places idx first nv G

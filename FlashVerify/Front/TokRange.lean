@@ -6,7 +6,7 @@ import FlashVerify.Tables.TokenClaim
 The verifier's instance test `buildOk` is, at the stored shape, "every prompt, output and further
 token is below `V`" (`Front.buildOk_stored`, Q3). The front chunk checks it on the prompt and output
 cells it reads through its public view; the further tokens `aux` are checked by the chunk that reads
-them (lead, status 4b2f5d3).
+them.
 
 * `LtV nb V`: one cell below `V`, as `Tables.Tok.tokMain` does it: the cell and `V − 1 − w` both
   below `2^nb` (`ToBits.rangeCheck`), so `w < V` (`Tok.lt_of_range`). Needs `1 ≤ V ≤ 2^nb` and

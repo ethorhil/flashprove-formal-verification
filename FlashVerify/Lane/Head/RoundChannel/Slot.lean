@@ -9,7 +9,7 @@ set_option relaxedAutoImplicit false
 /-!
 # RC-1, stage 2b (2a): the tree reader's slot row and its value facts
 
-Card RC-1 stage 2b (Head lane). The pieces of `TreeReader` (`RoundChannel/Tree.lean`) that do not
+RC-1 stage 2b.The pieces of `TreeReader` (`RoundChannel/Tree.lean`) that do not
 need a circuit proof, and the slot row's circuit body:
 
 * value facts: `onehot` (0/1 cells summing to 1 pick one entry), `plN_add`, `plN_mod` (the low `a`

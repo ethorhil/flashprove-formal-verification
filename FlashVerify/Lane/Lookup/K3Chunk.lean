@@ -7,7 +7,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# Lane Lookup, card K3-C: a K3 place as a multi-shape chunk kind on MS-1 (`Pilot.ChunkVmM`)
+# Lane Lookup, K3-C: a K3 place as a multi-shape chunk kind on MS-1 (`Pilot.ChunkVmM`)
 
 A K3 place is a run of rounds of a dozen shapes (key place `key:c1:l0:p2`: 9581 rounds, 12 shapes;
 proof place `proof:c1:l0:p2`: 1046 rounds, 13 shapes). This file is the place's chunk kind over
@@ -28,7 +28,7 @@ proof place `proof:c1:l0:p2`: 1046 rounds, 13 shapes). This file is the place's 
 * `ens`: `ChipBase.base` + the plan slice + one round-fact table per shape (`addRs`, a list builder)
   + the VM; **`ensemble_soundness`**: `Compose.ChunkSpecR` for chunk `i` at every balance check.
 
-Not carried (docs/lane-notes/K3-C.md): the place's sumcheck arithmetic (claim, `Psc.r`, `vp`, the heard
+Not carried: the place's sumcheck arithmetic (claim, `Psc.r`, `vp`, the heard
 record, the claims check); this kind certifies the chain through the place, which all of them read.
 -/
 

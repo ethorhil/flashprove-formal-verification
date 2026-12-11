@@ -5,10 +5,10 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# Head's steps keep `InvF` (ruling 300; head-6, 15 Nov 2026)
+# Head's steps keep `InvF`
 
-Ruling 300: Head's record relation fixes `Inv := InvF ShapeOk RowsValid` (chain 1's cut law,
-`Serial/ValueLaw.lean:227`), with `ShapeOk` and `RowsValid` left as instance parameters (Enc's 294
+Head's record relation fixes `Inv := InvF ShapeOk RowsValid` (chain 1's cut law,
+`Serial/ValueLaw.lean:227`), with `ShapeOk` and `RowsValid` left as instance parameters (Enc's
 composite widens `ShapeOk` at the frame paths). Head owns the two Inv-kept proofs (K11's decision,
 K6's decision). This file is the common part.
 
@@ -23,7 +23,7 @@ K6's decision). This file is the common part.
   `ShapeOk`/`RowsValid` that reads a field Head's steps write (the ledger `F`, the merge output, the
   heard value); a parameter that reads only `st`, the frames and the forms satisfies them.
   `shapeStable_first`: today's `FirstShapeOk.ShapeOk` (it reads `s.st` only) satisfies the first, so
-  the property is not vacuous at the current instance. A widened `ShapeOk` (294) must be re-checked.
+  the property is not vacuous at the current instance. A widened `ShapeOk` must be re-checked.
 * **`invF_of_same`**: under the two properties, `SameForms` keeps `InvF` (order by the same forms,
   shape and rows by the properties).
 
@@ -87,7 +87,7 @@ theorem shapeStable_first : ShapeStable FirstShapeOk.ShapeOk := by
   rw [h.1] at hf ⊢
   exact hs f hf
 
-/-! ## `FormTie` is kept too (for `cut₁`'s law, head-6) -/
+/-! ## `FormTie` is kept too (for `cut₁`'s law) -/
 
 /-- The erased state's frames are the erased frames. -/
 theorem frameAt_erase (s : S) (cp : Copy) : frameAt (eraseForms s) cp = (frameAt s cp).map eraseFrame := by

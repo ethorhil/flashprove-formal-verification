@@ -7,7 +7,7 @@ set_option relaxedAutoImplicit false
 /-!
 # RC-1, stage 2b (1): the round-reader circuit, counter as a cell
 
-Card RC-1 stage 2b (Head lane). `reader lab d k …` is a `RoundReader lab d k`
+RC-1 stage 2b.`reader lab d k …` is a `RoundReader lab d k`
 (`RoundChannel/Spec.lean` §3): one row that pulls one `roundChannelOf d k` fact at its carry cells and
 gives the next carry. **The counter is a cell** (`RIn.r`, Prox's Q4, as `Pilot.RoundFactD`), so one
 table of these rows serves every round of shape `d` of a chain, whatever its position: K12's fold

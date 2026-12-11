@@ -12,17 +12,17 @@ import FlashVerify.Lane.Lookup.K3LayKindF
 /-! Axiom audit for K3-C's place instances and the step row's view (step 4.6, Lookup lane).
 
 A focused audit, like `Cut353.lean` and `ProxCapacity.lean`: its import closure is these three
-modules', so the gate builds that closure only, not the whole `Axioms/Lane/Lookup.lean` (338
-modules against the handful here). Not imported by `FlashVerify/Axioms.lean` (a shared file); the
-integrator may add it there.
+modules', so only that closure is built, not the whole `Axioms/Lane/Lookup.lean` (338
+modules against the handful here). Not imported by `FlashVerify/Axioms.lean` (a shared file); it
+may be added there.
 
 **Why this file exists at all, and it is not only for `K3ChunkView`.** A `#print axioms` line at a
-source file's own foot is INVISIBLE to `branch-check` — "no `#print axioms` line anywhere" means
+source file's own foot is INVISIBLE to the axiom audit — "no `#print axioms` line anywhere" means
 "none under `FlashVerify/Axioms/**`". `K3LaySpec.lean` and `FormTieDoor.lean:404-406` both set that
 precedent and a lane following it gets its theorems reported unaudited while believing it audited
-them (lead, 15 Nov; now a `CLAUDE.md` rule).
+them.
 
-**And ten theorems here were never covered, which the gate reported only as a name collision.**
+**And ten theorems here were never covered, which was reported only as a name collision.**
 `Axioms/Lane/Lookup.lean` carries lines for `K3ChunkKey.ensemble_soundness` (`:481`) and
 `K3ChunkProof.ensemble_soundness` (`:482`) and six for `K3ChunkHead` (`:836-841`) — and nothing for
 Key's or Proof's `lab_lt`, `hm`, `hok`, `hR`, `hall`, which are each their own `by decide` /
@@ -148,7 +148,7 @@ is not "printed", which is the point of the audit.
 #print axioms FlashVerify.Lane.Lookup.K3LayC.sStep_guar
 #print axioms FlashVerify.Lane.Lookup.K3LayC.sStep_req
 #print axioms FlashVerify.Lane.Lookup.K3LayC.sStep_names
--- Ruling 297: the send guard's words < P (`K3LaySeq`, `K3LaySend`), piece 4 (5).
+-- The send guard's words < P (`K3LaySeq`, `K3LaySend`), piece 4 (5).
 #print axioms FlashVerify.Lane.Lookup.K3LayC.Op.wordsOK_send
 #print axioms FlashVerify.Lane.Lookup.K3LayC.stepAt3_wordsOK
 #print axioms FlashVerify.Lane.Lookup.K3LayC.stepAt3_send_lt

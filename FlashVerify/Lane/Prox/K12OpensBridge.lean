@@ -6,7 +6,7 @@ import FlashVerify.Lane.Head.RoundChannel.SlotStart
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
-/-! # Route (A), chunk side: `TreeOpened → opensOK` for K12's base part (prox, 14 Nov)
+/-! # Route (A), chunk side: `TreeOpened → opensOK` for K12's base part
 
 `K12ChunkBaseReadG.commit_readG` takes the guard's opening part as two plain hypotheses
 (`hopens : Arm.opensOK …` and `hcols : leaves.map Arm.colOfLeaf = colsOf sl`). This file produces
@@ -40,7 +40,7 @@ exactly the after-carry's roots: `commit_read` reports `c'.roots = s.chain.roots
 (`x.Holds c'`, `x.roots = roots`) with `slot.val < x.nRoots.val`; `ready` itself leaves `roots`
 free, so that wiring is the chunk's job.
 
-## ⚠️ Status of `opens_of_open`'s remaining hypotheses (lead's ruling, 14 Nov). None of them is closed.
+## ⚠️ Status of `opens_of_open`'s remaining hypotheses. None of them is closed.
 
 * `hroot`: **class (b)**. It crosses the after-carry cut. `hroot_of_cut` derives it from
   `x : CarryCut R` at `c'` and `commit_read`'s `c'.roots = rts ++ …`, once the chunk feeds the open
@@ -51,7 +51,7 @@ free, so that wiring is the chunk's job.
   "computed from the public files" (upstream `docs/format/FORMAT.md:64`, R4.9). The salt width is
   "the third … of the plan's eight words" (`FORMAT.md:885-886`, R4.3). Not checked in Lean: that
   `BCtx.cfg`/`saltB` at the instance are those values.
-* `hrun`: **ROUTE (i) TAKEN (Gate C; rulings 188 Q2 / 231).** A chain's run value is built from 32
+* `hrun`: **ROUTE (i) TAKEN.** A chain's run value is built from 32
   random bytes that sit **in the proof file** (`FORMAT.md:877`, case (a) of R4.5;
   `10-proof-file.md:179`), so it is per-proof, prover-supplied data. ~~`hrun : X.run = wordsBA sw`
   with `sw` a static parameter of `openCircuit`~~ is **struck**: it matched a per-proof value with a
@@ -59,13 +59,13 @@ free, so that wiring is the chunk's job.
   (`TreeSpecS`, `RoundChannel/SlotStart.lean`) with four start word cells `st`, and
   `hrun : X.run = wordsBA (st.toList.map wordOf)` ties the context's run value (at
   `X := BCtx.of K R`, `R.run` from the state) to those cells. Both sides are per-proof: **class (b)**,
-  the cut carries the run value (`StartTie` in `docs/lane-notes/PROX-GATEC-STATE.md`). Not yet paid:
+  the cut carries the run value (`StartTie`). Not yet paid:
   the chunk that composes `treeSC` must take `st` from cells tied to the chain's `RunCtx`
   (`ArmCut.RunCtxH`).
 
-**`StartTie` (ruling 252 Q3): `hrun : Rc.run = wordsBA (st.toList.map wordOf)` is class (b), OPEN,
-premise side, owners Prox + Front run stack (3).** It is a hypothesis of `opens_of_open` (and of
-`K12PathHalf.basePart_guarded`); nothing in this branch discharges it. -/
+**`StartTie`: `hrun : Rc.run = wordsBA (st.toList.map wordOf)` is class (b), OPEN,
+premise side, belongs to Prox + Front run stack (3).** It is a hypothesis of `opens_of_open` (and of
+`K12PathHalf.basePart_guarded`); nothing in this tree discharges it. -/
 
 namespace FlashVerify.Lane.Prox.K12OpensBridge
 
@@ -209,7 +209,7 @@ theorem cols_leavesOf {W N : ℕ} (sl : Vector (ColCells W (F P)) N) (salts : Fi
 `slot`. The tree fact is Head's `treeSC`'s spec (`RoundChannel/SlotStart.lean`) on the saved cells,
 the roots and four start word cells `st`: the leaf start is a CELL value, never a static circuit
 parameter. `hrun` ties the context's run value to those cells; it is per-proof on both sides (class
-(b), the cut carries the run value: `docs/lane-notes/PROX-GATEC-STATE.md`, `StartTie`). The old
+(b), the cut carries the run value: `StartTie`). The old
 static-`sw` form (`openCircuit … sw …` with `hrun : X.run = wordsBA sw`) is deleted: it matched a
 per-proof value with a family parameter. -/
 theorem opens_of_open (lab ft : Nat) (d1 d2 : Fmt.DeclaredRound) (o : Saved d1 d2 (F P))

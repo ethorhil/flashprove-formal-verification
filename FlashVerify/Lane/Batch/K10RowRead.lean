@@ -3,7 +3,7 @@ import FlashVerify.Lane.Batch.K10Wire
 /-!
 # K10-C: the run-row blob read (chunk D's `RunRowsRead` and `FoldReadAt`)
 
-**Superseded (9 Nov) for chunk D** by `K10RowVals` (skeleton plus values; reader 0 compressions):
+**Superseded for chunk D** by `K10RowVals` (skeleton plus values; reader 0 compressions):
 `K10ChunkSound` no longer uses `rowBytes`, `rowHandle`, `readerCells` or `read_of_hash`. Kept for
 the record; `itemsS` and `b2n` are still used by `K10RowVals`.
 
@@ -36,7 +36,7 @@ read by an item cell (`K10Wire.Covers`) and the fold cells read every batched ro
 (`item_prefix`, `items_parse`) and counts before the fold pairs (`fold_prefix`).
 
 **Cost** (cells of the stream; one BLAKE2b compression per 16 cells): items 3-6 cells each (a tensor
-with `k + 1` dense variables `5 + 2 (k + 1)`), fold part `3 + 2 (e + l + n)`. See `docs/lanes/batch.md`.
+with `k + 1` dense variables `5 + 2 (k + 1)`), fold part `3 + 2 (e + l + n)`.
 -/
 
 set_option autoImplicit false

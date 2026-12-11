@@ -38,7 +38,7 @@ Step 4 has its own sub-steps:
 ## 3. How the work is split: six lanes
 
 The official checker runs through about 15 kinds of checks, in a fixed order. We grouped them into
-six lanes by topic, each owned by one agent session (with a lead and an integrator above them):
+six lanes by topic:
 
 | lane | what its part of the checker does, in plain words |
 |---|---|
@@ -52,7 +52,7 @@ six lanes by topic, each owned by one agent session (with a lead and an integrat
 Every lane has two layers of work:
 
 1. **Lemma work.** Prove each small check correct on its own. This is largely finished
-   everywhere: about 90% of the planned task cards.
+   everywhere: about 90% of the planned tasks.
 2. **Chunk work.** Package the checks into exportable pieces of the real checker ("chunks") and
    **connect** every assumption a piece makes to the proof that justifies it. **Almost all the
    remaining work is here**, and it is the slower part.
@@ -62,11 +62,11 @@ Every lane has two layers of work:
 | lane | realistic progress | in one line |
 |---|---|---|
 | Layers | **~70%** | Most advanced; remaining work is connecting assumptions to their proofs |
-| Encoding | **~65%** | Large volume landed; one known gap ruled (a missing "value is below the prime" check), fix not started |
+| Encoding | **~65%** | Large volume done; one known gap (a missing "value is below the prime" check), fix not started |
 | Head and reply | **~50%** | Good progress; one piece turned out to assume what it was meant to establish |
 | Lookup and range | **~40%** | First chunk exported; its link to the program side still needs one missing piece built |
 | Batch and close | **~25%** | Groundwork done; chunk work is early |
-| Proximity and link | **~20%** | Many building steps exist, but chunk landing is blocked on shared files and two items were reopened |
+| Proximity and link | **~20%** | Many building steps exist, but finishing the chunks is blocked on shared files and two items were reopened |
 | **Lanes overall** | **~45%** (range 40–55%) | |
 
 These are judgement figures, anchored on how many chunk-work milestones each lane has met. Our
@@ -74,14 +74,14 @@ confidence that the overall number sits in its range is about 60%, and the risk 
 
 ## 5. What to know about the pace
 
-- **14 Nov was a "quality day", not a progress day.** Lots of work merged, but no chunk milestone was
+- **14 Nov was a "quality day", not a progress day.** Lots of work was done, but no chunk milestone was
   crossed. The day went into tightening rules after we found that several things counted as "done"
   were proved but **not actually connected** to the final theorem. That correction lowered some
   counts, for example Layers went from 7 "closed" items to 3. Painful, but it makes the figures honest.
 - **The bottleneck is wiring, not proving.** The hard individual proofs mostly exist. What remains is
   making sure every assumption is backed by a proof that the headline theorem actually uses.
-- **Open cross-lane items** are tracked in one register (`docs/obligations.md`), each with an owner
-  and a state. A few items still have no owner. The most important is a statement three lanes
+- **Open cross-lane items** are tracked in one register, each with a state.
+  A few items still belong to no lane. The most important is a statement three lanes
   depend on.
 
 ## 6. What remains after the lanes
@@ -90,7 +90,7 @@ confidence that the overall number sits in its range is about 60%, and the risk 
 2. Plug everything together (4.7) and prove the headline theorem (4.8).
 3. First real end-to-end run on Ethereum's terms (step 5), then cost tuning (step 6).
 
-The 8 Nov estimate for 4.6 was 7–10 weeks of calendar time, starting about 9 Nov. At about 45% after
+The earlier estimate for 4.6 was 7–10 weeks of calendar time, starting about 9 Nov. At about 45% after
 roughly one week, the lanes are **ahead of that estimate on paper**. The remaining work is the harder
-kind, though, so treat that lead with caution. Steps 4.7 and 4.8 come after 4.6 and are still
+kind, though, so treat that advantage with caution. Steps 4.7 and 4.8 come after 4.6 and are still
 estimated with low confidence.

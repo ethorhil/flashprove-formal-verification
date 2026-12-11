@@ -13,10 +13,10 @@ run-row skeleton is the plan constant `K`). At phase 0 the view cells read the s
 here; the handle cells read `rowHandleV K s` (`K10RowVals.handle_tieV`). **At phase 1** the
 cut is the closing's delta (`K10OutCut.Exit`): the entry core and rest copied, the step's round
 views carried in the `VC` cells (read by `rv`), read as the state the closing returns from the
-entry state at those views. (Statement change, 9 Nov: the exit no longer reads `firstCore s'` by
+entry state at those views. (Statement change: the exit no longer reads `firstCore s'` by
 `absCore`; see K10OutCut for why no gadget of this lane can write an abstract core.)
 
-**Statement change (9 Nov, run-row read):** `K : K10RowVals.RowK` (the plan's run-row skeleton and
+**Statement change (run-row read):** `K : K10RowVals.RowK` (the plan's run-row skeleton and
 fold operands) is a parameter of `relE`, `StepDuty`, `kindD` and `soundnessD`, and `hK : KOk K`
 (the skeleton's dense variables distinct; decided on the constant) a hypothesis of `stepS`,
 `kindD`, `soundnessD`. Until then the entry cut was `K10RowCut.relR` (full-stream handle,
@@ -38,17 +38,17 @@ What chunk D's step now checks (each from a laid circuit's `Spec`, `StepDuty`):
 cut digest, `K10CoreView.stateBytes`); **`soundnessD`** gives `ChunkSpecR` for chunk D on any VM
 ensemble whose verifier is the kind's.
 
-## Remaining named hypotheses of `soundnessD`, with owners
+## Remaining named hypotheses of `soundnessD`, and where each belongs
 
 **Discharged** (this file, from `StepDuty.read` and `hK`, up to `HashCollision`, which is
 `StepOK`'s own disjunct): `RunRowsRead` (`runRowsRead`: every item of every run row is read by an
 item cell) and `FoldReadAt` (`foldReadAt`: the fold cells read the batched row's operands), by
 `K10RowVals.read_at_cut`. **Chunk D's run-row read costs 0 compressions**: the step compares the 8
 handle cells with the constant digest `rowConst K` (no hash gadget); the item and fold cells hold
-the plan's constants. The producer writes the handle (`K10RowVals.entry_of_rowsV`, owner **Lookup
+the plan's constants. The producer writes the handle (`K10RowVals.entry_of_rowsV`, belongs to **Lookup
 K8-C**, with `entry_of_view`): the hash of `nb K + 1` cells, or the constant where it knows the run
-rows are in order; it needs the plan law `Gate K s` at entry (completeness only; open, see
-docs/lane-notes/K10-rowvals.md section 6). `K10RowRead.WF`/`FoldFree` are no longer needed.
+rows are in order; it needs the plan law `Gate K s` at entry (completeness only; open).
+`K10RowRead.WF`/`FoldFree` are no longer needed.
 
 1. (removed) 2. (removed)
 3. (removed) `OutTransport` is proved (`outTransport`, from `StepDuty.out`: core and view cells
@@ -56,21 +56,21 @@ docs/lane-notes/K10-rowvals.md section 6). `K10RowRead.WF`/`FoldFree` are no lon
    **the consumer of the exit cut** (the first chain's next block, K9 `shut`, or a fused D+shut
    row): `K10OutCut.exit_close` hands it K10's `Guards` and `s = putRec s0 ⟨none, closeOut …⟩`, the
    premises of `K10.k10_sound`, `k10_mask`, `K10Step.batch_of_sparse`; it must represent `s` in
-   its own cut (owner: K9-C / the chain composition 4.7, with the fixed `CC`).
+   its own cut (belongs to K9-C / the chain composition 4.7, with the fixed `CC`).
 4. `hD : StepDuty` (the step row lays the named circuits: phase cells, `shapeC`, `groupC`, the item
    circuits, `FoldRow`, the rounds' shape, the copied rest handle, the run-row handle compared with
    the constant `rowConst K` (`read`), the exit copies `out`) and `stepA` (the step's
    assumptions, e.g. `2 (m+1) < 2^32`, `k+1 < 32`), and `hK : KOk K` (decidable on the plan
-   constant `K`; computing `K` for chain 1 is open). Owner: **K10-C** (building the concrete step
+   constant `K`; computing `K` for chain 1 is open). Belongs to **K10-C** (building the concrete step
    row; each field is one circuit's `Spec`, proved sound in its file).
-5. Kind plumbing: `NeZero`, `h2`, `hL`, `name`, `hG`, `stepN`, hints and pads. Owner: whoever
+5. Kind plumbing: `NeZero`, `h2`, `hL`, `name`, `hG`, `stepN`, hints and pads. Belongs to whoever
    instantiates the kind with the concrete step (K10-C; decidable side conditions).
 6. Ensemble: `hv` (the ensemble's verifier is the kind's) and `hA` (components' assumptions).
-   Owner: the chunk composition (lead / 4.x).
+   Belongs to the chunk composition (4.x).
 
 At the entry, **not** a premise of `soundnessD` but the producer's side of `ChunkSpecR`'s entry
-relation: `K10CoreView.entry_of_view` (the previous chunk writes the view cells; owner **Lookup
-K8-C**) and `EntryD` (no mark, `WrittenGroups`; owner 4.4 / 4.7). Outside this block-state kind:
+relation: `K10CoreView.entry_of_view` (the previous chunk writes the view cells; belongs to **Lookup
+K8-C**) and `EntryD` (no mark, `WrittenGroups`; belongs to 4.4 / 4.7). Outside this block-state kind:
 the round views' binding to the transcript (RC-1, Head) and the chain carry (4.7).
 `K10Vals`' operand 32-bit bounds are a completeness-only premise (`LeRow`), not soundness.
 -/
@@ -157,7 +157,7 @@ structure StepDuty (L : Layout HS e l n)
     K10OutCut.coreOf CC VC (m + 1) o = K10OutCut.coreOf CC VC (m + 1) a.x ∧
       rv (K10OutCut.viewOf CC VC (m + 1) o) = L.views a.h
 
-/-- **Named hypothesis 1: the run-row read** (owner K10-C, next piece). For the state `s` the
+/-- **Named hypothesis 1: the run-row read** (belongs to K10-C, next piece). For the state `s` the
 input cells represent, at the frame's group `G` (where it exists), every item of every run row,
 `it ∈ itemsOf (rowV row)` for `row ∈ Slice.runRows s.st G` (placements, tensor shapes with the
 per-dense-variable pair bits `pairs[d]? == some (1, 1)`, runs), is read by some item cell:
@@ -167,7 +167,7 @@ def RunRowsRead (L : Layout HS e l n)
       (relE Q ft CC VC absCore rv m K).Cells) : Prop :=
   ∀ a o d, step.Spec a o d → ∀ s : S, (relE Q ft CC VC absCore rv m K).Rel a.x s → Covers s (L.items a.h)
 
-/-- **Named hypothesis 2: the fold-row read** (owner K10-C). For the represented state `s` (record
+/-- **Named hypothesis 2: the fold-row read** (belongs to K10-C). For the represented state `s` (record
 `r = recOf s`), its base data `D`, the BAT draw `t` of the round views and every row the batching
 returns there, the fold cells read that row's operand stream (`K10Vals.FoldRead`). -/
 def FoldReadAt (L : Layout HS e l n)
@@ -312,7 +312,7 @@ def kindD (nP nO : ℕ) [NeZero (ProvableType.size (relE Q ft CC VC absCore rv m
 
 /-- **Chunk D's ensemble soundness** on the enlarged cut: on any VM ensemble whose verifier is
 chunk D's kind's (with its components' assumptions), every balance check gives `ChunkSpecR` for
-chunk D. Remaining hypotheses and owners: see the file header. -/
+chunk D. Remaining hypotheses: see the file header. -/
 theorem soundnessD (nP nO : ℕ) [NeZero (ProvableType.size (relE Q ft CC VC absCore rv m K).Cells)]
     (h2 : 2 ≤ ProvableType.size (relE Q ft CC VC absCore rv m K).Cells)
     (hL : 8 * (ProvableType.size (relE Q ft CC VC absCore rv m K).Cells + 2) < 2 ^ 64) (name : String)

@@ -5,7 +5,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# The chains' public parameters at the stored files: proof file and link chain (ruling 257, plan P2)
+# The chains' public parameters at the stored files: proof file and link chain
 
 `chainsStored …` is a `ChainsPub` whose proof-file fields ARE the stored proof description's
 (`Arm.Stored.FdStored`, cast along `Arm.Stored.FStored_types`), whose link list IS
@@ -13,11 +13,11 @@ set_option relaxedAutoImplicit false
 `chainsStored_storedB` proves `ChainsPub.StoredB` of it. So the proof-file half of `qChains`'s
 instantiation obligation is discharged.
 
-**Still parameters (named instantiation obligations, owner Front run stack):** the key file's three
+**Still parameters (named instantiation obligations of the front part):** the key file's three
 block lists, `KT`, `labT`, `ftT₃` (no stored key description yet: plan P4); `KL`, `labL`, `ftL` (the link
 label is not found, the link arm's tie to `linkBlocks` is not traced: plan P5); `saltB` of the proof
-file (binding salt or plan salt, not settled: plan P6). Each is public by the provenance trace
-(`docs/lane-notes/qchains-plan.md` §0); none may be set from per-proof data.
+file (binding salt or plan salt, not settled: plan P6). Each is public by the provenance trace;
+none may be set from per-proof data.
 -/
 
 namespace FlashVerify.Front.RunSt

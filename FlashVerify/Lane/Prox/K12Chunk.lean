@@ -38,7 +38,7 @@ representation are not assembled into a concrete MKind yet, so the concrete
 `K12Chunk.chunkSoundR` (K12ChunkValueLaw) still takes that MKind and its closure.
 K12ChunkAssembly now supplies a relation-parametric MKind/ensemble scaffold
 and conditional soundness, explicitly awaiting the concrete Rows and Closure.
-Contract 18 r2b (value law, on 4.4's main files): `K12ChunkValueLaw` has the chunk relation
+Contract 18 r2b (value law, on 4.4's files): `K12ChunkValueLaw` has the chunk relation
 (E = erased equality; record handle, Inv, carry, beside one hist handle over a tied hist) and
 `K12Chunk.chunkSoundR`, the forward clause, conditional on K12-C's own MKind (nine shape
 rows with PosDuty) and closure. The settle-chunk kind is the Encoding lane's
@@ -51,7 +51,7 @@ stage rows, baseRead, settle chunks, then BASE by value. K12ChunkPlan's
 whole-part progress is the historical pre-contract-17 refinement and is not
 a proof of this new schedule. K12ChunkForward supplies the forward-only
 entry rule, with global placement owned by 4.7. The unconnected duties and
-remaining decoder and shape duties are listed in docs/lane-notes/K12-C.md.
+remaining decoder and shape duties are still open.
 -/
 namespace FlashVerify.Lane.Prox.K12Chunk
 

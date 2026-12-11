@@ -1,10 +1,9 @@
 import FlashVerify.Serial.ValueLawRel
 
 /-!
-# A core behind one handle: `wholeRelH` (Front 4.4, ruling 126, 15 Nov 2026)
+# A core behind one handle: `wholeRelH` (Front 4.4)
 
-Design and the options it was chosen from: `docs/lane-notes/abscore-cell-binding.md` (option B). The
-first chain's core (`FirstCore`, which holds the whole per-commitment `Statement`) cannot be decoded
+The first chain's core (`FirstCore`, which holds the whole per-commitment `Statement`) cannot be decoded
 from cells of fixed width; `StateRelR.Rel` is a relation, so it need not be: the cells hold ONE handle
 of the core's blobs (`WitSplit.handleC`, the hist's r2b pattern, `Contract/BlobW.lean`), beside the
 rest's log (as in `wholeRelE`, `Serial/WholeCut.lean`).
@@ -21,13 +20,13 @@ rest's log (as in `wholeRelE`, `Serial/WholeCut.lean`).
 * **`firstRelH`**: the first chain's instance on the erased view (`ValueLaw.firstPartingE`, up to
   `ErasedEq`).
 
-**ADDITIVE** (ruling 126): `FirstRelW` (a frozen §19.4 name) is NOT re-based on this; a consumer that
+**ADDITIVE**: `FirstRelW` (a frozen §19.4 name) is NOT re-based on this; a consumer that
 needs the handle form uses `wholeRelH`/`firstRelH` directly. `HC`/`absH` are parameters (as in
-`FirstRelW`). **The chosen `HC` (rulings 250/251) is one `Digest32` (32 byte cells, like `RunCtxH` and `HistCut`):
+`FirstRelW`). **The chosen `HC` is one `Digest32` (32 byte cells, like `RunCtxH` and `HistCut`):
 `CoreHCut` at the one split `firstSplit`, with `firstRelHS` = `firstRelH` there, in Composition (3)'s
-`Serial/FirstSplit.lean` (branch `composition/firstrelh-rebase`, NOT on main as of 15 Nov ~19:30).** Nothing
+`Serial/FirstSplit.lean`.** Nothing
 in this file depends on the choice. ~~the intended `HC` is the 8-cell digest (4 `Word`s, like `RestCut.dig`), so a
-chunk that leaves the core alone copies 8 cells~~ (STRUCK, superseded by ruling 250). The handle placement must
+chunk that leaves the core alone copies 8 cells~~ (STRUCK, superseded). The handle placement must
 agree with the Front run stack seat's `RunCtxH` in the same cut.
 -/
 

@@ -1,7 +1,7 @@
 import FlashVerify.Lane.Prox.K12SettleEnd
 
 /-!
-# K12-T: K12 stages update the carried claim `T` (Δ-free claim design, lead 13 Nov)
+# K12-T: K12 stages update the carried claim `T` (Δ-free claim design)
 
 Value-level bookkeeping for "each chunk that lays rows adds their share Ψ to `T`".
 

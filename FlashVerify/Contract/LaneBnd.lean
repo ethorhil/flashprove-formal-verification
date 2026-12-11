@@ -4,12 +4,12 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# DRAFT (12 Nov 2026, branch `draft/laneduty`): one boundary record, set-once facts, `Span.comp`
+# DRAFT: one boundary record, set-once facts, `Span.comp`
 
-**Not frozen.** The proposal of docs/lane-notes/p0-sp1-duties.md §2 (SP1's recursion verifier) as
-a skeleton. Notes: docs/lane-notes/laneduty-draft.md ("One boundary record" section).
+**Not frozen.**
+A proposal for SP1's recursion verifier, as a skeleton.
 
-1. `BFrame`: the arm cut `ArmCut k` (**abstract**: a parameter until the arm layout lands; then
+1. `BFrame`: the arm cut `ArmCut k` (**abstract**: a parameter until the arm layout exists; then
    `Join.ArmCut J k`), the chain-wide `Keep`, the start predicate `Init`.
 2. `Fact`: a set-once fact, made at block `made`, read at `used`, carried untouched in between
    (`frame`, one block step at a time). `Facts`: an indexed family (a list or a family in the link
@@ -58,7 +58,7 @@ theorem segment_split {k₁ k₂ k₃ : ℕ} (h12 : k₁ ≤ k₂) (h23 : k₂ �
 
 /-! ## 1. The frame -/
 
-/-- **The boundary frame** (4.4's). `ArmCut k` is abstract here: once the arm layout lands it is
+/-- **The boundary frame** (4.4's). `ArmCut k` is abstract here: once the arm layout exists it is
 `Join.ArmCut J k` (cells hashed to the digest, standing for the state by the value law). -/
 structure BFrame (nP nO : ℕ) (Q : SeqSpec) where
   /-- the arm cut at block `k` (parameter) -/

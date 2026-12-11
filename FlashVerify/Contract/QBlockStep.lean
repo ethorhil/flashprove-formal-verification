@@ -5,7 +5,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# One block of a chain as one step of `Q` (D1; Batch (8), ruling 243)
+# One block of a chain as one step of `Q` (D1; Batch (8))
 
 The whole-step lemma a **one-chunk block** (`QBlock.Duty.oneChunk`) needs: a block's own step on its
 rounds and leaves, with the arm's checks (`readRounds` on the carry, `opensOK` at the state's
@@ -19,8 +19,8 @@ close[1]), K9's close[0]/close[2], and Head's K6 (341) and K11 (346).
   views' words below the prime are a real check).
 * `getElem_blocks_at_link`: the block at a link slot, for `hb`, under `BlocksDecomp`.
 
-**First caller (ruling 216):** Batch's chunk D duty, `Duty.oneChunk` at each link's close[1]
-(D6 of `docs/lane-notes/batch8-chunkD-q-plan.md`). Until it cites this file, PROVED, NOT WIRED.
+**First caller:** Batch's chunk D duty, `Duty.oneChunk` at each link's close[1]
+(D6). Until it cites this file, PROVED, NOT WIRED.
 
 **Layer.** The run-sequence layer: this says nothing about cells. Which block sits at `ℓ.lpos k`
 (`hb`), and that the lens's chain IS `chainSeq K lab ft bs` (the instance of `St.C.LB c`), are the

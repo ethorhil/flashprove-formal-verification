@@ -14,8 +14,6 @@ turn its guards or `words` field into constraints, and do not establish chunk so
 In particular `consume_of_rows` must retain K8's actual equation generation, `middle` after
 runs, SelfOK, coefficient effects and RkOK. The K9 batching draw must be fed by RoundFactD with
 the same carried rho. This file creates no cut between that draw and the door.
-
-See ../out/REPORT.md for the validation status and the remaining circuit obligations.
 -/
 
 set_option autoImplicit false

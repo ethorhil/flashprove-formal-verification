@@ -6,11 +6,10 @@ import Johnson.Desc.First.Shape.Forms
 # K10-C: the run-row read as skeleton plus values (chunk D's `RunRowsRead` and `FoldReadAt`)
 
 Replaces `K10RowRead`'s full stream (every item of every run row and every fold operand, ~6.5-8k
-compressions per side per link) by the lead's "skeleton plus values" form (step4-status, "K10-C
-run-row reads"). The handle cells and the shape of the cut relation are `K10RowCut`'s (8 cells in
-the core, read at phase 0); only the handle's meaning changes (`relRV`, `rowHandleV`).
+compressions per side per link) by a "skeleton plus values" form. The handle cells and the shape of
+the cut relation are `K10RowCut`'s (8 cells in the core, read at phase 0); only the handle's meaning changes (`relRV`, `rowHandleV`).
 
-**The split** (field by field in docs/lane-notes/K10-rowvals.md):
+**The split** (field by field):
 
 * **(a) shape, a plan constant.** Of an item (`K10RowCheck.rowV`), everything but the pair bits:
   oracles, parts, indices, runs, and of each tensor its variable count, slice start, vector size and

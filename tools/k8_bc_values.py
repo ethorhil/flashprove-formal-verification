@@ -38,7 +38,7 @@ def split_claim(claim):
     """Return literal CL-1 cells, skeleton/value projection, and position mask.
 
     Run2.w0 is a Nat in the pinned codec, not an E3. These 532 claims have no
-    runs, so the handoff's ambiguous mention of w0 has zero effect here.
+    runs, so the type of w0 has no effect here.
     """
     assert set(claim) == {"eqFirst", "form", "runs"}
     form = claim["form"]

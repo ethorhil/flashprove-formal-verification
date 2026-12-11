@@ -12,7 +12,7 @@ This file lists every part, so nothing hides.
 | FlashProve itself is sound (its verifier only accepts honest inference) | Anthropic's design and review. Not our job. | Trusted |
 | FlashProve's `leanVerifier` is sound | FlashProve's own Lean theorem (`lean/THEOREM.md`), and `executableVerifier = leanVerifier` (`ExecutableVerifierIsLeanVerifier.lean`). The C++ `cp_verify` is not on our trusted path at all. | Proved upstream |
 | The proof parser (outside Lean upstream) | Not needed: the parsed proof is the circuit's private input. Upstream argues (by reading, not proof) that the parser needs no trust for soundness (`lean/LIMITS.md` V0). | Argued upstream |
-| Our theorem and upstream's live in one Lean environment | Backport the CLean parts we need to FlashProve's Lean v4.29.1 and Mathlib pin, inside FlashProve's Lake project. One kernel checks the whole chain. | Done: 185/208 CLean files incl. AIR layer compile (docs/lean-probe-results.md), and both build in one project (commit 1e0c836) |
+| Our theorem and upstream's live in one Lean environment | Backport the CLean parts we need to FlashProve's Lean v4.29.1 and Mathlib pin, inside FlashProve's Lake project. One kernel checks the whole chain. | Done: 185/208 CLean files incl. AIR layer compile (docs/lean-probe-results.md), and both build in one project |
 | The policy is exact match | Fixed in our statement; upstream proves soundness only for exact match. | By construction |
 | Lean spec = our **circuit** (if the circuit accepts, the spec accepts) | Lean theorem: CLean `FormalEnsemble` soundness, plus completeness for honest proofs. | To do |
 | Lean circuit = the **Rust AIR** that the prover runs | CLean's printer/exporter (`Clean/Backends`). Trusted, plus differential tests. **No hand-written adapters** in between. | Trusted code (CLean's) |
@@ -22,7 +22,7 @@ This file lists every part, so nothing hides.
 
 ## Rules
 
-- Every top-level theorem prints its axioms in CI. A new axiom is a review event.
+- Every top-level theorem prints its axioms in CI. A new axiom needs explicit review.
 - Channels have real `Guarantees` and `Requirements`. `True` placeholders are not allowed outside throwaway experiments.
 - Nothing hand-written sits between the Lean circuit and the prover. If the exporter is too slow, fix or extend the exporter in CLean (and upstream it). Do not patch around it.
 - Tests never count as proofs. Reports keep three columns apart: proved in Lean, tested, trusted.
