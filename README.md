@@ -11,6 +11,21 @@ inference proofs, and to prove in Lean 4 that the circuit accepts only what Flas
 reference verifier accepts. The work was paused on 16 November 2026. The main theorem is stated
 but not proved, no kind of check is finished end to end, and the later steps were never started.
 
+## Known issue with the verification statement
+
+A review after the project paused found that **even a circuit that accepts every proof would
+satisfy this project's [main statement](FlashVerify/Contract/Statement.lean#L184-L221)**.
+It allows either the reference verifier to accept or a BLAKE2b collision to exist anywhere.
+There are more possible inputs than hash outputs, so some pair of different inputs must share
+a hash. The statement never requires that pair to occur in the run being checked.
+
+This issue is in our circuit verification work. Anthropic's original FlashProve soundness
+theorem has no such exception. Before resuming, narrow the exception to collisions between
+inputs used in the specific run and revisit the intermediate proofs that rely on it, including
+[`stepS`](FlashVerify/Lane/Batch/K10ChunkSound.lean#L239-L250).
+
+## Status at the pause
+
 - **Goal.** One theorem: if the circuit accepts, FlashProve's `executableVerifier` accepts, or
   there is a BLAKE2b collision. Then prove the circuit with Plonky3 and wrap it for Ethereum.
   See [PLAN.md](PLAN.md).
